@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}術語庫 | CISSP Practice Hub{% endblock %}
+{% block content %}
+<details class="panel study-drawer">
+    <summary>搜尋與篩選</summary>
+    <form class="filters" method="get">
+        <input type="text" name="q" value="{{ search }}" placeholder="搜尋 term、definition、authority">
+        <select name="domain">
+            <option value="">全部 Domain</option>
+            {% for domain in domains %}
+            <option value="{{ domain.slug }}" {% if selected_domain == domain.slug %}selected{% endif %}>{{ domain.name }}</option>
+            {% endfor %}
+        </select>
+        <select name="source">
+            <option value="">全部來源</option>
+            {% for source in sources %}
+            <option value="{{ source.slug }}" {% if selected_source == source.slug %}selected{% endif %}>{{ source.name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">搜尋</button>
+    </form>
+    <p class="muted">共 {{ total_count }} 筆，現在第 {{ page }} / {{ total_pages }} 頁。</p>
+</details>
+
+<section class="cards-list">
+    {% for term, source in rows %}
+    <article class="panel term-card">
+        <div class="term-header">
+            <div>
+                <h2>{{ term.term }}</h2>
+                {% if term.term_zh %}
+                <p class="bilingual zh-line">{{ term.term_zh }}</p>
+                {% endif %}
+                {% if term.acronym_expansion %}
+                <p class="muted">{{ term.acronym_expansion }}</p>
+                {% endif %}
+                {% if term.acronym_expansion_zh %}
+                <p class="muted">{{ term.acronym_expansion_zh }}</p>
+                {% endif %}
+            </div>
+            <span class="chip">{{ domain_name_by_slug.get(term.domain_slug, term.domain_slug) }}</span>
+        </div>
+        {% if term.definition %}
+        <p class="bilingual en-line">{{ term.definition }}</p>
+        {% endif %}
+        {% if term.definition_zh %}
+        <p class="bilingual zh-line">{{ term.definition_zh }}</p>
+        {% endif %}
+        {% if term.extended_definition %}
+        <p class="muted">{{ term.extended_definition }}</p>
+        {% endif %}
+        {% if term.extended_definition_zh %}
+        <p class="muted">{{ term.extended_definition_zh }}</p>
+        {% endif %}
+        <div class="meta-grid">
+            <span><strong>來源：</strong>{{ source.name }}</span>
+            <span><strong>權威：</strong>{{ term.authority or "N/A" }}</span>
+            {% if term.synonyms %}
+            <span><strong>同義詞：</strong>{{ term.synonyms }}</span>
+            {% endif %}
+            {% if term.synonyms_zh %}
+            <span><strong>同義詞中文：</strong>{{ term.synonyms_zh }}</span>
+            {% endif %}
+            {% if term.related_terms %}
+            <span><strong>相關詞：</strong>{{ term.related_terms }}</span>
+            {% endif %}
+            {% if term.related_terms_zh %}
+            <span><strong>相關詞中文：</strong>{{ term.related_terms_zh }}</span>
+            {% endif %}
+        </div>
+        {% if term.source_url %}
+        <p><a href="{{ term.source_url }}" target="_blank" rel="noreferrer">查看原始資料</a></p>
+        {% endif %}
+    </article>
+    {% else %}
+    <article class="panel">
+        <p>沒有符合條件的術語。</p>
+    </article>
+    {% endfor %}
+</section>
+
+<section class="pager">
+    {% if page > 1 %}
+    <a class="button-link secondary" href="{{ url_for('main.study', q=search, domain=selected_domain, source=selected_source, page=page-1) }}">上一頁</a>
+    {% endif %}
+    {% if page < total_pages %}
+    <a class="button-link secondary" href="{{ url_for('main.study', q=search, domain=selected_domain, source=selected_source, page=page+1) }}">下一頁</a>
+    {% endif %}
+</section>
+{% endblock %}

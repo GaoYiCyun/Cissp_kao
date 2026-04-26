@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}首頁 | CISSP Practice Hub{% endblock %}
+{% block content %}
+<section class="panel home-hero-panel home-hero-minimal">
+    <div class="home-hero-copy">
+        <span class="landing-tag">CISSP Exam Practice</span>
+        <h2>先做題</h2>
+        <p class="panel-lead">免登入直接開始，登入後再保存歷程。</p>
+        <div class="hero-actions">
+            <a class="button-link" href="{{ url_for('main.quiz_instant', reset=1) }}">立即做題</a>
+            {% if is_learner_authenticated %}
+            <a class="button-link secondary" href="{{ url_for('main.analytics') }}">我的分析</a>
+            {% else %}
+            <a class="button-link secondary" href="{{ url_for('main.user_register', next=url_for('main.analytics')) }}">建立帳號</a>
+            {% endif %}
+        </div>
+        <div class="home-card-grid home-card-grid-3">
+            <article class="home-card home-card-stat">
+                <strong>{{ quiz_ready_practice_questions }}</strong>
+                <p>可作答</p>
+            </article>
+            <article class="home-card home-card-stat">
+                <strong>{{ question_bank_count }}</strong>
+                <p>題庫</p>
+            </article>
+            <article class="home-card home-card-stat">
+                <strong>{{ covered_domain_count }}</strong>
+                <p>領域</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<footer class="home-footer">
+    <div class="home-footer-links">
+        <a href="{{ url_for('main.quiz_instant', reset=1) }}">立即做題</a>
+        <a href="{{ url_for('main.study') }}">術語庫</a>
+        {% if is_admin_authenticated %}
+        <a href="{{ url_for('main.review_questions') }}">題目審核</a>
+        {% elif admin_login_enabled %}
+        <a href="{{ url_for('main.admin_login') }}">管理員登入</a>
+        {% endif %}
+    </div>
+</footer>
+{% endblock %}
