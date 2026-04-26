@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}CISSP Practice Hub{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="page-shell {% if immersive_quiz %}page-shell-immersive{% endif %}">
+        {% if immersive_quiz %}
+        <header class="hero hero-compact">
+            <div class="hero-copy hero-copy-compact">
+                <p class="eyebrow">CISSP Practice Hub</p>
+            </div>
+            <nav class="compact-nav">
+                <a href="{{ url_for('main.index') }}">返回首頁</a>
+            </nav>
+        </header>
+        {% elif request.endpoint == 'main.index' %}
+        <header class="site-header">
+            <div class="site-header-brand">
+                <a class="site-brand" href="{{ url_for('main.index') }}">CISSP Practice Hub</a>
+                <p class="site-tagline">先做題，再用分析把弱點補起來</p>
+            </div>
+            <div class="site-header-actions site-header-actions-compact">
+                <div class="site-utility-group">
+                    {% if is_learner_authenticated %}
+                    <span class="site-account">{{ current_learner_key }}</span>
+                    <a class="site-utility-link" href="{{ url_for('main.quiz_instant', reset=1) }}">繼續做題</a>
+                    <form method="post" action="{{ url_for('main.user_logout') }}" class="site-inline-form">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="site-utility-button">登出</button>
+                    </form>
+                    {% else %}
+                    <a class="site-utility-link" href="{{ url_for('main.quiz_instant', reset=1) }}">立即做題</a>
+                    <a class="site-utility-link" href="{{ url_for('main.user_login') }}">登入</a>
+                    <a class="site-utility-button" href="{{ url_for('main.user_register', next=url_for('main.analytics')) }}">建立帳號</a>
+                    {% endif %}
+                </div>
+            </div>
+        </header>
+        {% else %}
+        <header class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">CISSP Practice Hub</p>
+                {% if is_learner_authenticated %}
+                <h1>把每一次作答變成可追蹤的 CISSP 準備節奏</h1>
+                <p class="hero-text">快速模式讓你立即進題，分析頁再把常錯題、弱點領域與高頻題拉出來，幫你把複習順序排清楚。</p>
+                <p class="muted">目前帳號：<strong>{{ current_learner_key }}</strong></p>
+                <div class="hero-actions">
+                    <a class="button-link" href="{{ url_for('main.quiz_instant', reset=1) }}">開始快速模式</a>
+                    <a class="button-link secondary" href="{{ url_for('main.analytics') }}">查看答題分析</a>
+                </div>
+                <p class="hero-note">需要完整作答與回顧時，也可以切換到批次模式。</p>
+                {% else %}
+                <h1>先直接做題，再決定要不要登入</h1>
+                <p class="hero-text">未登入也能立刻進入 CISSP 快速模式。登入之後再解鎖弱點分析、錯題追蹤、常錯題優先與個人化練習歷程。</p>
+                <div class="hero-actions">
+                    <a class="button-link" href="{{ url_for('main.quiz_instant', reset=1) }}">免登入立即做題</a>
+                    <a class="button-link secondary" href="{{ url_for('main.user_register', next=url_for('main.analytics')) }}">建立帳號解鎖追蹤</a>
+                </div>
+                <p class="hero-note">如果你只是想先驗證題目品質與解說深度，現在就可以開始。</p>
+                {% endif %}
+            </div>
+            <nav class="nav-links">
+                <a class="{% if request.endpoint == 'main.index' %}nav-active{% endif %}" href="{{ url_for('main.index') }}">首頁</a>
+                {% if is_learner_authenticated %}
+                <a class="{% if request.endpoint in ['main.quiz', 'main.quiz_instant'] %}nav-active{% endif %}" href="{{ url_for('main.quiz') }}">測驗練習</a>
+                <a class="{% if request.endpoint == 'main.analytics' %}nav-active{% endif %}" href="{{ url_for('main.analytics') }}">答題分析</a>
+                <form method="post" action="{{ url_for('main.user_logout') }}" class="nav-action-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="nav-action-button secondary">登出</button>
+                </form>
+                {% else %}
+                <a class="{% if request.endpoint == 'main.quiz_instant' %}nav-active{% endif %}" href="{{ url_for('main.quiz_instant', reset=1) }}">立即做題</a>
+                <a class="{% if request.endpoint == 'main.user_register' %}nav-active{% endif %}" href="{{ url_for('main.user_register', next=url_for('main.analytics')) }}">建立帳號</a>
+                <a class="{% if request.endpoint == 'main.user_login' %}nav-active{% endif %}" href="{{ url_for('main.user_login') }}">登入</a>
+                {% endif %}
+                {% if is_admin_authenticated %}
+                <a class="{% if request.endpoint in ['main.review_questions', 'main.update_review_question'] %}nav-active{% endif %}" href="{{ url_for('main.review_questions') }}">題目審核</a>
+                <form method="post" action="{{ url_for('main.admin_logout') }}" class="nav-action-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="nav-action-button secondary">管理員登出</button>
+                </form>
+                {% elif admin_login_enabled %}
+                <a class="{% if request.endpoint == 'main.admin_login' %}nav-active{% endif %}" href="{{ url_for('main.admin_login') }}">管理員登入</a>
+                {% endif %}
+            </nav>
+        </header>
+        {% endif %}
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <section class="flash-stack">
+            {% for category, message in messages %}
+            <article class="flash flash-{{ category }}">{{ message }}</article>
+            {% endfor %}
+        </section>
+        {% endif %}
+        {% endwith %}
+
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

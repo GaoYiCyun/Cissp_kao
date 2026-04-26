@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+{% block title %}戰情分析 | CISSP Practice Hub{% endblock %}
+{% block content %}
+<section class="panel dashboard-hero">
+    <div class="dashboard-hero-grid">
+        <div class="dashboard-copy">
+            <span class="landing-tag">Learning Dashboard</span>
+            <h2>{{ dashboard.health_label }}</h2>
+            <p class="panel-lead">{{ dashboard.health_note }}</p>
+            <div class="analytics-actions">
+                <a class="button-link" href="{{ dashboard.next_action.href }}">{{ dashboard.next_action.cta }}</a>
+                <a class="button-link secondary" href="{{ url_for('main.quiz') }}">開始正式模考</a>
+            </div>
+        </div>
+        <div class="dashboard-snapshot-grid">
+            <article class="dashboard-tile dashboard-tile-strong">
+                <span class="stat-label">累計正確率</span>
+                <strong>{{ summary.lifetime_accuracy }}%</strong>
+                <p>{{ summary.total_questions_answered }} 題樣本</p>
+            </article>
+            <article class="dashboard-tile">
+                <span class="stat-label">最近 30 天</span>
+                <strong>{{ summary.recent_30_accuracy }}%</strong>
+                <p>{{ dashboard.momentum_label }}</p>
+            </article>
+            <article class="dashboard-tile">
+                <span class="stat-label">近 10 回平均</span>
+                <strong>{{ summary.recent_accuracy }}%</strong>
+                <p>看最近作答節奏是否穩定</p>
+            </article>
+            <article class="dashboard-tile">
+                <span class="stat-label">追蹤中的 Domain</span>
+                <strong>{{ dashboard.tracked_domains }}</strong>
+                <p>{{ dashboard.active_strategies }} 種策略已有資料</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="stats-grid">
+    <article class="stat-card">
+        <span class="stat-label">PDF 測驗次數</span>
+        <strong>{{ summary.total_attempts }}</strong>
+    </article>
+    <article class="stat-card">
+        <span class="stat-label">PDF 答題數</span>
+        <strong>{{ summary.total_questions_answered }}</strong>
+    </article>
+    <article class="stat-card">
+        <span class="stat-label">累計正確率</span>
+        <strong>{{ summary.lifetime_accuracy }}%</strong>
+    </article>
+    <article class="stat-card">
+        <span class="stat-label">最近 30 天正確率</span>
+        <strong>{{ summary.recent_30_accuracy }}%</strong>
+    </article>
+</section>
+
+<section class="insight-grid dashboard-focus-grid">
+    <article class="panel insight-card">
+        <span class="stat-label">下一輪建議</span>
+        <strong>{{ dashboard.next_action.title }}</strong>
+        <p class="muted">{{ dashboard.next_action.detail }}</p>
+        <p><a class="button-link" href="{{ dashboard.next_action.href }}">{{ dashboard.next_action.cta }}</a></p>
+    </article>
+    <article class="panel insight-card">
+        <span class="stat-label">目前最弱 Domain</span>
+        <strong>{{ dashboard.weakest_domain.label if dashboard.weakest_domain else '尚無資料' }}</strong>
+        <p class="muted">{% if dashboard.weakest_domain %}正確率 {{ dashboard.weakest_domain.accuracy }}%，共 {{ dashboard.weakest_domain.total }} 題。{% else %}先做幾回測驗，這裡會開始指出弱項。{% endif %}</p>
+    </article>
+    <article class="panel insight-card">
+        <span class="stat-label">目前最穩 Domain</span>
+        <strong>{{ dashboard.strongest_domain.label if dashboard.strongest_domain else '尚無資料' }}</strong>
+        <p class="muted">{% if dashboard.strongest_domain %}正確率 {{ dashboard.strongest_domain.accuracy }}%，可以維持但不用過度重複。{% else %}累積更多資料後，這裡會顯示你最穩的區塊。{% endif %}</p>
+    </article>
+    <article class="panel insight-card">
+        <span class="stat-label">最弱題庫</span>
+        <strong>{{ dashboard.weakest_bank.label if dashboard.weakest_bank else '尚無資料' }}</strong>
+        <p class="muted">{% if dashboard.weakest_bank %}正確率 {{ dashboard.weakest_bank.accuracy }}%，共 {{ dashboard.weakest_bank.total }} 題。{% else %}等累積作答後，會自動挑出最需要重練的題庫。{% endif %}</p>
+    </article>
+    <article class="panel insight-card">
+        <span class="stat-label">最穩題庫</span>
+        <strong>{{ dashboard.strongest_bank.label if dashboard.strongest_bank else '尚無資料' }}</strong>
+        <p class="muted">{% if dashboard.strongest_bank %}正確率 {{ dashboard.strongest_bank.accuracy }}%，目前可作為穩定得分區。{% else %}累積更多作答後，這裡會開始顯示最穩的題庫。{% endif %}</p>
+    </article>
+    <article class="panel insight-card">
+        <span class="stat-label">動能變化</span>
+        <strong>{{ dashboard.momentum }}%</strong>
+        <p class="muted">{{ dashboard.momentum_label }}。最近 30 天與整體平均相比，這能幫你判斷目前是在回升還是卡關。</p>
+    </article>
+</section>
+
+<section class="panel panel-split">
+    <div>
+        <div class="section-heading">
+            <h2>教練建議</h2>
+            <a class="button-link secondary" href="{{ url_for('main.quiz') }}">開始練習</a>
+        </div>
+        {% if suggested_focus %}
+        <ul class="plain-list">
+            {% for item in suggested_focus %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+        <div class="analytics-actions">
+            <a class="button-link" href="{{ url_for('main.quiz', focus='frequent_mistakes', history_window='30') }}">練最近常錯題</a>
+            <a class="button-link secondary" href="{{ url_for('main.quiz', focus='weak_areas') }}">練弱項</a>
+            <a class="button-link secondary" href="{{ url_for('main.quiz', focus='most_seen', history_window='30') }}">練高頻題</a>
+        </div>
+        {% else %}
+        <section class="empty-state">
+            <h2>還沒有足夠的 PDF 作答紀錄</h2>
+            <p>先完成幾輪測驗，這裡才會開始指出你的弱項、常錯題與合適策略。</p>
+        </section>
+        {% endif %}
+    </div>
+    <div>
+        <div class="section-heading">
+            <h2>最近作答紀錄</h2>
+        </div>
+        {% if recent_attempt_rows %}
+            <div class="analytics-table-head">
+                <span>時間</span>
+                <span>策略</span>
+                <span>成績</span>
+            </div>
+            {% for item in recent_attempt_rows %}
+            <div class="analytics-row analytics-row-compact">
+                <div class="analytics-meta">
+                    <strong>{{ item.created_at.strftime('%Y-%m-%d %H:%M') }}</strong>
+                </div>
+                <div class="analytics-meta">
+                    <span class="muted">{{ item.focus_label }}</span>
+                </div>
+                <div class="analytics-score">{{ item.score_text }} / {{ item.accuracy }}%</div>
+            </div>
+            {% endfor %}
+        {% else %}
+        <p class="muted">目前還沒有測驗紀錄。</p>
+        {% endif %}
+    </div>
+</section>
+
+<details class="panel analytics-drawer">
+    <summary>更多分析</summary>
+    <div class="analytics-drawer-grid">
+        <section class="panel-split">
+            <div>
+                <div class="section-heading">
+                    <h2>策略成效</h2>
+                </div>
+                {% if focus_rows %}
+                    {% for row in focus_rows %}
+                    <div class="analytics-row">
+                        <div class="analytics-meta">
+                            <strong>{{ row.label }}</strong>
+                            <span class="muted">{{ row.attempts }} 回 / {{ row.total }} 題</span>
+                        </div>
+                        <div class="analytics-bar">
+                            <span class="analytics-fill analytics-fill-warm" style="width: {{ row.accuracy }}%"></span>
+                        </div>
+                        <div class="analytics-score">{{ row.accuracy }}%</div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                <p class="muted">尚無策略成效資料。</p>
+                {% endif %}
+            </div>
+            <div>
+                <div class="section-heading">
+                    <h2>PDF Domain 版圖</h2>
+                </div>
+                {% if practice_domain_rows %}
+                    {% for row in practice_domain_rows %}
+                    <div class="analytics-row">
+                        <div class="analytics-meta">
+                            <strong>{{ row.label }}</strong>
+                            <span class="muted">{{ row.correct }} / {{ row.total }}</span>
+                        </div>
+                        <div class="analytics-bar">
+                            <span class="analytics-fill analytics-fill-danger" style="width: {{ row.accuracy }}%"></span>
+                        </div>
+                        <div class="analytics-score">{{ row.accuracy }}%</div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                <p class="muted">目前沒有足夠的 PDF Domain 資料。</p>
+                {% endif %}
+            </div>
+        </section>
+
+        <section class="panel-split">
+            <div>
+                <div class="section-heading">
+                    <h2>最近 30 天 Domain</h2>
+                </div>
+                {% if recent_domain_rows %}
+                    {% for row in recent_domain_rows %}
+                    <div class="analytics-row">
+                        <div class="analytics-meta">
+                            <strong>{{ row.label }}</strong>
+                            <span class="muted">{{ row.correct }} / {{ row.total }}</span>
+                        </div>
+                        <div class="analytics-bar">
+                            <span class="analytics-fill" style="width: {{ row.accuracy }}%"></span>
+                        </div>
+                        <div class="analytics-score">{{ row.accuracy }}%</div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                <p class="muted">最近 30 天還沒有足夠的 Domain 資料。</p>
+                {% endif %}
+            </div>
+            <div>
+                <div class="section-heading">
+                    <h2>最常錯的題目</h2>
+                </div>
+                {% if most_missed_rows %}
+                    {% for item in most_missed_rows %}
+                    <article class="source-card">
+                        <h3>{{ item.title }}</h3>
+                        <p>{{ item.prompt }}</p>
+                        <p class="muted">答錯 {{ item.incorrect }} 次 / 出現 {{ item.seen }} 次 / 正確率 {{ item.accuracy }}%</p>
+                    </article>
+                    {% endfor %}
+                {% else %}
+                <p class="muted">目前還沒有足夠的錯題資料。</p>
+                {% endif %}
+            </div>
+        </section>
+    </div>
+</details>
+{% endblock %}

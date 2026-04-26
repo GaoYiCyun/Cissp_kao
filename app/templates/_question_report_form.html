@@ -1,0 +1,17 @@
+<details class="report-box">
+    <summary>回報</summary>
+    <form method="post" action="{{ url_for('main.report_question') }}" class="report-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="question_kind" value="{{ question.kind }}">
+        <input type="hidden" name="item_id" value="{{ question.item_id }}">
+        <input type="hidden" name="return_to" value="{{ return_to }}">
+        <select name="issue_type" required>
+            <option value="">類型</option>
+            {% for item in report_issue_options %}
+            <option value="{{ item.value }}">{{ item.label }}</option>
+            {% endfor %}
+        </select>
+        <textarea name="note" rows="3" placeholder=""></textarea>
+        <button type="submit">送出</button>
+    </form>
+</details>

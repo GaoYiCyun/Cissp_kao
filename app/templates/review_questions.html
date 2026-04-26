@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% block title %}題目審核 | CISSP Practice Hub{% endblock %}
+{% block content %}
+<section class="panel">
+    <form class="filters" method="get">
+        <input type="text" name="q" value="{{ search }}" placeholder="搜尋題幹、解析、來源">
+        <select name="status">
+            <option value="open" {% if status == 'open' %}selected{% endif %}>待處理</option>
+            <option value="disabled" {% if status == 'disabled' %}selected{% endif %}>已停用</option>
+            <option value="reviewed" {% if status == 'reviewed' %}selected{% endif %}>已審核完成</option>
+            <option value="all" {% if status == 'all' %}selected{% endif %}>全部</option>
+        </select>
+        <select name="bank">
+            <option value="">全部題庫</option>
+            {% for bank in question_banks %}
+            <option value="{{ bank.slug }}" {% if selected_bank == bank.slug %}selected{% endif %}>{{ bank.name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">更新清單</button>
+    </form>
+    <p class="muted">共 {{ total_count }} 題，現在第 {{ page }} / {{ total_pages }} 頁。</p>
+</section>
+
+<section class="cards-list review-list">
+    {% for question in questions %}
+    <article class="panel review-card">
+        <div class="term-header">
+            <div>
+                <h2>{{ question.bank.name }} / Q{{ question.question_number }}</h2>
+                <p class="muted">來源：{{ question.source_reference or "N/A" }}</p>
+            </div>
+            <div class="status-row">
+                {% if question.is_disabled %}<span class="chip chip-danger">已停用</span>{% endif %}
+                {% if question.needs_review %}<span class="chip chip-warn">待審核</span>{% endif %}
+                <span class="chip">{{ question.issue_count }} 則回報</span>
+            </div>
+        </div>
+
+        {% set issues = issues_by_item_id.get(question.id, []) %}
+        {% if issues %}
+        <div class="issue-log">
+            {% for issue in issues %}
+            <article class="issue-item">
+                <strong>{{ issue.issue_type }}</strong>
+                <span class="muted">{{ issue.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+                {% if issue.note %}
+                <p>{{ issue.note }}</p>
+                {% endif %}
+            </article>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="post" action="{{ url_for('main.update_review_question', question_id=question.id) }}" class="review-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="return_to" value="{{ request.full_path }}">
+
+            <div class="review-grid">
+                <label>
+                    <span>題幹英文</span>
+                    <textarea name="prompt" rows="4">{{ question.prompt }}</textarea>
+                </label>
+                <label>
+                    <span>題幹中文</span>
+                    <textarea name="prompt_zh" rows="4">{{ question.prompt_zh }}</textarea>
+                </label>
+            </div>
+
+            <div class="review-grid">
+                <label>
+                    <span>選項 A 英文</span>
+                    <textarea name="option_a" rows="3">{{ question.option_a }}</textarea>
+                </label>
+                <label>
+                    <span>選項 A 中文</span>
+                    <textarea name="option_a_zh" rows="3">{{ question.option_a_zh }}</textarea>
+                </label>
+                <label>
+                    <span>選項 B 英文</span>
+                    <textarea name="option_b" rows="3">{{ question.option_b }}</textarea>
+                </label>
+                <label>
+                    <span>選項 B 中文</span>
+                    <textarea name="option_b_zh" rows="3">{{ question.option_b_zh }}</textarea>
+                </label>
+                <label>
+                    <span>選項 C 英文</span>
+                    <textarea name="option_c" rows="3">{{ question.option_c }}</textarea>
+                </label>
+                <label>
+                    <span>選項 C 中文</span>
+                    <textarea name="option_c_zh" rows="3">{{ question.option_c_zh }}</textarea>
+                </label>
+                <label>
+                    <span>選項 D 英文</span>
+                    <textarea name="option_d" rows="3">{{ question.option_d }}</textarea>
+                </label>
+                <label>
+                    <span>選項 D 中文</span>
+                    <textarea name="option_d_zh" rows="3">{{ question.option_d_zh }}</textarea>
+                </label>
+            </div>
+
+            <div class="review-grid">
+                <label>
+                    <span>解析英文</span>
+                    <textarea name="explanation" rows="5">{{ question.explanation }}</textarea>
+                </label>
+                <label>
+                    <span>解析中文</span>
+                    <textarea name="explanation_zh" rows="5">{{ question.explanation_zh }}</textarea>
+                </label>
+            </div>
+
+            <div class="review-grid">
+                <label>
+                    <span>詳解英文</span>
+                    <textarea name="detailed_explanation" rows="7">{{ question.detailed_explanation }}</textarea>
+                </label>
+                <label>
+                    <span>詳解中文</span>
+                    <textarea name="detailed_explanation_zh" rows="7">{{ question.detailed_explanation_zh }}</textarea>
+                </label>
+            </div>
+
+            <div class="review-grid">
+                <label>
+                    <span>選項 A 解析英文</span>
+                    <textarea name="option_a_explanation" rows="4">{{ question.option_a_explanation }}</textarea>
+                </label>
+                <label>
+                    <span>選項 A 解析中文</span>
+                    <textarea name="option_a_explanation_zh" rows="4">{{ question.option_a_explanation_zh }}</textarea>
+                </label>
+                <label>
+                    <span>選項 B 解析英文</span>
+                    <textarea name="option_b_explanation" rows="4">{{ question.option_b_explanation }}</textarea>
+                </label>
+                <label>
+                    <span>選項 B 解析中文</span>
+                    <textarea name="option_b_explanation_zh" rows="4">{{ question.option_b_explanation_zh }}</textarea>
+                </label>
+                <label>
+                    <span>選項 C 解析英文</span>
+                    <textarea name="option_c_explanation" rows="4">{{ question.option_c_explanation }}</textarea>
+                </label>
+                <label>
+                    <span>選項 C 解析中文</span>
+                    <textarea name="option_c_explanation_zh" rows="4">{{ question.option_c_explanation_zh }}</textarea>
+                </label>
+                <label>
+                    <span>選項 D 解析英文</span>
+                    <textarea name="option_d_explanation" rows="4">{{ question.option_d_explanation }}</textarea>
+                </label>
+                <label>
+                    <span>選項 D 解析中文</span>
+                    <textarea name="option_d_explanation_zh" rows="4">{{ question.option_d_explanation_zh }}</textarea>
+                </label>
+            </div>
+
+            <div class="review-grid compact-grid">
+                <label>
+                    <span>正確答案</span>
+                    <select name="answer_key">
+                        {% for answer_key in ['A', 'B', 'C', 'D'] %}
+                        <option value="{{ answer_key }}" {% if question.answer_key == answer_key %}selected{% endif %}>{{ answer_key }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label class="checkbox-line">
+                    <input type="checkbox" name="is_disabled" value="1" {% if question.is_disabled %}checked{% endif %}>
+                    <span>停用這題</span>
+                </label>
+            </div>
+
+            <label>
+                <span>審核備註</span>
+                <textarea name="review_notes" rows="4">{{ question.review_notes }}</textarea>
+            </label>
+
+            <div class="review-actions">
+                <button type="submit" name="action" value="save">儲存修改</button>
+                <button type="submit" name="action" value="save_reviewed">儲存並標記完成</button>
+                <button class="button-link secondary" type="submit" name="action" value="reopen">重新打開待審核</button>
+            </div>
+        </form>
+    </article>
+    {% else %}
+    <article class="panel">
+        <p>目前沒有符合條件的待審核題目。</p>
+    </article>
+    {% endfor %}
+</section>
+
+<section class="pager">
+    {% if page > 1 %}
+    <a class="button-link secondary" href="{{ url_for('main.review_questions', q=search, status=status, bank=selected_bank, page=page-1) }}">上一頁</a>
+    {% endif %}
+    {% if page < total_pages %}
+    <a class="button-link secondary" href="{{ url_for('main.review_questions', q=search, status=status, bank=selected_bank, page=page+1) }}">下一頁</a>
+    {% endif %}
+</section>
+{% endblock %}

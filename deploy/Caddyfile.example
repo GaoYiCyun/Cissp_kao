@@ -1,0 +1,14 @@
+{
+    email {$ACME_EMAIL}
+}
+
+{$SITE_ADDRESS} {
+    encode zstd gzip
+
+    @health path /healthz
+    handle @health {
+        reverse_proxy 127.0.0.1:8000
+    }
+
+    reverse_proxy 127.0.0.1:8000
+}

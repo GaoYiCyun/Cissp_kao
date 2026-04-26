@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% block title %}測驗結果 | CISSP Practice Hub{% endblock %}
+{% block content %}
+{% set accuracy = ((score / total) * 100)|round(1) if total else 0 %}
+<section class="panel result-banner">
+    <h2>本輪結果</h2>
+    <p class="result-score">得分 <strong>{{ score }} / {{ total }}</strong></p>
+    <div class="result-summary-grid">
+        <article class="summary-card">
+            <span class="question-label">正確率</span>
+            <strong>{{ accuracy }}%</strong>
+        </article>
+        <article class="summary-card">
+            <span class="question-label">作答模式</span>
+            <strong>{{ "快速模式" if settings and settings.answer_mode == "instant" else "批次作答" }}</strong>
+        </article>
+        <article class="summary-card">
+            <strong>{% if accuracy < 60 %}先回訓錯題{% elif accuracy < 80 %}聚焦弱點區塊{% else %}進一步擴大題量{% endif %}</strong>
+        </article>
+    </div>
+    <div class="filter-summary">
+        <span class="chip">正確率 {{ accuracy }}%</span>
+        {% if settings %}
+        <span class="chip">{{ "快速模式" if settings.answer_mode == "instant" else "批次作答" }}</span>
+        {% endif %}
+        <span class="chip chip-warn">答錯 {{ result_counts.incorrect if result_counts else 0 }} 題</span>
+        <span class="chip chip-warn">不確定 {{ result_counts.uncertain if result_counts else 0 }} 題</span>
+    </div>
+    {% if not is_learner_authenticated %}
+    {% endif %}
+    <div class="analytics-actions">
+        <a
+            class="button-link"
+            href="{{ url_for('main.quiz_instant' if settings and settings.answer_mode == 'instant' else 'main.quiz', source=settings.source_mode if settings else 'glossary', bank=settings.bank_slug if settings else '', count=settings.quiz_size if settings else 10, focus=settings.focus_mode if settings else 'random', history_window=settings.history_window_value if settings else 'all', streak=settings.min_incorrect_streak if settings else 0, mistake_scope=settings.mistake_scope if settings else 'strict', answer_mode=settings.answer_mode if settings else 'batch', reset=1 if settings and settings.answer_mode == 'instant' else None) }}"
+        >
+            再做一輪
+        </a>
+        {% if is_learner_authenticated %}
+        <a class="button-link secondary" href="{{ url_for('main.analytics') }}">查看答題分析</a>
+        <a class="button-link secondary" href="{{ url_for('main.quiz', focus='frequent_mistakes', history_window='30') }}">回訓常錯題</a>
+        {% else %}
+        <a class="button-link secondary" href="{{ url_for('main.user_register', next=url_for('main.analytics')) }}">建立帳號解鎖分析</a>
+        <a class="button-link secondary" href="{{ url_for('main.user_login', next=url_for('main.analytics')) }}">登入既有帳號</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="panel review-toolbar">
+    <div class="mode-switch review-filter-switch" data-review-filters>
+        <button type="button" class="mode-chip mode-chip-active" data-filter-mode="all">全部 {{ total }}</button>
+        <button type="button" class="mode-chip" data-filter-mode="incorrect">答錯 {{ result_counts.incorrect if result_counts else 0 }}</button>
+        <button type="button" class="mode-chip" data-filter-mode="uncertain">不確定 {{ result_counts.uncertain if result_counts else 0 }}</button>
+        <button type="button" class="mode-chip" data-filter-mode="review">需複習 {{ result_counts.review if result_counts else 0 }}</button>
+    </div>
+</section>
+
+<section class="cards-list" data-review-results>
+    {% for question in questions %}
+    <article
+        class="panel quiz-card review-result-card {% if question.is_correct %}correct{% else %}incorrect{% endif %}"
+        data-result-card
+        data-is-correct="{{ '1' if question.is_correct else '0' }}"
+        data-is-uncertain="{{ '1' if question.is_uncertain else '0' }}"
+        data-needs-review="{{ '1' if question.needs_review else '0' }}"
+    >
+        <div class="term-header">
+            <h2>Q{{ question.index }}</h2>
+            <div class="status-row">
+                <span class="chip">{{ question.bank_label }}</span>
+                <span class="chip">{{ question.domain_name }}</span>
+                <span class="chip {% if not question.is_correct %}chip-warn{% endif %}">{{ "答對" if question.is_correct else "答錯" }}</span>
+                {% if question.is_uncertain %}
+                <span class="chip chip-warn">不確定</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="question-block">
+            <p class="question-label">題目</p>
+            <p class="bilingual en-line">{{ question.prompt_en }}</p>
+            {% if question.prompt_zh %}
+            <p class="question-label">中文翻譯</p>
+            <p class="bilingual zh-line">{{ question.prompt_zh }}</p>
+            {% endif %}
+        </div>
+
+        <div class="question-summary-grid">
+            <article class="summary-card">
+                <span class="question-label">你的答案</span>
+                <strong>{{ question.selected_label_en }}</strong>
+                {% if question.selected_label_zh %}
+                <p class="muted">{{ question.selected_label_zh }}</p>
+                {% endif %}
+            </article>
+            <article class="summary-card">
+                <span class="question-label">正確答案</span>
+                <strong>{{ question.answer_label_en }}</strong>
+                {% if question.answer_label_zh %}
+                <p class="muted">{{ question.answer_label_zh }}</p>
+                {% endif %}
+            </article>
+            {% if question.is_uncertain %}
+            <article class="summary-card">
+                <span class="question-label">不確定標記</span>
+                <strong>已標記</strong>
+            </article>
+            {% endif %}
+        </div>
+
+        <div class="answer-review-list">
+            {% for option in question.options %}
+            <article class="answer-review-card {% if option.is_correct_option %}answer-review-correct{% elif option.is_selected %}answer-review-selected{% endif %}">
+                <div class="answer-review-head">
+                    <strong>{{ option.key }}.</strong>
+                    <div class="status-row">
+                        {% if option.is_correct_option %}<span class="chip">正確答案</span>{% endif %}
+                        {% if option.is_selected %}<span class="chip chip-warn">你的選擇</span>{% endif %}
+                    </div>
+                </div>
+                <p class="bilingual en-line">{{ option.label_en }}</p>
+                {% if option.label_zh %}
+                <p class="bilingual zh-line">{{ option.label_zh }}</p>
+                {% endif %}
+                {% if question.show_option_explanations %}
+                <div class="option-explanation">
+                    {% if option.explanation_zh %}
+                    <p>{{ option.explanation_zh }}</p>
+                    {% elif option.explanation_en %}
+                    <p>{{ option.explanation_en }}</p>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </article>
+            {% endfor %}
+        </div>
+
+        {% if question.explanation_en %}
+        <p><strong>原文解析：</strong>{{ question.explanation_en }}</p>
+        {% endif %}
+        {% if question.explanation_zh %}
+        <p><strong>中文解析：</strong>{{ question.explanation_zh }}</p>
+        {% endif %}
+        {% include "_question_report_form.html" %}
+    </article>
+    {% endfor %}
+</section>
+<script>
+(() => {
+    const filterRoot = document.querySelector('[data-review-filters]');
+    if (!filterRoot) return;
+
+    const buttons = [...filterRoot.querySelectorAll('[data-filter-mode]')];
+    const cards = [...document.querySelectorAll('[data-result-card]')];
+
+    const applyFilter = (mode) => {
+        buttons.forEach((button) => {
+            button.classList.toggle('mode-chip-active', button.dataset.filterMode === mode);
+        });
+
+        cards.forEach((card) => {
+            const isCorrect = card.dataset.isCorrect === '1';
+            const isUncertain = card.dataset.isUncertain === '1';
+            const needsReview = card.dataset.needsReview === '1';
+
+            let visible = true;
+            if (mode === 'incorrect') visible = !isCorrect;
+            if (mode === 'uncertain') visible = isUncertain;
+            if (mode === 'review') visible = needsReview;
+            card.hidden = !visible;
+        });
+    };
+
+    buttons.forEach((button) => {
+        button.addEventListener('click', () => applyFilter(button.dataset.filterMode));
+    });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}登入 | CISSP Practice Hub{% endblock %}
+{% block content %}
+<section class="auth-layout">
+    <section class="panel auth-panel">
+        <div class="section-heading">
+            <h2>登入後繼續你的 CISSP 練習紀錄</h2>
+        </div>
+        <p class="panel-lead">登入會開啟弱點分析、錯題追蹤、常錯題優先與個人化學習儀表板。若你只是想先做題，也可以直接走免登入快速模式。</p>
+        {% if next_destination %}
+        <article class="auth-next-card">
+            <span class="step-badge">接下來會前往</span>
+            <strong>{{ next_destination.label }}</strong>
+            <p>{{ next_destination.description }}</p>
+        </article>
+        {% endif %}
+        <form class="review-form" method="post" action="{{ url_for('main.user_login') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="next" value="{{ next_target }}">
+            <label>
+                <span>使用者名稱</span>
+                <input type="text" name="username" autocomplete="username" value="{{ submitted_username }}" placeholder="至少 3 個字元" autofocus required>
+            </label>
+            <label>
+                <span>密碼</span>
+                <input type="password" name="password" autocomplete="current-password" placeholder="輸入你的密碼" required>
+            </label>
+            <button type="submit">登入</button>
+        </form>
+        <p class="muted auth-alt">還沒有帳號？ <a href="{{ url_for('main.user_register', next=next_target) }}">前往註冊</a></p>
+        <p class="muted auth-alt">只想先試題？ <a href="{{ url_for('main.quiz_instant', reset=1) }}">免登入直接開始快速模式</a></p>
+    </section>
+    <section class="panel auth-side-panel">
+        <div class="section-heading">
+            <h2>登入之後會多什麼</h2>
+        </div>
+        <div class="quiz-insights">
+            <article class="helper-card">
+                <strong>弱點分析</strong>
+                <p>依答題歷程找出最弱 domain、最弱題庫與近 30 天表現變化，不只看單次分數。</p>
+            </article>
+            <article class="helper-card">
+                <strong>錯題追蹤</strong>
+                <p>把反覆答錯或不夠穩的題目重新拉回練習，讓複習時間花在真正有缺口的地方。</p>
+            </article>
+            <article class="helper-card">
+                <strong>個人化練習</strong>
+                <p>常錯題優先、高頻題優先、弱點領域聚焦等模式都需要你的個人答題資料。</p>
+            </article>
+        </div>
+    </section>
+</section>
+{% endblock %}

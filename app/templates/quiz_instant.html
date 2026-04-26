@@ -1,0 +1,343 @@
+{% extends "base.html" %}
+{% block title %}快速模式 | CISSP Practice Hub{% endblock %}
+{% block content %}
+<section class="panel quiz-stage-strip quiz-focus-strip">
+    <div class="section-heading quiz-focus-heading">
+        <div>
+            <p class="eyebrow">快速模式</p>
+            <h2>直接答題</h2>
+        </div>
+        <div class="status-row">
+            {% if is_learner_authenticated %}
+            <span class="chip">已登入</span>
+            {% else %}
+            <span class="chip chip-warn">免登入體驗</span>
+            {% endif %}
+            <span class="chip">已答 {{ answered_count }} 題</span>
+            <span class="chip chip-warn">本輪 {{ total_questions }} 題</span>
+        </div>
+    </div>
+    <details class="settings-drawer quiz-aux-drawer">
+        <summary>設定</summary>
+        <div class="quiz-aux-panel">
+            <div class="mode-switch">
+                {% if is_learner_authenticated %}
+                <a class="mode-chip" href="{{ url_for('main.quiz', bank=settings.bank_slug, count=settings.quiz_size, focus=settings.focus_mode, history_window=settings.history_window_value, streak=settings.min_incorrect_streak, mistake_scope=settings.mistake_scope, answer_mode='batch') }}">批次作答</a>
+                {% else %}
+                <a class="mode-chip" href="{{ url_for('main.user_register', next=url_for('main.analytics')) }}">登入後解鎖分析模式</a>
+                {% endif %}
+                <a class="mode-chip mode-chip-active" href="{{ url_for('main.quiz_instant', bank=settings.bank_slug, count=settings.quiz_size, focus=settings.focus_mode, history_window=settings.history_window_value, streak=settings.min_incorrect_streak, mistake_scope=settings.mistake_scope, answer_mode='instant', reset=1) }}">快速模式</a>
+            </div>
+            <form class="filters filters-detailed" method="get" action="{{ url_for('main.quiz_instant') }}">
+            <div class="filter-control">
+                <label class="filter-stack">
+                    <select name="bank">
+                        <option value="">全部 PDF 題庫</option>
+                        {% for bank in question_banks %}
+                        <option value="{{ bank.slug }}" {% if settings.bank_slug == bank.slug %}selected{% endif %}>{{ bank.name }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+            </div>
+            {% if is_learner_authenticated %}
+            <div class="filter-control">
+                <label class="filter-stack">
+                    <select name="focus" data-focus-mode>
+                        {% for item in focus_mode_options %}
+                        <option value="{{ item.value }}" {% if settings.focus_mode == item.value %}selected{% endif %}>{{ item.label }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+            </div>
+            <div class="filter-control" data-filter-group="mistake-scope">
+                <label class="filter-stack">
+                    <select name="mistake_scope">
+                        {% for item in mistake_scope_options %}
+                        <option value="{{ item.value }}" {% if settings.mistake_scope == item.value %}selected{% endif %}>{{ item.label }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+            </div>
+            <div class="filter-control" data-filter-group="history-window">
+                <label class="filter-stack">
+                    <select name="history_window">
+                        {% for item in history_window_options %}
+                        <option value="{{ item.value }}" {% if settings.history_window_value == item.value %}selected{% endif %}>{{ item.label }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+            </div>
+            <div class="filter-control" data-filter-group="streak">
+                <label class="filter-stack">
+                    <select name="streak">
+                        {% for item in streak_threshold_options %}
+                        <option value="{{ item.value }}" {% if settings.min_incorrect_streak|string == item.value %}selected{% endif %}>{{ item.label }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+            </div>
+            {% else %}
+            <div class="filter-field">
+                <span>模式</span>
+            </div>
+            {% endif %}
+            <input type="hidden" name="answer_mode" value="instant">
+            <input type="hidden" name="reset" value="1">
+            <button type="submit">重新出題</button>
+            </form>
+            <div class="filter-summary">
+                <span class="chip">快速模式</span>
+                <span class="chip">{{ settings.source_label }}</span>
+                <span class="chip">{{ focus_mode_options | selectattr('value', 'equalto', settings.focus_mode) | map(attribute='label') | first }}</span>
+                {% if is_learner_authenticated and settings.focus_mode == "frequent_mistakes" %}
+                <span class="chip">{{ mistake_scope_options | selectattr('value', 'equalto', settings.mistake_scope) | map(attribute='label') | first }}</span>
+                {% endif %}
+            </div>
+        </div>
+    </details>
+</section>
+
+<script>
+(() => {
+    const form = document.querySelector('.filters');
+    if (!form) return;
+
+    const focusMode = form.querySelector('[data-focus-mode]');
+    const groups = {
+        mistakeScope: form.querySelector('[data-filter-group="mistake-scope"]'),
+        historyWindow: form.querySelector('[data-filter-group="history-window"]'),
+        streak: form.querySelector('[data-filter-group="streak"]'),
+    };
+
+    const toggle = (node, show) => {
+        if (!node) return;
+        node.hidden = !show;
+        node.querySelectorAll('select').forEach((field) => {
+            field.disabled = !show;
+        });
+    };
+
+    const syncFilters = () => {
+        const focus = focusMode ? focusMode.value : 'random';
+        toggle(groups.mistakeScope, focus === 'frequent_mistakes');
+        toggle(groups.historyWindow, focus !== 'random');
+        toggle(groups.streak, focus === 'frequent_mistakes' || focus === 'most_seen');
+    };
+
+    focusMode?.addEventListener('change', syncFilters);
+    syncFilters();
+})();
+</script>
+
+{% if current_question %}
+<section class="panel quiz-card quick-quiz-shell {% if show_feedback and current_question.is_correct %}correct{% elif show_feedback %}incorrect{% endif %}" data-quick-shell data-feedback-state="{{ '1' if show_feedback else '0' }}">
+    <div class="term-header">
+        <div>
+            <h2>Q{{ question_index }}</h2>
+            <p class="muted">第 {{ question_index }} / {{ total_questions }} 題</p>
+        </div>
+        <div class="status-row">
+            <span class="chip">{{ current_question.bank_label }}</span>
+            <span class="chip">{{ current_question.domain_name }}</span>
+            {% if show_feedback %}
+            <span class="chip {% if current_question.is_correct %}{% else %}chip-warn{% endif %}">{{ "答對" if current_question.is_correct else "答錯" }}</span>
+            {% endif %}
+            {% if current_question.is_uncertain %}
+            <span class="chip chip-warn">已標記不確定</span>
+            {% endif %}
+            {% if current_question.issue_count %}
+            <span class="chip chip-warn">已回報 {{ current_question.issue_count }} 次</span>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="question-block">
+        <p class="question-label">題目</p>
+        <p class="bilingual en-line">{{ current_question.prompt_en }}</p>
+        {% if current_question.prompt_zh %}
+        <p class="question-label">中文翻譯</p>
+        <p class="bilingual zh-line">{{ current_question.prompt_zh }}</p>
+        {% endif %}
+    </div>
+
+    <div class="question-meta-row">
+        <span class="muted">出處：{{ current_question.authority or "未提供" }}</span>
+    </div>
+
+    {% if not show_feedback %}
+    <form method="post" class="cards-list quick-quiz-form" data-quick-form>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="options-grid">
+            {% for option in current_question.options %}
+            <label class="option-card quick-option-card" data-answer-option="{{ option.key }}">
+                <input type="radio" name="q_{{ current_question.question_token }}" value="{{ option.key }}" required>
+                <span>
+                    <strong class="quick-option-key">{{ option.key }}.</strong>
+                    <span class="option-lines">
+                        <span class="en-line">{{ option.label_en }}</span>
+                        {% if option.label_zh %}
+                        <span class="zh-line">{{ option.label_zh }}</span>
+                        {% endif %}
+                    </span>
+                </span>
+            </label>
+            {% endfor %}
+        </div>
+        <label class="review-flag quick-review-flag">
+            <input type="checkbox" name="uncertain_{{ current_question.question_token }}" value="1" data-uncertain-toggle>
+            <span>不確定</span>
+        </label>
+        <div class="quick-action-bar">
+            <button class="submit-button" type="submit" name="action" value="answer">送出答案</button>
+            {% if answered_count > 0 %}
+            <button class="button-link secondary" type="submit" formaction="{{ url_for('main.quiz_instant') }}" formnovalidate name="action" value="finish">先看目前成績</button>
+            {% endif %}
+        </div>
+    </form>
+    {% set question = current_question %}
+    {% include "_question_report_form.html" %}
+    {% else %}
+    <div class="question-summary-grid">
+        <article class="summary-card">
+            <span class="question-label">你的答案</span>
+            <strong>{{ current_question.selected_label_en }}</strong>
+            {% if current_question.selected_label_zh %}
+            <p class="muted">{{ current_question.selected_label_zh }}</p>
+            {% endif %}
+        </article>
+        <article class="summary-card">
+            <span class="question-label">正確答案</span>
+            <strong>{{ current_question.answer_label_en }}</strong>
+            {% if current_question.answer_label_zh %}
+            <p class="muted">{{ current_question.answer_label_zh }}</p>
+            {% endif %}
+        </article>
+        {% if current_question.is_uncertain %}
+        <article class="summary-card">
+            <span class="question-label">不確定標記</span>
+            <strong>這題已被標記</strong>
+        </article>
+        {% endif %}
+    </div>
+
+    <div class="answer-review-list">
+        {% for option in current_question.options %}
+        <article class="answer-review-card {% if option.is_correct_option %}answer-review-correct{% elif option.is_selected %}answer-review-selected{% endif %}">
+            <div class="answer-review-head">
+                <strong>{{ option.key }}.</strong>
+                <div class="status-row">
+                    {% if option.is_correct_option %}<span class="chip">正確答案</span>{% endif %}
+                    {% if option.is_selected %}<span class="chip chip-warn">你的選擇</span>{% endif %}
+                </div>
+            </div>
+            <p class="bilingual en-line">{{ option.label_en }}</p>
+            {% if option.label_zh %}
+            <p class="bilingual zh-line">{{ option.label_zh }}</p>
+            {% endif %}
+            {% if current_question.show_option_explanations %}
+            <div class="option-explanation">
+                {% if option.explanation_zh %}
+                <p>{{ option.explanation_zh }}</p>
+                {% elif option.explanation_en %}
+                <p>{{ option.explanation_en }}</p>
+                {% endif %}
+            </div>
+            {% endif %}
+        </article>
+        {% endfor %}
+    </div>
+
+    {% set question = current_question %}
+    {% include "_question_report_form.html" %}
+    <form method="post" class="action-row">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="button-link" type="submit" name="action" value="next">下一題</button>
+        <button class="button-link secondary" type="submit" name="action" value="finish">結束並看成績</button>
+    </form>
+    {% endif %}
+</section>
+{% else %}
+<section class="panel empty-state">
+    <h2>目前沒有可用題目</h2>
+    <p>這個條件下暫時抽不到可練習的題目。你可以重新出題，或切換到其他題庫再試一次。</p>
+    {% if not is_learner_authenticated %}
+    <p class="muted">如果你想使用常錯題優先、弱點領域聚焦這類個人化模式，請先建立帳號。</p>
+    {% endif %}
+</section>
+{% endif %}
+<script>
+(() => {
+    const shell = document.querySelector('[data-quick-shell]');
+    if (!shell) return;
+
+    const isFeedback = shell.dataset.feedbackState === '1';
+    const answerInputs = [...shell.querySelectorAll('input[type="radio"]')];
+
+    const syncSelectionState = () => {
+        const checked = shell.querySelector('input[type="radio"]:checked');
+        shell.querySelectorAll('[data-answer-option]').forEach((card) => {
+            const input = card.querySelector('input[type="radio"]');
+            card.classList.toggle('is-selected', Boolean(checked) && input === checked);
+        });
+    };
+
+    answerInputs.forEach((input) => input.addEventListener('change', syncSelectionState));
+    syncSelectionState();
+
+    document.addEventListener('keydown', (event) => {
+        const tag = document.activeElement?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+        if (!isFeedback) {
+            const optionKey = ({'1': 'A', '2': 'B', '3': 'C', '4': 'D'}[event.key] || event.key.toUpperCase());
+            if (['A', 'B', 'C', 'D'].includes(optionKey)) {
+                const input = shell.querySelector(`input[type="radio"][value="${optionKey}"]`);
+                if (input) {
+                    input.checked = true;
+                    input.dispatchEvent(new Event('change', { bubbles: true }));
+                    event.preventDefault();
+                }
+                return;
+            }
+
+            if (event.key.toUpperCase() === 'U') {
+                const checkbox = shell.querySelector('[data-uncertain-toggle]');
+                if (checkbox) {
+                    checkbox.checked = !checkbox.checked;
+                    checkbox.dispatchEvent(new Event('change', { bubbles: true }));
+                    event.preventDefault();
+                }
+                return;
+            }
+
+            if (event.key === 'Enter') {
+                const form = shell.querySelector('[data-quick-form]');
+                const checked = shell.querySelector('input[type="radio"]:checked');
+                if (form && checked) {
+                    form.requestSubmit(form.querySelector('button[name="action"][value="answer"]'));
+                    event.preventDefault();
+                }
+            }
+            return;
+        }
+
+        if (event.key.toUpperCase() === 'N' || event.key === 'Enter') {
+            const nextButton = shell.querySelector('button[name="action"][value="next"]');
+            if (nextButton) {
+                nextButton.form?.requestSubmit(nextButton);
+                event.preventDefault();
+            }
+            return;
+        }
+
+        if (event.key.toUpperCase() === 'F') {
+            const finishButton = shell.querySelector('button[name="action"][value="finish"]');
+            if (finishButton) {
+                finishButton.form?.requestSubmit(finishButton);
+                event.preventDefault();
+            }
+        }
+    });
+})();
+</script>
+{% endblock %}
