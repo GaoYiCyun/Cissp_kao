@@ -31,7 +31,7 @@
             <form class="filters filters-detailed" method="get" action="{{ url_for('main.quiz_instant') }}">
             <div class="filter-control">
                 <label class="filter-stack">
-                    <select name="bank">
+                    <select name="bank" aria-label="題庫">
                         <option value="">全部 PDF 題庫</option>
                         {% for bank in question_banks %}
                         <option value="{{ bank.slug }}" {% if settings.bank_slug == bank.slug %}selected{% endif %}>{{ bank.name }}</option>
@@ -42,7 +42,7 @@
             {% if is_learner_authenticated %}
             <div class="filter-control">
                 <label class="filter-stack">
-                    <select name="focus" data-focus-mode>
+                    <select name="focus" data-focus-mode aria-label="出題策略">
                         {% for item in focus_mode_options %}
                         <option value="{{ item.value }}" {% if settings.focus_mode == item.value %}selected{% endif %}>{{ item.label }}</option>
                         {% endfor %}
@@ -51,7 +51,7 @@
             </div>
             <div class="filter-control" data-filter-group="mistake-scope">
                 <label class="filter-stack">
-                    <select name="mistake_scope">
+                    <select name="mistake_scope" aria-label="錯題範圍">
                         {% for item in mistake_scope_options %}
                         <option value="{{ item.value }}" {% if settings.mistake_scope == item.value %}selected{% endif %}>{{ item.label }}</option>
                         {% endfor %}
@@ -60,7 +60,7 @@
             </div>
             <div class="filter-control" data-filter-group="history-window">
                 <label class="filter-stack">
-                    <select name="history_window">
+                    <select name="history_window" aria-label="歷史區間">
                         {% for item in history_window_options %}
                         <option value="{{ item.value }}" {% if settings.history_window_value == item.value %}selected{% endif %}>{{ item.label }}</option>
                         {% endfor %}
@@ -69,7 +69,7 @@
             </div>
             <div class="filter-control" data-filter-group="streak">
                 <label class="filter-stack">
-                    <select name="streak">
+                    <select name="streak" aria-label="連續答錯次數">
                         {% for item in streak_threshold_options %}
                         <option value="{{ item.value }}" {% if settings.min_incorrect_streak|string == item.value %}selected{% endif %}>{{ item.label }}</option>
                         {% endfor %}
@@ -97,40 +97,9 @@
     </details>
 </section>
 
-<script>
-(() => {
-    const form = document.querySelector('.filters');
-    if (!form) return;
-
-    const focusMode = form.querySelector('[data-focus-mode]');
-    const groups = {
-        mistakeScope: form.querySelector('[data-filter-group="mistake-scope"]'),
-        historyWindow: form.querySelector('[data-filter-group="history-window"]'),
-        streak: form.querySelector('[data-filter-group="streak"]'),
-    };
-
-    const toggle = (node, show) => {
-        if (!node) return;
-        node.hidden = !show;
-        node.querySelectorAll('select').forEach((field) => {
-            field.disabled = !show;
-        });
-    };
-
-    const syncFilters = () => {
-        const focus = focusMode ? focusMode.value : 'random';
-        toggle(groups.mistakeScope, focus === 'frequent_mistakes');
-        toggle(groups.historyWindow, focus !== 'random');
-        toggle(groups.streak, focus === 'frequent_mistakes' || focus === 'most_seen');
-    };
-
-    focusMode?.addEventListener('change', syncFilters);
-    syncFilters();
-})();
-</script>
 
 {% if current_question %}
-<section class="panel quiz-card quick-quiz-shell {% if show_feedback and current_question.is_correct %}correct{% elif show_feedback %}incorrect{% endif %}" data-quick-shell data-feedback-state="{{ '1' if show_feedback else '0' }}">
+<section class="panel quiz-card quick-quiz-shell {% if show_feedback and current_question.is_correct %}correct{% elif show_feedback %}incorrect{% endif %}" data-quick-shell data-feedback-state="{{ '1' if show_feedback else '0' }}" {% if show_feedback %}aria-live="polite"{% endif %}>
     <div class="term-header">
         <div>
             <h2>Q{{ question_index }}</h2>
@@ -265,79 +234,8 @@
     {% endif %}
 </section>
 {% endif %}
-<script>
-(() => {
-    const shell = document.querySelector('[data-quick-shell]');
-    if (!shell) return;
-
-    const isFeedback = shell.dataset.feedbackState === '1';
-    const answerInputs = [...shell.querySelectorAll('input[type="radio"]')];
-
-    const syncSelectionState = () => {
-        const checked = shell.querySelector('input[type="radio"]:checked');
-        shell.querySelectorAll('[data-answer-option]').forEach((card) => {
-            const input = card.querySelector('input[type="radio"]');
-            card.classList.toggle('is-selected', Boolean(checked) && input === checked);
-        });
-    };
-
-    answerInputs.forEach((input) => input.addEventListener('change', syncSelectionState));
-    syncSelectionState();
-
-    document.addEventListener('keydown', (event) => {
-        const tag = document.activeElement?.tagName;
-        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-
-        if (!isFeedback) {
-            const optionKey = ({'1': 'A', '2': 'B', '3': 'C', '4': 'D'}[event.key] || event.key.toUpperCase());
-            if (['A', 'B', 'C', 'D'].includes(optionKey)) {
-                const input = shell.querySelector(`input[type="radio"][value="${optionKey}"]`);
-                if (input) {
-                    input.checked = true;
-                    input.dispatchEvent(new Event('change', { bubbles: true }));
-                    event.preventDefault();
-                }
-                return;
-            }
-
-            if (event.key.toUpperCase() === 'U') {
-                const checkbox = shell.querySelector('[data-uncertain-toggle]');
-                if (checkbox) {
-                    checkbox.checked = !checkbox.checked;
-                    checkbox.dispatchEvent(new Event('change', { bubbles: true }));
-                    event.preventDefault();
-                }
-                return;
-            }
-
-            if (event.key === 'Enter') {
-                const form = shell.querySelector('[data-quick-form]');
-                const checked = shell.querySelector('input[type="radio"]:checked');
-                if (form && checked) {
-                    form.requestSubmit(form.querySelector('button[name="action"][value="answer"]'));
-                    event.preventDefault();
-                }
-            }
-            return;
-        }
-
-        if (event.key.toUpperCase() === 'N' || event.key === 'Enter') {
-            const nextButton = shell.querySelector('button[name="action"][value="next"]');
-            if (nextButton) {
-                nextButton.form?.requestSubmit(nextButton);
-                event.preventDefault();
-            }
-            return;
-        }
-
-        if (event.key.toUpperCase() === 'F') {
-            const finishButton = shell.querySelector('button[name="action"][value="finish"]');
-            if (finishButton) {
-                finishButton.form?.requestSubmit(finishButton);
-                event.preventDefault();
-            }
-        }
-    });
-})();
-</script>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/quiz-filters.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/quiz-instant.js') }}" defer></script>
 {% endblock %}

@@ -20,11 +20,12 @@ if str(ROOT) not in sys.path:
 
 from app.db import get_session, init_db
 from app.models import PracticeQuestion, QuestionBank, Source
+from app.translation import extract_approved_terminology, normalize_zh_text
 
 DATABASE_URL = f"sqlite:///{ROOT / 'data' / 'cissp.db'}"
 DEFAULT_PDF_PATH = Path(r"c:\CISSP\鸿鹄论坛_Revise_CISSP.pdf")
 DEFAULT_BANK_SLUG = "honghu-cissp-revise"
-MODEL_DEFAULT = "gpt-5.4-nano"
+MODEL_DEFAULT = "gpt-5-mini"
 DEFAULT_PROGRESS_PATH = ROOT / "data" / "revise_question_generation_progress.json"
 DEFAULT_USAGE_LOG_PATH = ROOT / "data" / "revise_question_generation_usage.jsonl"
 MODEL_PRICING_PER_MTOK = {
@@ -387,9 +388,11 @@ def call_model(
     batch: dict,
     recent_prompts: list[str],
 ) -> tuple[list[dict], dict]:
+    approved_terminology = extract_approved_terminology([batch["excerpt"]])
     system_prompt = (
         "You are a CISSP instructor and assessment writer. "
         "Generate original, high-quality CISSP multiple-choice questions from the provided study-notes excerpt. "
+        "Use approved terminology exactly when provided. "
         "For each question, provide full bilingual fields in English and Traditional Chinese used in Taiwan, "
         "plus detailed explanations and option-by-option explanations in both languages. "
         "Exactly one option must be the best answer. Wrong options should be plausible but clearly weaker or incorrect. "
@@ -410,12 +413,14 @@ def call_model(
             "question_numbers": batch["question_numbers"],
         },
         "avoid_repeating_recent_prompts": recent_prompts[-8:],
+        "approved_terminology": approved_terminology,
         "source_excerpt": batch["excerpt"],
         "instructions": [
             "Cover distinct concepts from the excerpt instead of asking the same fact repeatedly.",
             "Include a mix of direct knowledge, scenario-based, and best-choice questions when possible.",
             "Keep English prompt and options concise and exam-like.",
             "Use natural Traditional Chinese for prompt_zh, option_*_zh, and *_zh explanations.",
+            "Keep standards names and acronyms in English when that is the dominant CISSP usage.",
             "detailed_explanation and detailed_explanation_zh must explain why the correct answer is right and why the others are weaker or wrong.",
             "Each option explanation must explicitly say why that option is correct or incorrect.",
             "Short explanation fields should still be specific enough to display in the app.",
@@ -470,18 +475,18 @@ def save_generated_questions(
             db.add(row)
 
         row.prompt = normalize_rich_text(payload["prompt"])
-        row.prompt_zh = normalize_rich_text(payload["prompt_zh"])
+        row.prompt_zh = normalize_zh_text(normalize_rich_text(payload["prompt_zh"]), field_name="prompt_zh")
         row.option_a = normalize_text(payload["option_a"])
         row.option_b = normalize_text(payload["option_b"])
         row.option_c = normalize_text(payload["option_c"])
         row.option_d = normalize_text(payload["option_d"])
-        row.option_a_zh = normalize_text(payload["option_a_zh"])
-        row.option_b_zh = normalize_text(payload["option_b_zh"])
-        row.option_c_zh = normalize_text(payload["option_c_zh"])
-        row.option_d_zh = normalize_text(payload["option_d_zh"])
+        row.option_a_zh = normalize_zh_text(normalize_text(payload["option_a_zh"]), field_name="option_a_zh")
+        row.option_b_zh = normalize_zh_text(normalize_text(payload["option_b_zh"]), field_name="option_b_zh")
+        row.option_c_zh = normalize_zh_text(normalize_text(payload["option_c_zh"]), field_name="option_c_zh")
+        row.option_d_zh = normalize_zh_text(normalize_text(payload["option_d_zh"]), field_name="option_d_zh")
         row.answer_key = payload["answer_key"]
         row.explanation = normalize_rich_text(payload["explanation"])
-        row.explanation_zh = normalize_rich_text(payload["explanation_zh"])
+        row.explanation_zh = normalize_zh_text(normalize_rich_text(payload["explanation_zh"]), field_name="explanation_zh")
         row.detailed_explanation = normalize_rich_text(payload["detailed_explanation"])
         row.detailed_explanation_zh = normalize_rich_text(payload["detailed_explanation_zh"])
         row.option_a_explanation = normalize_rich_text(payload["option_a_explanation"])

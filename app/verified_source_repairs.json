@@ -1,0 +1,392 @@
+{
+  "schema_version": 1,
+  "bank_slug": "honghu-cissp-1400",
+  "reviewed_on": "2026-08-08",
+  "items": [
+    {
+      "question_number": 10,
+      "action": "repair",
+      "expected": {
+        "prompt": "Which of the following defines the intent of a system security policy?"
+      },
+      "changes": {
+        "prompt": "Which of the following BEST defines the intent of a system-specific security policy (SysSP)?",
+        "prompt_zh": "下列哪一項最能定義系統專屬安全政策（SysSP）的目的？",
+        "explanation": "A system-specific security policy (SysSP) presents management decisions close to the computers, networks, applications, and data. It can define approved software, database protections, system hardening settings, and how firewalls, intrusion detection systems, and scanners are employed.",
+        "explanation_zh": "正確答案為 A。系統專屬安全政策（SysSP）會把管理階層的安全要求落實為特定系統可執行的設定與控制，例如核准軟體、資料庫保護、系統強化，以及防火牆、入侵偵測系統與掃描器的使用方式。"
+      },
+      "evidence": [
+        "1400 題 PDF 第 5 頁原始解析明確描述 system-specific policy，並支持選項 A；同時修正 intrusion diction 為 intrusion detection。"
+      ]
+    },
+    {
+      "question_number": 14,
+      "action": "repair",
+      "expected": {
+        "option_c": "They may be administrative, procedural, or technical."
+      },
+      "changes": {
+        "option_c": "They may be administrative, physical, or technical.",
+        "option_c_zh": "它們可能是行政性、實體性或技術性的。",
+        "explanation_zh": "正確答案為 C。為落實管理階層的安全指示，控制措施可分為行政（管理）、實體及技術控制。"
+      },
+      "evidence": [
+        "O'Reilly CISSP Study Guide PDF 第 75 頁將控制分為 managerial/administrative、technical/logical 與 physical/environmental。",
+        "Revise CISSP PDF 第 93 頁同樣列出 administrative、technical 與 physical controls。",
+        "1400 題 PDF 第 6 頁原始解析使用 administrative, physical, and technical。"
+      ]
+    },
+    {
+      "question_number": 31,
+      "action": "repair",
+      "expected": {
+        "option_a": "Who practices are reasonable and prudent for the enterprise."
+      },
+      "changes": {
+        "option_a": "What practices are reasonable and prudent for the enterprise.",
+        "option_a_zh": "哪些作法對企業而言是合理且審慎的。"
+      },
+      "evidence": [
+        "1400 題 PDF 第 11 頁的 Who practices 為明確文法錯誤；依平行選項結構修正為 What practices。"
+      ]
+    },
+    {
+      "question_number": 39,
+      "action": "repair",
+      "expected": {
+        "option_b": "Legal stuff"
+      },
+      "changes": {
+        "option_b": "Legal staff",
+        "option_b_zh": "法務人員"
+      },
+      "evidence": [
+        "1400 題 PDF 第 13 頁的四個選項皆為人員角色；Legal stuff 為 Legal staff 的明確錯字。"
+      ]
+    },
+    {
+      "question_number": 46,
+      "action": "hold",
+      "reason": "原題使用 acceptable social engineering practice，且 shoulder surfing 與 dumpster diving 的分類可能依教材定義而異，無法只靠改寫題幹保證唯一答案。",
+      "evidence": [
+        "1400 題 PDF 第 15 頁原始題幹與解析採用不同判斷標準。"
+      ]
+    },
+    {
+      "question_number": 50,
+      "action": "hold",
+      "reason": "英文選項 D 完全缺失，附件沒有足夠證據可重建原選項。",
+      "evidence": [
+        "1400 題 PDF 第 16 頁的 D 選項為空白。",
+        "O'Reilly CISSP Study Guide PDF 第 51、54、61 頁可支持 A 的概念，但不能證明遺失的 D 原文。"
+      ]
+    },
+    {
+      "question_number": 55,
+      "action": "repair",
+      "expected": {
+        "explanation": "Explanation: Not B: It is not the objective of the pen tester to supply a method on how to correct the flaws. In fact management may decide to accept the risk and not repair the flaw. They may be able to demonstrate the effects of a flaw - especially if they manage to clobber a system! Penetration testing is a set of procedures designed to test and possibly bypass security controls of a system. Its goal is to measure an organization's resistance to an attack and to uncover any weaknesses within the environment...The result of a penetration test is a report given to management describing the list of vulnerabilities that were identified and the severity of those vulnerabilities. From here, it is up to management to determine how the vulnerabilities are dealt with and what countermeasures are implemented. - Shon Harris All-in-one CISSP Certification Guide pg 837-839"
+      },
+      "changes": {
+        "explanation": "Explanation: C is the exception. A penetration test can identify security flaws, demonstrate their effects, and measure resistance to attack. Its report describes identified vulnerabilities and their severity. Deciding how to remediate or otherwise treat those vulnerabilities remains a management responsibility; supplying a correction method is not the penetration tester's primary objective."
+      },
+      "evidence": [
+        "1400 題 PDF 第 18 頁的答案鍵為 C，且解析內容支持 C；開頭 Not B 與後文矛盾，屬明確標記錯誤。"
+      ]
+    },
+    {
+      "question_number": 82,
+      "action": "repair",
+      "expected": {
+        "option_b": "Administrators should use regular accounts when performing routing operations like reading mail"
+      },
+      "changes": {
+        "option_b": "Administrators should use regular accounts when performing routine operations like reading mail.",
+        "option_b_zh": "管理員執行讀取郵件等日常操作時，應使用一般帳戶。"
+      },
+      "evidence": [
+        "1400 題 PDF 第 26 頁的 routing operations 與 reading mail 不相容，應為 routine operations。"
+      ]
+    },
+    {
+      "question_number": 94,
+      "action": "repair",
+      "expected": {
+        "prompt": "Which security program exists if a user accessing low-level data is able to draw conclusions about high-level information?",
+        "option_c": "Polyinstatiation"
+      },
+      "changes": {
+        "prompt": "Which security problem exists if a user accessing low-level data is able to draw conclusions about high-level information?",
+        "prompt_zh": "如果只能存取低階資料的使用者仍能推導出高階資訊，這屬於哪一種安全問題？",
+        "option_c": "Polyinstantiation",
+        "option_c_zh": "多重實例化（Polyinstantiation）"
+      },
+      "evidence": [
+        "1400 題 PDF 第 30 頁的 security program 應為 security problem；Polyinstatiation 亦為 Polyinstantiation 的明確拼字錯誤。"
+      ]
+    },
+    {
+      "question_number": 97,
+      "action": "repair",
+      "expected": {
+        "option_b": "Rules based meditation."
+      },
+      "changes": {
+        "option_b": "Rule-based mediation.",
+        "option_b_zh": "以規則為基礎的仲介（Rule-based mediation）。"
+      },
+      "evidence": [
+        "1400 題 PDF 第 31 頁的 meditation 不符合資料庫存取控制語境，應為 mediation；原始解析則支持答案 A 的 polyinstantiation。"
+      ]
+    },
+    {
+      "question_number": 1087,
+      "action": "repair",
+      "expected": {
+        "prompt": "Which of the following requires all communications carriers to make wiretaps possible?",
+        "option_a": "1994 U.S. Communications Assistance for Law Enforcement Act"
+      },
+      "changes": {
+        "prompt": "Which U.S. law requires covered telecommunications carriers to support lawfully authorized electronic surveillance?",
+        "prompt_zh": "下列哪一部美國法律要求受規範的電信業者提供支援合法授權電子監控的能力？",
+        "option_a": "Communications Assistance for Law Enforcement Act of 1994 (CALEA)",
+        "option_a_zh": "1994 年《通訊執法協助法》（Communications Assistance for Law Enforcement Act, CALEA）",
+        "explanation": "CALEA requires covered telecommunications carriers to maintain capabilities that assist law enforcement with electronic surveillance performed under a valid court order or other lawful authorization. Therefore, A is correct.",
+        "explanation_zh": "正確答案為 A。CALEA 要求受規範的電信業者具備必要能力，以配合依有效法院命令或其他合法授權執行的電子監控。"
+      },
+      "evidence": [
+        "XMind 概念模型節點 442 記載 CALEA 要求通信業者配合具有適當法院命令的執法人員提供竊聽服務。",
+        "Congress.gov 的 H.R.4922 / Public Law 103-414 摘要確認 CALEA 對電信業者的協助能力與合法授權要求：https://www.congress.gov/bill/103rd-congress/house-bill/4922",
+        "Congressional Research Service 的 CALEA 說明確認電信業者須協助執行具有有效法院命令的電子通訊截取：https://www.congress.gov/crs_external_products/IF/HTML/IF11769.web.html"
+      ]
+    },
+    {
+      "question_number": 1090,
+      "action": "repair",
+      "expected": {
+        "prompt": "What document made theft no longer restricted to physical constraints?",
+        "option_a": "The Electronic Espionage Act of 1996"
+      },
+      "changes": {
+        "prompt": "Which U.S. law criminalized the theft or misappropriation of trade secrets, including non-physical copying or transmission?",
+        "prompt_zh": "下列哪一部美國法律將竊取或不當取得營業秘密（包括非實體的複製或傳輸）明定為犯罪？",
+        "option_a": "The Economic Espionage Act of 1996",
+        "option_a_zh": "1996 年《經濟間諜法》（Economic Espionage Act of 1996）",
+        "explanation": "The Economic Espionage Act of 1996 criminalizes theft and misappropriation of trade secrets, including unauthorized copying, conveying, receiving, buying, or possessing trade secrets. Therefore, A is correct.",
+        "explanation_zh": "正確答案為 A。1996 年《經濟間諜法》將竊取或不當取得營業秘密列為犯罪，涵蓋未經授權的複製、傳送、收受、購買或持有，不限於實體物品的竊取。"
+      },
+      "evidence": [
+        "美國司法部說明正式法名為 Economic Espionage Act of 1996，且涵蓋營業秘密的竊取或不當取得：https://www.justice.gov/archives/jm/criminal-resource-manual-1122-introduction-economic-espionage-act",
+        "GovInfo 的 Public Law 104-294 正式標題為 Economic Espionage Act of 1996：https://www.govinfo.gov/app/details/PLAW-104publ294",
+        "1400 題 PDF 第 370 頁的 Electronic Espionage Act 為錯誤法名。"
+      ]
+    },
+    {
+      "question_number": 1091,
+      "action": "repair",
+      "expected": {
+        "prompt": "In the US, HIPPA addresses which of the following?"
+      },
+      "changes": {
+        "prompt": "In the United States, which pair of concerns is addressed by the HIPAA Privacy and Security Rules?",
+        "prompt_zh": "在美國，HIPAA 的隱私規則與安全規則主要處理下列哪一組議題？",
+        "explanation": "HIPAA includes a Privacy Rule that protects individually identifiable health information and a Security Rule that establishes safeguards for electronic protected health information. Among the choices, Security and Privacy is the best answer.",
+        "explanation_zh": "正確答案為 D。HIPAA 的隱私規則保護可識別個人的健康資訊；安全規則則要求對電子受保護健康資訊採取行政、實體及技術防護措施。因此選擇「安全性與隱私」。"
+      },
+      "evidence": [
+        "Revise CISSP PDF 第 29、32、35 頁使用正確縮寫 HIPAA，並說明其適用於醫療產業與受保護健康資訊。",
+        "美國 HHS 的 HIPAA 專業人員頁面分別列出 Privacy Rule 與 Security Rule：https://www.hhs.gov/hipaa/for-professionals/index.html",
+        "HHS Security Rule 摘要確認 Security Rule 與 HIPAA Privacy Rule 共同保護健康資訊：https://www.hhs.gov/hipaa/for-professionals/security/laws-regulations/index.html"
+      ]
+    },
+    {
+      "question_number": 130,
+      "action": "repair",
+      "expected": {
+        "option_b": "Protocol Profile (PP) and Security Target (ST)"
+      },
+      "changes": {
+        "option_b": "Protection Profile (PP) and Security Target (ST)",
+        "option_b_zh": "保護剖繪（Protection Profile, PP）與安全目標（Security Target, ST）"
+      },
+      "evidence": [
+        "XMind 概念模型的 Common Criteria 節點明確使用 Protection Profile（PP）與 Security Target（ST）；Protocol Profile 並非 PP 的正式展開。"
+      ]
+    },
+    {
+      "question_number": 193,
+      "action": "repair",
+      "expected": {
+        "prompt": "What is the method of coordinating access to resources based on the listening of permitted IP addresses?"
+      },
+      "changes": {
+        "prompt": "What is the method of coordinating access to resources based on the listing of permitted IP addresses?",
+        "prompt_zh": "哪一種方法是依據允許的 IP 位址清單來協調資源存取？"
+      },
+      "evidence": [
+        "1400 題 PDF 第 66 頁的原始解析明確使用 listing of permitted (or denied) users, network addresses or groups，因此 listening 為可唯一還原的錯字。"
+      ]
+    },
+    {
+      "question_number": 208,
+      "action": "repair",
+      "expected": {
+        "option_a": "Diffie Hillman"
+      },
+      "changes": {
+        "option_a": "Diffie-Hellman",
+        "option_a_zh": "迪菲－赫爾曼（Diffie-Hellman）"
+      },
+      "evidence": [
+        "Diffie-Hellman 是標準密碼學名稱；Hillman 為明確拼字錯誤，且該選項不是答案，不影響答案 C 的 Bell-LaPadula。"
+      ]
+    },
+    {
+      "question_number": 238,
+      "action": "repair",
+      "expected": {
+        "prompt": "Which of the following biometrics devices has the highs Crossover Error Rate (CER)?",
+        "option_b": "Hang Geometry"
+      },
+      "changes": {
+        "prompt": "Which of the following biometric devices has the highest Crossover Error Rate (CER)?",
+        "option_b": "Hand geometry",
+        "prompt_zh": "下列哪一種生物辨識設備的交叉錯誤率（Crossover Error Rate, CER）最高？",
+        "option_b_zh": "手部幾何辨識（Hand geometry）"
+      },
+      "evidence": [
+        "題幹的 highs 缺少最高級詞尾，Hang Geometry 也不是生物辨識方法；依選項平行結構可唯一還原為 highest 與 Hand geometry。"
+      ]
+    },
+    {
+      "question_number": 463,
+      "action": "repair",
+      "expected": {
+        "option_d": "Scolar processors"
+      },
+      "changes": {
+        "option_d": "Scalar processors",
+        "option_d_zh": "純量處理器（Scalar processors）"
+      },
+      "evidence": [
+        "Scalar processor 是電腦架構術語；Scolar processor 並非本題語境中的有效名稱，且修正不影響答案 C。"
+      ]
+    },
+    {
+      "question_number": 606,
+      "action": "repair",
+      "expected": {
+        "option_d": "trojan house"
+      },
+      "changes": {
+        "option_d": "Trojan horse",
+        "option_d_zh": "特洛伊木馬（Trojan horse）"
+      },
+      "evidence": [
+        "Revise CISSP PDF 第 197 頁列出 Trojan Horse；trojan house 為明確錯字，且不影響答案 C 的 fraud。"
+      ]
+    },
+    {
+      "question_number": 730,
+      "action": "repair",
+      "expected": {
+        "option_a": "Internet Security Association and Key Management Protocol (ISKAMP)"
+      },
+      "changes": {
+        "option_a": "Internet Security Association and Key Management Protocol (ISAKMP)",
+        "option_a_zh": "網際網路安全關聯與金鑰管理協定（Internet Security Association and Key Management Protocol, ISAKMP）",
+        "explanation": "The description refers to Simple Key-Management for Internet Protocols (SKIP), which uses public-key techniques to establish packet-encryption keys without requiring an online key-distribution center. Therefore, B is correct. ISAKMP is a framework for establishing and managing security associations and cryptographic keys, but it is not the protocol described in the question.",
+        "explanation_zh": "正確答案為 B。題目描述的是 SKIP：它運用公開金鑰技術建立用於 IP 封包加密的金鑰，而不必依賴線上金鑰配送中心。ISAKMP 則是建立與管理安全關聯及密碼金鑰的框架，並不是題幹所描述的協定。"
+      },
+      "evidence": [
+        "正式協定縮寫為 ISAKMP；ISKAMP 是字母順序誤植，修正不影響答案 B 的 SKIP。",
+        "RFC Editor 的 RFC 2408 確認 ISAKMP 正式名稱及其安全關聯與金鑰管理用途：https://www.rfc-editor.org/info/rfc2408",
+        "RFC Editor 的 RFC 2356 記錄 SKIP 對 IP 封包的加密使用：https://www.rfc-editor.org/info/rfc2356"
+      ]
+    },
+    {
+      "question_number": 765,
+      "action": "repair",
+      "expected": {
+        "prompt": "Compared to RSA, which of the following is true of elliptic curse cryptography?"
+      },
+      "changes": {
+        "prompt": "Compared with RSA, which of the following is true of elliptic curve cryptography?",
+        "prompt_zh": "相較於 RSA，下列哪一項關於橢圓曲線密碼學（Elliptic Curve Cryptography, ECC）的敘述正確？"
+      },
+      "evidence": [
+        "Revise CISSP PDF 第 47 頁說明 Elliptic Curve Cryptography；原始解析亦明確引用 elliptic curve，因此 curse 為錯字。"
+      ]
+    },
+    {
+      "question_number": 887,
+      "action": "repair",
+      "expected": {
+        "prompt": "In the days before CIDR (Classless Internet Domain Routing), networks were commonly organized by classes. Which of the following would have been true of a Class B network?"
+      },
+      "changes": {
+        "prompt": "Before CIDR (Classless Inter-Domain Routing), networks were commonly organized by address classes. Which statement is true of a Class B network?",
+        "prompt_zh": "在 CIDR（Classless Inter-Domain Routing，無類別域間路由）出現以前，網路通常依位址類別劃分。下列哪一項符合 Class B 網路？"
+      },
+      "evidence": [
+        "CIDR 的正式名稱為 Classless Inter-Domain Routing；Internet Domain 是錯誤展開，修正不改變 Class B 的答案 B。"
+      ]
+    },
+    {
+      "question_number": 891,
+      "action": "repair",
+      "expected": {
+        "prompt": "In the days before CIDR (Classless Internet Domain Routing), networks were commonly organized by classes. Which of the following would have been true of a Class C network?"
+      },
+      "changes": {
+        "prompt": "Before CIDR (Classless Inter-Domain Routing), networks were commonly organized by address classes. Which statement is true of a Class C network?",
+        "prompt_zh": "在 CIDR（Classless Inter-Domain Routing，無類別域間路由）出現以前，網路通常依位址類別劃分。下列哪一項符合 Class C 網路？"
+      },
+      "evidence": [
+        "CIDR 的正式名稱為 Classless Inter-Domain Routing；Internet Domain 是錯誤展開，修正不改變 Class C 的答案 C。"
+      ]
+    },
+    {
+      "question_number": 898,
+      "action": "repair",
+      "expected": {
+        "option_a": "Firewalls should not run NIS (Network Information Systems)"
+      },
+      "changes": {
+        "option_a": "Firewalls should not run NIS (Network Information Service)",
+        "option_a_zh": "防火牆不應執行 NIS（Network Information Service，網路資訊服務）"
+      },
+      "evidence": [
+        "NIS 的正式名稱為 Network Information Service；Network Information Systems 為錯誤展開，且不影響答案 B。"
+      ]
+    },
+    {
+      "question_number": 981,
+      "action": "repair",
+      "expected": {
+        "option_a": "Maintain Nance of Business Continuity"
+      },
+      "changes": {
+        "option_a": "Maintenance of business continuity",
+        "option_a_zh": "維持業務持續運作"
+      },
+      "evidence": [
+        "Revise CISSP PDF 第 21 頁說明 BCP 的核心目標是維持持續營運；Maintain Nance 是可唯一還原為 Maintenance 的文字破損。"
+      ]
+    },
+    {
+      "question_number": 982,
+      "action": "repair",
+      "expected": {
+        "option_c": "enforcement of legal statues"
+      },
+      "changes": {
+        "option_c": "enforcement of legal statutes",
+        "option_c_zh": "法律條文的執行"
+      },
+      "evidence": [
+        "Revise CISSP PDF 第 32 頁說明法規義務與合規；legal statues（法律雕像）在本題語境中可唯一還原為 legal statutes（法律條文）。"
+      ]
+    }
+  ]
+}

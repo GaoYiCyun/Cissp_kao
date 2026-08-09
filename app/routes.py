@@ -5,6 +5,7 @@ from datetime import datetime, timedelta
 from http import HTTPStatus
 import json
 from math import ceil
+from pathlib import Path
 from re import sub
 from urllib.parse import urlsplit
 from uuid import uuid4
@@ -16,7 +17,17 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 from .db import get_session
 from .domain_map import DOMAINS, DOMAIN_NAME_BY_SLUG
-from .models import LearnerAccount, PracticeQuestion, QuestionBank, QuestionIssue, QuizAttempt, QuizAttemptItem, Source, Term
+from .models import (
+    LearnerAccount,
+    PracticeQuestion,
+    QuestionBank,
+    QuestionIssue,
+    QuizAttempt,
+    QuizAttemptItem,
+    Source,
+    Term,
+    TranslationBenchmarkReview,
+)
 from .quiz import (
     ANSWER_MODE_OPTIONS,
     AUTO_DISABLE_ISSUE_TYPES,
@@ -41,8 +52,10 @@ from .security import (
     is_learner_authenticated,
     is_rate_limited,
     learner_required,
+    rotate_csrf_token,
     verify_admin_password,
 )
+from .translation_benchmark_service import classify_row, list_reports, load_report, summarize_rows
 
 main_blueprint = Blueprint("main", __name__)
 
@@ -92,17 +105,39 @@ def get_positive_int_arg(name: str, default: int) -> int:
         return default
 
 
+def get_positive_form_int(name: str) -> int:
+    try:
+        value = int(request.form.get(name, "0"))
+    except (TypeError, ValueError):
+        abort(HTTPStatus.BAD_REQUEST, description=f"Invalid {name}.")
+    if value <= 0:
+        abort(HTTPStatus.BAD_REQUEST, description=f"Invalid {name}.")
+    return value
+
+
+_QUIZ_BANKS_CACHE = None
+_QUIZ_COUNT_CACHE = None
+_QUIZ_CACHE_TIMESTAMP = 0.0
+_QUIZ_CACHE_TTL = 300.0 # Cache database scan for 5 minutes
+
 def get_quiz_option_data(db):
-    banks = db.scalars(
-        select(QuestionBank)
-        .join(PracticeQuestion, PracticeQuestion.bank_id == QuestionBank.id)
-        .where(*practice_question_quiz_filters())
-        .group_by(QuestionBank.id)
-        .order_by(QuestionBank.name.asc())
-    ).all()
-    quiz_ready_practice_questions = (
-        db.scalar(select(func.count()).select_from(PracticeQuestion).where(*practice_question_quiz_filters())) or 0
-    )
+    global _QUIZ_BANKS_CACHE, _QUIZ_COUNT_CACHE, _QUIZ_CACHE_TIMESTAMP
+    import time
+    now = time.time()
+
+    if _QUIZ_BANKS_CACHE is None or _QUIZ_COUNT_CACHE is None or (now - _QUIZ_CACHE_TIMESTAMP) > _QUIZ_CACHE_TTL:
+        _QUIZ_BANKS_CACHE = db.scalars(
+            select(QuestionBank)
+            .join(PracticeQuestion, PracticeQuestion.bank_id == QuestionBank.id)
+            .where(*practice_question_quiz_filters())
+            .group_by(QuestionBank.id)
+            .order_by(QuestionBank.name.asc())
+        ).all()
+        _QUIZ_COUNT_CACHE = (
+            db.scalar(select(func.count()).select_from(PracticeQuestion).where(*practice_question_quiz_filters())) or 0
+        )
+        _QUIZ_CACHE_TIMESTAMP = now
+
     return {
         "domains": DOMAINS,
         "source_options": QUIZ_SOURCE_OPTIONS,
@@ -111,8 +146,8 @@ def get_quiz_option_data(db):
         "history_window_options": HISTORY_WINDOW_OPTIONS,
         "mistake_scope_options": MISTAKE_SCOPE_OPTIONS,
         "streak_threshold_options": STREAK_THRESHOLD_OPTIONS,
-        "question_banks": banks,
-        "quiz_ready_practice_questions": quiz_ready_practice_questions,
+        "question_banks": _QUIZ_BANKS_CACHE,
+        "quiz_ready_practice_questions": _QUIZ_COUNT_CACHE,
         "report_issue_options": ISSUE_TYPE_OPTIONS,
     }
 
@@ -229,12 +264,14 @@ def sign_in_learner(account: LearnerAccount) -> None:
     session["learner_account_id"] = account.id
     session["learner_key"] = account.username
     session.permanent = True
+    rotate_csrf_token()
 
 
 def sign_out_learner() -> None:
     clear_quiz_session_state()
     session.pop("learner_account_id", None)
     session.pop("learner_key", None)
+    rotate_csrf_token()
 
 
 def instant_quiz_state_path(token: str):
@@ -422,8 +459,10 @@ def admin_login():
 
         password = request.form.get("password", "")
         if verify_admin_password(password):
+            session.clear()
             session["is_admin_authenticated"] = True
             session.permanent = True
+            rotate_csrf_token()
             flash("Admin access granted.", "success")
             if next_target:
                 parsed = urlsplit(next_target)
@@ -439,6 +478,7 @@ def admin_login():
 @main_blueprint.route("/admin/logout", methods=["POST"])
 def admin_logout():
     session.pop("is_admin_authenticated", None)
+    rotate_csrf_token()
     flash("Admin session signed out.", "success")
     return redirect(url_for("main.index"))
 
@@ -1620,6 +1660,190 @@ def review_questions():
     )
 
 
+def benchmark_reports_dir() -> Path:
+    return runtime_root() / "data"
+
+
+def list_translation_benchmark_reports() -> list[dict]:
+    return list_reports(benchmark_reports_dir())
+
+
+def load_translation_benchmark_report(report_name: str) -> dict | None:
+    return load_report(benchmark_reports_dir(), report_name)
+
+
+def classify_benchmark_row(row: dict) -> str:
+    return classify_row(row)
+
+
+def summarize_translation_benchmark_rows(rows: list[dict]) -> dict[str, int]:
+    return summarize_rows(rows)
+
+
+@main_blueprint.route("/review/translation-benchmarks")
+@admin_required
+def translation_benchmarks():
+    available_reports = list_translation_benchmark_reports()
+    if not available_reports:
+        flash("找不到翻譯 benchmark 報告。請先執行 sample benchmark。", "warning")
+        return render_template(
+            "translation_benchmarks.html",
+            available_reports=[],
+            report=None,
+            rows=[],
+            status="all",
+            search="",
+            page=1,
+            total_pages=1,
+            total_count=0,
+            status_counts={},
+            selected_report="",
+        )
+
+    selected_report = request.args.get("report", "").strip() or available_reports[0]["name"]
+    report = load_translation_benchmark_report(selected_report)
+    if report is None:
+        flash("指定的 benchmark 報告無法讀取，已切換到最新檔案。", "warning")
+        selected_report = available_reports[0]["name"]
+        report = load_translation_benchmark_report(selected_report)
+    if report is None:
+        abort(HTTPStatus.INTERNAL_SERVER_ERROR, description="Unable to load benchmark report.")
+
+    search = request.args.get("q", "").strip()
+    status = request.args.get("status", "all").strip() or "all"
+    valid_statuses = {"all", "improved", "regressed", "perfect", "still_failing", "current_failed", "candidate_failed"}
+    if status not in valid_statuses:
+        status = "all"
+    page = get_positive_int_arg("page", 1)
+    per_page = 10
+
+    all_rows = report.get("rows", [])
+    status_counts = summarize_translation_benchmark_rows(all_rows)
+
+    filtered_rows: list[dict] = []
+    for row in all_rows:
+        category = classify_benchmark_row(row)
+        if status == "improved" and category != "improved":
+            continue
+        if status == "regressed" and category != "regressed":
+            continue
+        if status == "perfect" and category != "perfect":
+            continue
+        if status == "still_failing" and category != "still_failing":
+            continue
+        if status == "current_failed" and not row.get("current_failures"):
+            continue
+        if status == "candidate_failed" and not row.get("candidate_failures"):
+            continue
+        if search:
+            haystacks = [
+                str(row.get("question_number", "")),
+                str(row.get("question_id", "")),
+                json.dumps(row.get("current_failures", {}), ensure_ascii=False),
+                json.dumps(row.get("candidate_failures", {}), ensure_ascii=False),
+                json.dumps(row.get("candidate_preview", {}), ensure_ascii=False),
+            ]
+            if not any(search.casefold() in item.casefold() for item in haystacks):
+                continue
+        enriched = dict(row)
+        enriched["category"] = category
+        enriched["current_failure_count"] = sum(len(item) for item in row.get("current_failures", {}).values())
+        enriched["candidate_failure_count"] = sum(len(item) for item in row.get("candidate_failures", {}).values())
+        filtered_rows.append(enriched)
+
+    total_count = len(filtered_rows)
+    total_pages = max(ceil(total_count / per_page), 1)
+    page = min(page, total_pages)
+    paged_rows = filtered_rows[(page - 1) * per_page : page * per_page]
+
+    question_ids = [int(item["question_id"]) for item in paged_rows]
+    db = get_session()
+    try:
+        questions = (
+            db.scalars(
+                select(PracticeQuestion)
+                .options(selectinload(PracticeQuestion.bank))
+                .where(PracticeQuestion.id.in_(question_ids))
+            ).all()
+            if question_ids
+            else []
+        )
+        reviews = (
+            db.scalars(
+                select(TranslationBenchmarkReview).where(
+                    TranslationBenchmarkReview.report_name == selected_report,
+                    TranslationBenchmarkReview.question_id.in_(question_ids),
+                )
+            ).all()
+            if question_ids
+            else []
+        )
+    finally:
+        db.close()
+
+    questions_by_id = {item.id: item for item in questions}
+    reviews_by_question_id = {item.question_id: item for item in reviews}
+    for row in paged_rows:
+        question_id = int(row["question_id"])
+        row["question"] = questions_by_id.get(question_id)
+        row["human_review"] = reviews_by_question_id.get(question_id)
+
+    return render_template(
+        "translation_benchmarks.html",
+        available_reports=available_reports,
+        report=report,
+        rows=paged_rows,
+        status=status,
+        search=search,
+        page=page,
+        total_pages=total_pages,
+        total_count=total_count,
+        status_counts=status_counts,
+        selected_report=selected_report,
+    )
+
+
+@main_blueprint.route("/review/translation-benchmarks/verdict", methods=["POST"])
+@admin_required
+def save_translation_benchmark_verdict():
+    report_name = request.form.get("report_name", "").strip()
+    available_names = {item["name"] for item in list_translation_benchmark_reports()}
+    if report_name not in available_names:
+        abort(HTTPStatus.BAD_REQUEST, description="Unknown benchmark report.")
+
+    question_id = get_positive_form_int("question_id")
+    verdict = request.form.get("verdict", "").strip()
+    valid_verdicts = {"current_better", "candidate_better", "equal", "both_wrong"}
+    if verdict not in valid_verdicts:
+        abort(HTTPStatus.BAD_REQUEST, description="Invalid benchmark verdict.")
+
+    allowed_tags = {"semantics", "terminology", "answer_logic", "proper_noun", "naturalness", "missing_content"}
+    reason_tags = sorted(set(request.form.getlist("reason_tags")) & allowed_tags)
+    notes = request.form.get("notes", "").strip()[:2000]
+
+    db = get_session()
+    try:
+        review = db.scalar(
+            select(TranslationBenchmarkReview).where(
+                TranslationBenchmarkReview.report_name == report_name,
+                TranslationBenchmarkReview.question_id == question_id,
+            )
+        )
+        if review is None:
+            review = TranslationBenchmarkReview(report_name=report_name, question_id=question_id, verdict=verdict)
+            db.add(review)
+        review.verdict = verdict
+        review.reason_tags = ",".join(reason_tags)
+        review.notes = notes
+        review.reviewed_by = "admin"
+        db.commit()
+    finally:
+        db.close()
+
+    flash("已儲存人工語意審核結果。", "success")
+    return redirect(url_for("main.translation_benchmarks", report=report_name))
+
+
 @main_blueprint.route("/review/questions/<int:question_id>", methods=["POST"])
 @admin_required
 def update_review_question(question_id: int):
@@ -1669,8 +1893,16 @@ def update_review_question(question_id: int):
 
         if action == "save_reviewed":
             question.needs_review = False
+            question.translation_status = "human_reviewed"
+            question.qa_status = "human_reviewed"
+            question.reviewed_by = "admin"
+            question.reviewed_at = datetime.utcnow()
         elif action == "reopen":
             question.needs_review = True
+            question.translation_status = "needs_review"
+            question.qa_status = "needs_review"
+            question.reviewed_by = ""
+            question.reviewed_at = None
 
         db.commit()
     finally:

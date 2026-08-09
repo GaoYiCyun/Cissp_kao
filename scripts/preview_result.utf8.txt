@@ -1,0 +1,76 @@
+模型: gpt-5.6-luna
+
+========================================================================
+ID=65 | Q#65
+issue_summary: option_a_translation_same_as_source, option_b_translation_same_as_source
+needs_review : True
+
+【英文題目】
+  How is Annualized Loss Expectancy (ALE) derived from a threat?
+  A) ARO x (SLE - EF)
+  B) SLE x ARO
+  C) SLE/EF
+  D) AV x EF
+  Answer: B
+  Explanation: "SLE x annualized rate of occurrence (ARO) = ALE" pg 70 Shon Harris: All-in-One CISSP Certification
+
+【翻譯中...】
+  Token: input=1,228  output=187
+
+【前後對比】
+  題目:
+    舊: 年度預期損失（Annualized Loss Expectancy, ALE）是如何由威脅（threat）的資訊推導出來？
+    新: 如何從威脅推導年度化損失預期值（ALE）？  ← 已更新 ✓
+  選項A:
+    舊: 年化發生率（ARO） ×（單次損失預期值（SLE） − 披露/暴露因子（EF））
+    新: ARO ×（SLE − EF）（年發生率 ×（單次損失預期值 − 暴露因子））  ← 已更新 ✓
+  選項B:
+    舊: 單次損失預期值（SLE） × 年化發生率（ARO）
+    新: SLE × ARO（單次損失預期值 × 年發生率）  ← 已更新 ✓
+  選項C:
+    舊: 系統性紅斑狼瘡／EF（明顯不符公式）
+    新: SLE ÷ EF（單次損失預期值 ÷ 暴露因子）  ← 已更新 ✓
+  選項D:
+    舊: 資產價值（AV）× 披露/暴露因子（EF）
+    新: AV × EF（資產價值 × 暴露因子）  ← 已更新 ✓
+  解說:
+    舊: SLE × ARO = ALE。
+    新: 單次損失預期值（SLE）× 年發生率（ARO）＝年度化損失預期值（ALE）。  ← 已更新 ✓
+
+========================================================================
+ID=182 | Q#182
+issue_summary: explanation_contains_simplified_chinese
+needs_review : True
+
+【英文題目】
+  Access control techniques do not include which of the following choices?
+  A) Relevant Access Controls
+  B) Discretionary Access Controls
+  C) Mandatory Access Controls
+  D) Lattice Based Access Controls
+  Answer: A
+  Explanation: "Mandatory Access Control. The authorization of a subject's access to an object depends upon labels, which indicate the subject's clearance, and the classification or sensitivity of the object." "Rule
+
+【翻譯中...】
+  Token: input=1,751  output=400
+
+【前後對比】
+  題目:
+    舊: 存取控制（Access Control）技術中，不包含下列哪一項？
+    新: 存取控制技術不包括下列何者？  ← 已更新 ✓
+  選項A:
+    舊: 相關存取控制
+    新: 相關存取控制  （未變動）
+  選項B:
+    舊: 自主存取控制
+    新: 自主存取控制  （未變動）
+  選項C:
+    舊: 強制存取控制
+    新: 強制存取控制  （未變動）
+  選項D:
+    舊: 基於格的存取控制
+    新: 格狀模型存取控制  ← 已更新 ✓
+  解說:
+    舊: A（相關存取控制）不是 CISSP 這類分類中常見的典型存取控制模型名稱；B/C/D 則分別是典型的 DAC、MAC 與 lattice-based 存取控制。
+    新: 強制存取控制。主體對客體的存取授權取決於標籤；標籤表示主體的許可等級，以及客體的分類或敏感度。規則型存取控制是強制存取控制的一種類型，因為規則決定此存取，而不只是由主體與客體的身分決定。自主存取控制。在特定限制內，主體有權指定哪些客體可供存取。當具有特定限制的使用者有權變更特定客體的存取控制時，這稱為使用者導向的自主存取控制。以身分為基礎的存取控制是根據個人  ← 已更新 ✓
+

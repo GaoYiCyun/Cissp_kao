@@ -12,6 +12,8 @@
 - 學習分析頁，追蹤正確率與弱項
 - 題目回報與管理員審核流程
 - AI 翻譯與翻譯品質稽核腳本
+- 翻譯候選版本、匿名語意盲測與人工審核
+- 中文優先／中英對照／英文優先顯示模式
 
 ## 快速開始
 
@@ -37,6 +39,7 @@ http://127.0.0.1:5000
 
 - `SECRET_KEY`: Flask session key
 - `OPENAI_API_KEY`: 只在你要跑翻譯 / enrichment 腳本時需要
+- `USD_TWD_RATE`: API 成本換算台幣的估算匯率；建議定期依牌告匯率更新
 - `ADMIN_PASSWORD_HASH`: 管理員登入用，建議使用 hash，不要直接放明碼
 - `ALLOWED_HOSTS`: 部署時允許的 Host
 
@@ -55,6 +58,26 @@ python scripts\audit_practice_question_quality.py
 ```
 
 如果你要提高翻譯正確性，建議先修高優先度問題，再重新跑翻譯或 enrichment。
+
+執行不覆寫正式題庫的 20 題語意 benchmark：
+
+```powershell
+.\.venv\Scripts\python.exe scripts\benchmark_translation_semantics.py --sample-size 20 --model gpt-5.6-terra
+```
+
+報告可由管理員登入後，在「翻譯測試區」查看並保存人工判定。頁面上的 QA 規則通過率只代表格式與自動規則，不代表翻譯正確率。
+
+### 前端分批翻譯
+
+管理員登入後可從導覽列進入「AI 翻譯工作台」：
+
+1. 選擇只補缺漏或全庫重翻，以及 Luna 或 Terra。
+2. 瀏覽器逐題呼叫 API，每 10 題交由 `gpt-5.6-sol` 獨立審核。
+3. 可修復的翻譯問題會交回翻譯模型定向修復，再由 Sol 複審。
+4. 只有 Agent 評分 5/5、來源有效、沒有語意問題且 QA 通過的題目會寫回；其餘自動退回並保留快照紀錄。
+5. 頁面會把初翻、初審、修復、複審的 token 與費用分開，並顯示美元、台幣、目前實際費用及全部完成預估。
+
+初翻預估會在至少完成一題後出現；完整的 Agent 審核預估會在第一批 10 題審完後出現。各階段都依任務實際 input、cached input、output tokens 計算，不使用固定 token 猜測值。費率採 Standard 短上下文，核對來源為 [OpenAI API Pricing](https://developers.openai.com/api/docs/pricing)。台幣僅為規劃估算，實際請款仍以發卡行匯率與手續費為準。
 
 ## 翻譯原則
 
@@ -89,4 +112,3 @@ python scripts\audit_practice_question_quality.py
 - [公開版教學](./docs/README.md)
 - [翻譯規範](./docs/translation-guidelines.md)
 - [安全說明](./SECURITY.md)
-

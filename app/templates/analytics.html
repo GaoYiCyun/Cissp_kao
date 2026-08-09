@@ -157,7 +157,7 @@
                             <span class="muted">{{ row.attempts }} 回 / {{ row.total }} 題</span>
                         </div>
                         <div class="analytics-bar">
-                            <span class="analytics-fill analytics-fill-warm" style="width: {{ row.accuracy }}%"></span>
+                            <progress class="analytics-progress analytics-fill-warm" value="{{ row.accuracy }}" max="100" aria-label="{{ row.label }}正確率"></progress>
                         </div>
                         <div class="analytics-score">{{ row.accuracy }}%</div>
                     </div>
@@ -178,7 +178,7 @@
                             <span class="muted">{{ row.correct }} / {{ row.total }}</span>
                         </div>
                         <div class="analytics-bar">
-                            <span class="analytics-fill analytics-fill-danger" style="width: {{ row.accuracy }}%"></span>
+                            <progress class="analytics-progress analytics-fill-danger" value="{{ row.accuracy }}" max="100" aria-label="{{ row.label }}正確率"></progress>
                         </div>
                         <div class="analytics-score">{{ row.accuracy }}%</div>
                     </div>
@@ -202,7 +202,7 @@
                             <span class="muted">{{ row.correct }} / {{ row.total }}</span>
                         </div>
                         <div class="analytics-bar">
-                            <span class="analytics-fill" style="width: {{ row.accuracy }}%"></span>
+                            <progress class="analytics-progress" value="{{ row.accuracy }}" max="100" aria-label="{{ row.label }}正確率"></progress>
                         </div>
                         <div class="analytics-score">{{ row.accuracy }}%</div>
                     </div>

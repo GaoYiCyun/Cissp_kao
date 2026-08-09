@@ -5,13 +5,15 @@
         <input type="hidden" name="question_kind" value="{{ question.kind }}">
         <input type="hidden" name="item_id" value="{{ question.item_id }}">
         <input type="hidden" name="return_to" value="{{ return_to }}">
-        <select name="issue_type" required>
+        <label class="visually-hidden" for="issue-type-{{ question.kind }}-{{ question.item_id }}">問題類型</label>
+        <select id="issue-type-{{ question.kind }}-{{ question.item_id }}" name="issue_type" required>
             <option value="">類型</option>
             {% for item in report_issue_options %}
             <option value="{{ item.value }}">{{ item.label }}</option>
             {% endfor %}
         </select>
-        <textarea name="note" rows="3" placeholder=""></textarea>
+        <label class="visually-hidden" for="issue-note-{{ question.kind }}-{{ question.item_id }}">補充說明</label>
+        <textarea id="issue-note-{{ question.kind }}-{{ question.item_id }}" name="note" rows="3" placeholder="補充具體問題"></textarea>
         <button type="submit">送出</button>
     </form>
 </details>

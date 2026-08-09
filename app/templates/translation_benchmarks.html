@@ -1,0 +1,378 @@
+{% extends "base.html" %}
+{% block title %}翻譯 Benchmark | CISSP Practice Hub{% endblock %}
+{% block content %}
+<section class="panel">
+    <div class="section-heading">
+        <div>
+            <h2>翻譯測試區</h2>
+            <p class="muted">查看 benchmark 報告，直接比對目前資料庫版本與新版翻譯候選結果，判斷是否值得整庫重翻。</p>
+        </div>
+    </div>
+
+    {% if report %}
+    <form class="filters" method="get">
+        <label class="visually-hidden" for="benchmark-report">測試報告</label>
+        <select id="benchmark-report" name="report">
+            {% for item in available_reports %}
+            <option value="{{ item.name }}" {% if selected_report == item.name %}selected{% endif %}>{{ item.name }}</option>
+            {% endfor %}
+        </select>
+        <label class="visually-hidden" for="benchmark-status">比較狀態</label>
+        <select id="benchmark-status" name="status">
+            <option value="all" {% if status == 'all' %}selected{% endif %}>全部狀態</option>
+            <option value="improved" {% if status == 'improved' %}selected{% endif %}>新版改善</option>
+            <option value="perfect" {% if status == 'perfect' %}selected{% endif %}>兩者都通過</option>
+            <option value="still_failing" {% if status == 'still_failing' %}selected{% endif %}>兩者都失敗</option>
+            <option value="regressed" {% if status == 'regressed' %}selected{% endif %}>新版退步</option>
+            <option value="current_failed" {% if status == 'current_failed' %}selected{% endif %}>只看舊版失敗</option>
+            <option value="candidate_failed" {% if status == 'candidate_failed' %}selected{% endif %}>只看新版失敗</option>
+        </select>
+        <label class="visually-hidden" for="benchmark-search">搜尋報告</label>
+        <input id="benchmark-search" type="text" name="q" value="{{ search }}" placeholder="搜尋題號、question_id、issue code">
+        <button type="submit">套用篩選</button>
+    </form>
+    <p class="muted">
+        報告：{{ report._report_name }}
+        {% if report.model %} / 模型：{{ report.model }}{% endif %}
+        {% if report.translator_model %} / 翻譯：{{ report.translator_model }}{% endif %}
+        {% if report.judge_model %} / 審查：{{ report.judge_model }}{% endif %}
+        / 樣本：{{ report.sample_size }} 題
+        / 更新：{{ report._report_modified_at.strftime('%Y-%m-%d %H:%M') }}
+    </p>
+    {% else %}
+    <p class="muted">目前尚未找到可顯示的 benchmark 報告。</p>
+    {% endif %}
+</section>
+
+{% if report %}
+<section class="stats-grid compact benchmark-summary-grid">
+    <article class="stat-card">
+        <span class="stat-label">舊版題目 QA 規則通過率</span>
+        <strong>{{ (report.question_pass.current_rate * 100) | round(1) }}%</strong>
+        <p class="muted">{{ report.question_pass.current }} / {{ report.sample_size }}</p>
+    </article>
+    <article class="stat-card">
+        <span class="stat-label">新版題目 QA 規則通過率</span>
+        <strong>{{ (report.question_pass.candidate_rate * 100) | round(1) }}%</strong>
+        <p class="muted">{{ report.question_pass.candidate }} / {{ report.sample_size }}</p>
+    </article>
+    <article class="stat-card">
+        <span class="stat-label">舊版欄位 QA 規則通過率</span>
+        <strong>{{ (report.field_pass.current_rate * 100) | round(1) }}%</strong>
+        <p class="muted">{{ report.field_pass.current }} / {{ report.field_pass.total_fields }}</p>
+    </article>
+    <article class="stat-card">
+        <span class="stat-label">新版欄位 QA 規則通過率</span>
+        <strong>{{ (report.field_pass.candidate_rate * 100) | round(1) }}%</strong>
+        <p class="muted">{{ report.field_pass.candidate }} / {{ report.field_pass.total_fields }}</p>
+    </article>
+</section>
+<p class="benchmark-disclaimer">QA 規則只檢查缺漏、字元與術語格式，不代表語意正確率。語意結果請以盲測評分與人工審核為準。</p>
+
+{% if report.semantic_summary %}
+<section class="stats-grid compact benchmark-summary-grid" aria-label="AI 盲測語意結果">
+    <article class="stat-card"><span class="stat-label">新版較好</span><strong>{{ report.semantic_summary.get('candidate_better', 0) }}</strong></article>
+    <article class="stat-card"><span class="stat-label">舊版較好</span><strong>{{ report.semantic_summary.get('current_better', 0) }}</strong></article>
+    <article class="stat-card"><span class="stat-label">兩者相當</span><strong>{{ report.semantic_summary.get('equal', 0) }}</strong></article>
+    <article class="stat-card"><span class="stat-label">兩者有問題</span><strong>{{ report.semantic_summary.get('both_wrong', 0) }}</strong></article>
+</section>
+{% endif %}
+
+{% if report.release_gate %}
+<section class="stats-grid compact benchmark-summary-grid" aria-label="發布閘門結果">
+    <article class="stat-card">
+        <span class="stat-label">新版譯文 QA 通過</span>
+        <strong>{{ report.question_pass.candidate }} / {{ report.sample_size }}</strong>
+        <p class="muted">只代表格式與完整性規則通過</p>
+    </article>
+    <article class="stat-card">
+        <span class="stat-label">可進入人工發布確認</span>
+        <strong>{{ report.release_gate.passed }} / {{ report.sample_size }}</strong>
+        <p class="muted">同時通過來源、語意、題型結構與 QA</p>
+    </article>
+</section>
+<p class="benchmark-disclaimer">譯文達 5/5 不代表題目可發布；來源有爭議、多答案或 E/F 選項超出目前資料結構時仍會阻擋。</p>
+{% endif %}
+
+<section class="panel">
+    <div class="benchmark-meta-grid">
+        <article class="benchmark-meta-card">
+            <strong>新版改善</strong>
+            <span>{{ status_counts.improved }}</span>
+        </article>
+        <article class="benchmark-meta-card">
+            <strong>兩者都通過</strong>
+            <span>{{ status_counts.perfect }}</span>
+        </article>
+        <article class="benchmark-meta-card">
+            <strong>兩者都失敗</strong>
+            <span>{{ status_counts.still_failing }}</span>
+        </article>
+        <article class="benchmark-meta-card">
+            <strong>新版退步</strong>
+            <span>{{ status_counts.regressed }}</span>
+        </article>
+    </div>
+    <p class="muted">符合條件共 {{ total_count }} 題，目前第 {{ page }} / {{ total_pages }} 頁。</p>
+</section>
+
+<section class="panel">
+    <div class="benchmark-compare-grid">
+        <section class="benchmark-column">
+            <h3>舊版 Issue 分布</h3>
+            <div class="issue-log benchmark-issues">
+                {% for code, count in report.issue_counts.current.items() %}
+                <article class="issue-item">
+                    <strong>{{ code }}</strong>
+                    <p>{{ count }} 題</p>
+                </article>
+                {% else %}
+                <p class="muted">沒有舊版失敗 issue。</p>
+                {% endfor %}
+            </div>
+        </section>
+        <section class="benchmark-column">
+            <h3>新版 Issue 分布</h3>
+            <div class="issue-log benchmark-issues">
+                {% for code, count in report.issue_counts.candidate.items() %}
+                <article class="issue-item">
+                    <strong>{{ code }}</strong>
+                    <p>{{ count }} 題</p>
+                </article>
+                {% else %}
+                <p class="muted">沒有新版失敗 issue。</p>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+</section>
+
+<section class="cards-list review-list">
+    {% for row in rows %}
+    {% set question = row.question %}
+    {% set candidate = row.candidate_preview or {} %}
+    <article class="panel benchmark-card">
+        <div class="term-header">
+            <div>
+                <h2>
+                    {% if question and question.bank %}
+                    {{ question.bank.name }} /
+                    {% endif %}
+                    Q{{ row.question_number }}
+                </h2>
+                <p class="muted">question_id={{ row.question_id }} / 舊版 issues={{ row.current_failure_count }} / 新版 issues={{ row.candidate_failure_count }}</p>
+            </div>
+            <div class="status-row">
+                {% if row.release_gate_passed is defined %}
+                    {% if row.release_gate_passed %}
+                    <span class="chip chip-success">可進入人工發布確認</span>
+                    {% else %}
+                    <span class="chip chip-danger">已阻擋發布</span>
+                    {% endif %}
+                {% endif %}
+                {% if row.category == 'improved' %}
+                <span class="chip chip-success">新版改善</span>
+                {% elif row.category == 'perfect' %}
+                <span class="chip">兩者都通過</span>
+                {% elif row.category == 'still_failing' %}
+                <span class="chip chip-warn">兩者都失敗</span>
+                {% else %}
+                <span class="chip chip-danger">新版退步</span>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if row.source_diagnosis %}
+        {% set diagnosis = row.source_diagnosis %}
+        {% set normalized = diagnosis.normalized_source %}
+        <section class="semantic-review" aria-label="英文來源診斷">
+            <h3>英文來源診斷</h3>
+            <p>
+                狀態：<strong>{{ diagnosis.status }}</strong>
+                / 信心：{{ diagnosis.confidence }}/5
+                / 答案：{{ normalized.answer_keys | join('、') }}
+            </p>
+            {% if diagnosis.issues %}
+            <div class="issue-log benchmark-issues">
+                {% for issue in diagnosis.issues %}
+                <article class="issue-item"><p>{{ issue }}</p></article>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% if diagnosis.repair_notes %}<p class="muted">來源修復：{{ diagnosis.repair_notes }}</p>{% endif %}
+            <details class="study-drawer">
+                <summary>查看正規化英文來源 A-F</summary>
+                <p class="bilingual en-line">{{ normalized.prompt }}</p>
+                <div class="benchmark-options">
+                    {% for letter in ['a', 'b', 'c', 'd', 'e', 'f'] %}
+                    {% set option = normalized['option_' ~ letter] %}
+                    {% if option %}<p><strong>{{ letter | upper }}</strong> {{ option }}</p>{% endif %}
+                    {% endfor %}
+                </div>
+                {% if normalized.explanation %}<p class="bilingual en-line">{{ normalized.explanation }}</p>{% endif %}
+            </details>
+        </section>
+        {% endif %}
+
+        {% if question %}
+        <div class="question-block">
+            <p class="question-label">英文原題</p>
+            <p class="bilingual en-line">{{ question.prompt }}</p>
+        </div>
+        {% endif %}
+
+        <div class="benchmark-compare-grid">
+            <section class="benchmark-column">
+                <h3>目前資料庫版本</h3>
+                {% if question %}
+                <div class="benchmark-field">
+                    <span class="question-label">prompt_zh</span>
+                    <p class="bilingual zh-line">{{ question.prompt_zh or "-" }}</p>
+                </div>
+                <div class="benchmark-field">
+                    <span class="question-label">explanation_zh</span>
+                    <p class="bilingual zh-line">{{ question.explanation_zh or "-" }}</p>
+                </div>
+                <details class="study-drawer">
+                    <summary>查看舊版選項翻譯</summary>
+                    <div class="benchmark-options">
+                        <p><strong>A</strong> {{ question.option_a_zh or "-" }}</p>
+                        <p><strong>B</strong> {{ question.option_b_zh or "-" }}</p>
+                        <p><strong>C</strong> {{ question.option_c_zh or "-" }}</p>
+                        <p><strong>D</strong> {{ question.option_d_zh or "-" }}</p>
+                    </div>
+                </details>
+                {% else %}
+                <p class="muted">這題目前沒有對應資料庫內容。</p>
+                {% endif %}
+                <div class="issue-log benchmark-issues">
+                    <strong>舊版 QA</strong>
+                    {% for field_name, issues in row.current_failures.items() %}
+                    <article class="issue-item">
+                        <strong>{{ field_name }}</strong>
+                        <p>{{ issues | join(" / ") }}</p>
+                    </article>
+                    {% else %}
+                    <p class="muted">通過。</p>
+                    {% endfor %}
+                </div>
+                {% if row.current_warnings %}
+                <p class="muted">舊版警告：{% for field_name, issues in row.current_warnings.items() %}{{ issues | join(' / ') }}{% if not loop.last %}；{% endif %}{% endfor %}</p>
+                {% endif %}
+            </section>
+
+            <section class="benchmark-column">
+                <h3>新版 benchmark 候選</h3>
+                <div class="benchmark-field">
+                    <span class="question-label">prompt_zh preview</span>
+                    <p class="bilingual zh-line">{{ candidate.prompt_zh or "-" }}</p>
+                </div>
+                <div class="benchmark-field">
+                    <span class="question-label">explanation_zh preview</span>
+                    <p class="bilingual zh-line">{{ candidate.explanation_zh or "-" }}</p>
+                </div>
+                {% if candidate.option_a_zh or candidate.option_b_zh or candidate.option_c_zh or candidate.option_d_zh %}
+                <details class="study-drawer">
+                    <summary>查看新版選項翻譯</summary>
+                    <div class="benchmark-options">
+                        <p><strong>A</strong> {{ candidate.option_a_zh or "-" }}</p>
+                        <p><strong>B</strong> {{ candidate.option_b_zh or "-" }}</p>
+                        <p><strong>C</strong> {{ candidate.option_c_zh or "-" }}</p>
+                        <p><strong>D</strong> {{ candidate.option_d_zh or "-" }}</p>
+                        {% if candidate.option_e_zh %}<p><strong>E</strong> {{ candidate.option_e_zh }}</p>{% endif %}
+                        {% if candidate.option_f_zh %}<p><strong>F</strong> {{ candidate.option_f_zh }}</p>{% endif %}
+                    </div>
+                </details>
+                {% else %}
+                <p class="muted">這份 benchmark 報告目前只包含新版 prompt / explanation 預覽，若要比對新版選項，需要重新產生含選項欄位的報告。</p>
+                {% endif %}
+                <div class="issue-log benchmark-issues">
+                    <strong>新版 QA</strong>
+                    {% for field_name, issues in row.candidate_failures.items() %}
+                    <article class="issue-item">
+                        <strong>{{ field_name }}</strong>
+                        <p>{{ issues | join(" / ") }}</p>
+                    </article>
+                    {% else %}
+                    <p class="muted">通過。</p>
+                    {% endfor %}
+                </div>
+                {% if row.candidate_warnings %}
+                <p class="muted">新版警告：{% for field_name, issues in row.candidate_warnings.items() %}{{ issues | join(' / ') }}{% if not loop.last %}；{% endif %}{% endfor %}</p>
+                {% endif %}
+                {% if row.error %}
+                <article class="issue-item">
+                    <strong>執行錯誤</strong>
+                    <p>{{ row.error }}</p>
+                </article>
+                {% endif %}
+            </section>
+        </div>
+
+        {% if row.semantic_review %}
+        <section class="semantic-review" aria-label="AI 盲測語意評估">
+            <h3>AI 盲測語意評估</h3>
+            <p>
+                判定：<strong>{{ row.semantic_review.verdict }}</strong>
+                / 舊版 {{ row.semantic_review.current_score }}/5
+                / 新版 {{ row.semantic_review.candidate_score }}/5
+            </p>
+            {% if row.first_semantic_review %}
+            <p class="muted">新版初評 {{ row.first_semantic_review.candidate_score }}/5 → 最終 {{ row.semantic_review.candidate_score }}/5{% if row.repair_applied %}（已執行定向修復）{% endif %}</p>
+            {% endif %}
+            <p>{{ row.semantic_review.reason }}</p>
+            {% if row.semantic_review.risks %}<p class="muted">風險：{{ row.semantic_review.risks | join('、') }}</p>{% endif %}
+            {% if row.semantic_review.source_problem %}
+            <p class="chip chip-warn">原始題目疑似有問題：{{ row.semantic_review.source_problem_reason }}</p>
+            {% endif %}
+            {% if row.release_blockers %}
+            <p class="chip chip-danger">發布阻擋：{{ row.release_blockers | join('、') }}</p>
+            {% endif %}
+        </section>
+        {% endif %}
+
+        <form class="benchmark-review-form" method="post" action="{{ url_for('main.save_translation_benchmark_verdict') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="report_name" value="{{ selected_report }}">
+            <input type="hidden" name="question_id" value="{{ row.question_id }}">
+            <label>
+                <span>人工語意判定</span>
+                <select name="verdict" required>
+                    <option value="">請選擇</option>
+                    <option value="current_better" {% if row.human_review and row.human_review.verdict == 'current_better' %}selected{% endif %}>舊版較好</option>
+                    <option value="candidate_better" {% if row.human_review and row.human_review.verdict == 'candidate_better' %}selected{% endif %}>新版較好</option>
+                    <option value="equal" {% if row.human_review and row.human_review.verdict == 'equal' %}selected{% endif %}>兩者相當</option>
+                    <option value="both_wrong" {% if row.human_review and row.human_review.verdict == 'both_wrong' %}selected{% endif %}>兩者都有問題</option>
+                </select>
+            </label>
+            <fieldset class="review-tags">
+                <legend>問題標籤</legend>
+                {% for value, label in [('semantics', '語意'), ('terminology', '術語'), ('answer_logic', '答案邏輯'), ('proper_noun', '專有名詞'), ('naturalness', '自然度'), ('missing_content', '內容遺失')] %}
+                <label><input type="checkbox" name="reason_tags" value="{{ value }}" {% if row.human_review and value in row.human_review.reason_tags.split(',') %}checked{% endif %}> {{ label }}</label>
+                {% endfor %}
+            </fieldset>
+            <label>
+                <span>人工備註</span>
+                <textarea name="notes" rows="3">{{ row.human_review.notes if row.human_review else '' }}</textarea>
+            </label>
+            <button type="submit">儲存人工審核</button>
+        </form>
+    </article>
+    {% else %}
+    <article class="panel empty-state">
+        <h2>找不到符合條件的 benchmark 題目</h2>
+        <p>可以調整狀態篩選或搜尋關鍵字，再看哪一批題目值得優先重翻。</p>
+    </article>
+    {% endfor %}
+</section>
+
+<section class="pager">
+    {% if page > 1 %}
+    <a class="button-link secondary" href="{{ url_for('main.translation_benchmarks', report=selected_report, q=search, status=status, page=page-1) }}">上一頁</a>
+    {% endif %}
+    {% if page < total_pages %}
+    <a class="button-link secondary" href="{{ url_for('main.translation_benchmarks', report=selected_report, q=search, status=status, page=page+1) }}">下一頁</a>
+    {% endif %}
+</section>
+{% endif %}
+{% endblock %}

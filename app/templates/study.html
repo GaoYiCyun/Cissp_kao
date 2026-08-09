@@ -4,14 +4,17 @@
 <details class="panel study-drawer">
     <summary>搜尋與篩選</summary>
     <form class="filters" method="get">
-        <input type="text" name="q" value="{{ search }}" placeholder="搜尋 term、definition、authority">
-        <select name="domain">
+        <label class="filter-stack" for="study-search"><span>搜尋術語</span></label>
+        <input id="study-search" type="text" name="q" value="{{ search }}" placeholder="搜尋 term、definition、authority">
+        <label class="visually-hidden" for="study-domain">Domain</label>
+        <select id="study-domain" name="domain">
             <option value="">全部 Domain</option>
             {% for domain in domains %}
             <option value="{{ domain.slug }}" {% if selected_domain == domain.slug %}selected{% endif %}>{{ domain.name }}</option>
             {% endfor %}
         </select>
-        <select name="source">
+        <label class="visually-hidden" for="study-source">來源</label>
+        <select id="study-source" name="source">
             <option value="">全部來源</option>
             {% for source in sources %}
             <option value="{{ source.slug }}" {% if selected_source == source.slug %}selected{% endif %}>{{ source.name }}</option>

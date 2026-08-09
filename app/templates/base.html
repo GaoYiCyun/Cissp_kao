@@ -4,9 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}CISSP Practice Hub{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
-<body>
+<body data-language-mode="bilingual">
     <div class="page-shell {% if immersive_quiz %}page-shell-immersive{% endif %}">
         {% if immersive_quiz %}
         <header class="hero hero-compact">
@@ -79,6 +82,8 @@
                 {% endif %}
                 {% if is_admin_authenticated %}
                 <a class="{% if request.endpoint in ['main.review_questions', 'main.update_review_question'] %}nav-active{% endif %}" href="{{ url_for('main.review_questions') }}">題目審核</a>
+                <a class="{% if request.endpoint == 'main.translation_benchmarks' %}nav-active{% endif %}" href="{{ url_for('main.translation_benchmarks') }}">翻譯測試區</a>
+                <a class="{% if request.blueprint == 'translation_workflow' %}nav-active{% endif %}" href="{{ url_for('translation_workflow.translation_workflow_home') }}">AI 翻譯工作台</a>
                 <form method="post" action="{{ url_for('main.admin_logout') }}" class="nav-action-form">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <button type="submit" class="nav-action-button secondary">管理員登出</button>
@@ -100,9 +105,20 @@
         {% endif %}
         {% endwith %}
 
-        <main>
+        <div class="language-toolbar" aria-label="題目語言顯示">
+            <label for="language-mode">顯示語言</label>
+            <select id="language-mode" data-language-mode-select>
+                <option value="zh">中文優先</option>
+                <option value="bilingual" selected>中英對照</option>
+                <option value="en">英文優先</option>
+            </select>
+        </div>
+
+        <main id="main-content">
             {% block content %}{% endblock %}
         </main>
     </div>
+    <script src="{{ url_for('static', filename='js/language-preference.js') }}" defer></script>
+    {% block scripts %}{% endblock %}
 </body>
 </html>

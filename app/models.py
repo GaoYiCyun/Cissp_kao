@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Index, Integer, String, Text, UniqueConstraint
+from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Index, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .db import Base
@@ -125,6 +125,16 @@ class PracticeQuestion(Base):
     review_notes: Mapped[str] = mapped_column(Text, default="", nullable=False)
     last_reported_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     ai_enriched_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    translation_status: Mapped[str] = mapped_column(String(30), default="legacy", nullable=False)
+    translation_model: Mapped[str] = mapped_column(String(80), default="", nullable=False)
+    translation_prompt_version: Mapped[str] = mapped_column(String(40), default="", nullable=False)
+    termbase_version: Mapped[str] = mapped_column(String(40), default="", nullable=False)
+    qa_validator_version: Mapped[str] = mapped_column(String(40), default="", nullable=False)
+    qa_status: Mapped[str] = mapped_column(String(30), default="unverified", nullable=False)
+    qa_reasons: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    reviewed_by: Mapped[str] = mapped_column(String(80), default="", nullable=False)
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    translation_run_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, nullable=False)
     updated_at: Mapped[datetime] = mapped_column(
         DateTime,
@@ -134,6 +144,102 @@ class PracticeQuestion(Base):
     )
 
     bank: Mapped["QuestionBank"] = relationship(back_populates="questions")
+
+
+class TranslationRun(Base):
+    __tablename__ = "translation_runs"
+    __table_args__ = (Index("ix_translation_runs_created_at", "created_at"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    run_type: Mapped[str] = mapped_column(String(30), default="benchmark", nullable=False)
+    model: Mapped[str] = mapped_column(String(80), nullable=False)
+    prompt_version: Mapped[str] = mapped_column(String(40), nullable=False)
+    termbase_version: Mapped[str] = mapped_column(String(40), nullable=False)
+    qa_validator_version: Mapped[str] = mapped_column(String(40), nullable=False)
+    sample_seed: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    sample_size: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    status: Mapped[str] = mapped_column(String(30), default="running", nullable=False)
+    usage_json: Mapped[str] = mapped_column(Text, default="{}", nullable=False)
+    report_name: Mapped[str] = mapped_column(String(255), default="", nullable=False)
+    error_summary: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, nullable=False)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+    snapshots: Mapped[list["QuestionTranslationSnapshot"]] = relationship(
+        back_populates="run", cascade="all, delete-orphan"
+    )
+    batches: Mapped[list["TranslationBatch"]] = relationship(
+        back_populates="run", cascade="all, delete-orphan", order_by="TranslationBatch.batch_number"
+    )
+
+
+class TranslationBatch(Base):
+    __tablename__ = "translation_batches"
+    __table_args__ = (
+        UniqueConstraint("run_id", "batch_number", name="uq_translation_batch_run_number"),
+        Index("ix_translation_batches_run_status", "run_id", "status"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    run_id: Mapped[int] = mapped_column(ForeignKey("translation_runs.id"), nullable=False)
+    batch_number: Mapped[int] = mapped_column(Integer, nullable=False)
+    status: Mapped[str] = mapped_column(String(30), default="generating", nullable=False)
+    item_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    usage_json: Mapped[str] = mapped_column(Text, default="{}", nullable=False)
+    cost_usd: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
+    error_summary: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, nullable=False)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+    run: Mapped["TranslationRun"] = relationship(back_populates="batches")
+    snapshots: Mapped[list["QuestionTranslationSnapshot"]] = relationship(back_populates="batch")
+
+
+class QuestionTranslationSnapshot(Base):
+    __tablename__ = "question_translation_snapshots"
+    __table_args__ = (
+        UniqueConstraint("run_id", "question_id", name="uq_translation_snapshot_run_question"),
+        Index("ix_translation_snapshots_question_id", "question_id"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    run_id: Mapped[int] = mapped_column(ForeignKey("translation_runs.id"), nullable=False)
+    batch_id: Mapped[int | None] = mapped_column(ForeignKey("translation_batches.id"), nullable=True)
+    question_id: Mapped[int] = mapped_column(ForeignKey("practice_questions.id"), nullable=False)
+    source_json: Mapped[str] = mapped_column(Text, nullable=False)
+    current_json: Mapped[str] = mapped_column(Text, nullable=False)
+    candidate_json: Mapped[str] = mapped_column(Text, nullable=False)
+    qa_status: Mapped[str] = mapped_column(String(30), default="unverified", nullable=False)
+    qa_reasons: Mapped[str] = mapped_column(Text, default="{}", nullable=False)
+    semantic_review_json: Mapped[str] = mapped_column(Text, default="{}", nullable=False)
+    review_status: Mapped[str] = mapped_column(String(30), default="pending", nullable=False)
+    review_notes: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, nullable=False)
+
+    run: Mapped["TranslationRun"] = relationship(back_populates="snapshots")
+    batch: Mapped["TranslationBatch | None"] = relationship(back_populates="snapshots")
+
+
+class TranslationBenchmarkReview(Base):
+    __tablename__ = "translation_benchmark_reviews"
+    __table_args__ = (
+        UniqueConstraint("report_name", "question_id", name="uq_benchmark_review_report_question"),
+        Index("ix_benchmark_reviews_report_name", "report_name"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    report_name: Mapped[str] = mapped_column(String(255), nullable=False)
+    question_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    verdict: Mapped[str] = mapped_column(String(30), nullable=False)
+    reason_tags: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    notes: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    reviewed_by: Mapped[str] = mapped_column(String(80), default="admin", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False
+    )
 
 
 class QuestionIssue(Base):

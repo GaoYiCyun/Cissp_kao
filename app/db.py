@@ -44,6 +44,23 @@ PRACTICE_QUESTION_COLUMN_MIGRATIONS = {
     "review_notes": "TEXT NOT NULL DEFAULT ''",
     "last_reported_at": "DATETIME",
     "ai_enriched_at": "DATETIME",
+    "translation_status": "VARCHAR(30) NOT NULL DEFAULT 'legacy'",
+    "translation_model": "VARCHAR(80) NOT NULL DEFAULT ''",
+    "translation_prompt_version": "VARCHAR(40) NOT NULL DEFAULT ''",
+    "termbase_version": "VARCHAR(40) NOT NULL DEFAULT ''",
+    "qa_validator_version": "VARCHAR(40) NOT NULL DEFAULT ''",
+    "qa_status": "VARCHAR(30) NOT NULL DEFAULT 'unverified'",
+    "qa_reasons": "TEXT NOT NULL DEFAULT ''",
+    "reviewed_by": "VARCHAR(80) NOT NULL DEFAULT ''",
+    "reviewed_at": "DATETIME",
+    "translation_run_id": "INTEGER",
+}
+
+QUESTION_TRANSLATION_SNAPSHOT_COLUMN_MIGRATIONS = {
+    "batch_id": "INTEGER",
+    "review_status": "VARCHAR(30) NOT NULL DEFAULT 'pending'",
+    "review_notes": "TEXT NOT NULL DEFAULT ''",
+    "reviewed_at": "DATETIME",
 }
 
 
@@ -51,6 +68,16 @@ def init_db(database_url: str) -> None:
     global engine
     connect_args = {"check_same_thread": False} if database_url.startswith("sqlite") else {}
     engine = create_engine(database_url, connect_args=connect_args)
+
+    if database_url.startswith("sqlite"):
+        from sqlalchemy import event
+        @event.listens_for(engine, "connect")
+        def set_sqlite_pragma(dbapi_connection, connection_record):
+            cursor = dbapi_connection.cursor()
+            cursor.execute("PRAGMA journal_mode=WAL")
+            cursor.execute("PRAGMA synchronous=NORMAL")
+            cursor.close()
+
     SessionLocal.configure(bind=engine)
 
     from . import models  # noqa: F401
@@ -72,7 +99,13 @@ def run_migrations(database_url: str) -> None:
     with engine.begin() as connection:
         apply_column_migrations(connection, "terms", TERM_COLUMN_MIGRATIONS)
         apply_column_migrations(connection, "practice_questions", PRACTICE_QUESTION_COLUMN_MIGRATIONS)
+        apply_column_migrations(
+            connection,
+            "question_translation_snapshots",
+            QUESTION_TRANSLATION_SNAPSHOT_COLUMN_MIGRATIONS,
+        )
         ensure_quiz_attempt_indexes(connection)
+        ensure_translation_indexes(connection)
 
 
 def apply_column_migrations(connection, table_name: str, column_migrations: dict[str, str]) -> None:
@@ -94,4 +127,16 @@ def ensure_quiz_attempt_indexes(connection) -> None:
         "CREATE INDEX IF NOT EXISTS ix_quiz_attempt_items_bank_slug ON quiz_attempt_items (bank_slug)",
     ]
     for statement in index_statements:
+        connection.exec_driver_sql(statement)
+
+
+def ensure_translation_indexes(connection) -> None:
+    statements = [
+        "CREATE INDEX IF NOT EXISTS ix_practice_questions_translation_status ON practice_questions (translation_status)",
+        "CREATE INDEX IF NOT EXISTS ix_practice_questions_qa_status ON practice_questions (qa_status)",
+        "CREATE INDEX IF NOT EXISTS ix_practice_questions_reviewed_at ON practice_questions (reviewed_at)",
+        "CREATE INDEX IF NOT EXISTS ix_translation_snapshots_batch_id ON question_translation_snapshots (batch_id)",
+        "CREATE INDEX IF NOT EXISTS ix_translation_snapshots_review_status ON question_translation_snapshots (review_status)",
+    ]
+    for statement in statements:
         connection.exec_driver_sql(statement)

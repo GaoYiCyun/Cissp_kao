@@ -1,0 +1,1900 @@
+[
+  {
+    "en": "access control",
+    "zh_tw": "存取控制",
+    "aliases": [
+      "access controls"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "accountability",
+    "zh_tw": "可歸責性",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "annualized loss expectancy",
+    "zh_tw": "年度化損失預期值",
+    "aliases": [
+      "ALE"
+    ],
+    "notes": "可保留 ALE 縮寫。",
+    "keep_english": true
+  },
+  {
+    "en": "asset",
+    "zh_tw": "資產",
+    "aliases": [
+      "assets"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "asymmetric encryption",
+    "zh_tw": "非對稱加密",
+    "aliases": [
+      "public key encryption"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "attribute-based access control",
+    "zh_tw": "屬性型存取控制",
+    "aliases": [
+      "ABAC"
+    ],
+    "notes": "",
+    "keep_english": true
+  },
+  {
+    "en": "Bell-LaPadula",
+    "zh_tw": "Bell-LaPadula 模型",
+    "aliases": [
+      "Bell-LaPadula model"
+    ],
+    "notes": "正式模型名稱可保留英文姓氏。",
+    "keep_english": true
+  },
+  {
+    "en": "Biba",
+    "zh_tw": "Biba 模型",
+    "aliases": [
+      "Biba model"
+    ],
+    "notes": "正式模型名稱可保留英文姓氏。",
+    "keep_english": true
+  },
+  {
+    "en": "Ballista",
+    "zh_tw": "Ballista",
+    "aliases": [],
+    "notes": "工具名稱可保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "authentication",
+    "zh_tw": "身分驗證",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "authorization",
+    "zh_tw": "授權",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "availability",
+    "zh_tw": "可用性",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "baseline",
+    "zh_tw": "基準",
+    "aliases": [
+      "baselines"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "business continuity plan",
+    "zh_tw": "營運持續計畫",
+    "aliases": [
+      "BCP"
+    ],
+    "notes": "",
+    "keep_english": true
+  },
+  {
+    "en": "business interruption",
+    "zh_tw": "業務中斷",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "capability table",
+    "zh_tw": "能力表",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "capacity table",
+    "zh_tw": "容量表",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "Clark-Wilson",
+    "zh_tw": "Clark-Wilson 模型",
+    "aliases": [
+      "Clark-Wilson model"
+    ],
+    "notes": "正式模型名稱可保留英文姓氏。",
+    "keep_english": true
+  },
+  {
+    "en": "confidentiality",
+    "zh_tw": "機密性",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "control",
+    "zh_tw": "控制措施",
+    "aliases": [
+      "controls",
+      "security control",
+      "security controls"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "countermeasure",
+    "zh_tw": "對策",
+    "aliases": [
+      "countermeasures"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "defense in depth",
+    "zh_tw": "縱深防禦",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "demonstration",
+    "zh_tw": "展示",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "digital signature",
+    "zh_tw": "數位簽章",
+    "aliases": [
+      "digital signatures"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "disaster recovery plan",
+    "zh_tw": "災難復原計畫",
+    "aliases": [
+      "DRP"
+    ],
+    "notes": "",
+    "keep_english": true
+  },
+  {
+    "en": "discretionary access control",
+    "zh_tw": "自主存取控制",
+    "aliases": [
+      "DAC"
+    ],
+    "notes": "",
+    "keep_english": true
+  },
+  {
+    "en": "due care",
+    "zh_tw": "應有注意",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "due diligence",
+    "zh_tw": "盡職查證",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "encryption",
+    "zh_tw": "加密",
+    "aliases": [
+      "encrypt"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "identification",
+    "zh_tw": "識別",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "infiltration resistance",
+    "zh_tw": "抗入侵能力",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "guideline",
+    "zh_tw": "指引",
+    "aliases": [
+      "guidelines"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "hash function",
+    "zh_tw": "雜湊函式",
+    "aliases": [
+      "hashing",
+      "hash"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "integrity",
+    "zh_tw": "完整性",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "integrity axiom",
+    "zh_tw": "完整性公理",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "ISS",
+    "zh_tw": "ISS",
+    "aliases": [],
+    "notes": "產品或組織縮寫可保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "least privilege",
+    "zh_tw": "最小權限原則",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "lattice based access control",
+    "zh_tw": "格狀式存取控制",
+    "aliases": [
+      "lattice-based access control"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "mandatory access control",
+    "zh_tw": "強制存取控制",
+    "aliases": [
+      "MAC"
+    ],
+    "notes": "",
+    "keep_english": true
+  },
+  {
+    "en": "multifactor authentication",
+    "zh_tw": "多因子驗證",
+    "aliases": [
+      "multi-factor authentication",
+      "MFA"
+    ],
+    "notes": "",
+    "keep_english": true
+  },
+  {
+    "en": "need to know",
+    "zh_tw": "知悉必要",
+    "aliases": [
+      "need-to-know"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "no read down",
+    "zh_tw": "不得向下讀取",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "non-repudiation",
+    "zh_tw": "不可否認性",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "object",
+    "zh_tw": "客體／物件（依語境）",
+    "aliases": [
+      "objects"
+    ],
+    "notes": "存取控制語境使用「客體」；object-oriented 軟體或資料庫語境使用「物件」。",
+    "keep_english": false,
+    "mode": "contextual",
+    "category": "context_sensitive"
+  },
+  {
+    "en": "Orange Book",
+    "zh_tw": "Orange Book",
+    "aliases": [
+      "Trusted Computer System Evaluation Criteria"
+    ],
+    "notes": "書名與正式標準名稱保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "penetration testing",
+    "zh_tw": "滲透測試",
+    "aliases": [
+      "penetration test"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "policy",
+    "zh_tw": "政策",
+    "aliases": [],
+    "notes": "若是 security policy，優先譯為資安政策。",
+    "keep_english": false
+  },
+  {
+    "en": "procedure",
+    "zh_tw": "程序",
+    "aliases": [
+      "procedures"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "public key infrastructure",
+    "zh_tw": "公開金鑰基礎建設",
+    "aliases": [
+      "PKI"
+    ],
+    "notes": "",
+    "keep_english": true
+  },
+  {
+    "en": "qualitative",
+    "zh_tw": "定性",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "reference monitor",
+    "zh_tw": "參考監控機制",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "risk assessment",
+    "zh_tw": "風險評估",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "risk management",
+    "zh_tw": "風險管理",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "role-based access control",
+    "zh_tw": "角色型存取控制",
+    "aliases": [
+      "role based access control",
+      "RBAC"
+    ],
+    "notes": "",
+    "keep_english": true
+  },
+  {
+    "en": "rule-based access control",
+    "zh_tw": "規則型存取控制",
+    "aliases": [
+      "rule based access control"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "SATAN",
+    "zh_tw": "SATAN",
+    "aliases": [],
+    "notes": "工具名稱可保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "safeguard",
+    "zh_tw": "防護措施",
+    "aliases": [
+      "safeguards"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "security architecture",
+    "zh_tw": "安全架構",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "security awareness",
+    "zh_tw": "資安意識",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "security kernel",
+    "zh_tw": "安全核心",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "security flaw",
+    "zh_tw": "安全缺陷",
+    "aliases": [
+      "security flaws"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "security model",
+    "zh_tw": "安全模型",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "security policy",
+    "zh_tw": "資安政策",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "separation of duties",
+    "zh_tw": "職務分離",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "single sign-on",
+    "zh_tw": "單一登入",
+    "aliases": [
+      "SSO"
+    ],
+    "notes": "",
+    "keep_english": true
+  },
+  {
+    "en": "simple integrity axiom",
+    "zh_tw": "簡單完整性公理",
+    "aliases": [
+      "SI Axiom"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "standard",
+    "zh_tw": "標準",
+    "aliases": [
+      "standards"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "star integrity axiom",
+    "zh_tw": "星號完整性公理",
+    "aliases": [
+      "* integrity axiom"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "subject",
+    "zh_tw": "主體",
+    "aliases": [
+      "subjects"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "symmetric encryption",
+    "zh_tw": "對稱加密",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "target of evaluation",
+    "zh_tw": "評估標的",
+    "aliases": [
+      "TOE"
+    ],
+    "notes": "",
+    "keep_english": true
+  },
+  {
+    "en": "TCB",
+    "zh_tw": "TCB",
+    "aliases": [
+      "trusted computing base"
+    ],
+    "notes": "TCB 保留縮寫，必要時可加註 Trusted Computing Base。",
+    "keep_english": true
+  },
+  {
+    "en": "TCSEC",
+    "zh_tw": "TCSEC",
+    "aliases": [],
+    "notes": "正式標準縮寫保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "threat",
+    "zh_tw": "威脅",
+    "aliases": [
+      "threats"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "trusted computing base",
+    "zh_tw": "可信任運算基礎",
+    "aliases": [],
+    "notes": "若題目使用 TCB，優先保留 TCB。",
+    "keep_english": false
+  },
+  {
+    "en": "verification",
+    "zh_tw": "驗證",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "vulnerability",
+    "zh_tw": "弱點",
+    "aliases": [
+      "vulnerabilities"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "SQL",
+    "zh_tw": "SQL",
+    "aliases": [
+      "Structured Query Language"
+    ],
+    "notes": "資料庫查詢語言名稱通常保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "SQL Data Definition Language",
+    "zh_tw": "SQL 資料定義語言",
+    "aliases": [
+      "DDL",
+      "data definition language"
+    ],
+    "notes": "正式語言分類與縮寫應保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "SQL Data Manipulation Language",
+    "zh_tw": "SQL 資料操作語言",
+    "aliases": [
+      "DML",
+      "data manipulation language"
+    ],
+    "notes": "正式語言分類與縮寫應保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "SQL Data Control Language",
+    "zh_tw": "SQL 資料控制語言",
+    "aliases": [
+      "DCL",
+      "data control language"
+    ],
+    "notes": "正式語言分類與縮寫應保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "SQL Data Query Language",
+    "zh_tw": "SQL 資料查詢語言",
+    "aliases": [
+      "DQL",
+      "data query language"
+    ],
+    "notes": "正式語言分類與縮寫應保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "SQL Data Relational Language",
+    "zh_tw": "SQL 資料關聯語言",
+    "aliases": [
+      "data relational language"
+    ],
+    "notes": "題目選項中的正式命名樣式保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "SQL Data Identification Language",
+    "zh_tw": "SQL 資料識別語言",
+    "aliases": [
+      "data identification language"
+    ],
+    "notes": "題目選項中的正式命名樣式保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "SELECT",
+    "zh_tw": "SELECT",
+    "aliases": [],
+    "notes": "SQL 關鍵字保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "INSERT",
+    "zh_tw": "INSERT",
+    "aliases": [],
+    "notes": "SQL 關鍵字保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "UPDATE",
+    "zh_tw": "UPDATE",
+    "aliases": [],
+    "notes": "SQL 關鍵字保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "DELETE",
+    "zh_tw": "DELETE",
+    "aliases": [],
+    "notes": "SQL 關鍵字保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "CREATE",
+    "zh_tw": "CREATE",
+    "aliases": [],
+    "notes": "SQL 關鍵字保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "DROP",
+    "zh_tw": "DROP",
+    "aliases": [],
+    "notes": "SQL 關鍵字保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "ALTER",
+    "zh_tw": "ALTER",
+    "aliases": [],
+    "notes": "SQL 關鍵字保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "GRANT",
+    "zh_tw": "GRANT",
+    "aliases": [],
+    "notes": "SQL 關鍵字保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "REVOKE",
+    "zh_tw": "REVOKE",
+    "aliases": [],
+    "notes": "SQL 關鍵字保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "COMMIT",
+    "zh_tw": "COMMIT",
+    "aliases": [],
+    "notes": "SQL 關鍵字保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "ROLLBACK",
+    "zh_tw": "ROLLBACK",
+    "aliases": [],
+    "notes": "SQL 關鍵字保留英文。IT 操作語境中「回滾」（回復到先前部署狀態）同樣以 ROLLBACK 英文表示。",
+    "keep_english": true
+  },
+  {
+    "en": "Oracle",
+    "zh_tw": "Oracle",
+    "aliases": [
+      "Oracle Database"
+    ],
+    "notes": "品牌與產品名保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "Microsoft",
+    "zh_tw": "Microsoft",
+    "aliases": [],
+    "notes": "品牌名保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "Microsoft SQL Server",
+    "zh_tw": "Microsoft SQL Server",
+    "aliases": [
+      "SQL Server",
+      "MSSQL"
+    ],
+    "notes": "產品名保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "MySQL",
+    "zh_tw": "MySQL",
+    "aliases": [],
+    "notes": "產品名保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "PostgreSQL",
+    "zh_tw": "PostgreSQL",
+    "aliases": [
+      "Postgres"
+    ],
+    "notes": "產品名保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "MariaDB",
+    "zh_tw": "MariaDB",
+    "aliases": [],
+    "notes": "產品名保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "SQLite",
+    "zh_tw": "SQLite",
+    "aliases": [],
+    "notes": "產品名保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "Cisco",
+    "zh_tw": "Cisco",
+    "aliases": [],
+    "notes": "品牌名保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "Cisco IOS",
+    "zh_tw": "Cisco IOS",
+    "aliases": [],
+    "notes": "產品名保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "Windows",
+    "zh_tw": "Windows",
+    "aliases": [
+      "Microsoft Windows"
+    ],
+    "notes": "產品名保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "Linux",
+    "zh_tw": "Linux",
+    "aliases": [],
+    "notes": "作業系統名保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "UNIX",
+    "zh_tw": "UNIX",
+    "aliases": [
+      "Unix"
+    ],
+    "notes": "作業系統名保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "Active Directory",
+    "zh_tw": "Active Directory",
+    "aliases": [
+      "AD"
+    ],
+    "notes": "產品名保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "Amazon Web Services",
+    "zh_tw": "Amazon Web Services",
+    "aliases": [
+      "AWS"
+    ],
+    "notes": "平台名保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "Microsoft Azure",
+    "zh_tw": "Microsoft Azure",
+    "aliases": [
+      "Azure"
+    ],
+    "notes": "平台名保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "Google Cloud Platform",
+    "zh_tw": "Google Cloud Platform",
+    "aliases": [
+      "GCP"
+    ],
+    "notes": "平台名保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "HIPAA",
+    "zh_tw": "HIPAA",
+    "aliases": [
+      "Health Insurance Portability and Accountability Act"
+    ],
+    "notes": "法規縮寫與正式名稱保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "HITECH",
+    "zh_tw": "HITECH",
+    "aliases": [
+      "Health Information Technology for Economic and Clinical Health Act"
+    ],
+    "notes": "法規縮寫與正式名稱保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "SOX",
+    "zh_tw": "SOX",
+    "aliases": [
+      "Sarbanes-Oxley Act",
+      "Sarbanes Oxley Act"
+    ],
+    "notes": "法規縮寫與正式名稱保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "GLBA",
+    "zh_tw": "GLBA",
+    "aliases": [
+      "Gramm-Leach-Bliley Act",
+      "Gramm Leach Bliley Act"
+    ],
+    "notes": "法規縮寫與正式名稱保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "FISMA",
+    "zh_tw": "FISMA",
+    "aliases": [
+      "Federal Information Security Management Act",
+      "Federal Information Security Modernization Act"
+    ],
+    "notes": "法規縮寫與正式名稱保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "FERPA",
+    "zh_tw": "FERPA",
+    "aliases": [
+      "Family Educational Rights and Privacy Act"
+    ],
+    "notes": "法規縮寫與正式名稱保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "COPPA",
+    "zh_tw": "COPPA",
+    "aliases": [
+      "Children's Online Privacy Protection Act",
+      "Childrens Online Privacy Protection Act"
+    ],
+    "notes": "法規縮寫與正式名稱保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "CFAA",
+    "zh_tw": "CFAA",
+    "aliases": [
+      "Computer Fraud and Abuse Act"
+    ],
+    "notes": "法規縮寫與正式名稱保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "DMCA",
+    "zh_tw": "DMCA",
+    "aliases": [
+      "Digital Millennium Copyright Act"
+    ],
+    "notes": "法規縮寫與正式名稱保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "GDPR",
+    "zh_tw": "GDPR",
+    "aliases": [
+      "General Data Protection Regulation"
+    ],
+    "notes": "法規縮寫與正式名稱保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "PCI DSS",
+    "zh_tw": "PCI DSS",
+    "aliases": [
+      "Payment Card Industry Data Security Standard"
+    ],
+    "notes": "標準縮寫與正式名稱保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "NIST",
+    "zh_tw": "NIST",
+    "aliases": [
+      "National Institute of Standards and Technology"
+    ],
+    "notes": "機構名與縮寫保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "NIST SP 800-53",
+    "zh_tw": "NIST SP 800-53",
+    "aliases": [],
+    "notes": "標準文件代號保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "NIST SP 800-37",
+    "zh_tw": "NIST SP 800-37",
+    "aliases": [],
+    "notes": "標準文件代號保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "ISO/IEC 27001",
+    "zh_tw": "ISO/IEC 27001",
+    "aliases": [],
+    "notes": "標準代號保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "ISO/IEC 27002",
+    "zh_tw": "ISO/IEC 27002",
+    "aliases": [],
+    "notes": "標準代號保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "ISO/IEC 15408",
+    "zh_tw": "ISO/IEC 15408",
+    "aliases": [],
+    "notes": "標準代號保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "Common Criteria",
+    "zh_tw": "Common Criteria",
+    "aliases": [
+      "CC"
+    ],
+    "notes": "標準名與縮寫保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "COBIT",
+    "zh_tw": "COBIT",
+    "aliases": [],
+    "notes": "框架名保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "ITIL",
+    "zh_tw": "ITIL",
+    "aliases": [],
+    "notes": "框架名保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "COSO",
+    "zh_tw": "COSO",
+    "aliases": [],
+    "notes": "框架名保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "TOGAF",
+    "zh_tw": "TOGAF",
+    "aliases": [],
+    "notes": "框架名保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "SABSA",
+    "zh_tw": "SABSA",
+    "aliases": [],
+    "notes": "框架名保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "OCTAVE",
+    "zh_tw": "OCTAVE",
+    "aliases": [],
+    "notes": "框架名保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "OWASP",
+    "zh_tw": "OWASP",
+    "aliases": [
+      "Open Web Application Security Project"
+    ],
+    "notes": "組織名與縮寫保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "Halon",
+    "zh_tw": "Halon",
+    "aliases": [],
+    "mode": "preserve",
+    "category": "fire_suppression",
+    "notes": "滅火劑專有名稱保留英文。"
+  },
+  {
+    "en": "uninterruptible power supply",
+    "zh_tw": "不斷電系統",
+    "aliases": [
+      "UPS",
+      "uninterruptible power source"
+    ],
+    "notes": "UPS 縮寫保留英文，全名譯為不斷電系統。",
+    "keep_english": true
+  },
+  {
+    "en": "brownout",
+    "zh_tw": "電壓驟降",
+    "aliases": [
+      "brownouts",
+      "brown out",
+      "brown-out"
+    ],
+    "notes": "電力術語，電壓偏低導致的不完全停電，不同於 blackout（全停電）。",
+    "keep_english": false
+  },
+  {
+    "en": "blackout",
+    "zh_tw": "全面停電",
+    "aliases": [
+      "blackouts",
+      "power outage",
+      "power failure"
+    ],
+    "notes": "完全斷電，與 brownout（電壓驟降）相對。",
+    "keep_english": false
+  },
+  {
+    "en": "power surge",
+    "zh_tw": "電力突波",
+    "aliases": [
+      "surge",
+      "voltage surge"
+    ],
+    "notes": "電力語境；surge 在其他語境不使用此譯法。",
+    "keep_english": false
+  },
+  {
+    "en": "electrical noise",
+    "zh_tw": "電力雜訊",
+    "aliases": [
+      "power line noise",
+      "line noise"
+    ],
+    "notes": "電力/電氣語境專用術語，不可譯為「雜音」。",
+    "keep_english": false
+  },
+  {
+    "en": "noise",
+    "zh_tw": "雜訊",
+    "aliases": [],
+    "notes": "電力或訊號語境中譯為「雜訊」；若明確為電力環境則優先用「電力雜訊」。",
+    "keep_english": false,
+    "mode": "contextual",
+    "category": "power_environment"
+  },
+  {
+    "en": "humidity",
+    "zh_tw": "濕度",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "electromagnetic interference",
+    "zh_tw": "電磁干擾",
+    "aliases": [
+      "EMI"
+    ],
+    "notes": "EMI 縮寫保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "radio frequency interference",
+    "zh_tw": "射頻干擾",
+    "aliases": [
+      "RFI"
+    ],
+    "notes": "RFI 縮寫保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "Faraday cage",
+    "zh_tw": "法拉第籠",
+    "aliases": [
+      "Faraday shield"
+    ],
+    "notes": "專有名稱保留英文姓氏。",
+    "keep_english": true
+  },
+  {
+    "en": "TEMPEST",
+    "zh_tw": "TEMPEST",
+    "aliases": [],
+    "notes": "美國政府電磁側通道洩漏標準，縮寫保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "man-in-the-middle attack",
+    "zh_tw": "中間人攻擊",
+    "aliases": [
+      "man in the middle attack",
+      "MitM",
+      "MITM",
+      "man-in-the-middle",
+      "man in the middle"
+    ],
+    "notes": "MitM/MITM 縮寫保留英文；全名譯為中間人攻擊。",
+    "keep_english": true
+  },
+  {
+    "en": "denial of service",
+    "zh_tw": "阻斷服務攻擊",
+    "aliases": [
+      "DoS",
+      "denial-of-service",
+      "denial of service attack"
+    ],
+    "notes": "DoS 縮寫保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "distributed denial of service",
+    "zh_tw": "分散式阻斷服務攻擊",
+    "aliases": [
+      "DDoS",
+      "distributed denial-of-service"
+    ],
+    "notes": "DDoS 縮寫保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "replay attack",
+    "zh_tw": "重放攻擊",
+    "aliases": [
+      "replay attacks"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "spoofing",
+    "zh_tw": "偽冒",
+    "aliases": [
+      "IP spoofing",
+      "spoofing attack"
+    ],
+    "notes": "IP spoofing 保留 IP 英文縮寫。",
+    "keep_english": false
+  },
+  {
+    "en": "phishing",
+    "zh_tw": "網路釣魚",
+    "aliases": [
+      "spear phishing",
+      "phishing attack"
+    ],
+    "notes": "spear phishing 譯為「魚叉式網路釣魚」。",
+    "keep_english": false
+  },
+  {
+    "en": "social engineering",
+    "zh_tw": "社交工程",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "eavesdropping",
+    "zh_tw": "竊聽",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "shoulder surfing",
+    "zh_tw": "肩窺",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "dumpster diving",
+    "zh_tw": "垃圾翻找",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "SQL injection",
+    "zh_tw": "SQL 注入",
+    "aliases": [
+      "SQL injection attack",
+      "SQLi"
+    ],
+    "notes": "SQL 保留英文縮寫。",
+    "keep_english": true
+  },
+  {
+    "en": "cross-site scripting",
+    "zh_tw": "跨站腳本攻擊",
+    "aliases": [
+      "XSS",
+      "cross site scripting"
+    ],
+    "notes": "XSS 縮寫保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "buffer overflow",
+    "zh_tw": "緩衝區溢位",
+    "aliases": [
+      "buffer overrun"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "rootkit",
+    "zh_tw": "rootkit",
+    "aliases": [
+      "root kit"
+    ],
+    "notes": "技術工具名稱保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "malware",
+    "zh_tw": "惡意軟體",
+    "aliases": [
+      "malicious software",
+      "malicious code"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "ransomware",
+    "zh_tw": "勒索軟體",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "zero-day",
+    "zh_tw": "零時差漏洞",
+    "aliases": [
+      "zero day",
+      "zero-day vulnerability",
+      "zero day vulnerability"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "infrastructure as code",
+    "zh_tw": "基礎設施即程式碼",
+    "aliases": [
+      "IaC",
+      "infrastructure-as-code"
+    ],
+    "notes": "IaC 縮寫保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "version control",
+    "zh_tw": "版本控管",
+    "aliases": [
+      "source control",
+      "revision control"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "revert",
+    "zh_tw": "還原",
+    "aliases": [],
+    "notes": "版本控管術語，回到某一特定版本狀態；與 rollback（回滾到先前部署）不同。",
+    "keep_english": false
+  },
+  {
+    "en": "patch management",
+    "zh_tw": "修補程式管理",
+    "aliases": [
+      "patch",
+      "patching"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "change management",
+    "zh_tw": "變更管理",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "configuration management",
+    "zh_tw": "組態管理",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "virtualization",
+    "zh_tw": "虛擬化",
+    "aliases": [
+      "virtualisation"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "containerization",
+    "zh_tw": "容器化",
+    "aliases": [
+      "containerisation"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "executive",
+    "zh_tw": "高階主管",
+    "aliases": [
+      "executives",
+      "senior executive",
+      "senior management"
+    ],
+    "notes": "CISSP 組織治理語境中，executive 指高階管理層；不譯為「執行」。",
+    "keep_english": false
+  },
+  {
+    "en": "governance",
+    "zh_tw": "治理",
+    "aliases": [
+      "IT governance",
+      "corporate governance"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "audit",
+    "zh_tw": "稽核",
+    "aliases": [
+      "auditing",
+      "security audit"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "audit trail",
+    "zh_tw": "稽核軌跡",
+    "aliases": [
+      "audit log",
+      "audit logs"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "due process",
+    "zh_tw": "正當程序",
+    "aliases": [],
+    "notes": "法律語境術語。",
+    "keep_english": false
+  },
+  {
+    "en": "business continuity",
+    "zh_tw": "營運持續性",
+    "aliases": [
+      "business continuity management",
+      "BCM"
+    ],
+    "notes": "全名「業務持續管理」使用 BCM 縮寫保留英文；短語「business continuity」譯為「營運持續性」。",
+    "keep_english": false
+  },
+  {
+    "en": "recovery time objective",
+    "zh_tw": "復原時間目標",
+    "aliases": [
+      "RTO"
+    ],
+    "notes": "RTO 縮寫保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "recovery point objective",
+    "zh_tw": "復原點目標",
+    "aliases": [
+      "RPO"
+    ],
+    "notes": "RPO 縮寫保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "maximum tolerable downtime",
+    "zh_tw": "最大可容忍停機時間",
+    "aliases": [
+      "MTD",
+      "maximum tolerable period of disruption",
+      "MTPD"
+    ],
+    "notes": "MTD/MTPD 縮寫保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "incident response",
+    "zh_tw": "事件回應",
+    "aliases": [
+      "incident handling"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "chain of custody",
+    "zh_tw": "監管鏈",
+    "aliases": [],
+    "notes": "數位鑑識術語。",
+    "keep_english": false
+  },
+  {
+    "en": "data classification",
+    "zh_tw": "資料分類",
+    "aliases": [
+      "information classification"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "data owner",
+    "zh_tw": "資料擁有者",
+    "aliases": [
+      "information owner"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "data custodian",
+    "zh_tw": "資料保管者",
+    "aliases": [
+      "information custodian"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "hash collision",
+    "zh_tw": "雜湊碰撞",
+    "aliases": [
+      "collision attack"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "digital certificate",
+    "zh_tw": "數位憑證",
+    "aliases": [
+      "certificate",
+      "X.509 certificate"
+    ],
+    "notes": "X.509 標準名保留英文；一般情況譯為「數位憑證」。",
+    "keep_english": false
+  },
+  {
+    "en": "authentication certificate",
+    "zh_tw": "身分驗證憑證",
+    "aliases": [],
+    "notes": "不可譯為「身份別機制」；authentication = 身分驗證，certificate = 憑證。",
+    "keep_english": false
+  },
+  {
+    "en": "certificate authority",
+    "zh_tw": "憑證授權機構",
+    "aliases": [
+      "CA",
+      "certification authority"
+    ],
+    "notes": "CA 縮寫保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "key management",
+    "zh_tw": "金鑰管理",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "key escrow",
+    "zh_tw": "金鑰託管",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "steganography",
+    "zh_tw": "隱寫術",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "watermarking",
+    "zh_tw": "浮水印技術",
+    "aliases": [
+      "digital watermarking"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "system development life cycle",
+    "zh_tw": "系統開發生命週期",
+    "aliases": [
+      "SDLC",
+      "software development life cycle",
+      "software development lifecycle"
+    ],
+    "notes": "SDLC 縮寫保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "requirements phase",
+    "zh_tw": "需求階段",
+    "aliases": [
+      "requirements gathering",
+      "initiation phase"
+    ],
+    "notes": "SDLC 初始/需求階段。",
+    "keep_english": false
+  },
+  {
+    "en": "design phase",
+    "zh_tw": "設計階段",
+    "aliases": [],
+    "notes": "SDLC 設計階段。",
+    "keep_english": false
+  },
+  {
+    "en": "testing phase",
+    "zh_tw": "測試階段",
+    "aliases": [
+      "verification phase"
+    ],
+    "notes": "SDLC 測試/驗證階段。",
+    "keep_english": false
+  },
+  {
+    "en": "maintenance phase",
+    "zh_tw": "維護階段",
+    "aliases": [
+      "operations and maintenance"
+    ],
+    "notes": "SDLC 維護階段。",
+    "keep_english": false
+  },
+  {
+    "en": "code review",
+    "zh_tw": "程式碼審查",
+    "aliases": [
+      "source code review"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "threat modeling",
+    "zh_tw": "威脅建模",
+    "aliases": [
+      "threat modelling"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "STRIDE",
+    "zh_tw": "STRIDE",
+    "aliases": [],
+    "notes": "Microsoft 威脅建模框架縮寫保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "DREAD",
+    "zh_tw": "DREAD",
+    "aliases": [],
+    "notes": "風險評分框架縮寫保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "residual risk",
+    "zh_tw": "剩餘風險",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "inherent risk",
+    "zh_tw": "固有風險",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "risk appetite",
+    "zh_tw": "風險胃納",
+    "aliases": [
+      "risk tolerance"
+    ],
+    "notes": "risk appetite 為組織對風險的承受意願；risk tolerance 為可接受的波動範圍，兩者相近但不完全相同。",
+    "keep_english": false
+  },
+  {
+    "en": "annualized rate of occurrence",
+    "zh_tw": "年發生率",
+    "aliases": [
+      "ARO"
+    ],
+    "notes": "ARO 縮寫保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "single loss expectancy",
+    "zh_tw": "單次損失預期值",
+    "aliases": [
+      "SLE"
+    ],
+    "notes": "SLE 縮寫保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "quantitative risk analysis",
+    "zh_tw": "量化風險分析",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "qualitative risk analysis",
+    "zh_tw": "定性風險分析",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "privilege escalation",
+    "zh_tw": "權限提升",
+    "aliases": [
+      "privilege escalation attack"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "principle of least privilege",
+    "zh_tw": "最小權限原則",
+    "aliases": [
+      "least privilege principle"
+    ],
+    "notes": "與 least privilege 同義，統一使用此譯法。",
+    "keep_english": false
+  },
+  {
+    "en": "two-person integrity",
+    "zh_tw": "雙人完整性原則",
+    "aliases": [
+      "dual control",
+      "two person rule"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "job rotation",
+    "zh_tw": "職務輪調",
+    "aliases": [],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "mandatory vacation",
+    "zh_tw": "強制休假",
+    "aliases": [],
+    "notes": "資安控制措施，用於偵測舞弊。",
+    "keep_english": false
+  },
+  {
+    "en": "firewall",
+    "zh_tw": "防火牆",
+    "aliases": [
+      "firewalls"
+    ],
+    "notes": "",
+    "keep_english": false
+  },
+  {
+    "en": "intrusion detection system",
+    "zh_tw": "入侵偵測系統",
+    "aliases": [
+      "IDS"
+    ],
+    "notes": "IDS 縮寫保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "intrusion prevention system",
+    "zh_tw": "入侵預防系統",
+    "aliases": [
+      "IPS"
+    ],
+    "notes": "IPS 縮寫保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "virtual private network",
+    "zh_tw": "虛擬私人網路",
+    "aliases": [
+      "VPN"
+    ],
+    "notes": "VPN 縮寫保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "demilitarized zone",
+    "zh_tw": "非軍事區",
+    "aliases": [
+      "DMZ"
+    ],
+    "notes": "DMZ 縮寫保留英文；網路架構中的隔離區域。",
+    "keep_english": true
+  },
+  {
+    "en": "network address translation",
+    "zh_tw": "網路位址轉換",
+    "aliases": [
+      "NAT"
+    ],
+    "notes": "NAT 縮寫保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "Transport Layer Security",
+    "zh_tw": "傳輸層安全協定",
+    "aliases": [
+      "TLS",
+      "SSL/TLS"
+    ],
+    "notes": "TLS 縮寫保留英文。",
+    "keep_english": true
+  },
+  {
+    "en": "Secure Sockets Layer",
+    "zh_tw": "安全通訊端層",
+    "aliases": [
+      "SSL"
+    ],
+    "notes": "SSL 縮寫保留英文；現已普遍被 TLS 取代。",
+    "keep_english": true
+  },
+  {
+    "en": "IPsec",
+    "zh_tw": "IPsec",
+    "aliases": [
+      "IP Security",
+      "Internet Protocol Security"
+    ],
+    "notes": "協定名保留英文。",
+    "keep_english": true
+  }
+]

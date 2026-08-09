@@ -1,0 +1,132 @@
+﻿Total: 1819
+With ZH: 1819 (100.0%)
+
+Translation status breakdown:
+  legacy: 1819
+
+QA status breakdown:
+  unverified: 1819
+
+================================================================================
+RANDOM SAMPLE - 5 QUESTIONS FOR TRANSLATION REVIEW
+================================================================================
+
+================================================================================
+[1] ID=696 | Bank: 曏輸?霈箏? 1400 憸?(bank_id=1) | Q#696
+Translation Status: legacy | QA Status: unverified
+
+--- QUESTION ---
+[EN] Electrical systems are the lifeblood of computer operations. The continued supply of clean, steady power is required to maintain the proper personnel environment as well as to sustain data operations. Which of the following is not an element that can threaten power systems?
+[ZH] ?餃?蝟餌絞?舫?阡?雿??????蝥??嗾瘛具帘摰??餃?嚗??賜雁??嗥?雿平/鈭箏?啣?嚗蒂蝣箔?鞈???銝葉?瑯??銝???胯?賢???頂蝯梁???嚗?
+
+--- OPTIONS ---
+  (A) EN: Noise
+       ZH: ?芷
+  (B) EN: Humidity
+       ZH: 瞈漲
+  (C) EN: Brownouts
+       ZH: ?餃?銝雲嚗rownout嚗憯?雿?
+  (D) EN: UPS
+       ZH: 銝??琿皞?UPS嚗?
+
+  ??Correct Answer: D
+
+--- EXPLANATION ---
+[EN] N/A
+[ZH] UPS ?舐靘??渲?蝬剜?靘?釭?霅瑁身???迨摰??臬???頂蝯梁?????喋?摨西??餃?銝雲?賢?賢???鞈芣???閮剖?憸券??
+
+================================================================================
+[2] ID=462 | Bank: 曏輸?霈箏? 1400 憸?(bank_id=1) | Q#462
+Translation Status: legacy | QA Status: unverified
+
+--- QUESTION ---
+[EN] The INITIAL phase of the system development life cycle would normally include
+[ZH] 蝟餌絞???望?嚗DLC, System Development Life Cycle嚗??NITIAL嚗?憪???畾菟虜???怠鈭摰對?
+
+--- OPTIONS ---
+  (A) EN: Cost-benefit analysis
+       ZH: ?????
+  (B) EN: System design review
+       ZH: 蝟餌絞閮剛?閰祟
+  (C) EN: Executive project approval
+       ZH: ?瑁?撠?撖拇
+  (D) EN: Project status summary
+       ZH: 撠???蜇蝯?
+
+  ??Correct Answer: C
+
+--- EXPLANATION ---
+[EN] Project management is an important part of product development and security management is an important part of project management. - Shon Harris All-in-one CISSP Certification Guide pg 732
+[ZH] 撠?蝞∠??砌?撠望?Ｗ?/蝟餌絞???閬????摰恣???臬?獢恣?葉???萇蝭??Shon Harris嚗ll-in-one CISSP Certification Guide??蝚?732 ??
+
+================================================================================
+[3] ID=1569 | Bank: 曏輸?霈箏? Revise CISSP (bank_id=2) | Q#150
+Translation Status: legacy | QA Status: unverified
+
+--- QUESTION ---
+[EN] An organization wants the infrastructure deployment process to be faster, more reliable, and easier to audit/revert. Which practice BEST fits the excerpt?
+[ZH] ??蝜??蝷身?賡蝵脫?蝔敹怒?舫?嚗??嫣噶蝔賣??皛整蝔桀?瘜?蝚血?蝡??批捆嚗?
+
+--- OPTIONS ---
+  (A) EN: Manual configuration of servers using interactive console scripts without version control
+       ZH: ?其???銝餅?圈脰?隡箸??冽??身摰?銝蝙?函??祆蝞?
+  (B) EN: Infrastructure as Code using machine-readable definition files with version control and automation
+       ZH: 隞亙蝷身?賢蝔?蝣潘?IaC嚗撘?雿輻璈?航???蝢拇?銝行???祆蝞∟??芸???
+  (C) EN: Deploy infrastructure using only hardware changes to avoid software configuration errors
+       ZH: ?芷?蝖祇?霈?函蔡?箇?閮剜嚗??擃身摰隤?
+  (D) EN: Store infrastructure changes in undocumented templates to reduce the chance of tampering
+       ZH: ?蝷身?質??游??曉?芸?芋?蹂葉嚗誑??鋡怎??寧?璈?
+
+  ??Correct Answer: B
+
+--- EXPLANATION ---
+[EN] The excerpt defines Infrastructure as Code (IaC) as managing/provisioning data centers via machine-readable definition files, enabling faster, more reliable deployments, automation, and version control for auditability and rollback.
+[ZH] 蝡?撠蝷身?賢蝔?蝣潘?IaC嚗?蝢拍?冽??典霈??蝢拇?靘恣??雿遣鞈?銝剖?嚗霈蝵脫敹恍?舫?嚗蒂???芸?????抒恣?舀蝔賣??皛整?
+
+================================================================================
+[4] ID=997 | Bank: 曏輸?霈箏? 1400 憸?(bank_id=1) | Q#1003
+Translation Status: legacy | QA Status: unverified
+
+--- QUESTION ---
+[EN] Which one the following is the primary goal of Business Continuity Planning?
+[ZH] 銝??芯??璆剖?????扯??恬?Business Continuity Planning, BCP嚗?銝餉??格?嚗?
+
+--- OPTIONS ---
+  (A) EN: Sustain the organization.
+       ZH: 蝬剜?蝯???雿?
+  (B) EN: Recover from a major data center outage.
+       ZH: 敺蜓閬??葉敹??之銝剜銝剜敺押?
+  (C) EN: Test the ability to prevent major outages.
+       ZH: 皜祈岫?脫迫?之?????
+  (D) EN: Satisfy audit requirements.
+       ZH: 皛輯雲蝔賣嚗udit嚗?瘙?
+
+  ??Correct Answer: A
+
+--- EXPLANATION ---
+[EN] Simply put, business continuity plans are created to prevent interruptions to normal business activity.-Ronald Krutz The CISSP PREP Guide (gold edition) pg 378
+[ZH] 蝪∟?銋?BCP ???潮?迤撣豢平?暑??鈭辣?葉?瘀?霈??萇??鈭辣?潛???鈭辣敺??賣?蝥?雿?
+
+================================================================================
+[5] ID=1646 | Bank: 曏輸?霈箏? Revise CISSP (bank_id=2) | Q#227
+Translation Status: legacy | QA Status: unverified
+
+--- QUESTION ---
+[EN] During a voice session, users report that call audio seems to be intercepted and altered. According to the excerpt, what attack model most directly matches this behavior?
+[ZH] ?其?甈∟??喲店銝哨?雿輻???店?唾?隡潔?鋡急??芯蒂鋡思耨?嫘??抒?蝭?批捆嚗銝蝔格?芋???賜?亦泵?車?瘜?
+
+--- OPTIONS ---
+  (A) EN: Man-in-the-Middle (MitM) attack
+       ZH: 銝剝?鈭綽?Man-in-the-Middle, MitM嚗??
+  (B) EN: Only a denial of service attack
+       ZH: ?????嚗oS嚗??
+  (C) EN: A hashing collision in integrity checks
+       ZH: 摰?扳炎?乩葉??皝１??hash collision嚗?
+  (D) EN: A vulnerability in authentication certificates only
+       ZH: ?芣??訾????璈?摹暺?
+
+  ??Correct Answer: A
+
+--- EXPLANATION ---
+[EN] The excerpt states that man-in-the-middle attacks allow an attacker to position themselves between communicating parties to capture or alter the conversation, which matches intercepted and modified audio.
+[ZH] ???嚗葉?犖?餅????餅??蔭頨急???銋?嚗誑?瑕??耨?孵?閰勗摰對??迨?蝚血??◤?銝西◤靽格???膩??

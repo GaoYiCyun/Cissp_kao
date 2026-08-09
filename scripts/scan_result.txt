@@ -1,0 +1,76 @@
+======================================================================
+1. Progress JSON 中的 failed 記錄
+======================================================================
+  （無記錄到的 JSON 失敗）
+
+======================================================================
+2. 資料庫掃描（SQLite 直接查詢）
+======================================================================
+總題數: 1819
+
+translation_status 分布:
+  legacy: 1819
+
+qa_status 分布:
+  unverified: 1819
+
+空白 prompt_zh：0 題
+
+解說含書名引用：25 題
+  ID=14 Q#14: ...Shon Harris...
+  ID=47 Q#47: ...Ronald Krutz...
+  ID=59 Q#59: ...Shon Harris...
+  ID=78 Q#78: ...Shon Harris...
+  ID=103 Q#103: ...Shon Harris...
+  ID=116 Q#116: ...Shon Harris...
+  ID=140 Q#140: ...Shon Harris...
+  ID=154 Q#154: ...CISSP Prep Guide...
+  ID=189 Q#189: ...Gold Edition...
+  ID=255 Q#255: ...Ronald Krutz...
+  ID=361 Q#361: ...Shon Harris...
+  ID=462 Q#462: ...Shon Harris...
+  ID=476 Q#476: ...Gold Edition...
+  ID=517 Q#517: ...Shon Harris...
+  ID=523 Q#523: ...Gold Edition...
+
+翻譯含中文斜線並列（如：控制/稽核）：575 題
+  ID=10 Q#10: ['需/最']
+  ID=12 Q#12: ['腦/資', '人/團', '色/職']
+  ID=13 Q#13: ['成/採']
+  ID=14 Q#14: ['性/作']
+  ID=15 Q#15: ['擔/保']
+  ID=16 Q#16: ['業/設']
+  ID=32 Q#32: ['擊/風']
+  ID=36 Q#36: ['失/衝']
+  ID=37 Q#37: ['任/影']
+  ID=39 Q#39: ['務/合']
+  ID=44 Q#44: ['益/成']
+  ID=46 Q#46: ['察/側']
+  ID=49 Q#49: ['理/對']
+  ID=52 Q#52: ['洞/攻']
+  ID=53 Q#53: ['和/或', '證/呈']
+
+qa_reasons 非空（有 QA 記錄問題）：0 筆（顯示前20）
+
+needs_review=1 的題目：167 題
+issue_count > 0 的題目：11 題
+  ID=2 Q#2 issue_count=1: translation
+  ID=124 Q#124 issue_count=1: translation
+  ID=126 Q#126 issue_count=1: translation
+  ID=198 Q#198 issue_count=1: translation
+  ID=211 Q#211 issue_count=1: translation
+  ID=240 Q#240 issue_count=1: translation
+  ID=687 Q#687 issue_count=1: translation
+  ID=1066 Q#1072 issue_count=1: translation
+  ID=1664 Q#245 issue_count=1: translation
+  ID=1697 Q#278 issue_count=1: translation
+
+======================================================================
+總結
+======================================================================
+Progress JSON 失敗記錄 : 0 筆
+空白 prompt_zh         : 0 題
+解說含書名引用         : 25 題
+中文斜線並列           : 575 題
+needs_review=1         : 167 題
+issue_count > 0        : 11 題

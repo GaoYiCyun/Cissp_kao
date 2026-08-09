@@ -21,7 +21,7 @@ if exist ".env" (
     )
 )
 
-if exist "tools\cloudflared\cloudflared.exe" if not "%CLOUDFLARED_TUNNEL_TOKEN%"=="" (
+if exist "tools\cloudflared\cloudflared.exe" if defined CLOUDFLARED_TUNNEL_TOKEN (
     echo CISSP Practice Hub
     if not "%SITE_ADDRESS%"=="" (
         echo Public URL: https://%SITE_ADDRESS%

@@ -15,12 +15,22 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from app.backup import backup_sqlite_database
 from app.db import get_session, init_db
-from app.models import PracticeQuestion, QuestionBank
+from app.models import PracticeQuestion, QuestionBank, QuestionTranslationSnapshot, TranslationRun
+from app.translation import (
+    QA_VALIDATOR_VERSION,
+    clean_text,
+    extract_approved_terminology,
+    normalize_zh_text,
+    termbase_version,
+    validate_question_translation,
+)
 
 DATABASE_URL = f"sqlite:///{ROOT / 'data' / 'cissp.db'}"
 DEFAULT_BANK_SLUG = "honghu-cissp-1400"
 MODEL_DEFAULT = "gpt-5-mini"
+PROMPT_VERSION = "question-enrichment-2026-07-20.1"
 DEFAULT_PROGRESS_PATH = ROOT / "data" / "practice_question_enrichment_progress.json"
 DEFAULT_USAGE_LOG_PATH = ROOT / "data" / "practice_question_enrichment_usage.jsonl"
 MODEL_PRICING_PER_MTOK = {
@@ -30,6 +40,24 @@ MODEL_PRICING_PER_MTOK = {
     "gpt-5": {"input_usd": 1.25, "output_usd": 10.00},
     "gpt-5-mini": {"input_usd": 0.25, "output_usd": 2.00},
 }
+ENRICHMENT_FIELDS = (
+    "prompt_zh",
+    "option_a_zh",
+    "option_b_zh",
+    "option_c_zh",
+    "option_d_zh",
+    "explanation_zh",
+    "detailed_explanation",
+    "detailed_explanation_zh",
+    "option_a_explanation",
+    "option_b_explanation",
+    "option_c_explanation",
+    "option_d_explanation",
+    "option_a_explanation_zh",
+    "option_b_explanation_zh",
+    "option_c_explanation_zh",
+    "option_d_explanation_zh",
+)
 
 
 def has_complete_source(question: PracticeQuestion) -> bool:
@@ -204,8 +232,18 @@ def normalize_text(value: str) -> str:
 
 
 def call_model(client: OpenAI, *, model: str, question: PracticeQuestion) -> tuple[dict, dict]:
+    source_texts = [
+        question.prompt,
+        question.option_a,
+        question.option_b,
+        question.option_c,
+        question.option_d,
+        question.explanation,
+    ]
+    approved_terminology = extract_approved_terminology(source_texts)
     system_prompt = (
         "You are a CISSP instructor and professional Traditional Chinese translator. "
+        "Use approved terminology exactly when provided. "
         "For each multiple-choice cybersecurity question, do three jobs: "
         "1) translate the prompt and each option into natural Traditional Chinese used in Taiwan; "
         "2) polish or rewrite the short Chinese explanation if needed; "
@@ -213,6 +251,8 @@ def call_model(client: OpenAI, *, model: str, question: PracticeQuestion) -> tup
         "The detailed explanation must explain why the correct answer is right and why the other options are weaker or wrong. "
         "4) write a concise, option-by-option explanation in English and Traditional Chinese for A, B, C, and D. "
         "Preserve technical meaning, acronyms, standard names, and key English terms when helpful. "
+        "For prompt_zh and option_*_zh, avoid long English phrases and translate common terms directly into Chinese. "
+        "For explanation_zh fields, do not include citations, book names, or long English quotes. "
         "Do not invent facts that are not supported by the question context and standard CISSP reasoning. "
         "Return only valid JSON matching the schema."
     )
@@ -229,6 +269,7 @@ def call_model(client: OpenAI, *, model: str, question: PracticeQuestion) -> tup
             },
             "answer_key": question.answer_key,
             "existing_explanation": question.explanation,
+            "approved_terminology": approved_terminology,
             "existing_translations": {
                 "prompt_zh": question.prompt_zh,
                 "option_a_zh": question.option_a_zh,
@@ -251,6 +292,8 @@ def call_model(client: OpenAI, *, model: str, question: PracticeQuestion) -> tup
         "instructions": [
             "Use concise but natural Traditional Chinese.",
             "Keep the answer key unchanged.",
+            "Keep option labels A, B, C, and D unchanged.",
+            "Translate common English terms directly into Chinese instead of keeping them in parentheses.",
             "The detailed explanations should be educational and directly usable in the app.",
             "For each option explanation, explicitly state why that option is correct or incorrect.",
             "Keep each option explanation brief but specific; one short paragraph per option is enough.",
@@ -259,7 +302,7 @@ def call_model(client: OpenAI, *, model: str, question: PracticeQuestion) -> tup
         ],
     }
 
-    response = client.responses.create(
+    request_options = dict(
         model=model,
         input=[
             {"role": "system", "content": system_prompt},
@@ -274,6 +317,9 @@ def call_model(client: OpenAI, *, model: str, question: PracticeQuestion) -> tup
             }
         },
     )
+    if model.startswith("gpt-5.6"):
+        request_options["reasoning"] = {"effort": "none"}
+    response = client.responses.create(**request_options)
     usage = {
         "input_tokens": getattr(response.usage, "input_tokens", 0) if getattr(response, "usage", None) else 0,
         "output_tokens": getattr(response.usage, "output_tokens", 0) if getattr(response, "usage", None) else 0,
@@ -282,28 +328,90 @@ def call_model(client: OpenAI, *, model: str, question: PracticeQuestion) -> tup
     return json.loads(response.output_text), usage
 
 
-def apply_result(question: PracticeQuestion, result: dict, overwrite: bool) -> None:
-    fields = [
-        "prompt_zh",
-        "option_a_zh",
-        "option_b_zh",
-        "option_c_zh",
-        "option_d_zh",
-        "explanation_zh",
-        "detailed_explanation",
-        "detailed_explanation_zh",
-        "option_a_explanation",
-        "option_b_explanation",
-        "option_c_explanation",
-        "option_d_explanation",
-        "option_a_explanation_zh",
-        "option_b_explanation_zh",
-        "option_c_explanation_zh",
-        "option_d_explanation_zh",
-    ]
+def repair_failed_fields(client: OpenAI, *, model: str, question: PracticeQuestion, candidate: dict, failures: dict[str, list[str]]) -> dict:
+    field_names = sorted(failures.keys())
+    system_prompt = (
+        "You are revising Traditional Chinese CISSP translations. "
+        "Fix only the requested Chinese fields. "
+        "Translate unnecessary English fragments, citations, and long parenthetical English without deleting meaning. "
+        "Preserve approved acronyms and exact meaning. "
+        "Never remove an unknown proper noun merely because it is not in the termbase. "
+        "Return only valid JSON."
+    )
+    user_payload = {
+        "task": "repair_failed_enrichment_translation_fields",
+        "source": {
+            "prompt": question.prompt,
+            "option_a": question.option_a,
+            "option_b": question.option_b,
+            "option_c": question.option_c,
+            "option_d": question.option_d,
+            "explanation": question.explanation,
+        },
+        "current_translation": candidate,
+        "fields_to_fix": field_names,
+        "failure_reasons": failures,
+        "approved_terminology": extract_approved_terminology(
+            [question.prompt, question.option_a, question.option_b, question.option_c, question.option_d, question.explanation]
+        ),
+        "rules": [
+            "For prompt_zh and option_*_zh, output almost entirely Traditional Chinese.",
+            "For explanation_zh, do not keep book references or long English quotes.",
+            "Preserve meaning exactly.",
+        ],
+    }
+    schema = {
+        "type": "object",
+        "additionalProperties": False,
+        "properties": {field_name: {"type": "string"} for field_name in field_names},
+        "required": field_names,
+    }
+    request_options = dict(
+        model=model,
+        input=[
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": json.dumps(user_payload, ensure_ascii=False)},
+        ],
+        text={
+            "format": {
+                "type": "json_schema",
+                "name": "practice_question_enrichment_translation_repair",
+                "schema": schema,
+                "strict": True,
+            }
+        },
+    )
+    if model.startswith("gpt-5.6"):
+        request_options["reasoning"] = {"effort": "none"}
+    response = client.responses.create(**request_options)
+    repaired = json.loads(response.output_text)
+    merged = dict(candidate)
+    merged.update(repaired)
+    return merged
 
-    for field_name in fields:
-        new_value = normalize_text(result.get(field_name, ""))
+
+def validate_result(question: PracticeQuestion, result: dict) -> dict[str, list[str]]:
+    source_fields = {
+        "prompt_zh": question.prompt,
+        "option_a_zh": question.option_a,
+        "option_b_zh": question.option_b,
+        "option_c_zh": question.option_c,
+        "option_d_zh": question.option_d,
+        "explanation_zh": question.explanation,
+    }
+    translated_fields = {
+        field_name: normalize_zh_text(result.get(field_name, ""), field_name=field_name)
+        for field_name in source_fields
+    }
+    return validate_question_translation(source_fields, translated_fields)
+
+
+def apply_result(question: PracticeQuestion, result: dict, overwrite: bool, model: str, run_id: int) -> None:
+    for field_name in ENRICHMENT_FIELDS:
+        if field_name.endswith("_zh"):
+            new_value = normalize_zh_text(result.get(field_name, ""), field_name=field_name)
+        else:
+            new_value = normalize_text(result.get(field_name, ""))
         if not new_value:
             continue
         current_value = getattr(question, field_name, "")
@@ -317,6 +425,14 @@ def apply_result(question: PracticeQuestion, result: dict, overwrite: bool) -> N
             question.review_notes = marker if not question.review_notes else f"{question.review_notes}\n{marker}"
 
     question.ai_enriched_at = datetime.now(timezone.utc)
+    question.translation_status = "candidate_applied"
+    question.translation_model = model
+    question.translation_prompt_version = PROMPT_VERSION
+    question.termbase_version = termbase_version()
+    question.qa_validator_version = QA_VALIDATOR_VERSION
+    question.qa_status = "rule_passed"
+    question.qa_reasons = "{}"
+    question.translation_run_id = run_id
 
 
 def main() -> None:
@@ -328,7 +444,9 @@ def main() -> None:
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--progress-path", default=str(DEFAULT_PROGRESS_PATH))
     parser.add_argument("--usage-log-path", default=str(DEFAULT_USAGE_LOG_PATH))
+    parser.add_argument("--max-retries", type=int, default=3)
     parser.add_argument("--sleep-seconds", type=float, default=0.3)
+    parser.add_argument("--no-backup", action="store_true")
     args = parser.parse_args()
 
     load_dotenv()
@@ -341,8 +459,14 @@ def main() -> None:
         raise SystemExit("OPENAI_API_KEY is missing. Set it in .env or the environment before running.")
 
     client = OpenAI(api_key=api_key)
+    if not args.no_backup:
+        backup_path = backup_sqlite_database(DATABASE_URL, ROOT / "data" / "backups")
+        if backup_path:
+            print(f"backup={backup_path}", flush=True)
     init_db(DATABASE_URL)
     db = get_session()
+    run: TranslationRun | None = None
+    run_failures = 0
     progress = load_progress(progress_path)
     processed_ids = set(progress.get("processed_ids", []))
     failed = progress.get("failed", [])
@@ -353,6 +477,20 @@ def main() -> None:
         bank = db.query(QuestionBank).filter_by(slug=args.bank).one_or_none()
         if bank is None:
             raise SystemExit(f"Question bank not found: {args.bank}")
+
+        run = TranslationRun(
+            run_type="enrichment_apply",
+            model=args.model,
+            prompt_version=PROMPT_VERSION,
+            termbase_version=termbase_version(),
+            qa_validator_version=QA_VALIDATOR_VERSION,
+            sample_size=args.limit,
+            status="running",
+            report_name=progress_path.name,
+        )
+        db.add(run)
+        db.commit()
+        db.refresh(run)
 
         query = db.query(PracticeQuestion).filter_by(bank_id=bank.id).order_by(PracticeQuestion.question_number.asc())
         if args.limit > 0:
@@ -401,8 +539,58 @@ def main() -> None:
 
         for index, question in enumerate(questions, start=1):
             try:
-                result, usage = call_model(client, model=args.model, question=question)
-                apply_result(question, result, overwrite=args.overwrite)
+                result = None
+                usage = {"input_tokens": 0, "output_tokens": 0, "total_tokens": 0}
+                last_failures: dict[str, list[str]] = {}
+                for attempt in range(1, args.max_retries + 1):
+                    candidate, candidate_usage = call_model(client, model=args.model, question=question)
+                    failures = validate_result(question, candidate)
+                    if failures:
+                        candidate = repair_failed_fields(
+                            client,
+                            model=args.model,
+                            question=question,
+                            candidate=candidate,
+                            failures=failures,
+                        )
+                        failures = validate_result(question, candidate)
+                    if not failures:
+                        result = candidate
+                        usage = candidate_usage
+                        break
+                    last_failures = failures
+                    time.sleep(args.sleep_seconds * attempt)
+                if result is None:
+                    raise ValueError(f"qa_failed: {json.dumps(last_failures, ensure_ascii=False)}")
+                source_snapshot = {
+                    "prompt": question.prompt,
+                    "option_a": question.option_a,
+                    "option_b": question.option_b,
+                    "option_c": question.option_c,
+                    "option_d": question.option_d,
+                    "answer_key": question.answer_key,
+                    "explanation": question.explanation,
+                }
+                current_snapshot = {field: getattr(question, field, "") for field in ENRICHMENT_FIELDS}
+                candidate_snapshot = {field: result.get(field, "") for field in ENRICHMENT_FIELDS}
+                db.add(
+                    QuestionTranslationSnapshot(
+                        run_id=run.id,
+                        question_id=question.id,
+                        source_json=json.dumps(source_snapshot, ensure_ascii=False),
+                        current_json=json.dumps(current_snapshot, ensure_ascii=False),
+                        candidate_json=json.dumps(candidate_snapshot, ensure_ascii=False),
+                        qa_status="rule_passed",
+                        qa_reasons="{}",
+                    )
+                )
+                apply_result(
+                    question,
+                    result,
+                    overwrite=args.overwrite,
+                    model=args.model,
+                    run_id=run.id,
+                )
                 db.commit()
                 processed_ids.add(question.id)
                 progress["processed_ids"] = sorted(processed_ids)
@@ -455,6 +643,7 @@ def main() -> None:
                 )
             except Exception as exc:
                 db.rollback()
+                run_failures += 1
                 failed.append({"id": question.id, "question_number": question.question_number, "error": str(exc)})
                 progress["failed"] = failed[-200:]
                 save_progress(progress, progress_path)
@@ -463,6 +652,19 @@ def main() -> None:
                     flush=True,
                 )
             time.sleep(args.sleep_seconds)
+        run.status = "completed_with_errors" if run_failures else "completed"
+        run.sample_size = len(questions)
+        run.usage_json = json.dumps(usage_totals, ensure_ascii=False)
+        run.completed_at = datetime.now(timezone.utc)
+        db.commit()
+    except BaseException as exc:
+        db.rollback()
+        if run is not None:
+            run.status = "failed"
+            run.error_summary = f"{type(exc).__name__}: {exc}"[:2000]
+            run.completed_at = datetime.now(timezone.utc)
+            db.commit()
+        raise
     finally:
         db.close()
 

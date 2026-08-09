@@ -12,6 +12,9 @@ from werkzeug.security import check_password_hash
 
 _RATE_LIMIT_LOCK = threading.Lock()
 _RATE_LIMIT_BUCKETS: dict[tuple[str, str], deque[float]] = defaultdict(deque)
+_RATE_LIMIT_LAST_CLEANUP = 0.0
+_RATE_LIMIT_CLEANUP_INTERVAL = 60.0
+_RATE_LIMIT_RETENTION = 3600.0
 _UNSAFE_METHODS = {"POST", "PUT", "PATCH", "DELETE"}
 
 
@@ -25,14 +28,24 @@ def generate_csrf_token() -> str:
     return token
 
 
-def csrf_protect() -> None:
+def rotate_csrf_token() -> str:
+    session.pop("_csrf_token", None)
+    return generate_csrf_token()
+
+
+def csrf_protect():
     if request.method not in _UNSAFE_METHODS:
         return
 
     expected = session.get("_csrf_token", "")
     provided = request.form.get("csrf_token", "") or request.headers.get("X-CSRF-Token", "")
     if not expected or not provided or not hmac.compare_digest(expected, provided):
+        session.pop("_csrf_token", None)
+        if request.endpoint in {"main.user_login", "main.user_register", "main.admin_login"}:
+            flash("表單已逾時，請重新輸入。", "warning")
+            return redirect(request.path)
         abort(400, description="Invalid CSRF token.")
+    return None
 
 
 def is_admin_configured() -> bool:
@@ -136,6 +149,7 @@ def client_identifier() -> str:
 
 
 def is_rate_limited(scope: str, limit: int, window_seconds: int) -> bool:
+    global _RATE_LIMIT_LAST_CLEANUP
     if limit <= 0 or window_seconds <= 0:
         return False
 
@@ -143,6 +157,13 @@ def is_rate_limited(scope: str, limit: int, window_seconds: int) -> bool:
     key = (scope, client_identifier())
 
     with _RATE_LIMIT_LOCK:
+        if now - _RATE_LIMIT_LAST_CLEANUP >= _RATE_LIMIT_CLEANUP_INTERVAL:
+            for stale_key, stale_bucket in list(_RATE_LIMIT_BUCKETS.items()):
+                while stale_bucket and now - stale_bucket[0] > _RATE_LIMIT_RETENTION:
+                    stale_bucket.popleft()
+                if not stale_bucket:
+                    _RATE_LIMIT_BUCKETS.pop(stale_key, None)
+            _RATE_LIMIT_LAST_CLEANUP = now
         bucket = _RATE_LIMIT_BUCKETS[key]
         while bucket and now - bucket[0] > window_seconds:
             bucket.popleft()
@@ -164,7 +185,8 @@ def set_security_headers(response):
             [
                 "default-src 'self'",
                 "img-src 'self' data:",
-                "style-src 'self' 'unsafe-inline'",
+                "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+                "font-src 'self' https://fonts.gstatic.com",
                 "script-src 'self'",
                 "base-uri 'self'",
                 "form-action 'self'",
@@ -194,7 +216,9 @@ def register_security(app) -> None:
         https_redirect = maybe_enforce_https()
         if https_redirect is not None:
             return https_redirect
-        csrf_protect()
+        csrf_response = csrf_protect()
+        if csrf_response is not None:
+            return csrf_response
         return None
 
     @app.after_request

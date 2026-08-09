@@ -3,14 +3,17 @@
 {% block content %}
 <section class="panel">
     <form class="filters" method="get">
-        <input type="text" name="q" value="{{ search }}" placeholder="搜尋題幹、解析、來源">
-        <select name="status">
+        <label class="visually-hidden" for="review-search">搜尋題目</label>
+        <input id="review-search" type="text" name="q" value="{{ search }}" placeholder="搜尋題幹、解析、來源">
+        <label class="visually-hidden" for="review-status">審核狀態</label>
+        <select id="review-status" name="status">
             <option value="open" {% if status == 'open' %}selected{% endif %}>待處理</option>
             <option value="disabled" {% if status == 'disabled' %}selected{% endif %}>已停用</option>
             <option value="reviewed" {% if status == 'reviewed' %}selected{% endif %}>已審核完成</option>
             <option value="all" {% if status == 'all' %}selected{% endif %}>全部</option>
         </select>
-        <select name="bank">
+        <label class="visually-hidden" for="review-bank">題庫</label>
+        <select id="review-bank" name="bank">
             <option value="">全部題庫</option>
             {% for bank in question_banks %}
             <option value="{{ bank.slug }}" {% if selected_bank == bank.slug %}selected{% endif %}>{{ bank.name }}</option>

@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+{% block title %}AI 翻譯工作台 | CISSP Practice Hub{% endblock %}
+{% block content %}
+<section class="panel workflow-hero">
+    <div>
+        <p class="eyebrow">Controlled Translation Pipeline</p>
+        <h2>AI 翻譯工作台</h2>
+        <p class="muted">按一次開始後自動跑完整題庫。每 10 題由獨立 Agent 審核、修復與複審，只有通過發布閘門的譯文會寫回。</p>
+    </div>
+    {% if page_mode == 'run' %}
+    <a class="button-link secondary" href="{{ url_for('translation_workflow.translation_workflow_home') }}">返回任務列表</a>
+    {% endif %}
+</section>
+
+{% if page_mode == 'home' %}
+{% if active_run %}
+<section class="panel workflow-active-callout">
+    <div>
+        <strong>任務 #{{ active_run.id }} 尚未完成</strong>
+        <p class="muted">狀態：{{ active_run.status }}。系統一次只允許一個進行中的任務。</p>
+    </div>
+    <a class="button-link" href="{{ url_for('translation_workflow.translation_workflow_run', run_id=active_run.id) }}">回到任務</a>
+</section>
+{% endif %}
+
+<section class="workflow-layout">
+    <article class="panel workflow-launch-card">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">01 / Scope</p>
+                <h2>建立翻譯任務</h2>
+            </div>
+        </div>
+        <form method="post" action="{{ url_for('translation_workflow.start_translation_workflow') }}" class="workflow-start-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label>
+                <span>題庫</span>
+                <select name="bank" required>
+                    {% for item in bank_rows %}
+                    <option value="{{ item.bank.slug }}">{{ item.bank.name }}（{{ item.total }} 題 / 缺漏 {{ item.missing }} 題）</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <fieldset class="workflow-choice-grid">
+                <legend>翻譯範圍</legend>
+                <label class="workflow-choice">
+                    <input type="radio" name="mode" value="missing" {% if default_mode == 'missing' %}checked{% endif %}>
+                    <span><strong>只翻缺漏欄位</strong><small>建議。保留現有中文，只補必要欄位。</small></span>
+                </label>
+                <label class="workflow-choice">
+                    <input type="radio" name="mode" value="overwrite" {% if default_mode == 'overwrite' %}checked{% endif %}>
+                    <span><strong>全庫重新翻譯</strong><small>每批核准後會覆寫該 10 題的現有中文。</small></span>
+                </label>
+            </fieldset>
+            <label>
+                <span>翻譯模型</span>
+                <select name="model" required>
+                    {% for item in model_options %}
+                    <option value="{{ item.id }}" {% if item.id == default_model %}selected{% endif %}>{{ item.label }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <div class="workflow-model-notes">
+                {% for item in model_options %}<p><strong>{{ item.id }}</strong>：{{ item.description }}</p>{% endfor %}
+            </div>
+            <button type="submit" {% if active_run %}disabled{% endif %}>建立並自動翻完整題庫</button>
+        </form>
+    </article>
+
+    <aside class="panel workflow-price-card">
+        <p class="eyebrow">02 / Pricing</p>
+        <h2>官方 API 費率</h2>
+        <div class="workflow-price-table">
+            <div><strong>Luna</strong><span>Input</span><b>$0.20 / 1M</b><span>Cached</span><b>$0.02 / 1M</b><span>Output</span><b>$1.20 / 1M</b></div>
+            <div><strong>Terra</strong><span>Input</span><b>$2.00 / 1M</b><span>Cached</span><b>$0.20 / 1M</b><span>Output</span><b>$12.00 / 1M</b></div>
+            <div><strong>Sol 審核 Agent</strong><span>Input</span><b>$5.00 / 1M</b><span>Cached</span><b>$0.50 / 1M</b><span>Output</span><b>$30.00 / 1M</b></div>
+        </div>
+        <p class="benchmark-disclaimer">使用 Standard、短上下文費率。初翻依已生成題數推估；初審、修復與複審會在第一批 Agent 審完後納入全案預估。</p>
+        <p class="benchmark-disclaimer">台幣採臺灣銀行 2026-08-05 美元即期賣出 32.37 估算，實際請款可能另含發卡行匯差與手續費。</p>
+        <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">OpenAI 官方定價（2026-08-05 核對）</a><br>
+        <a href="https://rate.bot.com.tw/xrt?Lang=en-US" target="_blank" rel="noopener">臺灣銀行牌告匯率</a>
+    </aside>
+</section>
+
+<section class="panel">
+    <div class="section-heading"><div><p class="eyebrow">History</p><h2>最近任務</h2></div></div>
+    <div class="workflow-run-list">
+        {% for item in run_rows %}
+        <a href="{{ url_for('translation_workflow.translation_workflow_run', run_id=item.run.id) }}" class="workflow-run-row">
+            <span><strong>#{{ item.run.id }}</strong><small>{{ item.metadata.bank_slug }} / {{ item.metadata.mode }}</small></span>
+            <span>{{ item.run.model }}</span>
+            <span>{{ item.metadata.generated_count or 0 }} / {{ item.metadata.total_items or item.run.sample_size }}</span>
+            <span class="chip {% if item.run.status == 'completed' %}chip-success{% elif item.run.status in ['failed', 'cancelled'] %}chip-danger{% else %}chip-warn{% endif %}">{{ item.run.status }}</span>
+            <span>US${{ '%.6f' | format(item.metadata.actual_cost_usd or 0) }}<small>NT${{ '%.4f' | format(item.metadata.actual_cost_twd or 0) }}</small></span>
+        </a>
+        {% else %}<p class="muted">尚未建立前端翻譯任務。</p>{% endfor %}
+    </div>
+</section>
+
+{% else %}
+<section
+    class="workflow-run-root"
+    data-translation-workflow
+    data-run-id="{{ run.id }}"
+    data-status="{{ run.status }}"
+    data-translator-model="{{ run.model }}"
+    data-reviewer-model="{{ metadata.review_model }}"
+    data-csrf-token="{{ csrf_token() }}"
+    data-generate-url="{{ url_for('translation_workflow.generate_next_translation', run_id=run.id) }}"
+    data-auto-review-url="{{ url_for('translation_workflow.auto_review_translation_batch', run_id=run.id) }}"
+>
+    <section class="panel workflow-run-heading">
+        <div>
+            <p class="eyebrow">Run #{{ run.id }} / {{ metadata.bank_slug }}</p>
+            <h2>{{ run.model }} · {% if metadata.mode == 'overwrite' %}全庫重翻{% else %}只補缺漏{% endif %}</h2>
+            <p class="muted">每批 {{ metadata.batch_size }} 題。狀態：<strong data-run-status>{{ run.status }}</strong></p>
+        </div>
+        {% if run.status in ['ready', 'generating', 'awaiting_review'] %}
+        <form method="post" action="{{ url_for('translation_workflow.cancel_translation_workflow', run_id=run.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="secondary">取消任務</button>
+        </form>
+        {% endif %}
+    </section>
+
+    <section class="panel workflow-progress-panel">
+        <div class="workflow-progress-copy">
+            <div><span>已生成</span><strong><b data-generated-count>{{ metadata.generated_count }}</b> / {{ metadata.total_items }}</strong></div>
+            <div><span>已由 Agent 審核</span><strong data-reviewed-count>{{ metadata.reviewed_count }} / {{ metadata.total_items }}</strong></div>
+            <div><span>核准 / 退回</span><strong>{{ metadata.approved_count }} / {{ metadata.rejected_count }}</strong></div>
+        </div>
+        <progress data-run-progress max="{{ metadata.total_items }}" value="{{ metadata.generated_count }}"></progress>
+        <p class="workflow-live-message" data-workflow-message>
+            {% if run.status in ['ready', 'generating'] %}正在自動生成下一題，請保持此頁開啟。{% elif run.status == 'awaiting_review' %}Sol 審核 Agent 正在檢查本批。{% elif run.status == 'completed' %}任務已完成。{% else %}{{ run.error_summary }}{% endif %}
+        </p>
+    </section>
+    {% set forecast_ready = metadata.forecast and not metadata.forecast.missing_basis_phases %}
+    <section class="panel workflow-usage-panel" aria-labelledby="usage-heading">
+        <div class="section-heading workflow-usage-heading">
+            <div><p class="eyebrow">Usage & Cost</p><h2 id="usage-heading">Token 與費用總覽</h2></div>
+            <p class="muted workflow-rate-note">US$1 = NT$<b data-usd-twd-rate>{{ '%.4f' | format(metadata.currency.usd_twd_rate) }}</b>，牌告日 {{ metadata.currency.rate_date }}</p>
+        </div>
+        <div class="workflow-token-grid" aria-label="Token 使用量">
+            <article class="workflow-token-card"><span>輸入 Input</span><strong data-input-tokens>{{ '{:,}'.format(metadata.usage.input_tokens) }}</strong></article>
+            <article class="workflow-token-card"><span>其中快取 Cached</span><strong data-cached-tokens>{{ '{:,}'.format(metadata.usage.cached_input_tokens) }}</strong></article>
+            <article class="workflow-token-card"><span>輸出 Output</span><strong data-output-tokens>{{ '{:,}'.format(metadata.usage.output_tokens) }}</strong></article>
+            <article class="workflow-token-card workflow-token-total"><span>合計 Total</span><strong data-total-tokens>{{ '{:,}'.format(metadata.usage.total_tokens) }}</strong></article>
+        </div>
+        <p class="workflow-accounting-note">Cached 是 Input 的其中一部分；Total = Input + Output，不會再把 Cached 重複相加。</p>
+        <div class="workflow-money-grid" aria-label="費用統計">
+            <article class="workflow-money-card">
+                <span>目前已產生費用</span>
+                <strong data-actual-cost-usd>US${{ '%.6f' | format(metadata.actual_cost_usd) }}</strong>
+                <small data-actual-cost-twd>約 NT${{ '%.4f' | format(metadata.actual_cost_twd) }}</small>
+                <p>所有已完成 API 呼叫的實際 token 計價</p>
+            </article>
+            <article class="workflow-money-card workflow-money-primary">
+                <span data-forecast-label>{% if forecast_ready %}預估全部完成{% elif metadata.forecast %}初翻暫估（尚非全案）{% else %}預估全部完成{% endif %}</span>
+                <strong data-forecast-cost-usd>{% if metadata.forecast %}US${{ '%.6f' | format(metadata.forecast.projected_total_cost_usd) }}{% else %}等待實測{% endif %}</strong>
+                <small data-forecast-cost-twd>{% if metadata.forecast %}約 NT${{ '%.4f' | format(metadata.forecast.projected_total_cost_twd) }}{% endif %}</small>
+                <p data-forecast-basis>{% if forecast_ready %}依生成 {{ metadata.forecast.basis_generated_items }} 題、審核 {{ metadata.forecast.basis_reviewed_items }} 題外推全庫{% elif metadata.forecast %}尚未納入初審、修復與複審，首批審完後自動更新{% else %}第一題完成後開始估算{% endif %}</p>
+            </article>
+            <article class="workflow-money-card">
+                <span>預估尚需費用</span>
+                <strong data-remaining-cost-usd>{% if forecast_ready %}US${{ '%.6f' | format(metadata.forecast.projected_remaining_cost_usd) }}{% else %}等待首批審核{% endif %}</strong>
+                <small data-remaining-cost-twd>{% if forecast_ready %}約 NT${{ '%.4f' | format(metadata.forecast.projected_remaining_cost_twd) }}{% endif %}</small>
+                <p>全案預估扣除目前已產生費用</p>
+            </article>
+        </div>
+        <p class="muted workflow-model-costs">模型實際費用：{{ run.model }} <strong data-translator-cost>US${{ '%.6f' | format(metadata.cost_by_model.get(run.model, 0)) }}</strong> · {{ metadata.review_model }} <strong data-reviewer-cost>US${{ '%.6f' | format(metadata.cost_by_model.get(metadata.review_model, 0)) }}</strong></p>
+    </section>
+
+    <section class="panel workflow-phase-panel" aria-labelledby="phase-cost-heading">
+        <div class="section-heading">
+            <div><p class="eyebrow">Cost Breakdown</p><h2 id="phase-cost-heading">各階段明細</h2></div>
+            <p class="muted">修復與複審只會在 Sol 判定需要修正時產生。</p>
+        </div>
+        <div class="workflow-table-scroll">
+        <table class="workflow-phase-table">
+            <thead><tr><th>階段／模型</th><th>Input</th><th>Cached</th><th>Output</th><th>Total</th><th>目前實際費用</th><th>全庫預估</th></tr></thead>
+            <tbody>
+            {% set phase_rows = [
+                ('translation', '初翻', run.model),
+                ('initial_review', '初審', metadata.review_model),
+                ('repair', '修復', run.model),
+                ('re_review', '複審', metadata.review_model)
+            ] %}
+            {% for phase, label, model in phase_rows %}
+            {% set phase_usage = metadata.usage_by_phase.get(phase, {}) %}
+            <tr data-phase-row="{{ phase }}">
+                <th><strong>{{ label }}</strong><small>{{ model }}</small></th>
+                <td data-phase-input="{{ phase }}">{{ '{:,}'.format(phase_usage.get('input_tokens', 0)) }}</td>
+                <td data-phase-cached="{{ phase }}">{{ '{:,}'.format(phase_usage.get('cached_input_tokens', 0)) }}</td>
+                <td data-phase-output="{{ phase }}">{{ '{:,}'.format(phase_usage.get('output_tokens', 0)) }}</td>
+                <td><strong data-phase-total="{{ phase }}">{{ '{:,}'.format(phase_usage.get('total_tokens', 0)) }}</strong></td>
+                <td class="workflow-table-money"><strong data-phase-cost="{{ phase }}">US${{ '%.6f' | format(metadata.cost_by_phase.get(phase, 0)) }}</strong><small data-phase-cost-twd="{{ phase }}">NT${{ '%.4f' | format(metadata.cost_by_phase_twd.get(phase, 0)) }}</small></td>
+                <td class="workflow-table-money">
+                    <strong data-phase-projected-usd="{{ phase }}" {% if not metadata.forecast or phase in metadata.forecast.missing_basis_phases %}hidden{% endif %}>{% if metadata.forecast %}US${{ '%.6f' | format(metadata.forecast.projected_cost_by_phase.get(phase, 0)) }}{% endif %}</strong>
+                    <small data-phase-projected-twd="{{ phase }}" {% if not metadata.forecast or phase in metadata.forecast.missing_basis_phases %}hidden{% endif %}>{% if metadata.forecast %}NT${{ '%.4f' | format(metadata.forecast.projected_cost_by_phase_twd.get(phase, 0)) }}{% endif %}</small>
+                    <span class="muted" data-phase-projected-wait="{{ phase }}" {% if metadata.forecast and phase not in metadata.forecast.missing_basis_phases %}hidden{% endif %}>等待實測</span>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+        {% if metadata.phase_usage_migrated %}<p class="benchmark-disclaimer">此任務曾使用舊版合併帳本；升級前的 Sol 用量只能歸入初審，升級後的複審用量會獨立計算。</p>{% endif %}
+    </section>
+
+    {% if run.error_summary %}<p class="flash flash-error">最近錯誤：{{ run.error_summary }}</p>{% endif %}
+
+    {% if run.status == 'awaiting_review' and latest_batch %}
+    <section class="panel workflow-review-heading">
+        <div><p class="eyebrow">Agent Review</p><h2>第 {{ latest_batch.batch_number }} 批 · Sol 正在自動審核</h2></div>
+        <div><strong>本批目前 US${{ '%.6f' | format(latest_batch.cost_usd) }}</strong><p class="muted">完成後會自動進入下一批</p></div>
+    </section>
+    {% endif %}
+
+    <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">Batch Ledger</p><h2>批次紀錄</h2></div></div>
+        <div class="workflow-run-list">
+            {% for item in batch_rows %}
+            <div class="workflow-run-row">
+                <span><strong>第 {{ item.batch.batch_number }} 批</strong><small>{{ item.batch.item_count }} 題</small></span>
+                <span>{{ item.batch.status }}</span>
+                <span>{{ item.usage.usage.total_tokens or 0 }} tokens</span>
+                <span>US${{ '%.6f' | format(item.batch.cost_usd) }}</span>
+            </div>
+            {% else %}<p class="muted">尚未生成第一題。</p>{% endfor %}
+        </div>
+    </section>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+{% if page_mode == 'run' %}<script src="{{ url_for('static', filename='js/translation-workflow.js') }}" defer></script>{% endif %}
+{% endblock %}

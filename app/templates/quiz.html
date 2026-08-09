@@ -24,7 +24,7 @@
             <div class="filter-control">
                 <label class="filter-stack">
                     <span class="filter-label">題庫範圍</span>
-                    <select name="bank">
+                    <select name="bank" aria-label="題庫">
                         <option value="">全部 PDF 題庫</option>
                         {% for bank in question_banks %}
                         <option value="{{ bank.slug }}" {% if settings.bank_slug == bank.slug %}selected{% endif %}>{{ bank.name }}</option>
@@ -35,7 +35,7 @@
             <div class="filter-control">
                 <label class="filter-stack">
                     <span class="filter-label">作答模式</span>
-                    <select name="answer_mode" data-answer-mode>
+                    <select name="answer_mode" data-answer-mode aria-label="答題模式">
                         {% for item in answer_mode_options %}
                         <option value="{{ item.value }}" {% if settings.answer_mode == item.value %}selected{% endif %}>{{ item.label }}</option>
                         {% endfor %}
@@ -45,7 +45,7 @@
             <div class="filter-control">
                 <label class="filter-stack">
                     <span class="filter-label">出題策略</span>
-                    <select name="focus" data-focus-mode>
+                    <select name="focus" data-focus-mode aria-label="出題策略">
                         {% for item in focus_mode_options %}
                         <option value="{{ item.value }}" {% if settings.focus_mode == item.value %}selected{% endif %}>{{ item.label }}</option>
                         {% endfor %}
@@ -55,7 +55,7 @@
             <div class="filter-control" data-filter-group="mistake-scope">
                 <label class="filter-stack">
                     <span class="filter-label">錯題範圍</span>
-                    <select name="mistake_scope">
+                    <select name="mistake_scope" aria-label="錯題範圍">
                         {% for item in mistake_scope_options %}
                         <option value="{{ item.value }}" {% if settings.mistake_scope == item.value %}selected{% endif %}>{{ item.label }}</option>
                         {% endfor %}
@@ -65,7 +65,7 @@
             <div class="filter-control" data-filter-group="history-window">
                 <label class="filter-stack">
                     <span class="filter-label">歷史時間窗</span>
-                    <select name="history_window">
+                    <select name="history_window" aria-label="歷史區間">
                         {% for item in history_window_options %}
                         <option value="{{ item.value }}" {% if settings.history_window_value == item.value %}selected{% endif %}>{{ item.label }}</option>
                         {% endfor %}
@@ -75,7 +75,7 @@
             <div class="filter-control" data-filter-group="streak">
                 <label class="filter-stack">
                     <span class="filter-label">連錯門檻</span>
-                    <select name="streak">
+                    <select name="streak" aria-label="連續答錯次數">
                         {% for item in streak_threshold_options %}
                         <option value="{{ item.value }}" {% if settings.min_incorrect_streak|string == item.value %}selected{% endif %}>{{ item.label }}</option>
                         {% endfor %}
@@ -128,43 +128,6 @@
     </details>
 </section>
 
-<script>
-(() => {
-    const form = document.querySelector('.filters');
-    if (!form) return;
-
-    const answerMode = form.querySelector('[data-answer-mode]');
-    const focusMode = form.querySelector('[data-focus-mode]');
-    const groups = {
-        count: form.querySelector('[data-filter-group="count"]'),
-        mistakeScope: form.querySelector('[data-filter-group="mistake-scope"]'),
-        historyWindow: form.querySelector('[data-filter-group="history-window"]'),
-        streak: form.querySelector('[data-filter-group="streak"]'),
-    };
-
-    const toggle = (node, show) => {
-        if (!node) return;
-        node.hidden = !show;
-        node.querySelectorAll('select, input').forEach((field) => {
-            field.disabled = !show;
-        });
-    };
-
-    const syncFilters = () => {
-        const answer = answerMode ? answerMode.value : 'batch';
-        const focus = focusMode ? focusMode.value : 'random';
-
-        toggle(groups.count, answer !== 'instant');
-        toggle(groups.mistakeScope, focus === 'frequent_mistakes');
-        toggle(groups.historyWindow, focus !== 'random');
-        toggle(groups.streak, focus === 'frequent_mistakes' || focus === 'most_seen');
-    };
-
-    answerMode?.addEventListener('change', syncFilters);
-    focusMode?.addEventListener('change', syncFilters);
-    syncFilters();
-})();
-</script>
 
 {% if questions %}
 <form method="post" class="cards-list quiz-form" data-total-questions="{{ questions|length }}">
@@ -228,47 +191,6 @@
         <button class="submit-button" type="submit">提交本輪答案</button>
     </section>
 </form>
-<script>
-(() => {
-    const form = document.querySelector('.quiz-form');
-    if (!form) return;
-
-    const answerSheetItems = [...form.querySelectorAll('.answer-sheet-item')];
-    const answeredCountNodes = [...form.querySelectorAll('[data-answered-count]')];
-    const remainingCountNodes = [
-        ...form.querySelectorAll('[data-remaining-count]'),
-        ...form.querySelectorAll('[data-remaining-count-inline]'),
-    ];
-    const progressNodes = [...form.querySelectorAll('[data-progress-label]')];
-    const totalQuestions = Number(form.dataset.totalQuestions || answerSheetItems.length || 0);
-
-    const syncAnswerSheet = () => {
-        const answeredTokens = new Set(
-            [...form.querySelectorAll('input[type="radio"]:checked')].map((input) => input.name.replace(/^q_/, ''))
-        );
-        const answeredCount = answeredTokens.size;
-        const remainingCount = Math.max(totalQuestions - answeredCount, 0);
-        const progress = totalQuestions ? Math.round((answeredCount / totalQuestions) * 100) : 0;
-
-        answerSheetItems.forEach((item) => {
-            item.classList.toggle('is-answered', answeredTokens.has(item.dataset.questionToken));
-        });
-
-        answeredCountNodes.forEach((node) => {
-            node.textContent = String(answeredCount);
-        });
-        remainingCountNodes.forEach((node) => {
-            node.textContent = String(remainingCount);
-        });
-        progressNodes.forEach((node) => {
-            node.textContent = `${progress}%`;
-        });
-    };
-
-    form.addEventListener('change', syncAnswerSheet);
-    syncAnswerSheet();
-})();
-</script>
 {% else %}
 <section class="panel empty-state">
     <h2>目前沒有可出的題目</h2>
@@ -276,4 +198,8 @@
     <p class="muted">如果你剛開始使用，常錯題模式通常會是空的。</p>
 </section>
 {% endif %}
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/quiz-filters.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/quiz-batch.js') }}" defer></script>
 {% endblock %}

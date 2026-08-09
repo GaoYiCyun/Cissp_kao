@@ -3,7 +3,7 @@ from __future__ import annotations
 import random
 from datetime import datetime, timedelta
 
-from sqlalchemy import case, func, select
+from sqlalchemy import case, func, or_, select
 from sqlalchemy.orm import Session
 
 from .domain_map import DOMAIN_NAME_BY_SLUG, classify_term
@@ -67,11 +67,7 @@ def practice_question_quiz_filters() -> list:
         PracticeQuestion.option_c_zh != "",
         PracticeQuestion.option_d_zh != "",
         PracticeQuestion.answer_key.in_(VALID_ANSWER_KEYS),
-        PracticeQuestion.detailed_explanation_zh != "",
-        PracticeQuestion.option_a_explanation_zh != "",
-        PracticeQuestion.option_b_explanation_zh != "",
-        PracticeQuestion.option_c_explanation_zh != "",
-        PracticeQuestion.option_d_explanation_zh != "",
+        or_(PracticeQuestion.detailed_explanation_zh != "", PracticeQuestion.explanation_zh != ""),
         PracticeQuestion.is_disabled.is_(False),
         PracticeQuestion.needs_review.is_(False),
     ]
@@ -550,8 +546,13 @@ def hydrate_questions(session: Session, refs: list[dict]) -> list[dict]:
     terms = session.scalars(select(Term).where(Term.id.in_(term_ids))).all() if term_ids else []
     term_by_id = {term.id: term for term in terms}
 
+    from sqlalchemy.orm import joinedload
     practice_questions = (
-        session.scalars(select(PracticeQuestion).join(QuestionBank).where(PracticeQuestion.id.in_(practice_ids))).all()
+        session.scalars(
+            select(PracticeQuestion)
+            .options(joinedload(PracticeQuestion.bank))
+            .where(PracticeQuestion.id.in_(practice_ids))
+        ).all()
         if practice_ids
         else []
     )

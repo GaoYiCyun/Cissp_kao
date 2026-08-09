@@ -1,0 +1,26 @@
+﻿[OK] Termbase: 226 entries
+  [OK] 'brownout'                                    => 電壓驟降
+  [OK] 'man-in-the-middle attack'                    => 中間人攻擊
+  [OK] 'infrastructure as code'                      => 基礎設施即程式碼
+  [OK] 'executive'                                   => 高階主管
+  [OK] 'authentication certificate'                  => 身分驗證憑證
+  [OK] 'revert'                                      => 還原
+  [OK] 'rollback'                                    => 回滾
+  [OK] 'noise'                                       => 雜訊
+  [OK] 'uninterruptible power supply'                => 不斷電系統
+  [OK] 'denial of service'                           => 阻斷服務攻擊
+  [OK] 'hash collision'                              => 雜湊碰撞
+  [OK] 'residual risk'                               => 剩餘風險
+  [OK] 'audit'                                       => 稽核
+
+[OK] app/translation.py syntax valid, semantic_qa_pass present=True
+[OK] translate_pdf_question_bank.py syntax valid
+     MODEL_DEFAULT=gpt-5.6-luna
+     PROMPT_VERSION=question-translation-2026-07-26.1
+     few_shot_examples=True, hardened_rules=False
+[OK] translate_content.py syntax valid
+     MODEL_DEFAULT=gpt-5.6-luna
+     hardened_rules=False
+[OK] .env OPENAI_MODEL=gpt-5.6-luna
+
+=== All checks passed! ===

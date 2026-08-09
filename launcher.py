@@ -51,7 +51,7 @@ def load_environment(external_root: Path | None = None) -> None:
 
     for path in candidates:
         if path.exists():
-            load_dotenv(path, override=False)
+            load_dotenv(path, override=True)
             break
 
 
@@ -118,7 +118,8 @@ def main() -> None:
 
     schedule_browser_open(url)
     app = create_app()
-    app.run(host=host, port=port, debug=False, use_reloader=False)
+    flask_debug = os.getenv("FLASK_DEBUG", "0").strip().lower() in {"1", "true", "yes", "on"}
+    app.run(host=host, port=port, debug=flask_debug, use_reloader=flask_debug)
 
 
 if __name__ == "__main__":

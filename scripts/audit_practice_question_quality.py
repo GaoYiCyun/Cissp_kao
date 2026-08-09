@@ -169,6 +169,32 @@ def analyze_question(question: PracticeQuestion) -> tuple[list[dict], dict]:
     if question.answer_key not in VALID_ANSWER_KEYS:
         add_reason(reasons, "answer_key_invalid", "high", "answer_key", str(question.answer_key))
 
+    prompt_text = clean_text(question.prompt)
+    if re.search(r"\b(?:choose|select)\s+(?:the\s+)?two\b|\(\s*choose\s+two\s*\)", prompt_text, re.IGNORECASE):
+        if question.answer_key in VALID_ANSWER_KEYS:
+            add_reason(
+                reasons,
+                "multi_select_question_has_single_answer_key",
+                "high",
+                "answer_key",
+                str(question.answer_key),
+            )
+
+    for field in ("option_a", "option_b", "option_c", "option_d"):
+        option_text = clean_text(getattr(question, field))
+        if re.search(r"(?:^|\s)[EF][.)]\s+", option_text):
+            add_reason(reasons, "extra_options_merged_into_abcd", "high", field, shorten(option_text))
+
+    explanation_prefix = re.match(r"^[\s,;:]*([A-D](?:\s*[,/&+]\s*[A-D])+)", clean_text(question.explanation), re.IGNORECASE)
+    if explanation_prefix and question.answer_key not in set(re.findall(r"[A-D]", explanation_prefix.group(1).upper())):
+        add_reason(
+            reasons,
+            "answer_key_conflicts_with_explanation_prefix",
+            "high",
+            "answer_key",
+            f"key={question.answer_key}; explanation={explanation_prefix.group(1)}",
+        )
+
     severity_rank = {"high": 3, "medium": 2, "low": 1}
     highest = max((severity_rank[item["severity"]] for item in reasons), default=0)
     severity = {3: "high", 2: "medium", 1: "low", 0: "ok"}[highest]
@@ -208,7 +234,18 @@ def build_recommendation(summary: dict) -> str:
     untranslated = summary["reason_counts"].get("translation_same_as_source", 0)
     missing_detail = summary["reason_counts"].get("detailed_explanation_zh_missing", 0)
     bad_english = summary["reason_counts"].get("contains_excessive_english", 0) + summary["reason_counts"].get("detailed_explanation_zh_contains_excessive_english", 0)
+    source_integrity = sum(
+        summary["reason_counts"].get(code, 0)
+        for code in (
+            "extra_options_merged_into_abcd",
+            "answer_key_conflicts_with_explanation_prefix",
+            "multi_select_question_has_single_answer_key",
+            "answer_key_invalid",
+        )
+    )
 
+    if source_integrity:
+        return "recommend_fix_source_integrity_before_translation"
     if high / total >= 0.20 or untranslated >= 100 or missing_detail >= 100 or bad_english >= 300:
         return "recommend_full_ai_overwrite"
     if high > 0 or medium / total >= 0.15:

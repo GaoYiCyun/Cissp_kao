@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CISSP Traditional Chinese termbase",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": true,
+    "required": ["en", "zh_tw"],
+    "properties": {
+      "en": {"type": "string", "minLength": 1},
+      "zh_tw": {"type": "string", "minLength": 1},
+      "aliases": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+      "mode": {
+        "type": "string",
+        "enum": ["translate", "preserve", "bilingual", "contextual", "command"]
+      },
+      "category": {"type": "string"},
+      "domains": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+      "case_sensitive": {"type": "boolean"},
+      "preferred_display": {"type": "string"},
+      "forbidden_translations": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+      "notes": {"type": "string"},
+      "keep_english": {"type": "boolean", "description": "Legacy compatibility; prefer mode."}
+    }
+  }
+}
