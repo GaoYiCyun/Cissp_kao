@@ -750,8 +750,11 @@ def study():
 
 
 @main_blueprint.route("/quiz", methods=["GET", "POST"])
-@learner_required
 def quiz():
+    settings = get_quiz_settings()
+    if request.method == "GET" and settings["answer_mode"] == "instant":
+        return redirect(url_for("main.quiz_instant", reset=1, **request.args))
+
     db = get_session()
     try:
         option_data = get_quiz_option_data(db)
@@ -785,10 +788,6 @@ def quiz():
                 immersive_quiz=True,
                 **option_data,
             )
-
-        settings = get_quiz_settings()
-        if settings["answer_mode"] == "instant":
-            return redirect(url_for("main.quiz_instant", reset=1, **request.args))
 
         refs = build_quiz_refs(
             db,

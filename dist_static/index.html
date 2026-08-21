@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CISSP 資訊系統安全專業人員認證 - 高效刷題與錯題本系統。支援8大領域練習、模擬測驗與詳細中文解析。">
+  <title>CISSP Practice Hub | 資訊系統安全專家認證刷題系統</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-logo"><i class="fa-solid fa-shield-halved"></i></div>
+        <div>
+          <h1 class="brand-title">CISSP <span>Practice Hub</span></h1>
+          <p class="brand-sub">資訊系統安全專家認證刷題系統 · 1,472 題精選題庫</p>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <button class="nav-btn active" data-view="quiz-setup"><i class="fa-solid fa-pen-to-square"></i> 開始刷題</button>
+        <button class="nav-btn" data-view="mistakes"><i class="fa-solid fa-triangle-exclamation"></i> 錯題本 <span class="badge" id="mistakeBadge">0</span></button>
+        <button class="nav-btn" data-view="bookmarks"><i class="fa-solid fa-bookmark"></i> 收藏題 <span class="badge" id="bookmarkBadge">0</span></button>
+        <button class="nav-btn" data-view="analytics"><i class="fa-solid fa-chart-pie"></i> 戰績統計</button>
+        <button class="nav-btn icon-only" id="backupBtn" title="備份/還原進度"><i class="fa-solid fa-database"></i></button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="container main-content">
+
+    <!-- View 1: Quiz Setup -->
+    <section class="view-panel active" id="view-quiz-setup">
+      <div class="setup-grid">
+        <!-- Setup Control Card -->
+        <div class="card setup-card">
+          <div class="card-header">
+            <h2><i class="fa-solid fa-sliders"></i> 建立測驗與練習目標</h2>
+            <p>請選擇領域、題數與測驗模式，開始練習</p>
+          </div>
+
+          <form id="quizSetupForm" onsubmit="return false;">
+            <!-- Domain Selection -->
+            <div class="form-group">
+              <label><i class="fa-solid fa-layer-group"></i> 測驗領域 (CISSP Domains)</label>
+              <select id="setupDomain" class="form-select">
+                <option value="ALL">🌐 全領域混合練習 (All 8 Domains)</option>
+                <option value="Domain 1">Domain 1: 安全與風險管理 (Security & Risk Management)</option>
+                <option value="Domain 2">Domain 2: 資產安全 (Asset Security)</option>
+                <option value="Domain 3">Domain 3: 安全架構與工程 (Security Architecture & Engineering)</option>
+                <option value="Domain 4">Domain 4: 通訊與網路安全 (Communication & Network Security)</option>
+                <option value="Domain 5">Domain 5: 身分識別與存取管理 (Identity & Access Management)</option>
+                <option value="Domain 6">Domain 6: 安全評估與測試 (Security Assessment & Testing)</option>
+                <option value="Domain 7">Domain 7: 安全營運 (Security Operations)</option>
+                <option value="Domain 8">Domain 8: 軟體開發安全 (Software Development Security)</option>
+              </select>
+            </div>
+
+            <!-- Quiz Count -->
+            <div class="form-group">
+              <label><i class="fa-solid fa-list-ol"></i> 練習題數</label>
+              <div class="pill-options" id="countOptions">
+                <button type="button" class="pill-btn active" data-count="10">10 題</button>
+                <button type="button" class="pill-btn" data-count="25">25 題</button>
+                <button type="button" class="pill-btn" data-count="50">50 題</button>
+                <button type="button" class="pill-btn" data-count="100">100 題</button>
+              </div>
+            </div>
+
+            <!-- Quiz Mode -->
+            <div class="form-group">
+              <label><i class="fa-solid fa-bolt"></i> 答題與回饋模式</label>
+              <div class="mode-cards-grid">
+                <label class="mode-card active">
+                  <input type="radio" name="answerMode" value="instant" checked>
+                  <div>
+                    <strong><i class="fa-solid fa-bolt"></i> 即時對答模式</strong>
+                    <p>點選選項後，立即顯示正確答案與詳細解析。</p>
+                  </div>
+                </label>
+                <label class="mode-card">
+                  <input type="radio" name="answerMode" value="exam">
+                  <div>
+                    <strong><i class="fa-solid fa-stopwatch"></i> 模擬考試模式</strong>
+                    <p>計時測驗，全部答完提交後計算總分與詳細報告。</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-block" id="startQuizBtn">
+              <i class="fa-solid fa-play"></i> 開始練習測驗
+            </button>
+          </form>
+        </div>
+
+        <!-- Dashboard Stat Cards -->
+        <div class="stats-overview">
+          <div class="stat-card">
+            <div class="stat-icon gold"><i class="fa-solid fa-fire"></i></div>
+            <div>
+              <span class="stat-label">連續刷題天數</span>
+              <span class="stat-val" id="statStreak">0 天</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+            <div>
+              <span class="stat-label">累積答對率</span>
+              <span class="stat-val" id="statAccuracy">0%</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon blue"><i class="fa-solid fa-pencil"></i></div>
+            <div>
+              <span class="stat-label">總練習題數</span>
+              <span class="stat-val" id="statTotalAnswered">0 題</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon red"><i class="fa-solid fa-bookmark"></i></div>
+            <div>
+              <span class="stat-label">待複習錯題</span>
+              <span class="stat-val" id="statMistakeCount">0 題</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 2: Active Quiz Room -->
+    <section class="view-panel" id="view-quiz-room">
+      <div class="card quiz-card">
+        <!-- Quiz Top Bar -->
+        <div class="quiz-top-bar">
+          <div class="quiz-progress-text">
+            <span>題目 <strong id="currentQuestionNum">1</strong> / <span id="totalQuestionsNum">10</span></span>
+            <span class="domain-pill" id="currentDomainTag">Domain 1: 安全與風險管理</span>
+          </div>
+          <div class="quiz-actions-top">
+            <button class="icon-btn" id="toggleEnBtn" title="切換英文章"><i class="fa-solid fa-language"></i> 英文原題</button>
+            <button class="icon-btn" id="bookmarkToggleBtn" title="收藏此題"><i class="fa-regular fa-bookmark"></i> 收藏</button>
+            <div class="timer-box" id="quizTimerBox"><i class="fa-solid fa-clock"></i> <span id="quizTimerText">00:00</span></div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quizProgressFill" style="width: 10%;"></div>
+        </div>
+
+        <!-- Question Prompt -->
+        <div class="question-box">
+          <h2 class="question-title" id="questionPrompt">題目加載中...</h2>
+          <div class="question-en" id="questionEnPrompt" style="display:none;"></div>
+        </div>
+
+        <!-- Options Container -->
+        <div class="options-grid" id="optionsContainer">
+          <!-- Injected via JS -->
+        </div>
+
+        <!-- Instant Explanation Box -->
+        <div class="explanation-box" id="explanationBox" style="display:none;">
+          <div class="exp-header" id="expHeader">
+            <i class="fa-solid fa-circle-check"></i> <span id="expResultText">回答正確！</span>
+          </div>
+          <div class="exp-body" id="expBodyText">
+            <!-- Explanation injected via JS -->
+          </div>
+        </div>
+
+        <!-- Quiz Footer Controls -->
+        <div class="quiz-footer">
+          <button class="btn btn-outline" id="prevQuestionBtn" disabled><i class="fa-solid fa-chevron-left"></i> 上一題</button>
+          <div class="quiz-footer-center">
+            <button class="btn btn-gold" id="showExpBtn" style="display:none;"><i class="fa-solid fa-lightbulb"></i> 查看解析</button>
+          </div>
+          <button class="btn btn-primary" id="nextQuestionBtn">下一題 <i class="fa-solid fa-chevron-right"></i></button>
+          <button class="btn btn-success" id="submitExamBtn" style="display:none;"><i class="fa-solid fa-paper-plane"></i> 提交試卷</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 3: Exam Results Summary -->
+    <section class="view-panel" id="view-quiz-result">
+      <div class="card result-card text-center">
+        <div class="result-badge-icon" id="resultScoreBadge">🏆</div>
+        <h2 id="resultTitleText">測驗完成！</h2>
+        <div class="score-display">
+          <div class="score-num" id="resultScoreVal">80分</div>
+          <p id="resultSubText">答對 8 題 / 共 10 題 (正確率 80%)</p>
+        </div>
+
+        <div class="result-breakdown-box" id="resultDomainBreakdown">
+          <!-- Injected via JS -->
+        </div>
+
+        <div class="result-actions">
+          <button class="btn btn-outline" id="reviewExamQuestionsBtn"><i class="fa-solid fa-list-check"></i> 逐題檢視解析</button>
+          <button class="btn btn-primary" id="restartQuizBtn"><i class="fa-solid fa-rotate-right"></i> 再測一次</button>
+        </div>
+
+        <div id="examReviewContainer" style="display:none; margin-top:28px; text-align:left; border-top:1px solid var(--border-color); padding-top:24px;">
+          <h3 style="margin-bottom:16px; color:var(--text-main);"><i class="fa-solid fa-clipboard-check"></i> 測驗逐題詳解與檢討</h3>
+          <div id="examReviewList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 4: Mistake Notebook -->
+    <section class="view-panel" id="view-mistakes">
+      <div class="card">
+        <div class="card-header flex-between">
+          <div>
+            <h2><i class="fa-solid fa-triangle-exclamation"></i> 錯題本 (Mistakes Notebook)</h2>
+            <p>系統自動記錄答錯之題目，重複複習直到徹底掌握</p>
+          </div>
+          <button class="btn btn-gold" id="practiceMistakesBtn"><i class="fa-solid fa-fire"></i> 專門刷錯題 (<span id="mistakeCountText">0</span>)</button>
+        </div>
+
+        <div class="review-filter-bar">
+          <select id="mistakesDomainFilter" aria-label="篩選領域">
+            <option value="ALL">全部 8 大領域</option>
+            <option value="Domain 1">Domain 1: 安全與風險管理</option>
+            <option value="Domain 2">Domain 2: 資產安全</option>
+            <option value="Domain 3">Domain 3: 安全架構與工程</option>
+            <option value="Domain 4">Domain 4: 通訊與網路安全</option>
+            <option value="Domain 5">Domain 5: 身分識別與存取管理 (IAM)</option>
+            <option value="Domain 6">Domain 6: 安全評估與測試</option>
+            <option value="Domain 7">Domain 7: 安全營運</option>
+            <option value="Domain 8">Domain 8: 軟體開發安全</option>
+          </select>
+          <input type="text" id="mistakesSearchInput" placeholder="搜尋錯題關鍵字或題號..." style="flex:1; min-width:200px;">
+        </div>
+
+        <div class="mistakes-list" id="mistakesList">
+          <!-- Injected via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- View 5: Bookmarks -->
+    <section class="view-panel" id="view-bookmarks">
+      <div class="card">
+        <div class="card-header">
+          <h2><i class="fa-solid fa-bookmark"></i> 題目收藏庫</h2>
+          <p>您標記星號收藏的重點觀念與難題</p>
+        </div>
+
+        <div class="review-filter-bar">
+          <select id="bookmarksDomainFilter" aria-label="篩選領域">
+            <option value="ALL">全部 8 大領域</option>
+            <option value="Domain 1">Domain 1: 安全與風險管理</option>
+            <option value="Domain 2">Domain 2: 資產安全</option>
+            <option value="Domain 3">Domain 3: 安全架構與工程</option>
+            <option value="Domain 4">Domain 4: 通訊與網路安全</option>
+            <option value="Domain 5">Domain 5: 身分識別與存取管理 (IAM)</option>
+            <option value="Domain 6">Domain 6: 安全評估與測試</option>
+            <option value="Domain 7">Domain 7: 安全營運</option>
+            <option value="Domain 8">Domain 8: 軟體開發安全</option>
+          </select>
+          <input type="text" id="bookmarksSearchInput" placeholder="搜尋收藏題目關鍵字或題號..." style="flex:1; min-width:200px;">
+        </div>
+
+        <div class="bookmarks-list" id="bookmarksList">
+          <!-- Injected via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- View 6: Analytics Dashboard -->
+    <section class="view-panel" id="view-analytics">
+      <div class="card">
+        <div class="card-header">
+          <h2><i class="fa-solid fa-chart-pie"></i> CISSP 8 大領域戰績分析</h2>
+          <p>了解自己在各專業領域的答題正確率與弱點分析</p>
+        </div>
+
+        <div class="domains-analytics-grid" id="domainsAnalyticsGrid">
+          <!-- Injected via JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Backup & Restore Modal -->
+  <div class="modal-overlay" id="backupModal">
+    <div class="modal-card modal-md">
+      <button class="modal-close" id="closeBackupModal"><i class="fa-solid fa-xmark"></i></button>
+      <h2><i class="fa-solid fa-database"></i> 學習進度備份與還原</h2>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:16px;">
+        您的錯題本、收藏題與答題戰績皆儲存於本地瀏覽器中。您隨時可匯出備份檔案至其他裝置使用。
+      </p>
+
+      <div class="backup-action-box">
+        <button class="btn btn-outline btn-block" id="exportProgressBtn">
+          <i class="fa-solid fa-download"></i> 匯出學習進度 JSON 備份檔
+        </button>
+        
+        <div style="margin: 16px 0; border-top: 1px dashed #444; padding-top: 16px;">
+          <label style="display:block; margin-bottom:8px; font-weight:600;">匯入備份 JSON 檔案：</label>
+          <input type="file" id="importFileInput" accept=".json" class="form-input">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>

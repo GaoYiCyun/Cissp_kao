@@ -216,6 +216,13 @@
         {% endfor %}
     </div>
 
+    {% if current_question.explanation_en %}
+    <p><strong>原文解析：</strong>{{ current_question.explanation_en }}</p>
+    {% endif %}
+    {% if current_question.explanation_zh %}
+    <p><strong>中文解析：</strong>{{ current_question.explanation_zh }}</p>
+    {% endif %}
+
     {% set question = current_question %}
     {% include "_question_report_form.html" %}
     <form method="post" class="action-row">
