@@ -110,34 +110,62 @@
 
         <!-- Dashboard Stat Cards -->
         <div class="stats-overview">
+          <!-- Card 1: 今日答題正確率 (Focus Card) -->
+          <div class="stat-card stat-card-highlight">
+            <div class="stat-icon green"><i class="fa-solid fa-bullseye"></i></div>
+            <div class="stat-info-wrap">
+              <div class="stat-label-row">
+                <span class="stat-label">今日答題正確率</span>
+                <span class="stat-tag today-tag">今日獨立統計</span>
+              </div>
+              <div class="stat-val-group">
+                <span class="stat-val highlight-green" id="statTodayAccuracy">尚未作答</span>
+                <span class="stat-sub" id="statTodayCount">今日已練 0 題</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: 今日新增錯題 (Direct Action Card) -->
+          <div class="stat-card" id="cardTodayMistakes" style="cursor:pointer;" title="點擊直接專題練習今日錯題">
+            <div class="stat-icon red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <div class="stat-info-wrap">
+              <div class="stat-label-row">
+                <span class="stat-label">今日新增錯題</span>
+                <span class="stat-tag red-tag" id="statTodayMistakeTag">0 題</span>
+              </div>
+              <div class="stat-val-group">
+                <span class="stat-val text-danger" id="statTodayMistakeCount">0 題</span>
+                <span class="stat-sub text-primary"><i class="fa-solid fa-bolt"></i> 點此直接刷今日錯題</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: 連續刷題天數 -->
           <div class="stat-card">
             <div class="stat-icon gold"><i class="fa-solid fa-fire"></i></div>
-            <div>
-              <span class="stat-label">連續刷題天數</span>
+            <div class="stat-info-wrap">
+              <span class="stat-label">連續學習天數</span>
               <span class="stat-val" id="statStreak">0 天</span>
             </div>
           </div>
 
+          <!-- Card 4: 歷史累積答對率 -->
           <div class="stat-card">
-            <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
-            <div>
-              <span class="stat-label">累積答對率</span>
-              <span class="stat-val" id="statAccuracy">0%</span>
+            <div class="stat-icon blue"><i class="fa-solid fa-chart-line"></i></div>
+            <div class="stat-info-wrap">
+              <span class="stat-label">歷史累積答對率</span>
+              <div class="stat-val-group">
+                <span class="stat-val" id="statAccuracy">0%</span>
+                <span class="stat-sub" id="statTotalAnswered">總計 0 題</span>
+              </div>
             </div>
           </div>
 
+          <!-- Card 5: 全部待複習錯題 -->
           <div class="stat-card">
-            <div class="stat-icon blue"><i class="fa-solid fa-pencil"></i></div>
-            <div>
-              <span class="stat-label">總練習題數</span>
-              <span class="stat-val" id="statTotalAnswered">0 題</span>
-            </div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-icon red"><i class="fa-solid fa-bookmark"></i></div>
-            <div>
-              <span class="stat-label">待複習錯題</span>
+            <div class="stat-icon purple"><i class="fa-solid fa-bookmark"></i></div>
+            <div class="stat-info-wrap">
+              <span class="stat-label">全部待複習錯題</span>
               <span class="stat-val" id="statMistakeCount">0 題</span>
             </div>
           </div>
@@ -228,12 +256,25 @@
     <!-- View 4: Mistake Notebook -->
     <section class="view-panel" id="view-mistakes">
       <div class="card">
-        <div class="card-header flex-between">
+        <div class="card-header flex-between flex-wrap gap-12">
           <div>
             <h2><i class="fa-solid fa-triangle-exclamation"></i> 錯題本 (Mistakes Notebook)</h2>
-            <p>系統自動記錄答錯之題目，重複複習直到徹底掌握</p>
+            <p>系統自動分類記錄答錯之題目，支援今日錯題快刷與歷史重點複習</p>
           </div>
-          <button class="btn btn-gold" id="practiceMistakesBtn"><i class="fa-solid fa-fire"></i> 專門刷錯題 (<span id="mistakeCountText">0</span>)</button>
+          <div class="header-action-btns">
+            <button class="btn btn-gold" id="practiceTodayMistakesBtn"><i class="fa-solid fa-bolt"></i> 專門刷今日錯題 (<span id="todayMistakeCountText">0</span>)</button>
+            <button class="btn btn-outline" id="practiceMistakesBtn"><i class="fa-solid fa-fire"></i> 刷全部錯題 (<span id="mistakeCountText">0</span>)</button>
+          </div>
+        </div>
+
+        <!-- Time Filter Tabs: 全部錯題 vs 今日錯題 -->
+        <div class="mistakes-tab-bar">
+          <button class="tab-btn active" id="tabAllMistakes" data-time-filter="all">
+            <i class="fa-solid fa-list"></i> 全部錯題 (<span id="tabCountAll">0</span>)
+          </button>
+          <button class="tab-btn" id="tabTodayMistakes" data-time-filter="today">
+            <i class="fa-solid fa-bolt"></i> ⚡ 今日新增錯題 (<span id="tabCountToday">0</span>)
+          </button>
         </div>
 
         <div class="review-filter-bar">
@@ -289,9 +330,14 @@
     <!-- View 6: Analytics Dashboard -->
     <section class="view-panel" id="view-analytics">
       <div class="card">
-        <div class="card-header">
-          <h2><i class="fa-solid fa-chart-pie"></i> CISSP 8 大領域戰績分析</h2>
-          <p>了解自己在各專業領域的答題正確率與弱點分析</p>
+        <div class="card-header flex-between flex-wrap gap-12">
+          <div>
+            <h2><i class="fa-solid fa-chart-pie"></i> CISSP 8 大領域戰績分析</h2>
+            <p>了解自己在各專業領域的答題正確率與弱點分析</p>
+          </div>
+          <button class="btn btn-outline text-danger" id="resetStatsBtn" title="若想重新累積乾淨戰績，可點此重設統計數據">
+            <i class="fa-solid fa-trash-can"></i> 重設歷史統計
+          </button>
         </div>
 
         <div class="domains-analytics-grid" id="domainsAnalyticsGrid">

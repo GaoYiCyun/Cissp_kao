@@ -10,27 +10,62 @@ document.addEventListener('DOMContentLoaded', () => {
      ========================================== */
   const Storage = {
     KEY_MISTAKES: 'cissp_mistakes',
+    KEY_MISTAKE_RECORDS: 'cissp_mistake_records',
     KEY_BOOKMARKS: 'cissp_bookmarks',
     KEY_STATS: 'cissp_stats',
+
+    getTodayDateStr() {
+      const d = new Date();
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    },
 
     getMistakes() {
       return JSON.parse(localStorage.getItem(this.KEY_MISTAKES)) || [];
     },
-    saveMistakes(list) {
+    getMistakeRecords() {
+      return JSON.parse(localStorage.getItem(this.KEY_MISTAKE_RECORDS)) || [];
+    },
+    saveMistakes(list, records = null) {
       localStorage.setItem(this.KEY_MISTAKES, JSON.stringify(list));
+      if (records) {
+        localStorage.setItem(this.KEY_MISTAKE_RECORDS, JSON.stringify(records));
+      }
       updateBadges();
+    },
+    getTodayMistakes() {
+      const today = this.getTodayDateStr();
+      const records = this.getMistakeRecords();
+      const todayIds = records.filter(r => r.date === today).map(r => r.id);
+      const activeMistakes = this.getMistakes();
+      return activeMistakes.filter(id => todayIds.includes(id));
     },
     addMistake(id) {
       const list = this.getMistakes();
+      const records = this.getMistakeRecords();
+      const today = this.getTodayDateStr();
+
       if (!list.includes(id)) {
         list.push(id);
-        this.saveMistakes(list);
       }
+      const existingIdx = records.findIndex(r => r.id === id);
+      if (existingIdx >= 0) {
+        records[existingIdx].date = today;
+        records[existingIdx].timestamp = Date.now();
+      } else {
+        records.push({ id, date: today, timestamp: Date.now() });
+      }
+
+      this.saveMistakes(list, records);
     },
     removeMistake(id) {
       let list = this.getMistakes();
+      let records = this.getMistakeRecords();
       list = list.filter(item => item !== id);
-      this.saveMistakes(list);
+      records = records.filter(item => item.id !== id);
+      this.saveMistakes(list, records);
     },
 
     getBookmarks() {
@@ -54,28 +89,69 @@ document.addEventListener('DOMContentLoaded', () => {
     },
 
     getStats() {
+      const today = this.getTodayDateStr();
       const def = {
         totalAnswered: 0,
         totalCorrect: 0,
+        todayAnswered: 0,
+        todayCorrect: 0,
+        todayDate: today,
         streak: 1,
-        lastDate: new Date().toDateString(),
-        domainStats: {}
+        lastDate: today,
+        domainStats: {},
+        dailyHistory: {}
       };
-      return JSON.parse(localStorage.getItem(this.KEY_STATS)) || def;
+      const saved = JSON.parse(localStorage.getItem(this.KEY_STATS));
+      if (!saved) return def;
+
+      // If new day, reset today's counters
+      if (saved.todayDate !== today) {
+        saved.todayDate = today;
+        saved.todayAnswered = 0;
+        saved.todayCorrect = 0;
+      }
+      if (!saved.domainStats) saved.domainStats = {};
+      if (!saved.dailyHistory) saved.dailyHistory = {};
+      return saved;
     },
     saveStats(stats) {
       localStorage.setItem(this.KEY_STATS, JSON.stringify(stats));
       renderStatsOverview();
     },
+    resetStats() {
+      const today = this.getTodayDateStr();
+      const resetData = {
+        totalAnswered: 0,
+        totalCorrect: 0,
+        todayAnswered: 0,
+        todayCorrect: 0,
+        todayDate: today,
+        streak: 1,
+        lastDate: today,
+        domainStats: {},
+        dailyHistory: {}
+      };
+      this.saveStats(resetData);
+    },
     recordAnswer(domain, isCorrect) {
       const stats = this.getStats();
+      const today = this.getTodayDateStr();
+
       stats.totalAnswered += 1;
       if (isCorrect) stats.totalCorrect += 1;
 
+      // Today stats
+      if (stats.todayDate !== today) {
+        stats.todayDate = today;
+        stats.todayAnswered = 0;
+        stats.todayCorrect = 0;
+      }
+      stats.todayAnswered += 1;
+      if (isCorrect) stats.todayCorrect += 1;
+
       // Streak calculation
-      const today = new Date().toDateString();
       if (stats.lastDate !== today) {
-        stats.streak += 1;
+        stats.streak = (stats.streak || 0) + 1;
         stats.lastDate = today;
       }
 
@@ -85,6 +161,13 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       stats.domainStats[domain].answered += 1;
       if (isCorrect) stats.domainStats[domain].correct += 1;
+
+      // Daily History
+      if (!stats.dailyHistory[today]) {
+        stats.dailyHistory[today] = { answered: 0, correct: 0 };
+      }
+      stats.dailyHistory[today].answered += 1;
+      if (isCorrect) stats.dailyHistory[today].correct += 1;
 
       this.saveStats(stats);
     }
@@ -101,6 +184,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let quizTimer = null;
   let secondsElapsed = 0;
   let isEnVisible = false;
+  let currentMistakesTimeFilter = 'all'; // 'all' or 'today'
 
   /* ==========================================
      3. DOM ELEMENTS
@@ -114,6 +198,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const countBtns = document.querySelectorAll('#countOptions .pill-btn');
   const startQuizBtn = document.getElementById('startQuizBtn');
   const practiceMistakesBtn = document.getElementById('practiceMistakesBtn');
+  const practiceTodayMistakesBtn = document.getElementById('practiceTodayMistakesBtn');
+  const cardTodayMistakes = document.getElementById('cardTodayMistakes');
 
   // Quiz Room Elements
   const currentQuestionNum = document.getElementById('currentQuestionNum');
@@ -142,6 +228,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const restartQuizBtn = document.getElementById('restartQuizBtn');
   const reviewExamQuestionsBtn = document.getElementById('reviewExamQuestionsBtn');
 
+  // Mistakes Tab Elements
+  const tabAllMistakes = document.getElementById('tabAllMistakes');
+  const tabTodayMistakes = document.getElementById('tabTodayMistakes');
+
+  // Analytics Reset
+  const resetStatsBtn = document.getElementById('resetStatsBtn');
+
   // Backup Modal
   const backupBtn = document.getElementById('backupBtn');
   const backupModal = document.getElementById('backupModal');
@@ -167,29 +260,64 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function updateBadges() {
     const mistakes = Storage.getMistakes();
+    const todayMistakes = Storage.getTodayMistakes();
     const bookmarks = Storage.getBookmarks();
+
     if (mistakeBadge) mistakeBadge.textContent = mistakes.length;
     if (bookmarkBadge) bookmarkBadge.textContent = bookmarks.length;
+
     const mistakeCountText = document.getElementById('mistakeCountText');
     if (mistakeCountText) mistakeCountText.textContent = mistakes.length;
+
+    const todayMistakeCountText = document.getElementById('todayMistakeCountText');
+    if (todayMistakeCountText) todayMistakeCountText.textContent = todayMistakes.length;
+
+    const tabCountAll = document.getElementById('tabCountAll');
+    if (tabCountAll) tabCountAll.textContent = mistakes.length;
+
+    const tabCountToday = document.getElementById('tabCountToday');
+    if (tabCountToday) tabCountToday.textContent = todayMistakes.length;
   }
 
   function renderStatsOverview() {
     const stats = Storage.getStats();
     const mistakes = Storage.getMistakes();
+    const todayMistakes = Storage.getTodayMistakes();
 
+    // Today Accuracy Card
+    const statTodayAccuracy = document.getElementById('statTodayAccuracy');
+    const statTodayCount = document.getElementById('statTodayCount');
+    if (statTodayAccuracy) {
+      if (stats.todayAnswered > 0) {
+        const todayPct = Math.round((stats.todayCorrect / stats.todayAnswered) * 100);
+        statTodayAccuracy.textContent = `${todayPct}% (${stats.todayCorrect}/${stats.todayAnswered})`;
+      } else {
+        statTodayAccuracy.textContent = '尚未作答';
+      }
+    }
+    if (statTodayCount) {
+      statTodayCount.textContent = `今日已練 ${stats.todayAnswered || 0} 題 (答對 ${stats.todayCorrect || 0} 題)`;
+    }
+
+    // Today Mistakes Card
+    const statTodayMistakeCount = document.getElementById('statTodayMistakeCount');
+    const statTodayMistakeTag = document.getElementById('statTodayMistakeTag');
+    if (statTodayMistakeCount) statTodayMistakeCount.textContent = `${todayMistakes.length} 題`;
+    if (statTodayMistakeTag) statTodayMistakeTag.textContent = `${todayMistakes.length} 題`;
+
+    // Overall Stats Cards
     const statStreak = document.getElementById('statStreak');
     const statAccuracy = document.getElementById('statAccuracy');
     const statTotalAnswered = document.getElementById('statTotalAnswered');
     const statMistakeCount = document.getElementById('statMistakeCount');
 
-    if (statStreak) statStreak.textContent = `${stats.streak} 天`;
-    if (statTotalAnswered) statTotalAnswered.textContent = `${stats.totalAnswered} 題`;
+    if (statStreak) statStreak.textContent = `${stats.streak || 1} 天`;
+    if (statTotalAnswered) statTotalAnswered.textContent = `總計 ${stats.totalAnswered || 0} 題`;
     if (statMistakeCount) statMistakeCount.textContent = `${mistakes.length} 題`;
 
     if (statAccuracy) {
       const pct = stats.totalAnswered > 0 ? Math.round((stats.totalCorrect / stats.totalAnswered) * 100) : 0;
-      statAccuracy.textContent = `${pct}%`;
+      statAccuracy.textContent = `${pct}% (${stats.totalCorrect || 0}/${stats.totalAnswered || 0})`;
     }
   }
 
@@ -250,10 +378,36 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  if (practiceTodayMistakesBtn) {
+    practiceTodayMistakesBtn.addEventListener('click', () => {
+      const todayMistakes = Storage.getTodayMistakes();
+      if (todayMistakes.length === 0) {
+        showToast('🎉 今日尚未產生任何錯題！太棒了！');
+        return;
+      }
+      const filtered = allQuestions.filter(q => todayMistakes.includes(q.id));
+      startQuizCustomList(filtered, 'instant', '⚡ 今日錯題特訓專區');
+    });
+  }
+
+  if (cardTodayMistakes) {
+    cardTodayMistakes.addEventListener('click', () => {
+      const todayMistakes = Storage.getTodayMistakes();
+      if (todayMistakes.length === 0) {
+        showToast('🎉 今日目前沒有錯題紀錄！繼續保持！');
+        return;
+      }
+      currentMistakesTimeFilter = 'today';
+      if (tabAllMistakes) tabAllMistakes.classList.remove('active');
+      if (tabTodayMistakes) tabTodayMistakes.classList.add('active');
+      switchView('mistakes');
+    });
+  }
+
   function startQuiz(domainFilter, count, mode) {
     let pool = allQuestions;
     if (domainFilter !== 'ALL') {
-      pool = pool.filter(q => q.domain.includes(domainFilter));
+      pool = pool.filter(q => q.domain && q.domain.includes(domainFilter));
     }
 
     if (pool.length === 0) {
@@ -261,7 +415,6 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    // Shuffle pool
     const shuffled = [...pool].sort(() => Math.random() - 0.5);
     const selectedList = shuffled.slice(0, count);
 
@@ -279,169 +432,192 @@ document.addEventListener('DOMContentLoaded', () => {
     if (quizTimer) clearInterval(quizTimer);
     quizTimer = setInterval(() => {
       secondsElapsed++;
-      const mins = Math.floor(secondsElapsed / 60).toString().padStart(2, '0');
-      const secs = (secondsElapsed % 60).toString().padStart(2, '0');
+      const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
+      const secs = String(secondsElapsed % 60).padStart(2, '0');
       if (quizTimerText) quizTimerText.textContent = `${mins}:${secs}`;
     }, 1000);
 
     switchView('quiz-room');
-    renderCurrentQuestion();
+    loadQuestion(currentIdx);
   }
 
-  function renderCurrentQuestion() {
-    if (currentQuizList.length === 0) return;
-    const q = currentQuizList[currentIdx];
+  /* ==========================================
+     7. QUESTION RENDERING & INTERACTIONS
+     ========================================== */
+  function loadQuestion(idx) {
+    const q = currentQuizList[idx];
+    if (!q) return;
 
-    currentQuestionNum.textContent = currentIdx + 1;
-    totalQuestionsNum.textContent = currentQuizList.length;
-    currentDomainTag.textContent = q.domain;
-    
-    const pct = ((currentIdx + 1) / currentQuizList.length) * 100;
-    quizProgressFill.style.width = `${pct}%`;
+    // Progress updates
+    if (currentQuestionNum) currentQuestionNum.textContent = idx + 1;
+    if (totalQuestionsNum) totalQuestionsNum.textContent = currentQuizList.length;
+    if (currentDomainTag) currentDomainTag.textContent = q.domain || 'CISSP 知識領域';
 
-    questionPrompt.textContent = `${q.id}. ${q.q}`;
-    questionEnPrompt.textContent = q.q_en || '無英文對照';
-    questionEnPrompt.style.display = isEnVisible ? 'block' : 'none';
+    const pct = ((idx + 1) / currentQuizList.length) * 100;
+    if (quizProgressFill) quizProgressFill.style.width = `${pct}%`;
 
-    // Bookmark status
-    const bookmarks = Storage.getBookmarks();
-    if (bookmarks.includes(q.id)) {
-      bookmarkToggleBtn.classList.add('active');
-      bookmarkToggleBtn.innerHTML = '<i class="fa-solid fa-bookmark"></i> 已收藏';
-    } else {
-      bookmarkToggleBtn.classList.remove('active');
-      bookmarkToggleBtn.innerHTML = '<i class="fa-regular fa-bookmark"></i> 收藏';
+    // Prompt
+    if (questionPrompt) questionPrompt.textContent = `${q.id}. ${q.q}`;
+    if (questionEnPrompt) {
+      questionEnPrompt.textContent = q.q_en || '';
+      questionEnPrompt.style.display = isEnVisible && q.q_en ? 'block' : 'none';
     }
 
-    // Render Options
-    const opts = [
-      { key: 'A', text: q.a },
-      { key: 'B', text: q.b },
-      { key: 'C', text: q.c },
-      { key: 'D', text: q.d }
-    ];
-
-    optionsContainer.innerHTML = '';
-    explanationBox.style.display = 'none';
-
-    opts.forEach(opt => {
-      const btn = document.createElement('button');
-      btn.className = 'option-btn';
-      if (currentAnswers[q.id] === opt.key) {
-        btn.classList.add('selected');
-      }
-
-      btn.innerHTML = `
-        <span class="opt-key">${opt.key}</span>
-        <span style="flex:1;">${sanitizeHtml(opt.text)}</span>
-      `;
-
-      btn.addEventListener('click', () => handleOptionSelect(opt.key));
-      optionsContainer.appendChild(btn);
-    });
-
-    // Handle Instant Mode Previous Answer
-    if (quizMode === 'instant' && currentAnswers[q.id]) {
-      showInstantExplanation(q, currentAnswers[q.id]);
+    // Bookmark state
+    const isBookmarked = Storage.getBookmarks().includes(q.id);
+    if (bookmarkToggleBtn) {
+      bookmarkToggleBtn.classList.toggle('active', isBookmarked);
+      bookmarkToggleBtn.innerHTML = `<i class="fa-${isBookmarked ? 'solid' : 'regular'} fa-bookmark"></i> ${isBookmarked ? '已收藏' : '收藏'}`;
     }
 
-    // Navigation buttons
-    prevQuestionBtn.disabled = currentIdx === 0;
-
-    if (currentIdx === currentQuizList.length - 1) {
-      nextQuestionBtn.style.display = quizMode === 'exam' ? 'none' : 'inline-flex';
-      submitExamBtn.style.display = quizMode === 'exam' ? 'inline-flex' : 'none';
-    } else {
-      nextQuestionBtn.style.display = 'inline-flex';
-      submitExamBtn.style.display = 'none';
-    }
-  }
-
-  function handleOptionSelect(key) {
-    const q = currentQuizList[currentIdx];
-    currentAnswers[q.id] = key;
-
-    // Highlight Option
-    const optionBtns = optionsContainer.querySelectorAll('.option-btn');
-    optionBtns.forEach(btn => {
-      const optKey = btn.querySelector('.opt-key').textContent;
-      if (optKey === key) btn.classList.add('selected');
-      else btn.classList.remove('selected');
-    });
-
-    if (quizMode === 'instant') {
-      const isCorrect = (key === q.ans);
-      Storage.recordAnswer(q.domain, isCorrect);
-
-      if (isCorrect) {
-        Storage.removeMistake(q.id);
-      } else {
-        Storage.addMistake(q.id);
-      }
-
-      showInstantExplanation(q, key);
-    }
-  }
-
-  function showInstantExplanation(q, userKey) {
-    const isCorrect = (userKey === q.ans);
-    const optionBtns = optionsContainer.querySelectorAll('.option-btn');
-
-    optionBtns.forEach(btn => {
-      btn.disabled = true;
-      const optKey = btn.querySelector('.opt-key').textContent;
-      if (optKey === q.ans) {
-        btn.classList.add('correct');
-      } else if (optKey === userKey && !isCorrect) {
-        btn.classList.add('wrong');
-      }
-    });
-
-    const correctText = q[q.ans.toLowerCase()] || '';
-    expResultText.innerHTML = isCorrect
-      ? `🎉 回答正確！ 正確答案為：<strong style="color:var(--color-success);">${q.ans}. ${sanitizeHtml(correctText)}</strong>`
-      : `❌ 回答錯誤（你的選擇：<strong>${userKey}</strong>，正確答案為：<strong style="color:var(--color-success);">${q.ans}. ${sanitizeHtml(correctText)}</strong>）`;
-    expHeader.style.color = isCorrect ? 'var(--color-success)' : 'var(--color-danger)';
-
-    // Option breakdowns
+    // Options rendering
     const letters = ['A', 'B', 'C', 'D'];
-    const optBreakdownHtml = letters.map(letter => {
-      const optExp = q['opt_' + letter.toLowerCase() + '_exp'];
-      const optText = q[letter.toLowerCase()];
-      if (!optText || !optExp) return '';
-      const isThisCorrect = (letter === q.ans);
+    const keys = ['a', 'b', 'c', 'd'];
+    const savedAns = currentAnswers[q.id];
+
+    optionsContainer.innerHTML = keys.map((k, i) => {
+      const letter = letters[i];
+      const optText = q[k] || '';
+      const isSelected = savedAns === letter;
+
+      let extraClass = '';
+      if (quizMode === 'instant' && savedAns) {
+        if (letter === q.ans) extraClass = 'correct';
+        else if (isSelected && savedAns !== q.ans) extraClass = 'wrong';
+      } else if (isSelected) {
+        extraClass = 'selected';
+      }
+
       return `
-        <div class="opt-exp-tag ${isThisCorrect ? 'opt-exp-correct' : 'opt-exp-wrong'}" style="margin: 6px 0;">
-          <span class="opt-exp-icon">${isThisCorrect ? '✅' : '❌'}</span>
-          <span class="opt-exp-text"><strong>${letter}. ${sanitizeHtml(optText)}</strong> — <em>${isThisCorrect ? '正確理由' : '錯誤原因'}</em>：${sanitizeHtml(optExp)}</span>
+        <div class="option-item ${extraClass}" data-letter="${letter}">
+          <div class="opt-letter">${letter}</div>
+          <div class="opt-text">${sanitizeHtml(optText)}</div>
         </div>
       `;
     }).join('');
 
-    const detailedExp = q.detailed_exp || q.exp || '';
-    const hasSeparateCitation = (q.exp && q.exp !== q.detailed_exp && !q.detailed_exp.includes(q.exp));
+    // Bind option click
+    optionsContainer.querySelectorAll('.option-item').forEach(el => {
+      el.addEventListener('click', () => {
+        const letter = el.getAttribute('data-letter');
+        handleOptionSelect(q, letter);
+      });
+    });
 
-    expBodyText.innerHTML = `
-      ${optBreakdownHtml ? `<div style="margin-bottom:14px;"><strong style="color:var(--text-main);">📌 各選項對錯深入分析：</strong>${optBreakdownHtml}</div>` : ''}
-      <div style="margin-top:12px;">
-        <strong style="color:var(--color-gold);"><i class="fa-solid fa-lightbulb"></i> 破題關鍵與深入觀念剖析：</strong>
-        <div style="margin-top:6px; line-height:1.65; color:var(--text-main); white-space:pre-line;">${sanitizeHtml(detailedExp)}</div>
-      </div>
-      ${hasSeparateCitation ? `
-        <div style="margin-top:10px; font-size:0.85rem; color:var(--text-muted); border-top:1px dashed var(--border-color); padding-top:8px;">
-          <strong>📚 權威參考來源：</strong>${sanitizeHtml(q.exp)}
-        </div>
-      ` : ''}
-    `;
-    explanationBox.style.display = 'block';
+    // Instant explanation view
+    if (quizMode === 'instant' && savedAns) {
+      renderInstantExplanation(q, savedAns);
+    } else {
+      if (explanationBox) explanationBox.style.display = 'none';
+      if (showExpBtn) showExpBtn.style.display = 'none';
+    }
+
+    // Navigation buttons state
+    if (prevQuestionBtn) prevQuestionBtn.disabled = (idx === 0);
+    const isLast = (idx === currentQuizList.length - 1);
+    if (nextQuestionBtn) nextQuestionBtn.style.display = isLast ? 'none' : 'inline-flex';
+    if (submitExamBtn) submitExamBtn.style.display = isLast ? 'inline-flex' : 'none';
   }
 
-  // Next / Prev Buttons
+  function handleOptionSelect(q, letter) {
+    if (quizMode === 'instant' && currentAnswers[q.id]) {
+      return; // Locked in instant mode once answered
+    }
+
+    currentAnswers[q.id] = letter;
+    const isCorrect = (letter === q.ans);
+
+    // Record stats
+    Storage.recordAnswer(q.domain || 'Domain 1', isCorrect);
+
+    if (!isCorrect) {
+      Storage.addMistake(q.id);
+    } else {
+      // If answered correctly, and was in mistakes, can keep or stay
+    }
+
+    if (quizMode === 'instant') {
+      loadQuestion(currentIdx);
+    } else {
+      // Exam mode: update option UI only
+      optionsContainer.querySelectorAll('.option-item').forEach(el => {
+        el.classList.toggle('selected', el.getAttribute('data-letter') === letter);
+      });
+    }
+  }
+
+  function renderInstantExplanation(q, userAns) {
+    if (!explanationBox) return;
+    explanationBox.style.display = 'block';
+
+    const isCorrect = (userAns === q.ans);
+    explanationBox.className = `explanation-box ${isCorrect ? 'correct' : 'wrong'}`;
+
+    if (expResultText) {
+      expResultText.innerHTML = isCorrect ?
+        `<i class="fa-solid fa-circle-check"></i> 回答正確！太棒了！` :
+        `<i class="fa-solid fa-circle-xmark"></i> 回答錯誤！正確答案是 <strong>${q.ans}</strong>`;
+    }
+
+    const letters = ['A', 'B', 'C', 'D'];
+    const keys = ['a', 'b', 'c', 'd'];
+
+    const optExpsHtml = keys.map((k, i) => {
+      const letter = letters[i];
+      const optExp = q[`opt_${k}_exp`];
+      const isAns = (letter === q.ans);
+      const isUserChoice = (letter === userAns);
+
+      if (!optExp) return '';
+
+      return `
+        <div class="opt-exp-item ${isAns ? 'is-correct' : (isUserChoice ? 'is-wrong' : '')}">
+          <div class="opt-exp-tag ${isAns ? 'opt-exp-correct' : 'opt-exp-wrong'}">
+            <span class="opt-exp-icon">${isAns ? '✅' : '❌'}</span>
+            <span class="opt-exp-text"><strong>${letter} ${isAns ? '正確理由' : '錯誤原因'}：</strong>${sanitizeHtml(optExp)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const detailedExplanation = q.detailed_exp || q.exp || '';
+    const hasSeparateCitation = (q.exp && q.exp !== q.detailed_exp && !q.detailed_exp.includes(q.exp));
+
+    if (expBodyText) {
+      expBodyText.innerHTML = `
+        <div class="exp-content">
+          ${optExpsHtml ? `
+            <div class="options-exp-group">
+              <h4 style="margin-bottom:8px; color:var(--text-main); font-size:0.9rem;"><i class="fa-solid fa-list-check"></i> 各選項詳細剖析：</h4>
+              ${optExpsHtml}
+            </div>
+          ` : ''}
+
+          <div class="detailed-exp-section" style="margin-top:16px;">
+            <div class="detailed-box-header">
+              <i class="fa-solid fa-lightbulb"></i>
+              <span>破題關鍵與深入觀念剖析</span>
+            </div>
+            <div class="detailed-box-body">
+              ${sanitizeHtml(detailedExplanation)}
+            </div>
+            ${hasSeparateCitation ? `
+              <div class="detailed-box-ref" style="margin-top:10px;">
+                <strong>📚 權威參考說明：</strong>${sanitizeHtml(q.exp)}
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  // Quiz Navigation
   if (prevQuestionBtn) {
     prevQuestionBtn.addEventListener('click', () => {
       if (currentIdx > 0) {
         currentIdx--;
-        renderCurrentQuestion();
+        loadQuestion(currentIdx);
       }
     });
   }
@@ -450,7 +626,7 @@ document.addEventListener('DOMContentLoaded', () => {
     nextQuestionBtn.addEventListener('click', () => {
       if (currentIdx < currentQuizList.length - 1) {
         currentIdx++;
-        renderCurrentQuestion();
+        loadQuestion(currentIdx);
       }
     });
   }
@@ -458,145 +634,137 @@ document.addEventListener('DOMContentLoaded', () => {
   if (toggleEnBtn) {
     toggleEnBtn.addEventListener('click', () => {
       isEnVisible = !isEnVisible;
-      questionEnPrompt.style.display = isEnVisible ? 'block' : 'none';
       toggleEnBtn.classList.toggle('active', isEnVisible);
+      if (questionEnPrompt) {
+        questionEnPrompt.style.display = isEnVisible ? 'block' : 'none';
+      }
     });
   }
 
   if (bookmarkToggleBtn) {
     bookmarkToggleBtn.addEventListener('click', () => {
       const q = currentQuizList[currentIdx];
+      if (!q) return;
       const isBookmarked = Storage.toggleBookmark(q.id);
       bookmarkToggleBtn.classList.toggle('active', isBookmarked);
-      bookmarkToggleBtn.innerHTML = isBookmarked
-        ? '<i class="fa-solid fa-bookmark"></i> 已收藏'
-        : '<i class="fa-regular fa-bookmark"></i> 收藏';
+      bookmarkToggleBtn.innerHTML = `<i class="fa-${isBookmarked ? 'solid' : 'regular'} fa-bookmark"></i> ${isBookmarked ? '已收藏' : '收藏'}`;
+    });
+  }
+
+  if (submitExamBtn) {
+    submitExamBtn.addEventListener('click', () => {
+      finishQuiz();
+    });
+  }
+
+  if (restartQuizBtn) {
+    restartQuizBtn.addEventListener('click', () => {
+      switchView('quiz-setup');
     });
   }
 
   /* ==========================================
-     7. EXAM SUBMISSION & RESULTS
+     8. QUIZ COMPLETION & RESULT SUMMARY
      ========================================== */
-  if (submitExamBtn) {
-    submitExamBtn.addEventListener('click', finishExam);
-  }
-
-  function finishExam() {
+  function finishQuiz() {
     if (quizTimer) clearInterval(quizTimer);
 
-    let score = 0;
-    const breakdown = {};
+    let correctCount = 0;
+    const domainSummary = {};
 
     currentQuizList.forEach(q => {
       const userAns = currentAnswers[q.id];
       const isCorrect = (userAns === q.ans);
+      if (isCorrect) correctCount++;
 
-      Storage.recordAnswer(q.domain, isCorrect);
-
-      if (isCorrect) {
-        score++;
-        Storage.removeMistake(q.id);
-      } else {
-        Storage.addMistake(q.id);
-      }
-
-      if (!breakdown[q.domain]) breakdown[q.domain] = { total: 0, correct: 0 };
-      breakdown[q.domain].total++;
-      if (isCorrect) breakdown[q.domain].correct++;
+      const dom = q.domain || 'Domain 1';
+      if (!domainSummary[dom]) domainSummary[dom] = { total: 0, correct: 0 };
+      domainSummary[dom].total++;
+      if (isCorrect) domainSummary[dom].correct++;
     });
 
-    const pct = Math.round((score / currentQuizList.length) * 100);
+    const total = currentQuizList.length;
+    const scorePct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
 
-    resultScoreVal.textContent = `${pct} 分`;
-    resultSubText.textContent = `答對 ${score} 題 / 共 ${currentQuizList.length} 題 (正確率 ${pct}%)`;
+    if (resultScoreVal) resultScoreVal.textContent = `${scorePct} 分`;
+    if (resultSubText) {
+      const stats = Storage.getStats();
+      const todayPct = stats.todayAnswered > 0 ? Math.round((stats.todayCorrect / stats.todayAnswered) * 100) : 0;
+      resultSubText.innerHTML = `
+        答對 <strong>${correctCount}</strong> 題 / 共 <strong>${total}</strong> 題 (本次得分 ${scorePct}%)<br>
+        <span style="display:inline-block; margin-top:6px; color:#34d399; font-weight:600;">
+          🌟 今日累積答對率：${todayPct}% (今日共答對 ${stats.todayCorrect}/${stats.todayAnswered} 題)
+        </span>
+      `;
+    }
 
-    resultDomainBreakdown.innerHTML = Object.keys(breakdown).map(d => `
-      <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-        <span>${d}</span>
-        <strong>${breakdown[d].correct} / ${breakdown[d].total} (${Math.round((breakdown[d].correct/breakdown[d].total)*100)}%)</strong>
-      </div>
-    `).join('');
+    if (resultDomainBreakdown) {
+      resultDomainBreakdown.innerHTML = Object.entries(domainSummary).map(([d, stat]) => {
+        const dPct = Math.round((stat.correct / stat.total) * 100);
+        return `
+          <div class="result-breakdown-item">
+            <span><strong>${d}</strong></span>
+            <span>${stat.correct}/${stat.total} (${dPct}%)</span>
+          </div>
+        `;
+      }).join('');
+    }
 
-    // Reset exam review container state
+    // Build Exam Review List
+    const reviewList = document.getElementById('examReviewList');
+    if (reviewList) {
+      reviewList.innerHTML = currentQuizList.map(q => createQuestionReviewCardHtml(q, {
+        userAns: currentAnswers[q.id],
+        showBookmarkBtn: true
+      })).join('');
+      bindCardActions(reviewList);
+    }
+
     const reviewContainer = document.getElementById('examReviewContainer');
     if (reviewContainer) reviewContainer.style.display = 'none';
-    if (reviewExamQuestionsBtn) reviewExamQuestionsBtn.innerHTML = '<i class="fa-solid fa-list-check"></i> 逐題檢視解析';
 
     switchView('quiz-result');
   }
 
   if (reviewExamQuestionsBtn) {
     reviewExamQuestionsBtn.addEventListener('click', () => {
-      const container = document.getElementById('examReviewContainer');
-      const listEl = document.getElementById('examReviewList');
-      if (!container || !listEl) return;
-
-      if (container.style.display === 'block') {
-        container.style.display = 'none';
-        reviewExamQuestionsBtn.innerHTML = '<i class="fa-solid fa-list-check"></i> 逐題檢視解析';
-        return;
+      const reviewContainer = document.getElementById('examReviewContainer');
+      if (reviewContainer) {
+        reviewContainer.style.display = reviewContainer.style.display === 'none' ? 'block' : 'none';
       }
-
-      listEl.innerHTML = currentQuizList.map(q => {
-        const userSelected = currentAnswers[q.id] || '未作答';
-        return createQuestionReviewCardHtml(q, {
-          isMistakeView: false,
-          userSelected: userSelected,
-          showBookmarkBtn: true
-        });
-      }).join('');
-
-      bindCardActions(listEl);
-      container.style.display = 'block';
-      reviewExamQuestionsBtn.innerHTML = '<i class="fa-solid fa-eye-slash"></i> 收合題目解析';
-      container.scrollIntoView({ behavior: 'smooth' });
     });
   }
 
-  if (restartQuizBtn) {
-    restartQuizBtn.addEventListener('click', () => switchView('quiz-setup'));
-  }
+  /* Helper to create card HTML */
+  function createQuestionReviewCardHtml(q, options = {}) {
+    const { userAns = null, isMistakeView = false, showBookmarkBtn = true } = options;
+    const isBookmarked = Storage.getBookmarks().includes(q.id);
+    const todayMistakes = Storage.getTodayMistakes();
+    const isTodayMistake = todayMistakes.includes(q.id);
 
-  /* ==========================================
-     8. REUSABLE CARD RENDERER & ACTIONS
-     ========================================== */
-  function createQuestionReviewCardHtml(q, config = {}) {
-    const {
-      isMistakeView = false,
-      userSelected = null,
-      showBookmarkBtn = true
-    } = config;
-
-    const bookmarks = Storage.getBookmarks();
-    const isBookmarked = bookmarks.includes(q.id);
-    const correctLetter = (q.ans || '').trim().toUpperCase();
-    const correctText = q[correctLetter.toLowerCase()] || '';
-
-    // Render options A, B, C, D
     const letters = ['A', 'B', 'C', 'D'];
-    const optionsHtml = letters.map(letter => {
-      const optText = q[letter.toLowerCase()];
-      if (!optText) return '';
+    const keys = ['a', 'b', 'c', 'd'];
 
+    const correctLetter = q.ans;
+    const correctKey = correctLetter.toLowerCase();
+    const correctText = q[correctKey] || '';
+
+    const optionsHtml = keys.map((k, i) => {
+      const letter = letters[i];
+      const optText = q[k] || '';
       const isCorrect = (letter === correctLetter);
-      const isUserChoice = (userSelected && letter === userSelected);
-      const isSelectedWrong = (isUserChoice && !isCorrect);
+      const isSelectedWrong = (userAns && userAns === letter && !isCorrect);
+      const optExp = q[`opt_${k}_exp`];
 
-      let cardClass = 'mistake-opt-card';
-      if (isCorrect) cardClass += ' is-correct';
-      if (isSelectedWrong) cardClass += ' is-selected-wrong';
-
-      let keyClass = 'opt-key';
-      if (isCorrect) keyClass += ' correct-key';
-      else if (isSelectedWrong) keyClass += ' wrong-key';
-
-      const optExp = q['opt_' + letter.toLowerCase() + '_exp'];
+      let itemClass = '';
+      if (isCorrect) itemClass = 'opt-is-correct';
+      else if (isSelectedWrong) itemClass = 'opt-is-wrong';
 
       return `
-        <div class="${cardClass}">
+        <div class="mistake-option-item ${itemClass}">
           <div class="opt-main-row">
-            <span class="${keyClass}">${letter}</span>
-            <span class="opt-text">${sanitizeHtml(optText)}</span>
+            <span class="opt-badge">${letter}</span>
+            <span class="opt-label-text">${sanitizeHtml(optText)}</span>
             ${isCorrect ? '<span class="opt-correct-chip"><i class="fa-solid fa-circle-check"></i> 正確答案</span>' : ''}
             ${isSelectedWrong ? '<span class="opt-wrong-chip"><i class="fa-solid fa-circle-xmark"></i> 你的選擇</span>' : ''}
           </div>
@@ -619,6 +787,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="mistake-meta">
             <span class="q-badge">#${q.id}</span>
             <span class="domain-pill">${sanitizeHtml(q.domain)}</span>
+            ${isMistakeView && isTodayMistake ? `<span class="today-chip"><i class="fa-solid fa-bolt"></i> 今日新增</span>` : ''}
           </div>
           <div class="mistake-actions">
             ${q.q_en ? `
@@ -734,8 +903,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const selectedDomain = domainFilter ? domainFilter.value : 'ALL';
     const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
 
-    const mistakes = Storage.getMistakes();
-    let items = allQuestions.filter(q => mistakes.includes(q.id));
+    const allMistakeIds = Storage.getMistakes();
+    const todayMistakeIds = Storage.getTodayMistakes();
+
+    const targetIds = (currentMistakesTimeFilter === 'today') ? todayMistakeIds : allMistakeIds;
+    let items = allQuestions.filter(q => targetIds.includes(q.id));
 
     if (selectedDomain !== 'ALL') {
       items = items.filter(q => q.domain && q.domain.includes(selectedDomain));
@@ -750,9 +922,15 @@ document.addEventListener('DOMContentLoaded', () => {
       );
     }
 
+    updateBadges();
+
     if (items.length === 0) {
-      if (mistakes.length === 0) {
-        listEl.innerHTML = `<div style="text-align:center; padding:40px; color:#888;">🎉 太厲害了！目前沒有任何錯題紀錄。</div>`;
+      if (targetIds.length === 0) {
+        if (currentMistakesTimeFilter === 'today') {
+          listEl.innerHTML = `<div style="text-align:center; padding:40px; color:#888;">🎉 今日尚未產生任何錯題！太棒了！</div>`;
+        } else {
+          listEl.innerHTML = `<div style="text-align:center; padding:40px; color:#888;">🎉 太厲害了！目前沒有任何錯題紀錄。</div>`;
+        }
       } else {
         listEl.innerHTML = `<div style="text-align:center; padding:40px; color:#888;">🔍 找不到符合篩選條件的錯題。</div>`;
       }
@@ -765,6 +943,25 @@ document.addEventListener('DOMContentLoaded', () => {
     })).join('');
 
     bindCardActions(listEl);
+  }
+
+  // Mistakes Time Filter Tabs
+  if (tabAllMistakes) {
+    tabAllMistakes.addEventListener('click', () => {
+      currentMistakesTimeFilter = 'all';
+      tabAllMistakes.classList.add('active');
+      if (tabTodayMistakes) tabTodayMistakes.classList.remove('active');
+      renderMistakesView();
+    });
+  }
+
+  if (tabTodayMistakes) {
+    tabTodayMistakes.addEventListener('click', () => {
+      currentMistakesTimeFilter = 'today';
+      tabTodayMistakes.classList.add('active');
+      if (tabAllMistakes) tabAllMistakes.classList.remove('active');
+      renderMistakesView();
+    });
   }
 
   // Bind filter events for mistakes view
@@ -854,18 +1051,29 @@ document.addEventListener('DOMContentLoaded', () => {
         <div style="background:var(--bg-main); border:1px solid var(--border-color); padding:16px; border-radius:12px; margin-bottom:12px;">
           <div style="display:flex; justify-content:space-between; font-size:0.9rem; margin-bottom:6px;">
             <span><strong>${d}</strong></span>
-            <span>答對率：<strong>${pct}%</strong> (${dStat.correct}/${dStat.answered})</span>
+            <span>答對率：<strong style="color:${pct >= 70 ? 'var(--color-success)' : 'var(--color-danger)'}">${pct}%</strong> (${dStat.correct}/${dStat.answered})</span>
           </div>
           <div style="height:8px; background:#111; border-radius:99px; overflow:hidden;">
-            <div style="height:100%; width:${pct}%; background:var(--color-gold); border-radius:99px;"></div>
+            <div style="height:100%; width:${pct}%; background:${pct >= 70 ? 'var(--color-success)' : 'var(--color-gold)'}; border-radius:99px;"></div>
           </div>
         </div>
       `;
     }).join('');
   }
 
+  // Reset Stats Button
+  if (resetStatsBtn) {
+    resetStatsBtn.addEventListener('click', () => {
+      if (confirm('確定要重設所有統計數據嗎？\n這將重設歷史累積正確率與領域戰績，讓您擁有乾淨的新起點。\n（您的錯題本與收藏庫將會保留）')) {
+        Storage.resetStats();
+        renderAnalyticsView();
+        showToast('✨ 已重設歷史答題統計，開始全新的練習紀錄！');
+      }
+    });
+  }
+
   /* ==========================================
-     9. BACKUP & RESTORE DATA
+     10. BACKUP & RESTORE DATA
      ========================================== */
   if (backupBtn) {
     backupBtn.addEventListener('click', () => backupModal.classList.add('active'));
@@ -878,6 +1086,7 @@ document.addEventListener('DOMContentLoaded', () => {
     exportProgressBtn.addEventListener('click', () => {
       const data = {
         mistakes: Storage.getMistakes(),
+        mistakeRecords: Storage.getMistakeRecords(),
         bookmarks: Storage.getBookmarks(),
         stats: Storage.getStats()
       };
@@ -901,7 +1110,7 @@ document.addEventListener('DOMContentLoaded', () => {
       reader.onload = (event) => {
         try {
           const data = JSON.parse(event.target.result);
-          if (data.mistakes) Storage.saveMistakes(data.mistakes);
+          if (data.mistakes) Storage.saveMistakes(data.mistakes, data.mistakeRecords || null);
           if (data.bookmarks) Storage.saveBookmarks(data.bookmarks);
           if (data.stats) Storage.saveStats(data.stats);
 
@@ -918,7 +1127,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================
-     10. SANITIZE & TOAST
+     11. SANITIZE & TOAST
      ========================================== */
   function sanitizeHtml(str) {
     if (typeof str !== 'string') return '';
