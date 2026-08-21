@@ -1,0 +1,11 @@
+﻿Starting Round 3 fixes...
+Refined 97 questions.
+Saved questions.json
+Saved dist_static\questions.json
+DB: 125 rows updated
+
+Final verification:
+  OK [蝞∠??抒恣]
+  REMAINING [憛?撖: 2 occurrences
+  OK [????(?!?餅?|嚗oS嚗?]
+  OK [蝯垢(?!璈閮剖?|?冽蝡砝璅⊥|隞|蝟餌絞|暺?]
