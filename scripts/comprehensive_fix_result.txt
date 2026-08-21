@@ -1,0 +1,16 @@
+﻿Processing 1472 questions...
+Refined 410 questions.
+Saved questions.json
+Saved dist_static\questions.json
+DB: 489 rows updated
+
+--- Verification ---
+  OK                             [?拍?(?!摮腮???] ??祕擃?
+  OK                             [??蝟餌絞] ???璆剔頂蝯晞?
+  OK                             [皞誨蝣慝皞Ⅳ(?!嚗?] ???憪Ⅳ??
+  OK                             [?券收(?!蝔?|嚗?] ??瘣??券收??
+  OK                             [敺?(?!蝔?|嚗?] 撌脖耨甇?
+  OK                             [瘚?撖 ??葡瘚?撖?
+  REMAINING: 2                   [憛?撖 ???憛?撖?
+  OK                             [鈭蝬淫 ??雯?雯頝胯?
+  OK                             [閮?璈 ???艾?
