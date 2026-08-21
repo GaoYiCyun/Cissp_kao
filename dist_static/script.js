@@ -1,6 +1,6 @@
 /**
  * CISSP Practice Hub - Static Single-Page Application (SPA) Engine
- * LocalStorage Persistence, Quiz Engine & Analytics
+ * LocalStorage Persistence, Quiz Engine, Floating Action Bar & Matrix Navigator
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -104,7 +104,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const saved = JSON.parse(localStorage.getItem(this.KEY_STATS));
       if (!saved) return def;
 
-      // If new day, reset today's counters
       if (saved.todayDate !== today) {
         saved.todayDate = today;
         saved.todayAnswered = 0;
@@ -140,7 +139,6 @@ document.addEventListener('DOMContentLoaded', () => {
       stats.totalAnswered += 1;
       if (isCorrect) stats.totalCorrect += 1;
 
-      // Today stats
       if (stats.todayDate !== today) {
         stats.todayDate = today;
         stats.todayAnswered = 0;
@@ -149,20 +147,17 @@ document.addEventListener('DOMContentLoaded', () => {
       stats.todayAnswered += 1;
       if (isCorrect) stats.todayCorrect += 1;
 
-      // Streak calculation
       if (stats.lastDate !== today) {
         stats.streak = (stats.streak || 0) + 1;
         stats.lastDate = today;
       }
 
-      // Domain Stats
       if (!stats.domainStats[domain]) {
         stats.domainStats[domain] = { answered: 0, correct: 0 };
       }
       stats.domainStats[domain].answered += 1;
       if (isCorrect) stats.domainStats[domain].correct += 1;
 
-      // Daily History
       if (!stats.dailyHistory[today]) {
         stats.dailyHistory[today] = { answered: 0, correct: 0 };
       }
@@ -206,6 +201,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const totalQuestionsNum = document.getElementById('totalQuestionsNum');
   const currentDomainTag = document.getElementById('currentDomainTag');
   const quizProgressFill = document.getElementById('quizProgressFill');
+  const quizQuestionMatrix = document.getElementById('quizQuestionMatrix');
   const questionPrompt = document.getElementById('questionPrompt');
   const questionEnPrompt = document.getElementById('questionEnPrompt');
   const optionsContainer = document.getElementById('optionsContainer');
@@ -220,6 +216,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const nextQuestionBtn = document.getElementById('nextQuestionBtn');
   const submitExamBtn = document.getElementById('submitExamBtn');
   const showExpBtn = document.getElementById('showExpBtn');
+
+  // Floating Dock Elements
+  const quizFloatingDock = document.getElementById('quizFloatingDock');
+  const dockPrevBtn = document.getElementById('dockPrevBtn');
+  const dockNextBtn = document.getElementById('dockNextBtn');
+  const dockNextText = document.getElementById('dockNextText');
+  const dockCurText = document.getElementById('dockCurText');
+  const dockScorePill = document.getElementById('dockScorePill');
+  const dockOptBtns = document.querySelectorAll('.dock-opt-btn');
 
   // Result Elements
   const resultScoreVal = document.getElementById('resultScoreVal');
@@ -284,7 +289,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const mistakes = Storage.getMistakes();
     const todayMistakes = Storage.getTodayMistakes();
 
-    // Today Accuracy Card
     const statTodayAccuracy = document.getElementById('statTodayAccuracy');
     const statTodayCount = document.getElementById('statTodayCount');
     if (statTodayAccuracy) {
@@ -299,13 +303,11 @@ document.addEventListener('DOMContentLoaded', () => {
       statTodayCount.textContent = `今日已練 ${stats.todayAnswered || 0} 題 (答對 ${stats.todayCorrect || 0} 題)`;
     }
 
-    // Today Mistakes Card
     const statTodayMistakeCount = document.getElementById('statTodayMistakeCount');
     const statTodayMistakeTag = document.getElementById('statTodayMistakeTag');
     if (statTodayMistakeCount) statTodayMistakeCount.textContent = `${todayMistakes.length} 題`;
     if (statTodayMistakeTag) statTodayMistakeTag.textContent = `${todayMistakes.length} 題`;
 
-    // Overall Stats Cards
     const statStreak = document.getElementById('statStreak');
     const statAccuracy = document.getElementById('statAccuracy');
     const statTotalAnswered = document.getElementById('statTotalAnswered');
@@ -333,6 +335,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const targetNav = document.querySelector(`.nav-btn[data-view="${viewId}"]`);
     if (targetNav) targetNav.classList.add('active');
+
+    if (viewId === 'quiz-room') {
+      if (quizFloatingDock) quizFloatingDock.style.display = 'block';
+    } else {
+      if (quizFloatingDock) quizFloatingDock.style.display = 'none';
+    }
 
     if (viewId === 'mistakes') renderMistakesView();
     if (viewId === 'bookmarks') renderBookmarksView();
@@ -442,10 +450,97 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================
-     7. QUESTION RENDERING & INTERACTIONS
+     7. QUESTION RENDERING, MATRIX & INTERACTIONS
      ========================================== */
+  function renderQuestionMatrix() {
+    if (!quizQuestionMatrix) return;
+
+    quizQuestionMatrix.innerHTML = currentQuizList.map((q, i) => {
+      const userAns = currentAnswers[q.id];
+      const isCurrent = (i === currentIdx);
+      let statusClass = '';
+      let statusIcon = `${i + 1}`;
+
+      if (quizMode === 'instant' && userAns) {
+        if (userAns === q.ans) {
+          statusClass = 'is-correct';
+          statusIcon = `${i + 1} ✓`;
+        } else {
+          statusClass = 'is-wrong';
+          statusIcon = `${i + 1} ✕`;
+        }
+      } else if (userAns) {
+        statusClass = 'is-answered';
+      }
+
+      if (isCurrent) {
+        statusClass += ' is-current';
+      }
+
+      return `
+        <button class="matrix-bubble ${statusClass}" data-idx="${i}" title="跳至第 ${i + 1} 題 (#${q.id})">
+          ${statusIcon}
+        </button>
+      `;
+    }).join('');
+
+    quizQuestionMatrix.querySelectorAll('.matrix-bubble').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-idx'), 10);
+        loadQuestion(idx);
+      });
+    });
+  }
+
+  function updateFloatingDock(q) {
+    if (!quizFloatingDock) return;
+
+    const total = currentQuizList.length;
+    if (dockCurText) dockCurText.textContent = `第 ${currentIdx + 1} / ${total} 題`;
+
+    // Compute instant score
+    let c = 0, w = 0;
+    currentQuizList.forEach(item => {
+      const a = currentAnswers[item.id];
+      if (a) {
+        if (a === item.ans) c++;
+        else w++;
+      }
+    });
+
+    if (dockScorePill) {
+      if (quizMode === 'instant') {
+        dockScorePill.textContent = `✅ 對 ${c} · ❌ 錯 ${w}`;
+      } else {
+        const ansCount = Object.keys(currentAnswers).length;
+        dockScorePill.textContent = `已答 ${ansCount} / ${total} 題`;
+      }
+    }
+
+    // ABCD buttons state
+    const savedAns = currentAnswers[q.id];
+    dockOptBtns.forEach(btn => {
+      const letter = btn.getAttribute('data-letter');
+      btn.className = 'dock-opt-btn';
+
+      if (quizMode === 'instant' && savedAns) {
+        if (letter === q.ans) btn.classList.add('correct');
+        else if (letter === savedAns && savedAns !== q.ans) btn.classList.add('wrong');
+      } else if (letter === savedAns) {
+        btn.classList.add('selected');
+      }
+    });
+
+    // Prev / Next button state
+    if (dockPrevBtn) dockPrevBtn.disabled = (currentIdx === 0);
+    const isLast = (currentIdx === total - 1);
+    if (dockNextText) dockNextText.textContent = isLast ? '提交試卷' : '下一題';
+  }
+
   function loadQuestion(idx) {
-    const q = currentQuizList[idx];
+    if (idx < 0 || idx >= currentQuizList.length) return;
+    currentIdx = idx;
+    const q = currentQuizList[currentIdx];
     if (!q) return;
 
     // Progress updates
@@ -467,7 +562,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const isBookmarked = Storage.getBookmarks().includes(q.id);
     if (bookmarkToggleBtn) {
       bookmarkToggleBtn.classList.toggle('active', isBookmarked);
-      bookmarkToggleBtn.innerHTML = `<i class="fa-${isBookmarked ? 'solid' : 'regular'} fa-bookmark"></i> ${isBookmarked ? '已收藏' : '收藏'}`;
+      bookmarkToggleBtn.innerHTML = `<i class="fa-${isBookmarked ? 'solid' : 'regular'} fa-bookmark"></i> ${isBookmarked ? '已收藏' : '收藏'} <span class="kbd-hint">S</span>`;
     }
 
     // Options rendering
@@ -517,6 +612,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const isLast = (idx === currentQuizList.length - 1);
     if (nextQuestionBtn) nextQuestionBtn.style.display = isLast ? 'none' : 'inline-flex';
     if (submitExamBtn) submitExamBtn.style.display = isLast ? 'inline-flex' : 'none';
+
+    // Render Matrix & Dock
+    renderQuestionMatrix();
+    updateFloatingDock(q);
   }
 
   function handleOptionSelect(q, letter) {
@@ -532,18 +631,44 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!isCorrect) {
       Storage.addMistake(q.id);
-    } else {
-      // If answered correctly, and was in mistakes, can keep or stay
     }
 
     if (quizMode === 'instant') {
       loadQuestion(currentIdx);
     } else {
-      // Exam mode: update option UI only
+      // Exam mode: update option UI and Matrix
       optionsContainer.querySelectorAll('.option-item').forEach(el => {
         el.classList.toggle('selected', el.getAttribute('data-letter') === letter);
       });
+      renderQuestionMatrix();
+      updateFloatingDock(q);
     }
+  }
+
+  // Bind Dock ABCD buttons
+  dockOptBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const q = currentQuizList[currentIdx];
+      if (!q) return;
+      const letter = btn.getAttribute('data-letter');
+      handleOptionSelect(q, letter);
+    });
+  });
+
+  if (dockPrevBtn) {
+    dockPrevBtn.addEventListener('click', () => {
+      if (currentIdx > 0) loadQuestion(currentIdx - 1);
+    });
+  }
+
+  if (dockNextBtn) {
+    dockNextBtn.addEventListener('click', () => {
+      if (currentIdx < currentQuizList.length - 1) {
+        loadQuestion(currentIdx + 1);
+      } else {
+        finishQuiz();
+      }
+    });
   }
 
   function renderInstantExplanation(q, userAns) {
@@ -615,19 +740,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // Quiz Navigation
   if (prevQuestionBtn) {
     prevQuestionBtn.addEventListener('click', () => {
-      if (currentIdx > 0) {
-        currentIdx--;
-        loadQuestion(currentIdx);
-      }
+      if (currentIdx > 0) loadQuestion(currentIdx - 1);
     });
   }
 
   if (nextQuestionBtn) {
     nextQuestionBtn.addEventListener('click', () => {
-      if (currentIdx < currentQuizList.length - 1) {
-        currentIdx++;
-        loadQuestion(currentIdx);
-      }
+      if (currentIdx < currentQuizList.length - 1) loadQuestion(currentIdx + 1);
     });
   }
 
@@ -647,7 +766,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!q) return;
       const isBookmarked = Storage.toggleBookmark(q.id);
       bookmarkToggleBtn.classList.toggle('active', isBookmarked);
-      bookmarkToggleBtn.innerHTML = `<i class="fa-${isBookmarked ? 'solid' : 'regular'} fa-bookmark"></i> ${isBookmarked ? '已收藏' : '收藏'}`;
+      bookmarkToggleBtn.innerHTML = `<i class="fa-${isBookmarked ? 'solid' : 'regular'} fa-bookmark"></i> ${isBookmarked ? '已收藏' : '收藏'} <span class="kbd-hint">S</span>`;
     });
   }
 
@@ -664,7 +783,68 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================
-     8. QUIZ COMPLETION & RESULT SUMMARY
+     8. GLOBAL KEYBOARD SHORTCUTS
+     ========================================== */
+  document.addEventListener('keydown', (e) => {
+    const activePanel = document.querySelector('.view-panel.active');
+    if (!activePanel || activePanel.id !== 'view-quiz-room') return;
+
+    // Ignore when typing in input
+    const tag = document.activeElement ? document.activeElement.tagName : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+    const key = e.key;
+    const q = currentQuizList[currentIdx];
+    if (!q) return;
+
+    // ABCD / 1234 Selection
+    const keyMap = {
+      'a': 'A', 'A': 'A', '1': 'A',
+      'b': 'B', 'B': 'B', '2': 'B',
+      'c': 'C', 'C': 'C', '3': 'C',
+      'd': 'D', 'D': 'D', '4': 'D'
+    };
+
+    if (keyMap[key]) {
+      e.preventDefault();
+      handleOptionSelect(q, keyMap[key]);
+      return;
+    }
+
+    // Navigation shortcuts
+    if (key === 'n' || key === 'N' || key === 'ArrowRight' || key === 'Enter') {
+      e.preventDefault();
+      if (currentIdx < currentQuizList.length - 1) {
+        loadQuestion(currentIdx + 1);
+      } else if (key === 'Enter') {
+        finishQuiz();
+      }
+      return;
+    }
+
+    if (key === 'p' || key === 'P' || key === 'ArrowLeft') {
+      e.preventDefault();
+      if (currentIdx > 0) loadQuestion(currentIdx - 1);
+      return;
+    }
+
+    // Toggle English
+    if (key === 'e' || key === 'E') {
+      e.preventDefault();
+      if (toggleEnBtn) toggleEnBtn.click();
+      return;
+    }
+
+    // Toggle Bookmark
+    if (key === 's' || key === 'S' || key === 'k' || key === 'K') {
+      e.preventDefault();
+      if (bookmarkToggleBtn) bookmarkToggleBtn.click();
+      return;
+    }
+  });
+
+  /* ==========================================
+     9. QUIZ COMPLETION & RESULT SUMMARY
      ========================================== */
   function finishQuiz() {
     if (quizTimer) clearInterval(quizTimer);
@@ -891,7 +1071,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================
-     9. MISTAKES & BOOKMARKS VIEWS
+     10. MISTAKES & BOOKMARKS VIEWS
      ========================================== */
   function renderMistakesView() {
     const listEl = document.getElementById('mistakesList');
@@ -1073,7 +1253,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================
-     10. BACKUP & RESTORE DATA
+     11. BACKUP & RESTORE DATA
      ========================================== */
   if (backupBtn) {
     backupBtn.addEventListener('click', () => backupModal.classList.add('active'));
@@ -1127,7 +1307,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================
-     11. SANITIZE & TOAST
+     12. SANITIZE & TOAST
      ========================================== */
   function sanitizeHtml(str) {
     if (typeof str !== 'string') return '';

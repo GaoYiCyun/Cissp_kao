@@ -177,14 +177,15 @@
     <section class="view-panel" id="view-quiz-room">
       <div class="card quiz-card">
         <!-- Quiz Top Bar -->
+        <!-- Quiz Top Bar -->
         <div class="quiz-top-bar">
           <div class="quiz-progress-text">
             <span>題目 <strong id="currentQuestionNum">1</strong> / <span id="totalQuestionsNum">10</span></span>
             <span class="domain-pill" id="currentDomainTag">Domain 1: 安全與風險管理</span>
           </div>
           <div class="quiz-actions-top">
-            <button class="icon-btn" id="toggleEnBtn" title="切換英文章"><i class="fa-solid fa-language"></i> 英文原題</button>
-            <button class="icon-btn" id="bookmarkToggleBtn" title="收藏此題"><i class="fa-regular fa-bookmark"></i> 收藏</button>
+            <button class="icon-btn" id="toggleEnBtn" title="切換英文原題 (快速鍵: E)"><i class="fa-solid fa-language"></i> 英文原題 <span class="kbd-hint">E</span></button>
+            <button class="icon-btn" id="bookmarkToggleBtn" title="收藏此題 (快速鍵: S)"><i class="fa-regular fa-bookmark"></i> 收藏 <span class="kbd-hint">S</span></button>
             <div class="timer-box" id="quizTimerBox"><i class="fa-solid fa-clock"></i> <span id="quizTimerText">00:00</span></div>
           </div>
         </div>
@@ -192,6 +193,22 @@
         <!-- Progress Bar -->
         <div class="quiz-progress-bar">
           <div class="quiz-progress-fill" id="quizProgressFill" style="width: 10%;"></div>
+        </div>
+
+        <!-- Question Bubbles Matrix (快速跳題導航列) -->
+        <div class="quiz-matrix-container">
+          <div class="quiz-matrix-header">
+            <span><i class="fa-solid fa-layer-group"></i> 題號快速跳轉列：</span>
+            <div class="matrix-legend">
+              <span class="legend-item"><span class="legend-dot dot-current"></span> 目前</span>
+              <span class="legend-item"><span class="legend-dot dot-correct"></span> 答對</span>
+              <span class="legend-item"><span class="legend-dot dot-wrong"></span> 答錯</span>
+              <span class="legend-item"><span class="legend-dot dot-unanswered"></span> 未作答</span>
+            </div>
+          </div>
+          <div class="quiz-matrix-strip" id="quizQuestionMatrix">
+            <!-- Injected via JS -->
+          </div>
         </div>
 
         <!-- Question Prompt -->
@@ -217,12 +234,35 @@
 
         <!-- Quiz Footer Controls -->
         <div class="quiz-footer">
-          <button class="btn btn-outline" id="prevQuestionBtn" disabled><i class="fa-solid fa-chevron-left"></i> 上一題</button>
+          <button class="btn btn-outline" id="prevQuestionBtn" disabled><i class="fa-solid fa-chevron-left"></i> 上一題 <span class="kbd-hint">P</span></button>
           <div class="quiz-footer-center">
             <button class="btn btn-gold" id="showExpBtn" style="display:none;"><i class="fa-solid fa-lightbulb"></i> 查看解析</button>
           </div>
-          <button class="btn btn-primary" id="nextQuestionBtn">下一題 <i class="fa-solid fa-chevron-right"></i></button>
+          <button class="btn btn-primary" id="nextQuestionBtn">下一題 <i class="fa-solid fa-chevron-right"></i> <span class="kbd-hint">N</span></button>
           <button class="btn btn-success" id="submitExamBtn" style="display:none;"><i class="fa-solid fa-paper-plane"></i> 提交試卷</button>
+        </div>
+      </div>
+
+      <!-- Floating Bottom Quick Answer Bar (螢幕底部懸浮答題與狀態列) -->
+      <div class="quiz-floating-dock" id="quizFloatingDock">
+        <div class="floating-dock-inner">
+          <button class="floating-dock-btn" id="dockPrevBtn" title="上一題 (快速鍵: P / ←)"><i class="fa-solid fa-chevron-left"></i></button>
+          
+          <div class="dock-quick-abcd" id="dockQuickAbcd">
+            <button class="dock-opt-btn" data-letter="A" title="選擇 A (快速鍵: 1 或 A)">A</button>
+            <button class="dock-opt-btn" data-letter="B" title="選擇 B (快速鍵: 2 或 B)">B</button>
+            <button class="dock-opt-btn" data-letter="C" title="選擇 C (快速鍵: 3 或 C)">C</button>
+            <button class="dock-opt-btn" data-letter="D" title="選擇 D (快速鍵: 4 或 D)">D</button>
+          </div>
+
+          <div class="dock-status-info">
+            <span class="dock-cur-text" id="dockCurText">第 1 / 10 題</span>
+            <span class="dock-score-pill" id="dockScorePill">對 0 · 錯 0</span>
+          </div>
+
+          <button class="floating-dock-btn floating-dock-btn-primary" id="dockNextBtn" title="下一題 (快速鍵: N / Enter / →)">
+            <span id="dockNextText">下一題</span> <i class="fa-solid fa-chevron-right"></i>
+          </button>
         </div>
       </div>
     </section>
