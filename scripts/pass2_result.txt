@@ -1,0 +1,24 @@
+﻿Second pass starting...
+Second pass refined 19 questions.
+Saved questions.json
+Saved dist_static\questions.json
+DB: 23 rows updated
+
+Final check:
+  REMAINING [蝞?]: 275 occurrences (should be 瞍?瘜?
+  OK [??]: 0 remaining
+  OK [???]: 0 remaining
+  OK [鋆?]: 0 remaining
+  OK [?降]: 0 remaining
+  OK [???沘: 0 remaining
+  OK [鈭斗?璈: 0 remaining
+  OK [?璈?]: 0 remaining
+  OK [?⊥?頠辣]: 0 remaining
+  OK [蝷暹?撌亦?]: 0 remaining
+  OK [撖抵?]: 0 remaining
+  OK [??]: 0 remaining
+  OK [頨思遢]: 0 remaining
+  OK [?駁?]: 0 remaining
+  OK [暺?]: 0 remaining
+  OK [?冽]: 0 remaining
+  OK [暺恥]: 0 remaining

@@ -1,0 +1,5 @@
+﻿Starting bulk terminology fix on 1472 questions...
+Refined 365 questions.
+Saved questions.json
+Saved dist_static\questions.json
+Updated 459 rows in cissp.db
