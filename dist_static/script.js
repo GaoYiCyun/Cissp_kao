@@ -1,6 +1,6 @@
 /**
  * CISSP Practice Hub - Static Single-Page Application (SPA) Engine
- * LocalStorage Persistence, Quiz Engine, Floating Action Bar & Matrix Navigator
+ * LocalStorage Persistence, Quiz Engine & Interactive ABCD Option Bars
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -201,7 +201,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const totalQuestionsNum = document.getElementById('totalQuestionsNum');
   const currentDomainTag = document.getElementById('currentDomainTag');
   const quizProgressFill = document.getElementById('quizProgressFill');
-  const quizQuestionMatrix = document.getElementById('quizQuestionMatrix');
   const questionPrompt = document.getElementById('questionPrompt');
   const questionEnPrompt = document.getElementById('questionEnPrompt');
   const optionsContainer = document.getElementById('optionsContainer');
@@ -450,48 +449,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================
-     7. QUESTION RENDERING, MATRIX & INTERACTIONS
+     7. QUESTION RENDERING & INTERACTIONS
      ========================================== */
-  function renderQuestionMatrix() {
-    if (!quizQuestionMatrix) return;
-
-    quizQuestionMatrix.innerHTML = currentQuizList.map((q, i) => {
-      const userAns = currentAnswers[q.id];
-      const isCurrent = (i === currentIdx);
-      let statusClass = '';
-      let statusIcon = `${i + 1}`;
-
-      if (quizMode === 'instant' && userAns) {
-        if (userAns === q.ans) {
-          statusClass = 'is-correct';
-          statusIcon = `${i + 1} ✓`;
-        } else {
-          statusClass = 'is-wrong';
-          statusIcon = `${i + 1} ✕`;
-        }
-      } else if (userAns) {
-        statusClass = 'is-answered';
-      }
-
-      if (isCurrent) {
-        statusClass += ' is-current';
-      }
-
-      return `
-        <button class="matrix-bubble ${statusClass}" data-idx="${i}" title="跳至第 ${i + 1} 題 (#${q.id})">
-          ${statusIcon}
-        </button>
-      `;
-    }).join('');
-
-    quizQuestionMatrix.querySelectorAll('.matrix-bubble').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const idx = parseInt(btn.getAttribute('data-idx'), 10);
-        loadQuestion(idx);
-      });
-    });
-  }
-
   function updateFloatingDock(q) {
     if (!quizFloatingDock) return;
 
@@ -573,7 +532,7 @@ document.addEventListener('DOMContentLoaded', () => {
     optionsContainer.innerHTML = keys.map((k, i) => {
       const letter = letters[i];
       const optText = q[k] || '';
-      const isSelected = savedAns === letter;
+      const isSelected = (savedAns === letter);
 
       let extraClass = '';
       if (quizMode === 'instant' && savedAns) {
@@ -613,8 +572,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (nextQuestionBtn) nextQuestionBtn.style.display = isLast ? 'none' : 'inline-flex';
     if (submitExamBtn) submitExamBtn.style.display = isLast ? 'inline-flex' : 'none';
 
-    // Render Matrix & Dock
-    renderQuestionMatrix();
+    // Update Dock
     updateFloatingDock(q);
   }
 
@@ -636,11 +594,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (quizMode === 'instant') {
       loadQuestion(currentIdx);
     } else {
-      // Exam mode: update option UI and Matrix
+      // Exam mode: update option UI and Dock
       optionsContainer.querySelectorAll('.option-item').forEach(el => {
         el.classList.toggle('selected', el.getAttribute('data-letter') === letter);
       });
-      renderQuestionMatrix();
       updateFloatingDock(q);
     }
   }

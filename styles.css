@@ -834,70 +834,143 @@ body {
 .options-grid {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   margin-bottom: 24px;
 }
 
+.option-item,
 .option-btn {
-  background: var(--bg-main);
-  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-color);
   padding: 16px 20px;
   border-radius: var(--radius-md);
   color: var(--text-main);
   text-align: left;
-  font-size: 1rem;
-  font-family: inherit;
+  font-size: 1.02rem;
   cursor: pointer;
   display: flex;
-  gap: 14px;
-  align-items: flex-start;
+  gap: 16px;
+  align-items: center;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+.option-item::before,
+.option-btn::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: transparent;
   transition: all 0.2s ease;
 }
 
+.option-item:hover:not(.correct):not(.wrong),
 .option-btn:hover:not(:disabled) {
-  background: var(--bg-card-hover);
-  border-color: var(--border-active);
-  transform: translateX(4px);
+  background: var(--bg-elevated);
+  border-color: rgba(234, 179, 8, 0.6);
+  transform: translateX(6px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
 }
 
+.option-item:hover:not(.correct):not(.wrong)::before,
+.option-btn:hover::before {
+  background: var(--color-gold);
+}
+
+.option-item .opt-letter,
 .option-btn .opt-key {
-  background: var(--bg-elevated);
-  color: var(--text-muted);
-  width: 30px;
-  height: 30px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-main);
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
-  font-size: 0.9rem;
+  font-weight: 800;
+  font-size: 1.05rem;
+  font-family: var(--font-mono);
   flex-shrink: 0;
+  transition: all 0.2s ease;
 }
 
+.option-item:hover:not(.correct):not(.wrong) .opt-letter {
+  background: rgba(234, 179, 8, 0.2);
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+
+.option-item .opt-text {
+  flex: 1;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--text-main);
+}
+
+.option-item.selected,
 .option-btn.selected {
   border-color: var(--color-primary);
-  background: rgba(59, 130, 246, 0.1);
+  background: rgba(59, 130, 246, 0.14);
+  box-shadow: 0 0 0 1px var(--color-primary), 0 4px 16px rgba(59, 130, 246, 0.2);
 }
 
+.option-item.selected::before,
+.option-btn.selected::before {
+  background: var(--color-primary);
+}
+
+.option-item.selected .opt-letter,
+.option-btn.selected .opt-key {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+.option-item.correct,
 .option-btn.correct {
-  border-color: var(--color-success) !important;
-  background: rgba(16, 185, 129, 0.15) !important;
+  border-color: #10b981 !important;
+  background: rgba(16, 185, 129, 0.16) !important;
   color: #fff !important;
+  box-shadow: 0 0 0 1px #10b981, 0 4px 20px rgba(16, 185, 129, 0.25) !important;
 }
 
+.option-item.correct::before,
+.option-btn.correct::before {
+  background: #10b981 !important;
+}
+
+.option-item.correct .opt-letter,
 .option-btn.correct .opt-key {
-  background: var(--color-success);
-  color: #fff;
+  background: #10b981 !important;
+  border-color: #10b981 !important;
+  color: #fff !important;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
 }
 
+.option-item.wrong,
 .option-btn.wrong {
-  border-color: var(--color-danger) !important;
-  background: rgba(239, 68, 68, 0.15) !important;
+  border-color: #ef4444 !important;
+  background: rgba(239, 68, 68, 0.16) !important;
+  box-shadow: 0 0 0 1px #ef4444, 0 4px 20px rgba(239, 68, 68, 0.25) !important;
 }
 
+.option-item.wrong::before,
+.option-btn.wrong::before {
+  background: #ef4444 !important;
+}
+
+.option-item.wrong .opt-letter,
 .option-btn.wrong .opt-key {
-  background: var(--color-danger);
-  color: #fff;
+  background: #ef4444 !important;
+  border-color: #ef4444 !important;
+  color: #fff !important;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
 }
 
 /* Explanation Box */
