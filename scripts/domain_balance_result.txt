@@ -1,0 +1,17 @@
+﻿Domain 1: 978 questions (should be ~200-300 in real CISSP)
+Domain 2: 9 questions (should be ~50-100)
+
+Definitively questionable (by EN pattern): 0
+
+
+Expected vs Actual Domain Distribution:
+Domain                                              Actual  Expected   Ratio
+--------------------------------------------------  ------  --------   -----
+  Domain 1: 摰?◢?芰恣??                                     978       362     2.7x 
+  Domain 2: 鞈摰                                           9       145     0.1x <<< IMBALANCED
+  Domain 3: 摰?嗆??極蝔?                                      53       217     0.2x <<< IMBALANCED
+  Domain 4: ???雯頝臬???                                     146       181     0.8x 
+  Domain 5: 頨怠?霅???恣??                                     0       145     0.0x <<< IMBALANCED
+  Domain 6: 摰閰摯?葫閰?                                      56       121     0.5x 
+  Domain 7: 摰蝬剝?                                           0       181     0.0x <<< IMBALANCED
+  Domain 8: 頠??摰                                        38       121     0.3x 
