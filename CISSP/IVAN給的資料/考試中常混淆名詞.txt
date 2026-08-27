@@ -1,0 +1,189 @@
+考試中比較常容易混淆的名詞
+（最後更新：2026-08-27，依 CISSP 2024 CBK 校正）
+
+══════════════════════════════════════════
+Domain 1：安全與風險管理
+══════════════════════════════════════════
+
+1. Due Diligence / Due Care
+   ※ Due Diligence = 行動前的充分調查研究（研究面）
+   ※ Due Care = 採取了應有的保護行動（執行面）
+   ※ 陷阱：「管理層不知道有風險」→ 缺乏 Due Diligence；「知道但沒做」→ 缺乏 Due Care
+
+2. Policy / Standard / Guideline / Procedure
+   ※ Policy = 最高層，管理層核准，說「要做什麼」，強制
+   ※ Standard = 具體規格與量化要求，強制
+   ※ Guideline = 建議性最佳做法，非強制
+   ※ Procedure = 一步步執行步驟（SOP），強制
+
+3. Threat / Vulnerability / Risk / Exposure
+   ※ Threat = 可能造成損害的潛在事件或威脅者
+   ※ Vulnerability = 可被 Threat 利用的弱點
+   ※ Risk = 發生可能性 × 衝擊（Threat 利用 Vulnerability 的結果）
+   ※ Exposure = 因 Vulnerability 存在而形成的暴露面
+
+4. Risk Acceptance / Risk Avoidance / Risk Mitigation / Risk Transfer
+   ※ Acceptance = 知道風險，選擇接受（通常風險低或成本高於損失）
+   ※ Avoidance = 停止可能產生風險的活動（代價：放棄業務）
+   ※ Mitigation = 實施控制措施降低可能性或衝擊（最常見）
+   ※ Transfer = 將風險轉給第三方（購買保險、外包合約）
+   ※ 陷阱：買保險不是消除風險，是 Transfer
+
+5. Identification / Authentication / Authorization / Accountability
+   ※ Identification = 聲稱你是誰（輸入帳號）
+   ※ Authentication = 驗證你真的是你（輸入密碼/MFA）
+   ※ Authorization = 確認你被允許做什麼（存取控制）
+   ※ Accountability = 確保所有行為都可追溯到特定身份（日誌稽核）
+   ※ 三者順序固定：先 Identify → 再 Authenticate → 再 Authorize
+
+══════════════════════════════════════════
+Domain 2：資產安全
+══════════════════════════════════════════
+
+6. Labeling / Marking
+   ※ Labeling = 機器可讀的分類標記（嵌入 metadata，供 DLP 等系統讀取）
+   ※ Marking = 人類可讀的分類標示（文件頁首頁尾印出「機密」字樣）
+
+7. Data Owner / Data Custodian / Data Steward / Data Subject / Data Controller / Data Processor
+   ※ Owner = 決定分類與保護等級，承擔最終責任（管理層）
+   ※ Custodian = 日常技術管理（備份、存取權限設定），屬 IT 部門
+   ※ Steward = 確保資料品質、準確性與業務合規使用
+   ※ Subject = 個人資料所屬的當事人（GDPR）
+   ※ Controller = 決定「為什麼、怎麼」處理資料的法律責任方（GDPR）
+   ※ Processor = 代 Controller 處理資料的第三方（雲端服務商等）（GDPR）
+   ※ 記法：Owner ≈ Controller（都承擔責任）；Custodian ≈ Processor（都執行任務）
+
+══════════════════════════════════════════
+Domain 3：安全架構與工程
+══════════════════════════════════════════
+
+8. Reference Monitor / Security Kernel / TCB（Trusted Computing Base）
+   ※ Reference Monitor = 抽象概念/模型：所有存取必須經過的不可繞過仲裁機制
+   ※ Security Kernel = Reference Monitor 的實際實作（OS 核心中的部分）
+   ※ TCB = 包含 Security Kernel 的更廣泛集合（硬體 + 韌體 + 軟體）
+   ※ 階層：TCB ⊃ Security Kernel（實作）⊃ Reference Monitor（概念）
+
+9. TPM / HSM
+   ※ TPM（Trusted Platform Module）= 內嵌在主機板的晶片，單機加密（如 BitLocker）
+   ※ HSM（Hardware Security Module）= 外接式高安全性裝置，企業 PKI/CA 金鑰管理
+   ※ 考法：多伺服器共享 CA 根金鑰 → HSM；筆電硬碟加密 → TPM
+
+10. Symmetric / Asymmetric Encryption
+    ※ Symmetric（對稱）= 同一把金鑰加解密，速度快，金鑰分發是問題（AES、3DES）
+    ※ Asymmetric（非對稱）= 公鑰加密 / 私鑰解密，速度慢，解決金鑰分發（RSA、ECC）
+    ※ 實務：混合使用——非對稱加密對稱金鑰（TLS 握手），再用對稱金鑰加密資料
+
+11. Covert Channel / Side Channel
+    ※ Covert Channel = 利用系統設計外的隱蔽路徑傳遞資訊（繞過安全政策）
+    ※ Side Channel = 透過物理特性洩漏資訊（電磁輻射、時序、功耗）
+    ※ Covert 是邏輯層；Side Channel 是物理/測量層
+
+12. Rainbow Table / Brute Force / Dictionary Attack
+    ※ Brute Force = 窮舉所有可能的組合，最慢但最全面
+    ※ Dictionary Attack = 用常見字詞清單嘗試，比 Brute Force 快
+    ※ Rainbow Table = 預先計算的 hash-to-plaintext 對照表，速度極快
+    ※ 對抗方式：Rainbow Table → 加 Salt；Brute Force → 增加密碼複雜度
+
+══════════════════════════════════════════
+Domain 4：通訊與網路安全
+══════════════════════════════════════════
+
+13. VLAN / VPN / MPLS
+    ※ VLAN = 同實體網路上的邏輯隔離（Layer 2），安全控制：網路分段
+    ※ VPN = 在不可信網路建立加密通道（Layer 3+），遠端存取或 site-to-site
+    ※ MPLS = ISP 提供的私有 WAN 服務（Layer 2.5），效能優但較昂貴
+    ※ CISSP 考點：三者解決不同問題，不可互換選擇
+
+14. IDS / IPS
+    ※ IDS（Intrusion Detection System）= 偵測並告警，不主動阻擋（被動）
+    ※ IPS（Intrusion Prevention System）= 偵測並自動阻擋（主動）
+    ※ 考法：「只需要知道有人進來」→ IDS；「需要立即阻止攻擊」→ IPS
+    ※ IPS 誤判（false positive）代價更高，因為會阻擋正常流量
+
+══════════════════════════════════════════
+Domain 5：身份與存取管理（IAM）
+══════════════════════════════════════════
+
+15. MAC / DAC / RBAC / ABAC
+    ※ MAC（Mandatory）= 系統強制，依資料與主體的安全標籤決定，使用者無法更改（政府機密）
+    ※ DAC（Discretionary）= 資源擁有者自行決定誰可存取（Windows 檔案共享）
+    ※ RBAC（Role-Based）= 依工作角色賦予權限，最小權限原則（企業最常用）
+    ※ ABAC（Attribute-Based）= 依多個屬性（時間、地點、部門等）動態決定，最靈活
+    ※ 嚴格度：MAC > RBAC > DAC；靈活度：ABAC > RBAC > MAC > DAC
+
+16. Role vs Group
+    ※ Role = 依工作職能賦予的一組權限（RBAC 的核心單元）
+    ※ Group = 使用者的集合，方便批次指派政策（行政管理工具）
+    ※ 差異：Role 強調「你做什麼工作」；Group 強調「你屬於哪個集合」
+
+17. SCIM（帳號佈建）/ SAML（企業 SSO）/ OAuth 2.0（授權委派）/ OIDC（現代認證）
+    ※ SCIM = 自動化帳號生命週期管理（建立/更新/停用），provisioning 標準
+    ※ SAML 2.0 = 企業 SSO，XML-based，適合 B2B 聯合身份認證
+    ※ OAuth 2.0 = 授權委派（「允許此 App 存取你的 Google 聯絡人」），不是認證
+    ※ OIDC（OpenID Connect）= 建立在 OAuth 2.0 上的認證層，現代 SSO/登入標準
+    ※ SPML 已廢棄（由 SCIM 取代）；OpenID 2.0 已廢棄（由 OIDC 取代）
+    ※ 記法：SCIM = 帳號「有沒有」；SAML/OIDC = 帳號「是誰」；OAuth = 帳號「能做什麼」
+
+══════════════════════════════════════════
+Domain 6：安全評估與測試
+══════════════════════════════════════════
+
+18. Vulnerability Scanning / Penetration Testing / Red Teaming
+    ※ Vulnerability Scanning = 自動化工具掃描已知漏洞，不驗證可利用性，非侵入
+    ※ Penetration Testing = 人工主動嘗試利用漏洞，有明確範圍與授權，驗證真實影響
+    ※ Red Teaming = 模擬真實威脅行為者的完整攻擊，無固定目標，測試整體防禦能力
+    ※ 考法：「想知道有哪些漏洞但不影響生產」→ Vuln Scan；「想知道攻擊者能不能真的進來」→ Pen Test
+
+19. Black Box / White Box / Gray Box Testing
+    ※ Black Box = 測試者無任何內部知識（模擬外部攻擊者視角）
+    ※ White Box = 測試者有完整源碼、架構資訊（最徹底，成本高）
+    ※ Gray Box = 有部分資訊（例如帳號但無源碼），平衡效率與真實性
+    ※ 適用：Black Box 最真實；White Box 最全面；Gray Box 最常用於 pen test
+
+20. Code Review / Static Analysis (SAST) / Dynamic Analysis (DAST) / Fuzzing
+    ※ Code Review = 人工（或工具輔助）閱讀源碼，找邏輯問題和設計缺陷，開發中進行
+    ※ SAST = 工具自動分析源碼，不執行程式，開發中（Build 前）
+    ※ DAST = 執行程式後測試輸入/輸出行為，不看源碼，Runtime
+    ※ Fuzzing = 輸入大量隨機資料觀察程式是否崩潰，Runtime
+    ※ 關鍵區別：SAST/Code Review 需要源碼；DAST/Fuzzing 不需要源碼
+
+══════════════════════════════════════════
+Domain 7：安全作業
+══════════════════════════════════════════
+
+21. BCM > BCP > DRP / IRP（階層關係）
+    ※ BCM（Business Continuity Management）= 最高層管理框架，統管所有持續運作計畫
+    ※ BCP（Business Continuity Plan）= 業務面，確保業務流程在災難中持續運作
+    ※ DRP（Disaster Recovery Plan）= 技術面，確保 IT 系統和資料從災難中復原
+    ※ IRP（Incident Response Plan）= 安全事件即時回應，獨立計畫
+    ※ 階層：BCM ⊃ BCP ⊃ DRP；IRP 觸發後嚴重時可激活 DRP/BCP
+
+22. RTO / RPO / MTD（最大容忍停機）/ WRT（工作復原時間）
+    ※ RPO（Recovery Point Objective）= 能接受損失多少資料（時間點）→ 決定備份頻率
+    ※ RTO（Recovery Time Objective）= 系統必須在多快恢復服務→ 決定恢復方案等級
+    ※ MTD（Maximum Tolerable Downtime）= 業務能承受的最長停機時間上限
+    ※ WRT（Work Recovery Time）= 系統恢復後，讓業務完全正常運作所需的額外時間
+    ※ 關係：MTD = RTO + WRT；RTO 必須 ≤ MTD
+
+23. Hot Site / Warm Site / Cold Site
+    ※ Hot Site = 完全配置好、即時同步，可立即切換（最貴，RTO 最短，數小時內）
+    ※ Warm Site = 有設備，資料需要還原，幾天內可用（中等成本）
+    ※ Cold Site = 只有場地和電力，設備和資料全需自行準備（最便宜，RTO 最長）
+    ※ 考法：「業務中斷容忍度低」→ Hot Site；「預算有限」→ Cold Site
+
+══════════════════════════════════════════
+Domain 8：軟體開發安全
+══════════════════════════════════════════
+
+24. Waterfall SDLC / Agile SDLC / DevOps / DevSecOps
+    ※ SDLC 是框架（規劃→需求→設計→開發→測試→部署→維護）
+    ※ Waterfall = SDLC 方法論，線性順序，各階段不回頭，安全測試在後期
+    ※ Agile = SDLC 方法論（非對立），迭代 Sprint，安全需融入每個 Sprint
+    ※ DevOps = 開發 + 運維整合，CI/CD 自動化，強調快速交付
+    ※ DevSecOps = DevOps + 安全「左移」，將安全自動化納入 CI/CD pipeline
+    ※ Agile 是 SDLC 的子集，不是 SDLC 的對立面
+
+25. Race Condition / TOCTOU（Time of Check to Time of Use）
+    ※ Race Condition = 多個程序同時存取共享資源，結果取決於執行順序（不確定性錯誤）
+    ※ TOCTOU = Race Condition 的特定子類型：「檢查權限時」和「實際使用時」之間狀態被篡改
+    ※ TOCTOU 是 Race Condition，但 Race Condition 不一定是 TOCTOU

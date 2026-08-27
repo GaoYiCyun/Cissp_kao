@@ -190,6 +190,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const bookmarkBadge = document.getElementById('bookmarkBadge');
 
   const setupDomain = document.getElementById('setupDomain');
+  const setupQuality = document.getElementById('setupQuality');
+  const qualityPoolSummary = document.getElementById('qualityPoolSummary');
+  const questionBankCount = document.getElementById('questionBankCount');
+  const answerModeCards = document.querySelectorAll('.mode-card');
   const countBtns = document.querySelectorAll('#countOptions .pill-btn');
   const startQuizBtn = document.getElementById('startQuizBtn');
   const practiceMistakesBtn = document.getElementById('practiceMistakesBtn');
@@ -200,6 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const currentQuestionNum = document.getElementById('currentQuestionNum');
   const totalQuestionsNum = document.getElementById('totalQuestionsNum');
   const currentDomainTag = document.getElementById('currentDomainTag');
+  const currentQualityTag = document.getElementById('currentQualityTag');
   const quizProgressFill = document.getElementById('quizProgressFill');
   const questionPrompt = document.getElementById('questionPrompt');
   const questionEnPrompt = document.getElementById('questionEnPrompt');
@@ -252,7 +257,16 @@ document.addEventListener('DOMContentLoaded', () => {
   fetch('questions.json')
     .then(res => res.json())
     .then(data => {
-      allQuestions = data;
+      allQuestions = data.map(question => ({
+        ...question,
+        content_status: question.content_status || 'provisional',
+        quality_flags: Array.isArray(question.quality_flags) ? question.quality_flags : []
+      }));
+      const approvedCount = allQuestions.filter(question => question.content_status === 'approved').length;
+      if (questionBankCount) questionBankCount.textContent = allQuestions.length.toLocaleString('zh-TW');
+      if (qualityPoolSummary) {
+        qualityPoolSummary.textContent = `QA 通過 ${approvedCount.toLocaleString('zh-TW')} 題；完整練習 ${allQuestions.length.toLocaleString('zh-TW')} 題。可疑、來源矛盾及重複題已在發布前排除。`;
+      }
       updateBadges();
       renderStatsOverview();
       showToast(`✨ 成功載入 ${allQuestions.length} 題 CISSP 精選題庫！`);
@@ -357,6 +371,15 @@ document.addEventListener('DOMContentLoaded', () => {
      6. QUIZ SETUP & ENGINE
      ========================================== */
   let selectedCount = 10;
+  answerModeCards.forEach(card => {
+    const input = card.querySelector('input[name="answerMode"]');
+    if (!input) return;
+    input.addEventListener('change', () => {
+      answerModeCards.forEach(item => item.classList.remove('active'));
+      card.classList.add('active');
+    });
+  });
+
   countBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       countBtns.forEach(b => b.classList.remove('active'));
@@ -413,6 +436,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function startQuiz(domainFilter, count, mode) {
     let pool = allQuestions;
+    const qualityFilter = setupQuality ? setupQuality.value : 'approved';
+    if (qualityFilter === 'approved') {
+      pool = pool.filter(q => q.content_status === 'approved');
+    }
     if (domainFilter !== 'ALL') {
       pool = pool.filter(q => q.domain && q.domain.includes(domainFilter));
     }
@@ -422,14 +449,85 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    const shuffled = [...pool].sort(() => Math.random() - 0.5);
-    const selectedList = shuffled.slice(0, count);
+    const selectedList = mode === 'exam' && domainFilter === 'ALL'
+      ? selectWeightedExamQuestions(pool, count)
+      : fisherYatesShuffle(pool).slice(0, count);
 
+    if (selectedList.length < count) {
+      showToast(`此條件目前只有 ${selectedList.length} 題，已全部加入測驗。`);
+    }
     startQuizCustomList(selectedList, mode, domainFilter === 'ALL' ? '全領域測驗' : domainFilter);
   }
 
+  function fisherYatesShuffle(items) {
+    const shuffled = [...items];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+  }
+
+  function selectWeightedExamQuestions(pool, count) {
+    const domainWeights = {
+      'Domain 1': 16,
+      'Domain 2': 10,
+      'Domain 3': 13,
+      'Domain 4': 13,
+      'Domain 5': 13,
+      'Domain 6': 12,
+      'Domain 7': 13,
+      'Domain 8': 10
+    };
+    const targetCount = Math.min(count, pool.length);
+    const allocations = Object.entries(domainWeights).map(([domain, weight]) => {
+      const exact = (targetCount * weight) / 100;
+      return { domain, count: Math.floor(exact), remainder: exact % 1 };
+    });
+    let remaining = targetCount - allocations.reduce((sum, item) => sum + item.count, 0);
+    allocations.sort((a, b) => b.remainder - a.remainder);
+    for (let i = 0; i < remaining; i++) allocations[i % allocations.length].count++;
+
+    const selected = [];
+    const selectedIds = new Set();
+    allocations.forEach(({ domain, count: domainCount }) => {
+      fisherYatesShuffle(pool.filter(question => question.domain && question.domain.includes(domain)))
+        .slice(0, domainCount)
+        .forEach(question => {
+          selected.push(question);
+          selectedIds.add(question.id);
+        });
+    });
+
+    if (selected.length < targetCount) {
+      fisherYatesShuffle(pool.filter(question => !selectedIds.has(question.id)))
+        .slice(0, targetCount - selected.length)
+        .forEach(question => selected.push(question));
+    }
+    return fisherYatesShuffle(selected);
+  }
+
+  function randomizeQuestionOptions(question) {
+    const letters = ['A', 'B', 'C', 'D'];
+    const keys = ['a', 'b', 'c', 'd'];
+    const options = keys.map((key, index) => ({
+      text: question[key] || '',
+      explanation: question[`opt_${key}_exp`] || '',
+      isCorrect: question.ans === letters[index]
+    }));
+    const shuffledOptions = fisherYatesShuffle(options);
+    const randomized = { ...question };
+    shuffledOptions.forEach((option, index) => {
+      const key = keys[index];
+      randomized[key] = option.text;
+      randomized[`opt_${key}_exp`] = option.explanation;
+      if (option.isCorrect) randomized.ans = letters[index];
+    });
+    return randomized;
+  }
+
   function startQuizCustomList(list, mode, titleLabel) {
-    currentQuizList = list;
+    currentQuizList = list.map(randomizeQuestionOptions);
     currentIdx = 0;
     currentAnswers = {};
     quizMode = mode;
@@ -506,6 +604,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (currentQuestionNum) currentQuestionNum.textContent = idx + 1;
     if (totalQuestionsNum) totalQuestionsNum.textContent = currentQuizList.length;
     if (currentDomainTag) currentDomainTag.textContent = q.domain || 'CISSP 知識領域';
+    if (currentQualityTag) {
+      const isApproved = q.content_status === 'approved';
+      currentQualityTag.textContent = isApproved ? 'QA 通過' : '待人工複核';
+      currentQualityTag.classList.toggle('is-provisional', !isApproved);
+    }
 
     const pct = ((idx + 1) / currentQuizList.length) * 100;
     if (quizProgressFill) quizProgressFill.style.width = `${pct}%`;
@@ -924,6 +1027,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="mistake-meta">
             <span class="q-badge">#${q.id}</span>
             <span class="domain-pill">${sanitizeHtml(q.domain)}</span>
+            <span class="quality-pill ${q.content_status === 'approved' ? '' : 'is-provisional'}">${q.content_status === 'approved' ? 'QA 通過' : '待人工複核'}</span>
             ${isMistakeView && isTodayMistake ? `<span class="today-chip"><i class="fa-solid fa-bolt"></i> 今日新增</span>` : ''}
           </div>
           <div class="mistake-actions">

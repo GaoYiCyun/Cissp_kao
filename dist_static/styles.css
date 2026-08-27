@@ -250,6 +250,13 @@ body {
   border-color: var(--color-primary);
 }
 
+.field-help {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
 .pill-options {
   display: flex;
   gap: 10px;
@@ -504,6 +511,26 @@ body {
   border-radius: 99px;
   margin-left: 10px;
   border: 1px solid rgba(234, 179, 8, 0.3);
+}
+
+.quality-pill {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  padding: 4px 9px;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: var(--radius-full);
+  background: rgba(16, 185, 129, 0.12);
+  color: #6ee7b7;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.quality-pill.is-provisional {
+  border-color: rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.12);
+  color: #fbbf24;
 }
 
 .quiz-actions-top {

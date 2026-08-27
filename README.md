@@ -31,6 +31,19 @@ python launcher.py
 http://127.0.0.1:5000
 ```
 
+## Cloudflare 靜態版
+
+Cloudflare Pages / Workers Assets 使用 `dist_static/`，不需要 Flask、SQLite 或伺服器環境變數。發布前先依本機審核資料庫重建題庫：
+
+```powershell
+python scripts\build_static_question_bank.py
+npx wrangler deploy
+```
+
+建置器會保留 `content/static_questions_source.json` 作為原始來源，將 QA 通過與待人工複核題目寫入 `questions.json` 和 `dist_static/questions.json`，並排除審核阻擋、拼寫異常及完全重複題。摘要報告輸出至 `data/static_question_bank_report.json`；`data/` 報告與資料庫不應提交至公開 Git。
+
+前端預設使用「嚴格模式」，只抽 QA 通過題目；「完整練習」會加入待人工複核題目並顯示警示標籤。QA 通過代表自動規則與發布條件通過，不等同官方背書或人工保證正確。
+
 ## 環境設定
 
 請先從 [`.env.example`](./.env.example) 複製出本機 `.env`，再填入需要的值。

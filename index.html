@@ -26,7 +26,7 @@
         <div class="brand-logo"><i class="fa-solid fa-shield-halved"></i></div>
         <div>
           <h1 class="brand-title">CISSP <span>Practice Hub</span></h1>
-          <p class="brand-sub">資訊系統安全專家認證刷題系統 · 1,510 題精選題庫</p>
+          <p class="brand-sub">資訊系統安全專家認證刷題系統 · <span id="questionBankCount">載入中</span> 題可用題庫</p>
         </div>
       </div>
 
@@ -54,6 +54,15 @@
           </div>
 
           <form id="quizSetupForm" onsubmit="return false;">
+            <div class="form-group">
+              <label><i class="fa-solid fa-shield-halved"></i> 題庫品質篩選</label>
+              <select id="setupQuality" class="form-select">
+                <option value="approved">嚴格模式：僅使用 QA 通過題目</option>
+                <option value="all">完整練習：包含尚待人工複核題目</option>
+              </select>
+              <p class="field-help" id="qualityPoolSummary">正在載入題庫品質資料...</p>
+            </div>
+
             <!-- Domain Selection -->
             <div class="form-group">
               <label><i class="fa-solid fa-layer-group"></i> 測驗領域 (CISSP Domains)</label>
@@ -96,7 +105,7 @@
                   <input type="radio" name="answerMode" value="exam">
                   <div>
                     <strong><i class="fa-solid fa-stopwatch"></i> 模擬考試模式</strong>
-                    <p>計時測驗，全部答完提交後計算總分與詳細報告。</p>
+                    <p>依八大領域權重抽題，全部答完後顯示總分與領域報告。</p>
                   </div>
                 </label>
               </div>
@@ -182,6 +191,7 @@
           <div class="quiz-progress-text">
             <span>題目 <strong id="currentQuestionNum">1</strong> / <span id="totalQuestionsNum">10</span></span>
             <span class="domain-pill" id="currentDomainTag">Domain 1: 安全與風險管理</span>
+            <span class="quality-pill" id="currentQualityTag">QA 通過</span>
           </div>
           <div class="quiz-actions-top">
             <button class="icon-btn" id="toggleEnBtn" title="切換英文原題 (快速鍵: E)"><i class="fa-solid fa-language"></i> 英文原題 <span class="kbd-hint">E</span></button>
