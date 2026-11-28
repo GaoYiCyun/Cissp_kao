@@ -1,0 +1,142 @@
+[
+  {
+    "id": 2026001, "domain_id": 1, "task_id": "1.9", "topic": "有權接受剩餘風險的人",
+    "q": "物流公司準備啟用合作夥伴入口網站。安全團隊已評估三種處理方案並估算剩餘風險；風險落在公司容忍範圍內，但仍需正式核准。政策指定業務服務負責人為風險所有者，並授予其接受此範圍內風險的權限。上線前，誰應作成風險接受決定？",
+    "q_en": "A logistics company is launching a partner portal. Security has evaluated three treatments and estimated residual risk. The risk is within corporate tolerance but still requires approval. Policy designates the business service owner as risk owner and authorizes that role to accept risk within this range. Who should make the risk acceptance decision before launch?",
+    "options": [
+      {"zh": "由主持風險分析的安全主管決定", "en": "The security manager who led the risk analysis", "why": "主持分析與提出處理建議不等於獲授權接受業務風險。"},
+      {"zh": "由具有核准權限的業務風險所有者決定", "en": "The business risk owner with approval authority", "why": "題目已指定權責，風險所有者應在授權與容忍範圍內作成並記錄決定。"},
+      {"zh": "由獨立驗證控制有效性的稽核員核准", "en": "The auditor independently assessing control effectiveness", "why": "稽核提供獨立確信；代替管理階層接受風險會混淆角色。"},
+      {"zh": "由核准上線時程的變更諮詢委員會決定", "en": "The change advisory board approving the release schedule", "why": "核准上線時程不自動包含風險接受權；本題已將該權限授予業務風險所有者。"}
+    ],
+    "ans": "B", "exp": "關鍵是決策權與責任，而非誰最懂技術。容忍範圍內仍須依政策核准，並記錄處理理由、負責人及後續檢視條件。",
+    "exp_en": "Risk tolerance does not replace approval authority. The designated, authorized risk owner makes and records the acceptance decision, informed by security evidence and review conditions.",
+    "references": [{"source": "csf2", "section": "GV.RM; GV.RR"}]
+  },
+  {
+    "id": 2026002, "domain_id": 1, "task_id": "1.11", "topic": "供應商評估範圍",
+    "q": "薪資 SaaS 廠商提供一份無保留意見的稽核報告，但受評範圍不包含將處理公司薪資資料的新區域，也未說明次處理者。採購團隊希望立即簽約。安全主管最適當的建議是什麼？",
+    "q_en": "A payroll SaaS supplier provides an audit report with an unqualified opinion, but its scope excludes the new region intended to process the company's payroll and does not identify subprocessors. Procurement wants to sign immediately. What should the security manager recommend?",
+    "options": [
+      {"zh": "將其他區域的無保留稽核意見視為新區域控制的充分證據", "en": "Treat the unqualified audit opinion for other regions as sufficient evidence for the new region", "why": "稽核意見受查核範圍限制；不能由其他區域的結果直接推定新區域與次處理者的控制。"},
+      {"zh": "增加契約賠償條款後簽約，將範圍查核留待年度複評", "en": "Sign after strengthening indemnity clauses and defer scope checks to the annual review", "why": "契約可分配部分損失，但不能取代簽約前對資料處理範圍與控制缺口的了解。"},
+      {"zh": "取得廠商通用安全問卷的合格評分後結束本次評估", "en": "Close the assessment after a passing score on the supplier's generic security questionnaire", "why": "通用問卷可作為輸入，但若未補足指定區域與次處理者的證據，仍無法解決已知範圍缺口。"},
+      {"zh": "補查實際服務範圍、資料流與次處理者控制", "en": "Assess the actual service scope, data flows, and subprocessor controls", "why": "應使供應商證據與預定採購範圍一致，再決定契約要求與風險處理。"}
+    ],
+    "ans": "D", "exp": "第三方報告是盡職調查的輸入，不是通行證。先補齊本次服務的證據缺口，再由有權者評估是否簽約及設定監督要求。",
+    "exp_en": "Third-party assurance is useful only within its scope. Resolve evidence gaps for the proposed service before the authorized decision, and define ongoing supplier oversight.",
+    "references": [{"source": "csf2", "section": "GV.SC-06; GV.SC-07"}]
+  },
+  {
+    "id": 2026003, "domain_id": 1, "task_id": "1.7", "topic": "BIA 與相依服務",
+    "q": "公司完成初步業務衝擊分析（BIA），確認訂單服務停機兩小時即造成重大損失。該服務還依賴身分服務與外部配送 API，但這兩項尚未評估。管理階層準備先購買昂貴的備援主機。最適當的下一步是什麼？",
+    "q_en": "An initial business impact analysis finds that a two-hour order-service outage causes major losses. The service also depends on identity services and an external delivery API, neither yet assessed. Management proposes buying expensive standby servers. What is the best next step?",
+    "options": [
+      {"zh": "補評相依服務與中斷影響，再確認復原需求", "en": "Assess dependencies and outage impacts before confirming recovery requirements", "why": "端到端業務復原需要關鍵相依服務可用，單買主機不足以證明可達成目標。"},
+      {"zh": "先選定可在兩小時內啟動的備援主機，再調整業務復原需求", "en": "Select standby servers that start within two hours, then adjust business recovery requirements", "why": "主機啟動不代表端到端服務已復原；應先釐清業務及相依服務需求，再選設備。"},
+      {"zh": "將每項相依服務的復原時間目標都設為兩小時，直接採購", "en": "Set a two-hour recovery time objective for every dependency and proceed with procurement", "why": "相依服務可能須先於訂單服務復原；同一數值不能取代復原順序與整體時間的分析。"},
+      {"zh": "以供應商的每月可用率承諾證明相依服務已滿足復原需求", "en": "Use suppliers' monthly availability commitments as proof that dependency recovery needs are met", "why": "每月可用率不直接保證單次中斷的復原時間，也未涵蓋內部身分服務的相依性。"}
+    ],
+    "ans": "A", "exp": "BIA 要看業務流程及其相依性。兩小時後有重大損失不等於每項元件都可用滿兩小時才復原；須考慮相依順序與業務恢復時間，再比較備援及供應商安排。",
+    "exp_en": "BIA connects business impacts with dependencies. Major losses after two hours do not establish a two-hour recovery allowance for every component. Account for recovery sequencing and business resumption before choosing standby and supplier arrangements.",
+    "references": [{"source": "continuity", "section": "Section 3.2, Business Impact Analysis"}]
+  },
+  {
+    "id": 2026004, "domain_id": 1, "task_id": "1.3", "topic": "CSF 現況與目標差距",
+    "q": "零售商以 NIST CSF 2.0 整理現況設定檔（Current Profile）。董事會要求有限預算先改善對關鍵營運最重要的缺口。安全主管應如何使用目標設定檔（Target Profile）？",
+    "q_en": "A retailer has documented a NIST CSF 2.0 Current Profile. The board wants a limited budget directed at gaps most important to critical operations. How should the security manager use a Target Profile?",
+    "options": [
+      {"zh": "以同業通用設定檔作為最終目標，依同業採用率安排改善", "en": "Use a common industry profile as the final target and prioritize by peer adoption rates", "why": "產業設定檔可提供起點，但最終成果與優先順序仍須配合自身業務風險，不能由同業採用率代替。"},
+      {"zh": "以最快能完成的缺口設定近期目標，優先提高完成項目數", "en": "Set near-term targets from the quickest gaps to close and maximize completed items", "why": "容易完成可作為執行考量，但完成數量不代表已優先降低關鍵營運的風險。"},
+      {"zh": "依業務風險定義目標，再對照現況安排改善", "en": "Define desired outcomes from business risk and prioritize gaps against the current state", "why": "目標與現況比較可形成以風險為依據的改善計畫。"},
+      {"zh": "以現有工具能涵蓋的成果設定目標，優先避免新增採購", "en": "Set target outcomes from existing tool capabilities and prioritize avoiding new purchases", "why": "現有資源是規劃限制，不應反過來排除關鍵業務需要但現有工具無法涵蓋的成果。"}
+    ],
+    "ans": "C", "exp": "設定檔用來表達現況與期望成果。差距需結合風險、資源與業務目標排序，不是機械式勾選清單。",
+    "exp_en": "Profiles describe current and desired outcomes. Use the gap analysis with business priorities, risk, and resources rather than treating it as a uniform checklist.",
+    "references": [{"source": "csf2", "section": "Section 3.1, Organizational Profiles"}]
+  },
+  {
+    "id": 2026005, "domain_id": 1, "task_id": "1.9", "topic": "生成式 AI 導入的風險治理",
+    "q": "客服部門計畫讓生成式 AI 讀取客戶對話並提出退款建議，目前僅用合成資料測試，尚未啟用真實資料或執行權限。團隊尚未記錄完整資料流、受影響對象及風險決策責任。管理階層需要可供上線決策使用的風險評估。安全主管最應先做什麼？",
+    "q_en": "Customer support plans to let generative AI read customer conversations and recommend refunds. Testing uses synthetic data; real data and execution permissions are not enabled. Complete data flows, affected parties, and risk decision ownership have not been documented. Management needs a risk assessment to inform go-live. What should security do first?",
+    "options": [
+      {"zh": "先依合成測試的正確率與延遲排名，選定正式上線模型", "en": "First select the production model by ranking synthetic-test accuracy and latency", "why": "技術測試有用，但在用途情境與風險責任未明確前，這些分數不足以支持正式模型選擇。"},
+      {"zh": "釐清用途、資料流、影響對象與決策責任", "en": "Define the use case, data flows, affected parties, and decision ownership", "why": "先界定情境與責任，才能設計評估、控制及可接受的上線條件。"},
+      {"zh": "先規定退款建議須經人工核准，並以此作為可上線的充分依據", "en": "First require human approval of refund recommendations and treat that as sufficient for go-live", "why": "人工覆核是可能的控制，但不會自行解決資料暴露、受影響對象及責任歸屬等風險。"},
+      {"zh": "先把供應商的一般模型安全評估，採認為本次使用的完整風險評估", "en": "First adopt the supplier's general model safety evaluation as the complete assessment of this use", "why": "供應商證據是評估輸入，不能取代對本公司資料流、業務影響及使用情境的分析。"}
+    ],
+    "ans": "B", "exp": "本題問的是上線前的治理與風險界定，而非選購模型。用途、資料與責任明確後，才能設定適用的測試與人工覆核界線。",
+    "exp_en": "This is a pre-deployment governance decision, not a model-shopping exercise. Context and accountability inform risk evaluation, controls, and human oversight boundaries.",
+    "references": [{"source": "ai_rmf", "section": "AI RMF 1.0, GOVERN and MAP functions"}]
+  },
+  {
+    "id": 2026006, "domain_id": 1, "task_id": "1.12", "topic": "安全意識的成效衡量",
+    "q": "公司安全意識課程完成率達 99%，但員工遇到可疑付款郵件時仍常延遲通報。主管想知道新的情境演練是否改善了實際行為。哪項指標最直接？",
+    "q_en": "Security-awareness course completion is 99%, but employees still delay reporting suspicious payment emails. A manager wants to know whether new scenario exercises improve actual behavior. Which metric is most direct?",
+    "options": [
+      {"zh": "在難度相近的演練中，正確通報率與通報時間的變化", "en": "Changes in correct reporting rate and time across comparably difficult exercises", "why": "這些指標直接對應希望改善的行為，並控制演練難度造成的差異。"},
+      {"zh": "課後釣魚郵件辨識知識測驗的平均分數變化", "en": "Change in average scores on post-course phishing-identification knowledge tests", "why": "知識測驗能衡量理解程度，但不直接顯示員工是否及時採取正確通報行動。"},
+      {"zh": "每月通報郵件總件數的變化，不區分通報正確性或演練次數", "en": "Change in total monthly email reports, without distinguishing accuracy or exercise frequency", "why": "總件數會受誤報及演練數量影響，不能直接證明正確且及時的通報有所改善。"},
+      {"zh": "員工自評有信心處理可疑付款郵件的比例變化", "en": "Change in the proportion of employees reporting confidence in handling suspicious payment emails", "why": "自評信心可作為補充回饋，但不等同於觀察到的通報行為。"}
+    ],
+    "ans": "A", "exp": "成效指標應對應訓練目標，並比較可比的情境。通報改善是證據之一，不等於所有社交工程風險都已消除。",
+    "exp_en": "Measure the behavior the program aims to change under comparable conditions. Improved reporting is useful evidence, not proof that every social-engineering risk is eliminated.",
+    "references": [{"source": "controls", "section": "AT-2; AT-3; AT-6"}]
+  },
+  {
+    "id": 2026007, "domain_id": 1, "task_id": "1.4", "topic": "資料最小化與目的限制",
+    "q": "商店的隱私政策要求個人資料使用限於既定目的所需範圍。本次只需要每月各區的銷售統計，分析人員卻要求匯出姓名、電話與完整購物紀錄。已確認彙總資料足以達成此目的，且不需要識別個人。哪個處理方式最適當？",
+    "q_en": "A store's privacy policy limits personal-data use to what is necessary for the stated purpose. This analysis needs only monthly regional sales statistics, but an analyst requests names, phone numbers, and full purchase histories. Aggregated data is confirmed sufficient, with no need to identify individuals. What is the most appropriate approach?",
+    "options": [
+      {"zh": "匯出所有欄位，只要求分析人員簽保密文件", "en": "Export all fields after requiring a confidentiality agreement", "why": "保密義務不會讓原本不必要的個人資料變成必要。"},
+      {"zh": "加密匯出所有欄位，並僅授權該分析人員解密", "en": "Encrypt the export of all fields and authorize only the analyst to decrypt it", "why": "加密與存取控制能保護傳輸及使用，但不會讓超出統計目的的個資變成必要。"},
+      {"zh": "移除姓名與電話，保留可連結每位顧客的固定代碼及逐筆購物明細", "en": "Remove names and phone numbers but retain stable customer-linkable codes and transaction-level histories", "why": "假名化降低直接識別風險，但可連結個人的明細仍超出已確認只需彙總統計的目的。"},
+      {"zh": "只提供符合統計目的的彙總資料與必要欄位", "en": "Provide only aggregated data and fields needed for the stated purpose", "why": "題目已確認彙總資料足夠，應減少不必要的個人資料暴露。"}
+    ],
+    "ans": "D", "exp": "依題目給定的隱私政策，使資料揭露符合既定目的並減少不必要的個資。保密約定、加密及假名化都是可能的保護措施，但不能取代最小化；本題不假設特定國家的法定期限或條文。",
+    "exp_en": "Apply the stated privacy policy by limiting disclosure to the established purpose. Confidentiality agreements, encryption, and pseudonymization can protect data but do not replace minimization. No jurisdiction-specific statutory requirement or deadline is assumed.",
+    "references": [{"source": "controls", "section": "PT-3; SI-12(1)"}]
+  },
+  {
+    "id": 2026008, "domain_id": 1, "task_id": "1.1", "topic": "誠實呈現控制證據",
+    "q": "稽核準備期間，主管要求 CISSP 持證人將尚未執行的備份還原測試標為通過，以免延誤合約。沒有證據顯示測試曾執行。最適當的回應是什麼？",
+    "q_en": "During audit preparation, a manager asks a CISSP holder to mark an unperformed backup restoration test as passed to avoid delaying a contract. There is no evidence that the test occurred. What is the most appropriate response?",
+    "options": [
+      {"zh": "取得主管書面承擔責任後，將測試標為通過", "en": "Mark the test passed after obtaining the manager's written acceptance of responsibility", "why": "主管承擔風險或責任不會產生測試證據，也不能授權持證人作不實陳述。"},
+      {"zh": "以備份工作成功的紀錄替代還原測試，將結果標為通過", "en": "Substitute successful backup-job logs for a restoration test and mark it passed", "why": "備份工作成功不證明資料能成功還原，不能作為未執行測試的通過證據。"},
+      {"zh": "如實記錄未測試狀態，依正式管道提出改善", "en": "Record the untested status accurately and escalate remediation through proper channels", "why": "維持誠實與專業，同時促成實際補救及適當決策。"},
+      {"zh": "保留對外報告的通過狀態，另在內部改善清單安排補測", "en": "Keep the external report marked passed and schedule a test on the internal remediation list", "why": "內部補救計畫不能使對外的通過聲明變得正確；報告仍須如實顯示尚未測試。"}
+    ],
+    "ans": "C", "exp": "忠於雇主不等於替雇主製造不實證據。應如實報告、保護機密，並走正式升級與改善程序。",
+    "exp_en": "Service to an employer does not justify fabricated evidence. Report accurately, protect confidential information, and use appropriate escalation and remediation channels.",
+    "references": [{"source": "ethics", "section": "Code of Ethics canons"}]
+  },
+  {
+    "id": 2026009, "domain_id": 2, "task_id": "2.1", "topic": "資料所有者與分級",
+    "q": "研究團隊建立新的產品試驗資料集，現有分級政策要求依外洩影響判定敏感度。儲存管理員不清楚研究的商業價值，也尚未收到分類決定。依一般資料治理的權責分工，誰最適合負責評估業務影響並提出分級建議，供依政策核准？",
+    "q_en": "A research team creates a product-trial dataset. Classification policy bases sensitivity on disclosure impact. The storage administrator does not know its business value and has received no classification decision. Under a typical data-governance allocation of responsibilities, who is best placed to assess business impact and propose the classification for approval under policy?",
+    "options": [
+      {"zh": "了解業務用途與影響、且依政策負責的資料所有者", "en": "The accountable data owner who understands business use and impact", "why": "資料所有者最能判斷外洩的業務影響並提出分級建議，經政策規定的核准後，由保管者落實相應控制。"},
+      {"zh": "負責執行儲存、備份及權限設定的資料保管者", "en": "The data custodian implementing storage, backup, and access settings", "why": "保管者依核定分級落實控制；技術執行責任不等同於評估資料業務影響的責任。"},
+      {"zh": "負責設計各分級保護控制的安全架構師", "en": "The security architect designing controls for each classification level", "why": "安全架構師可建議分級與控制，但不因此取代資料所有者對業務影響的責任。"},
+      {"zh": "負責查核分級政策遵循情形的內部稽核主管", "en": "The internal audit lead assessing compliance with classification policy", "why": "稽核應獨立評估分級程序與證據，而非代替資料所有者作成管理決定。"}
+    ],
+    "ans": "A", "exp": "區分業務影響判定與技術控制執行。資料所有者可諮詢安全與法務，提出有依據的分級建議；最終核准仍依組織政策，不假設任何組織都由同一職稱單獨核准。RA-2 支持影響導向的分類與核准程序，而非一律指定資料所有者為最終核准者。",
+    "exp_en": "Distinguish business-impact assessment from implementing technical controls. The data owner can consult security and legal specialists to propose a supported classification; final approval follows organizational policy. RA-2 supports impact-based categorization and approval, not a universal rule that the data owner alone is the final approver.",
+    "references": [{"source": "controls", "section": "RA-2 (impact-based categorization and approval); AC-16"}]
+  },
+  {
+    "id": 2026010, "domain_id": 2, "task_id": "2.4", "topic": "保存要求與正常刪除",
+    "q": "公司一般政策會在一年後刪除支援案件。法務已正式通知，某些案件涉及訴訟，必須保全至解除通知為止。這批案件明天將進入自動刪除排程。資料保管者應如何處理？",
+    "q_en": "Company policy normally deletes support cases after one year. Legal has issued a formal hold on specified cases until release. Those cases enter the automatic deletion schedule tomorrow. What should the data custodian do?",
+    "options": [
+      {"zh": "在下次每月保存政策審查時處理通知，先維持現有排程", "en": "Address the notice at the next monthly retention review and keep the current schedule meanwhile", "why": "例行審查不能延後已生效的保全要求；指定案件明天即有遭刪除的風險。"},
+      {"zh": "將指定案件的保存期限統一延長一年，屆時自動刪除", "en": "Extend the specified cases' retention by one year, then automatically delete them", "why": "通知要求保存至正式解除，而非任意多保存一年；不能自行設定新的自動刪除日期。"},
+      {"zh": "以現有備份取代保全措施，讓指定案件按原排程刪除", "en": "Rely on existing backups instead of a hold and let the specified cases be deleted on schedule", "why": "未確認備份涵蓋範圍、完整性及保全期間不被輪替，不能將一般備份當作已落實保全。"},
+      {"zh": "依通知凍結指定案件的刪除，記錄範圍與解除條件", "en": "Suspend deletion for the specified cases and document scope and release conditions", "why": "落實已確認的保全要求，並保留可稽核的限制與解除機制。"}
+    ],
+    "ans": "D", "exp": "此處適用義務已由題目提供，重點是正確執行例外與生命週期控制，不是推測法律一律要求保存幾年。",
+    "exp_en": "The applicable hold is an explicit scenario constraint. Implement the scoped exception and its release process rather than inferring a universal statutory retention period.",
+    "references": [{"source": "controls", "section": "SI-12, Information Management and Retention"}]
+  }
+]

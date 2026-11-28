@@ -1,0 +1,574 @@
+{
+  "schema_version": 1,
+  "bank_version": "ee048bce614a0651",
+  "notice": "原創情境題，非 ISC2 官方試題或考試外流題。AI 編寫與編輯複審，不代表人工專家驗證、獨立盲測或正確率保證。",
+  "domain_counts": {
+    "1": 8,
+    "2": 5,
+    "3": 7,
+    "4": 7,
+    "5": 6,
+    "6": 6,
+    "7": 6,
+    "8": 5
+  },
+  "domain_weights": {
+    "1": 16,
+    "2": 10,
+    "3": 13,
+    "4": 13,
+    "5": 13,
+    "6": 12,
+    "7": 13,
+    "8": 10
+  },
+  "task_coverage": {
+    "1.1": 1,
+    "1.11": 1,
+    "1.12": 1,
+    "1.3": 1,
+    "1.4": 1,
+    "1.7": 1,
+    "1.9": 2,
+    "2.1": 1,
+    "2.4": 3,
+    "2.5": 1,
+    "3.1": 3,
+    "3.5": 2,
+    "3.6": 2,
+    "4.1": 5,
+    "4.2": 1,
+    "4.3": 1,
+    "5.2": 2,
+    "5.3": 1,
+    "5.4": 1,
+    "5.5": 2,
+    "6.1": 2,
+    "6.2": 2,
+    "6.3": 1,
+    "6.4": 1,
+    "7.10": 1,
+    "7.12": 1,
+    "7.2": 1,
+    "7.6": 1,
+    "7.8": 1,
+    "7.9": 1,
+    "8.1": 1,
+    "8.2": 1,
+    "8.4": 1,
+    "8.5": 2
+  },
+  "issue_counts": {
+    "answer_length_cue": 8
+  },
+  "batches": [
+    {
+      "batch": 1,
+      "question_ids": [
+        2026001,
+        2026002,
+        2026003,
+        2026004,
+        2026005,
+        2026006,
+        2026007,
+        2026008,
+        2026009,
+        2026010
+      ],
+      "reviewed_at": "2026-10-17",
+      "reviewer_type": "separate_ai_editorial",
+      "status": "editorial_pass",
+      "content_sha256": "cb7bdebb246a1242d61a387c2fc11423b5f6af25ed5822f8b2943944717e7400",
+      "checks": [
+        "single_best_answer",
+        "bilingual_equivalence",
+        "distractor_plausibility",
+        "outline_alignment",
+        "scope_and_currency"
+      ],
+      "notes": "已檢查 2026001 至 2026010。補清風險接受授權、BIA 相依性、AI 導入評估順序、分類權責與保全例外；以實務中常見的錯誤判斷取代過於明顯的干擾選項。答案字母未變動，未發現尚未解決的競爭答案或中英語意衝突。",
+      "unresolved": []
+    },
+    {
+      "batch": 2,
+      "question_ids": [
+        2026011,
+        2026012,
+        2026013,
+        2026014,
+        2026015,
+        2026016,
+        2026017,
+        2026018,
+        2026019,
+        2026020
+      ],
+      "reviewed_at": "2026-10-17",
+      "reviewer_type": "separate_ai_editorial",
+      "status": "editorial_pass",
+      "content_sha256": "aede640c1bbc325444bd1009a42a058e664cd81d0fbc618de8d03f4a887c875e",
+      "checks": [
+        "single_best_answer",
+        "bilingual_equivalence",
+        "distractor_plausibility",
+        "outline_alignment",
+        "scope_and_currency"
+      ],
+      "notes": "已檢查 2026011 至 2026020。依 NIST SP 800-88 Rev.2 釐清密碼學清除前提及 verification/validation；明訂 SaaS 刪除期限已屆至、停止支援的限期例外與 OT 安全條件。EC2 共用責任改對應考綱 3.1。答案字母未變動，未發現尚未解決的競爭答案或翻譯問題。",
+      "unresolved": []
+    },
+    {
+      "batch": 3,
+      "question_ids": [
+        2026021,
+        2026022,
+        2026023,
+        2026024,
+        2026025,
+        2026026,
+        2026027,
+        2026028,
+        2026029,
+        2026030
+      ],
+      "reviewed_at": "2026-10-17",
+      "reviewer_type": "separate_ai_editorial",
+      "status": "editorial_pass",
+      "content_sha256": "133c67da0e1837d4eb72ae36011a5bbc3e4ca047c0a3e5c61b8f55f10e9ec345",
+      "checks": [
+        "single_best_answer",
+        "bilingual_equivalence",
+        "distractor_plausibility",
+        "outline_alignment",
+        "scope_and_currency"
+      ],
+      "notes": "已檢查 2026021 至 2026030。補清 TLS 客戶端相容性與來源規範，區分 DNSSEC 完整性與隱私、EAP-TLS 名稱驗證、MFA 與抗釣魚性、簽章有效與 audience 授權。干擾選項改為不足以解決指定風險的合理控制。答案字母未變動，未發現未解決的答案或翻譯問題。",
+      "unresolved": []
+    },
+    {
+      "batch": 4,
+      "question_ids": [
+        2026031,
+        2026032,
+        2026033,
+        2026034,
+        2026035,
+        2026036,
+        2026037,
+        2026038,
+        2026039,
+        2026040
+      ],
+      "reviewed_at": "2026-10-17",
+      "reviewer_type": "separate_ai_editorial",
+      "status": "editorial_pass",
+      "content_sha256": "8da060ab5ad547bf528d7ca2b4c6982502c4a88a72b7f423af5237cea4ffdcf5",
+      "checks": [
+        "single_best_answer",
+        "bilingual_equivalence",
+        "distractor_plausibility",
+        "outline_alignment",
+        "scope_and_currency"
+      ],
+      "notes": "已檢查 2026031 至 2026040。補清轉調撤權順序、工作負載身分、ABAC 屬性來源與測試書面授權；authenticated scan 改用具憑證檢查，避免誤讀為結果已驗證。抽樣題改問如何補足覆蓋，並區分修補完成、復測證據與完整服務還原。答案字母未變動，未發現未解決的答案或翻譯問題。",
+      "unresolved": []
+    },
+    {
+      "batch": 5,
+      "question_ids": [
+        2026041,
+        2026042,
+        2026043,
+        2026044,
+        2026045,
+        2026046,
+        2026047,
+        2026048,
+        2026049,
+        2026050
+      ],
+      "reviewed_at": "2026-10-17",
+      "reviewer_type": "separate_ai_editorial",
+      "status": "editorial_pass",
+      "content_sha256": "04723bb91ed55b04e56fe65fd193013ccb280b81c7048c6b0bb747d48e33810a",
+      "checks": [
+        "single_best_answer",
+        "bilingual_equivalence",
+        "distractor_plausibility",
+        "outline_alignment",
+        "scope_and_currency"
+      ],
+      "notes": "已檢查 2026041 至 2026050。核算 RTO/RPO 並對應 7.12；改善勒索復原、緊急變更、SQL 識別名稱、已外洩秘密及 SBOM 選項。SQL 與 LLM 安全程式設計改對應 8.5；LLM 付款授權明訂由模型之外執行。答案字母未變動，未發現未解決的答案或翻譯問題；難度與鑑別度尚未實測。",
+      "unresolved": []
+    }
+  ],
+  "items": [
+    {
+      "id": 2026001,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026002,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026003,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026004,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026005,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026006,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026007,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026008,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026009,
+      "status": "approved",
+      "issues": [
+        "answer_length_cue"
+      ],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026010,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026011,
+      "status": "approved",
+      "issues": [
+        "answer_length_cue"
+      ],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026012,
+      "status": "approved",
+      "issues": [
+        "answer_length_cue"
+      ],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026013,
+      "status": "approved",
+      "issues": [
+        "answer_length_cue"
+      ],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026014,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026015,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026016,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026017,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026018,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026019,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026020,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026021,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026022,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026023,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026024,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026025,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026026,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026027,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026028,
+      "status": "approved",
+      "issues": [
+        "answer_length_cue"
+      ],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026029,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026030,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026031,
+      "status": "approved",
+      "issues": [
+        "answer_length_cue"
+      ],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026032,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026033,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026034,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026035,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026036,
+      "status": "approved",
+      "issues": [
+        "answer_length_cue"
+      ],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026037,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026038,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026039,
+      "status": "approved",
+      "issues": [
+        "answer_length_cue"
+      ],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026040,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026041,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026042,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026043,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026044,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026045,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026046,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026047,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026048,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026049,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026050,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    }
+  ]
+}

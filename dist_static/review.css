@@ -1,0 +1,17 @@
+.review-controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 24px 0; }
+.review-controls input { flex: 1 1 220px; }
+.review-controls select { flex: 1 1 180px; }
+.compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px; }
+.compare-grid section { min-width: 0; overflow-wrap: anywhere; }
+.compare-grid p, .compare-grid li { margin: 12px 0; line-height: 1.85; }
+.compare-grid ol { padding-left: 24px; }
+#reviewRows section { min-width: 0; overflow-wrap: anywhere; }
+#reviewRows section p, #reviewRows section li { margin: 12px 0; line-height: 1.85; }
+#reviewRows section ol { padding-left: 24px; }
+#batchReviewNotes p { margin: 16px 0; line-height: 1.8; }
+.review-en { color: var(--text-muted); }
+#reviewRows article { margin: 24px 0; padding: 24px; }
+#coverage { white-space: pre-wrap; line-height: 1.8; }
+main > p, main > details { margin: 18px 0; }
+a { color: #8ac8ff; }
+@media (max-width: 768px) { .compare-grid { grid-template-columns: 1fr; } }

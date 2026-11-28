@@ -1,0 +1,112 @@
+[
+  {
+    "id":2026111,"domain_id":4,"task_id":"4.3","topic":"通道端點與明文區段","inspiration":["network"],
+    "q":"瀏覽器與反向代理間使用 TLS，但代理至應用伺服器的連線是明文。稽核要求傳輸中的客戶資料在這兩個網路區段都受到保密保護。哪項變更最直接補足目前缺口？",
+    "q_en":"TLS protects traffic between browsers and a reverse proxy, but proxy-to-application-server traffic is plaintext. An audit requirement calls for confidentiality of customer data in transit on both network segments. Which change most directly closes the gap?",
+    "options":[
+      {"zh":"只在瀏覽器至代理間要求用戶端憑證，後端仍使用 HTTP","en":"Require client certificates only between browser and proxy while retaining HTTP on the backend","why":"加強前端連線驗證不會加密代理至應用伺服器的明文區段。"},
+      {"zh":"只替資料庫的儲存磁碟啟用加密","en":"Only enable encryption on database storage disks","why":"靜態資料加密不涵蓋代理至應用的傳輸區段。"},
+      {"zh":"在代理至應用間建立正確驗證端點的加密通道","en":"Establish an encrypted proxy-to-application channel with proper endpoint validation","why":"直接保護原先明文的區段，並避免連至未驗證的端點。"},
+      {"zh":"將後端移至專用 VLAN 並限制來源 IP，但仍傳送明文","en":"Move the backend to a dedicated VLAN and restrict source IPs while retaining plaintext traffic","why":"分段可減少曝露，但未提供題目要求的該區段傳輸保密。"}
+    ],"ans":"C","exp":"必須追蹤實際資料路徑與 TLS 終止位置。首頁顯示安全連線不代表所有後端區段已加密。","exp_en":"Trace the actual data path and TLS termination points. A browser's secure-connection indicator does not establish encryption on backend segments.","references":[{"source":"controls","section":"SC-8: transmission confidentiality and integrity; SC-23: session authenticity"}]
+  },
+  {
+    "id":2026112,"domain_id":5,"task_id":"5.2","topic":"共用帳號與個人可歸責性","inspiration":["interpretation"],
+    "q":"四位管理員共用 root 密碼及同一個 MFA 裝置，系統只記錄 root 操作。公司要求能將每個管理動作歸屬到特定人員。哪項改善最直接符合此要求？",
+    "q_en":"Four administrators share a root password and one MFA device, and the system logs only root activity. The company requires each administrative action to be attributable to an individual. Which improvement most directly meets this requirement?",
+    "options":[
+      {"zh":"每週更換共用密碼，但維持原有操作紀錄格式","en":"Rotate the shared password weekly while retaining the existing logs","why":"輪替共用秘密不會在操作紀錄中識別個別管理員。"},
+      {"zh":"保留共用登入，另以值班表推定每筆 root 操作的人員","en":"Retain shared login and infer the operator for each root action from the duty roster","why":"值班表顯示預定責任，不證明誰實際執行某筆操作，尤其多人可同時登入。"},
+      {"zh":"集中保存不可竄改的 root 指令紀錄，但不記錄個人登入身分","en":"Centrally retain tamper-resistant root command logs without recording individual login identities","why":"保護日誌完整性有價值，但若缺少個人身分關聯，仍無法可靠歸責。"},
+      {"zh":"使用個人身分登入並受控提權，保留原始身分的操作軌跡","en":"Use individual logins and controlled elevation with audit trails retaining the originating identity","why":"將操作連回個人身分，即使執行時使用高權限環境仍可追溯。"}
+    ],"ans":"D","exp":"MFA 提升身分驗證強度，但多人共用一組身分不會自動產生個人可歸責性。","exp_en":"MFA can strengthen authentication, but a shared identity does not automatically provide individual accountability.","references":[{"source":"controls","section":"IA-2: unique identification; AU-3: audit record content"}]
+  },
+  {
+    "id":2026113,"domain_id":5,"task_id":"5.4","topic":"登入成功與物件授權","inspiration":["reasoning"],
+    "q":"員工使用有效 MFA 登入差旅系統。前端隱藏其他員工的報銷資料，但變更請求中的 report_id 後，後端仍會回傳別人的報銷單。最直接缺少哪項控制？",
+    "q_en":"An employee signs into an expense system with valid MFA. The UI hides other employees' claims, but changing report_id in a request makes the backend return another person's claim. Which control is most directly missing?",
+    "options":[
+      {"zh":"在伺服器端對每次請求的指定物件執行授權檢查","en":"Server-side authorization checks for the requested object on every request","why":"必須驗證此使用者是否可存取指定報銷單，不能只驗證已登入。"},
+      {"zh":"在每次讀取報銷單前再次要求 MFA","en":"Require MFA again before every claim retrieval","why":"重新確認身分仍未判斷該身分是否有權讀取指定物件。"},
+      {"zh":"將前端隱藏欄位改為混淆過的 JavaScript","en":"Replace hidden UI fields with obfuscated JavaScript","why":"客戶端仍可自行組合請求，混淆不構成後端授權。"},
+      {"zh":"在後端只檢查使用者是否屬於一般員工角色","en":"Check only whether the user has the general employee role on the backend","why":"一般員工角色可允許使用差旅系統，但不能據此授權讀取每位員工的報銷單。"}
+    ],"ans":"A","exp":"Authentication 確認身分；authorization 決定對資源可做什麼。題目缺口位於後者，前端隱藏不是安全邊界。","exp_en":"Authentication establishes identity; authorization determines allowed resource operations. UI hiding does not enforce a server-side security boundary.","references":[{"source":"controls","section":"AC-3: access enforcement"}]
+  },
+  {
+    "id":2026114,"domain_id":5,"task_id":"5.5","topic":"緊急存取的控制設計","inspiration":["interpretation"],
+    "q":"醫療系統需要在正常授權服務中斷時，仍允許值班人員依核准的緊急程序存取必要資料。哪個 break-glass 設計最能同時支持可用性與問責？",
+    "q_en":"A healthcare system must let on-call staff access necessary records under an approved emergency procedure when normal authorization services fail. Which break-glass design best supports both availability and accountability?",
+    "options":[
+      {"zh":"使用本機共用緊急帳號，設定到期時間，但日誌只記錄共用名稱","en":"Use an expiring local shared emergency account whose logs retain only the shared name","why":"本機帳號及期限支持故障期間存取，但缺少個人識別仍不能支持問責。"},
+      {"zh":"使用不依賴故障服務的驗證與紀錄機制，記錄個人及原因，限時授予必要權限並覆核","en":"Use authentication and logging independent of the failed service, record identity and reason, and grant time-limited necessary access with subsequent review","why":"明確保留故障期間可運作的例外路徑，同時限制範圍、期限並支持個人追溯。"},
+      {"zh":"預先給所有值班人員永久緊急權限，靠每月檢視日誌控制使用","en":"Pregrant permanent emergency privileges to all on-call staff and rely on monthly log reviews","why":"事後審查有價值，但永久權限未限制於緊急期間，擴大不必要的存取曝露。"},
+      {"zh":"將正常授權服務恢復設為緊急存取的唯一先決條件","en":"Make restoration of normal authorization the sole prerequisite for emergency access","why":"這無法滿足題目指定的正常服務中斷期間存取需求。"}
+    ],"ans":"B","exp":"緊急程序不是免除控制，而是預先設計並受限的例外路徑。需依組織政策建立可在故障條件下運作的身分驗證與紀錄機制。","exp_en":"Emergency access is a predesigned, bounded exception, not an exemption from controls. Its authentication and logging must remain viable under the specified outage conditions.","references":[{"source":"controls","section":"AC-2(2): temporary and emergency accounts; AC-6: least privilege; AU-12: audit generation"}]
+  },
+  {
+    "id":2026115,"domain_id":6,"task_id":"6.3","topic":"程序存在與實際執行的證據","inspiration":["interpretation"],
+    "q":"評估人員要確認「上季所有正式版本均在部署前完成核准」是否實際執行。團隊提供核准程序文件及主管訪談。哪項追加證據最直接補足執行面的判斷？",
+    "q_en":"An assessor must determine whether every production release last quarter was approved before deployment. The team provides the approval procedure and a manager interview. Which additional evidence most directly supports assessment of actual execution?",
+    "options":[
+      {"zh":"只檢查目前部署工具的核准閘門設定","en":"Inspect only the deployment tool's current approval-gate configuration","why":"目前設定可支持設計判斷，但不證明上季所有部署均經該閘門並完成事前核准。"},
+      {"zh":"比對上季核准單總數與部署總數，數量相同就判定合格","en":"Compare quarterly approval and deployment totals and pass the control if counts match","why":"相同總數可能包含重複、未部署或事後核准的單據，仍須逐項連結部署與核准時間。"},
+      {"zh":"從上季已核准工單中抽取樣本，確認其部署均成功","en":"Sample approved tickets from last quarter and confirm their deployments succeeded","why":"從已核准工單出發會漏掉未經核准的部署，且部署成功不是事前核准的證據。"},
+      {"zh":"對照上季正式部署全集與可追溯的部署前核准紀錄","en":"Reconcile the complete production-deployment population for the quarter with traceable prior approvals","why":"將範圍內實際部署與核准時間連結，能查核是否遺漏或事後補單。"}
+    ],"ans":"D","exp":"訪談與文件有助了解設計；本題要查核上季所有正式部署，應從完整部署母體追查事前核准，並確認紀錄完整性與可靠性。只比總數或只抽已核准工單，可能漏掉未授權部署；這不表示所有稽核一律禁止抽樣。","exp_en":"Documents and interviews explain design. For this claim about every quarterly production deployment, trace the complete deployment population to prior approvals and check record completeness and reliability. Matching totals or sampling only approved tickets can miss unauthorized deployments; this does not prohibit sampling in all audits.","references":[{"source":"controls","section":"CA-2: control assessments; CM-3: configuration change control and retained records"}]
+  },
+  {
+    "id":2026116,"domain_id":6,"task_id":"6.4","topic":"偵測率與告警精確率","inspiration":["reasoning"],
+    "q":"一次受控測試包含 100 個已標記的攻擊案例，偵測規則對其中 80 個發出告警；另有 40 個正常案例觸發誤報，每個案例最多計一次告警。主管要知道實際攻擊中有多少比例被偵測到，以評估漏報情形。應報告哪項結果？",
+    "q_en":"A controlled test includes 100 labeled attack cases, of which 80 trigger alerts; 40 benign cases also trigger false alerts. Each case contributes at most one alert. A manager wants the proportion of actual attacks detected to assess missed detections. Which result should be reported?",
+    "options":[
+      {"zh":"20%，以漏報的 20 個攻擊除以全部 100 個攻擊","en":"20%, dividing 20 missed attacks by all 100 attacks","why":"這是漏報率 FN/(TP+FN)，不是被偵測到的攻擊比例。"},
+      {"zh":"66.7%，以偵測到的 80 個攻擊除以全部 120 個告警","en":"66.7%, dividing 80 detected attacks by all 120 alerts","why":"這是 precision = TP/(TP+FP)，衡量告警中真正攻擊的比例，不是實際攻擊的偵測率。"},
+      {"zh":"80%，以偵測到的 80 個攻擊除以全部 100 個攻擊","en":"80%, dividing 80 detected attacks by all 100 attack cases","why":"recall = TP / (TP + FN) = 80 / 100。"},
+      {"zh":"57.1%，以偵測到的 80 個攻擊除以 100 個攻擊加 40 個誤報案例","en":"57.1%, dividing 80 detected attacks by 100 attacks plus 40 false-positive cases","why":"此分母混合全部攻擊與正常誤報，不是 recall 的實際攻擊母體，也不是 precision 的告警母體。"}
+    ],"ans":"C","exp":"TP=80、FN=20、FP=40。主管要的是 recall = TP/(TP+FN) = 80/100 = 80%；precision = TP/(TP+FP) = 80/120，約為 66.7%。正常案例總數未提供，不能計算誤報率 FP/(FP+TN)。本題的比率依定義推算；引用控制只支持監測與指標情境，並非公式來源，也不保證正式環境成效。","exp_en":"TP=80, FN=20, and FP=40. The requested recall is TP/(TP+FN) = 80/100 = 80%; precision is TP/(TP+FP) = 80/120, approximately 66.7%. The benign-case total is unknown, so the false-positive rate FP/(FP+TN) cannot be calculated. These ratios follow their definitions; the cited controls support the monitoring and metrics context, not the formulas or a guarantee of production effectiveness.","references":[{"source":"controls","section":"SI-4: system monitoring; CA-7(a): monitoring metrics (context only; ratios calculated from the measurement definitions)"}]
+  },
+  {
+    "id":2026117,"domain_id":7,"task_id":"7.1","topic":"證據完整性與保管鏈的不同目的","inspiration":["interpretation"],
+    "q":"調查員取得磁碟映像並計算雜湊值。映像已移交兩次，但沒有記錄接收者、時間與移交原因。雜湊仍相同。哪項不足仍需處理？",
+    "q_en":"An investigator images a disk and calculates a hash. The image has been transferred twice without records of recipients, times, or reasons. Its hash remains unchanged. Which deficiency still needs attention?",
+    "options":[
+      {"zh":"尚缺第二種雜湊比對；兩種皆相同即可結束移交查核","en":"A second hash comparison is missing; matching both hashes would close the transfer review","why":"增加完整性比對不會識別誰在何時保管證據或執行何種操作。"},
+      {"zh":"尚缺現任保管者的數位簽章；補簽即可證明之前的移交","en":"The current custodian's digital signature is missing; adding it would establish the earlier transfers","why":"現在的簽章可支持目前聲明的來源，不能單獨證明未記錄的歷史移交。"},
+      {"zh":"尚缺封存控制；現在改成唯讀即可補足過去保管紀錄","en":"Immutable storage is missing; making the image read-only now would fill the earlier custody record gaps","why":"未來保護措施不能回溯產生歷史保管事實，仍須如實查明並標示缺口。"},
+      {"zh":"保管鏈缺少可追溯的移交紀錄，應如實調查及記錄缺口","en":"The custody chain lacks traceable transfer records; investigate and document the gaps accurately","why":"內容未變與保管過程可追溯是不同要求，應補充可證實的事實而非捏造。"}
+    ],"ans":"D","exp":"雜湊可支持內容一致性的判斷，不會自動產生保管鏈。NIST SP 800-86 第 3.1.2 節區分完整性比對與保管人員、操作及時間紀錄。應保留原紀錄，將後續查證與未能證實的缺口如實記載，不把推測補寫成當時紀錄；不推定任何司法管轄區必然採納或排除證據。","exp_en":"A matching hash supports content consistency but does not create a chain of custody. NIST SP 800-86 Section 3.1.2 distinguishes integrity checks from records of custodians, actions, and times. Preserve the original record and document later corroboration and unresolved gaps honestly rather than presenting estimates as contemporaneous facts. No automatic legal-admissibility conclusion is implied.","references":[{"source":"forensics","section":"Section 3.1.2, Acquiring the Data, pp. 3-3 to 3-4: integrity verification and chain-of-custody documentation"}]
+  },
+  {
+    "id":2026118,"domain_id":7,"task_id":"7.12","topic":"依演練目標選擇方法","inspiration":["reasoning"],
+    "q":"公司此次演練只需確認業務、法務與資訊團隊在災難情境中的通報、決策與交接責任，並明定不得切換或中斷正式服務。哪種方法最符合這次目標？",
+    "q_en":"This exercise only needs to validate notification, decision, and handoff responsibilities among business, legal, and IT teams during a disaster scenario. Production failover or interruption is prohibited. Which method best fits this objective?",
+    "options":[
+      {"zh":"以引導式情境桌上演練檢視角色、決策與聯絡流程","en":"Use a facilitated tabletop scenario to examine roles, decisions, and communication flows","why":"符合跨團隊流程驗證目的，且不需要切換正式服務。"},
+      {"zh":"由各部門分別閱讀計畫並簽名，不進行共同情境討論","en":"Have each department read and sign off on the plan separately without a joint scenario discussion","why":"個別閱讀可發現文件問題，但不足以檢視跨部門互動中的決策與交接。"},
+      {"zh":"只執行單一資料庫備份還原而不邀請其他團隊","en":"Restore one database backup without involving the other teams","why":"技術還原不能單獨驗證題目指定的跨團隊責任及通報。"},
+      {"zh":"在隔離備援環境平行重播交易，只量測系統處理時間","en":"Replay transactions in an isolated standby environment and measure only system processing time","why":"雖不影響正式服務，技術處理效能仍不是本次要檢視的跨團隊通報與決策責任。"}
+    ],"ans":"A","exp":"演練方法要對應目標與風險限制。桌上演練可檢視流程，但不能因此宣稱技術復原時間或完整復原能力已驗證。","exp_en":"Choose an exercise to match its objectives and constraints. A tabletop can examine procedures but cannot by itself validate technical recovery times or full recovery capability.","references":[{"source":"controls","section":"CP-4: contingency plan testing, including tabletop exercises"}]
+  },
+  {
+    "id":2026119,"domain_id":8,"task_id":"8.1","topic":"架構變更後更新威脅模型","inspiration":["interpretation"],
+    "q":"訂單服務原本透過 API 閘道驗證合作夥伴簽章與訊息新鮮度，再更新出貨狀態。新版本改由外部事件匯流排直接觸發背景工作，卻尚未確認原有驗證由誰執行。正式發布前最適當的安全設計工作是什麼？",
+    "q_en":"An order service originally verifies partner signatures and message freshness at an API gateway before updating shipment status. A new version lets an external event bus trigger background workers directly, but responsibility for the original checks is unconfirmed. What is the most appropriate security design activity before release?",
+    "options":[
+      {"zh":"只要事件匯流排使用 TLS，就視為原有訊息驗證已被取代","en":"Treat event-bus TLS as a replacement for the original message checks","why":"通道保護不會自動保留原始合作夥伴簽章與訊息新鮮度驗證。"},
+      {"zh":"更新資料流與信任邊界分析，確認處理前的驗證控制","en":"Update data-flow and trust-boundary analysis and establish checks before processing","why":"路徑改變可能繞過既有安全控制，需要重新分析並確認執行位置。"},
+      {"zh":"只確認事件符合 JSON 結構，便允許背景工作更新狀態","en":"Check only that events match the JSON schema before allowing workers to update status","why":"格式正確的事件仍可能被偽造或重播，結構驗證不能取代來源與新鮮度檢查。"},
+      {"zh":"沿用舊威脅模型，因為更新出貨狀態的業務規則沒有改變","en":"Reuse the old threat model because shipment-status business rules are unchanged","why":"業務目的未變不表示資料路徑、信任邊界或驗證責任未變。"}
+    ],"ans":"B","exp":"威脅模型應隨架構、資料流及信任邊界變更而更新。重點是確認安全需求仍由實際控制滿足，而非假設雲端服務已代為處理。","exp_en":"Update threat analysis when architecture, data flows, or trust boundaries change. Verify that real controls still meet security requirements rather than assuming the cloud service replaces them.","references":[{"source":"ssdf","section":"PW.1.1: risk modeling; PW.1.2: track requirements, risks, and design decisions"}]
+  },
+  {
+    "id":2026120,"domain_id":8,"task_id":"8.2","topic":"測試通過的產物與實際部署產物","inspiration":["reasoning"],
+    "q":"CI 對某個軟體產物完成安全測試，但部署時只依可被覆寫的 latest 標籤下載檔案。測試與部署之間可能有人替換該標籤指向的內容。哪個控制最直接確保部署的是已核准產物？",
+    "q_en":"CI completes security tests on a software artifact, but deployment downloads it using a mutable latest tag. The tag may point to different content between testing and deployment. Which control most directly ensures deployment of the approved artifact?",
+    "options":[
+      {"zh":"只記錄測試當時的 latest 標籤文字","en":"Record only the literal latest tag at test time","why":"可變標籤相同不代表內容相同。"},
+      {"zh":"只限制登錄庫的推送帳號，但繼續以可覆寫標籤代表核准結果","en":"Restrict registry push accounts but continue using the mutable tag to represent approval","why":"限制寫入有助降低風險，仍未將核准綁定特定內容；合法寫入或帳號遭入侵仍可改變標籤指向。"},
+      {"zh":"將核准綁定不可變內容摘要，部署前核驗受保護的核准紀錄與摘要","en":"Bind approval to an immutable content digest and verify the protected approval record and digest before deployment","why":"將核准結果與特定內容連結，並防止攻擊者僅替換標籤或偽造預期摘要。"},
+      {"zh":"將標籤改名為 approved-latest，但仍允許任意覆寫","en":"Rename the tag approved-latest while allowing arbitrary overwrites","why":"語意上看似已核准的名稱不提供內容完整性。"}
+    ],"ans":"C","exp":"核准必須綁定明確產物，且核准紀錄本身需受保護。比對摘要可確認是否為核准內容，不代表核准內容絕無漏洞。","exp_en":"Approval must identify a specific artifact, and the approval evidence itself must be protected. Digest verification establishes correspondence to approved content, not the absence of vulnerabilities.","references":[{"source":"ssdf","section":"PS.2.1: provide mechanisms to verify software release integrity; PS.3.1: archive and protect releases"}]
+  }
+]

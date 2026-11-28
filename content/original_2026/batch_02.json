@@ -1,0 +1,142 @@
+[
+  {
+    "id": 2026011, "domain_id": 2, "task_id": "2.4", "topic": "SSD 清除與密碼學清除的條件",
+    "q": "公司要把曾儲存機密資料的 SSD 移交外部回收商，政策要求移出管控前達到 Purge 或 Destroy 等級。設備已啟用加密，但無法確認上次有效清除後是否曾寫入未加密的敏感資料，也無法確認備份金鑰是否已清除。依 NIST SP 800-88 Rev.2，哪項決定最適當？",
+    "q_en": "A company will release SSDs that held confidential data to an external recycler. Policy requires Purge or Destroy before release. Encryption is enabled, but the company cannot confirm whether sensitive plaintext was written since the last effective sanitization or whether backup keys were sanitized. Under NIST SP 800-88 Rev.2, what is the best decision?",
+    "options": [
+      {"zh": "多次覆寫所有主機可定址區塊，讀回成功後即認定達到 Purge", "en": "Overwrite all host-addressable blocks repeatedly and treat successful readback as proof of Purge", "why": "SSD 的備援或重新映射區塊可能不受主機覆寫涵蓋；可定址區塊的讀回成功不足以證明達到 Purge。"},
+      {"zh": "執行裝置的密碼學清除，僅憑指令成功狀態核准放行", "en": "Run the device's cryptographic erase and approve release based solely on its success status", "why": "指令成功不會補足加密歷史與備份金鑰處置的證據缺口，不能單憑狀態判定清除有效。"},
+      {"zh": "維持管控，採符合媒體與政策的清除方法，查核執行並確認結果有效後再放行", "en": "Retain custody, use a media- and policy-appropriate sanitization method, and verify execution and validate effectiveness before release", "why": "目前無法單靠密碼學清除達成可信的結果；應選擇適用於 SSD 且符合政策的方法，完成驗證及結果確認。"},
+      {"zh": "先加密目前可見的全部資料，再以密碼學清除處理過往明文殘留", "en": "Encrypt all currently visible data, then use cryptographic erase to address historical plaintext remnants", "why": "事後加密可見資料不保證涵蓋 SSD 上過往的明文殘留，不能據此補足密碼學清除的前提。"}
+    ],
+    "ans": "C", "exp": "密碼學清除（Cryptographic erase）須有可信的加密涵蓋及金鑰清除條件，本題尚未確認。驗證（verification）查核技術是否成功完成；確認（validation）判斷結果是否有效且風險可接受。依政策選用適當方法，不表示所有 SSD 都必須實體銷毀，也不表示一律須完整讀回或抽樣檢查。",
+    "exp_en": "Cryptographic erase requires suitable encryption coverage and key sanitization, neither established here. Verification checks successful completion of the technique; validation determines whether the outcome is effective and the risk acceptable. Select a policy-appropriate method. Neither physical destruction for every SSD nor full readback or sampling is universally required.",
+    "references": [{"source": "sanitize", "section": "Sections 3.2.2-3.2.3; 4.5.1-4.5.2"}]
+  },
+  {
+    "id": 2026012, "domain_id": 2, "task_id": "2.4", "topic": "SaaS 退場的資料生命週期",
+    "q": "公司將客服資料從 SaaS 移出。契約的刪除義務涵蓋正式資料、備份及次處理者副本，所有約定期限現已屆至，且沒有適用的保全要求。遷移團隊已驗證匯出資料完整。哪項證據最能支持舊服務的資料退場義務已依約完成？",
+    "q_en": "A company is leaving a customer-support SaaS service. Contractual deletion obligations cover production data, backups, and subprocessor copies; all agreed deadlines have now been reached, and no preservation hold applies. The migration team has verified export completeness. Which evidence best supports completion of the old service's data exit obligations?",
+    "options": [
+      {"zh": "僅涵蓋正式資料的租戶刪除稽核紀錄", "en": "Tenant-deletion audit logs covering production data only", "why": "正式資料的刪除紀錄有用，但不能單獨證明備份與次處理者副本已依約處理。"},
+      {"zh": "涵蓋正式資料、備份及次處理者，並載明處理日期與驗證結果的完成紀錄", "en": "Completion records covering production data, backups, and subprocessors, with processing dates and verification results", "why": "可對照本次契約的資料範圍、期限及實際處置結果，而非只證明某個帳戶已關閉。"},
+      {"zh": "供應商的年度獨立稽核報告，確認其一般刪除控制設計適當", "en": "The supplier's annual independent audit report finding its general deletion controls suitably designed", "why": "控制設計的確信不等於本次指定資料已依時限完成刪除的執行證據。"},
+      {"zh": "新系統匯入資料的雜湊比對及還原測試成功紀錄", "en": "Successful hash comparisons and restoration-test records for data imported into the new system", "why": "這些證據支持遷移資料的完整性與可用性，不能證明舊服務的副本已刪除。"}
+    ],
+    "ans": "B", "exp": "退場驗證須對照約定的資料範圍與期限，包含備份和次處理者。本題所有期限均已屆至，應取得可追溯的實際完成證據；一般控制報告、未來刪除排程或成功遷移都不足以替代。",
+    "exp_en": "Verify exit obligations against agreed scope and timing, including backups and subprocessors. All deadlines have been reached here, so obtain traceable evidence of actual completion. General control reports, future deletion schedules, and successful migration are not substitutes.",
+    "references": [{"source": "csf2", "section": "GV.SC-10; ID.AM-08"}]
+  },
+  {
+    "id": 2026013, "domain_id": 2, "task_id": "2.5", "topic": "停止支援設備的暫時例外",
+    "q": "工廠一套控制系統即將停止原廠支援。立即更換會中斷必要產線，替代方案需三個月驗證。跨部門評估確認，暫時隔離與監控可在這三個月維持安全運作，剩餘風險在授權可接受範圍內，也沒有法規要求當天停用。對資產生命週期管理而言，哪個方案最適當？",
+    "q_en": "A factory control system is nearing vendor end of support. Immediate replacement would interrupt essential production, and an alternative needs three months of validation. A cross-functional assessment finds that temporary isolation and monitoring can maintain safe operation for those three months, with residual risk within delegated acceptance limits. No regulation requires shutdown that day. Which lifecycle decision is most appropriate?",
+    "options": [
+      {"zh": "採購備品並延長內部硬體維護 SLA，將停止支援風險結案", "en": "Buy spare parts and extend the internal hardware-maintenance SLA, then close the end-of-support risk", "why": "備品與硬體維護有助可用性，但不自動提供安全修補或處理停止支援的其他風險。"},
+      {"zh": "將替換併入明年的例行大修，期間沿用現有控制", "en": "Defer replacement to next year's routine overhaul and retain existing controls meanwhile", "why": "評估僅支持具補償措施的三個月延用，不能據此延至明年或省略必要的暫時控制。"},
+      {"zh": "將隔離與監控視為長期替代支援，取消已規劃的替換", "en": "Treat isolation and monitoring as long-term replacement support and cancel the planned replacement", "why": "暫時控制不等於具備持續修補能力的替代支援；三個月的風險評估也不支持無期限延用。"},
+      {"zh": "取得有權風險所有者核准的三個月例外，落實隔離、監控與遷移里程碑", "en": "Obtain a three-month exception from the authorized risk owner, with isolation, monitoring, and migration milestones", "why": "在已評估的安全與風險條件內，正式核准暫時延用，並以補償控制及可追蹤退場計畫管理風險。"}
+    ],
+    "ans": "D", "exp": "停止支援應觸發退場或替代支援決策。暫時延用需要有權者核准、監控與期限，而不是因為還能運作就忽略風險。",
+    "exp_en": "End of support requires a lifecycle decision. A temporary exception needs authorized risk acceptance, compensating controls, monitoring, and a credible replacement deadline.",
+    "references": [{"source": "controls", "section": "SA-22, Unsupported System Components"}]
+  },
+  {
+    "id": 2026014, "domain_id": 3, "task_id": "3.1", "topic": "Zero Trust 的信任依據",
+    "q": "公司宣稱已採 Zero Trust，但只要筆電連上內部網路，就可持續存取所有內部 API，不再檢查使用者、裝置或資源權限。哪個架構調整最直接修正這項缺陷？",
+    "q_en": "A company claims to use Zero Trust, yet any laptop on its internal network can continuously access every internal API without user, device, or resource authorization checks. Which architectural change most directly addresses the flaw?",
+    "options": [
+      {"zh": "依身分、裝置狀態與資源政策，動態判定並強制執行最小權限存取", "en": "Dynamically determine and enforce least-privilege access using identity, device posture, and resource policy", "why": "網路位置不是充分信任依據；應以資源與請求情境落實最小權限。"},
+      {"zh": "進入公司 VPN 時要求多因素驗證，連線後即可存取全部內部 API", "en": "Require MFA when joining the corporate VPN, then allow access to every internal API", "why": "VPN 登入驗證不能取代各資源的最小權限授權與後續情境評估。"},
+      {"zh": "以裝置憑證加密所有內部 API 連線，仍依內網成員身分授予存取", "en": "Encrypt all internal API connections using device certificates while granting access based on network membership", "why": "加密與裝置驗證有幫助，但內網成員身分仍不足以決定使用者可存取哪些資源。"},
+      {"zh": "按部門切分網段，允許各網段內的使用者存取該區所有 API", "en": "Segment the network by department and allow users every API within their segment", "why": "分段可降低曝露，但以網段為唯一授權依據仍保留區內的隱含信任。"}
+    ],
+    "ans": "A", "exp": "Zero Trust 不因網路位置而給予隱含信任。動態政策與持續評估不等於每個封包都要求使用者重新輸入密碼。",
+    "exp_en": "Zero Trust rejects implicit trust based solely on network location. Dynamic policy and continued evaluation do not mean prompting the user for a password on every packet.",
+    "references": [{"source": "zero_trust", "section": "Section 2.1, Tenets of Zero Trust"}]
+  },
+  {
+    "id": 2026015, "domain_id": 3, "task_id": "3.1", "topic": "IaaS 共用責任",
+    "q": "團隊把自管 Linux 應用搬到 Amazon EC2，未另購代管作業系統服務。應用工程師認為 AWS 負責安全，因此不必修補客體作業系統。依 AWS 共用責任模型，安全主管應如何回應？",
+    "q_en": "A team moves a self-managed Linux application to Amazon EC2 without purchasing managed operating-system services. An engineer says AWS handles security, so guest OS patching is unnecessary. Under AWS's shared responsibility model, how should security respond?",
+    "options": [
+      {"zh": "採用 AWS 提供的基礎映像後，AWS 就會持續修補既有執行個體的客體 OS", "en": "Using an AWS-provided base image makes AWS responsible for ongoing guest OS patching of existing instances", "why": "提供或更新基礎映像不等於接管已部署自管執行個體的客體 OS 修補。"},
+      {"zh": "客戶只需修補應用程式，客體 OS 與虛擬化層皆由 AWS 管理", "en": "The customer patches only applications; AWS manages both the guest OS and virtualization layer", "why": "AWS 管理底層虛擬化基礎設施，但本題的自管客體 OS 仍屬客戶責任。"},
+      {"zh": "客戶仍須管理客體 OS、應用程式與相應設定", "en": "The customer still manages the guest OS, applications, and relevant configuration", "why": "EC2 的供應商基礎設施責任不會取代客戶自管工作負載責任。"},
+      {"zh": "在執行個體安裝 AWS 管理代理程式，即將客體 OS 修補責任轉交 AWS", "en": "Installing an AWS management agent transfers guest OS patching responsibility to AWS", "why": "管理工具可協助自動化執行，但僅安裝代理程式不會改變自管工作負載的責任分配。"}
+    ],
+    "ans": "C", "exp": "責任分配取決於服務與契約。本題明確是自管 IaaS 工作負載，不能把 SaaS 或代管服務的責任假設套用到 EC2。",
+    "exp_en": "Responsibilities depend on the service and agreement. For the specified self-managed EC2 workload, customer guest OS and application duties remain; do not assume a fully managed SaaS model.",
+    "references": [{"source": "aws_shared", "section": "Customer responsibility for Amazon EC2"}]
+  },
+  {
+    "id": 2026016, "domain_id": 3, "task_id": "3.6", "topic": "加密與金鑰存取分離",
+    "q": "備份已加密，但同一備份維運帳號同時能下載所有備份與呼叫金鑰服務解密。風險評估要求降低此帳號單獨遭入侵後可讀取全部資料的風險。哪個變更最直接？",
+    "q_en": "Backups are encrypted, but one backup operator account can both download every backup and invoke the key service to decrypt them. A risk assessment calls for reducing the chance that compromise of this account alone exposes all data. Which change is most direct?",
+    "options": [
+      {"zh": "每日輪替備份金鑰，保留此帳號對新舊金鑰的解密權限", "en": "Rotate backup keys daily while retaining the account's decryption permissions for old and new keys", "why": "輪替可限制部分金鑰暴露風險，但帳號仍能呼叫金鑰服務解密新舊備份。"},
+      {"zh": "分離備份讀取與解密授權，限縮日常帳號權限", "en": "Separate backup retrieval from decryption authority and restrict routine privileges", "why": "降低單一帳號同時取得密文與解密能力的風險，必要復原可另走受控流程。"},
+      {"zh": "提高加密金鑰位元數，但保留相同授權設定", "en": "Increase encryption key size while retaining the same permissions", "why": "有合法解密權限的入侵者不必破解加密演算法。"},
+      {"zh": "將金鑰設為 HSM 內不可匯出，保留此帳號呼叫解密的權限", "en": "Make keys non-exportable in an HSM while retaining the account's permission to request decryption", "why": "不可匯出能保護金鑰材料，但遭入侵的帳號仍能利用合法解密介面讀取資料。"}
+    ],
+    "ans": "B", "exp": "加密不是授權的替代品；不必匯出金鑰也可能透過服務解密。日常備份帳號不應能單獨取得或授予自己解密權限，必要還原則透過獨立核准、可稽核的流程完成。",
+    "exp_en": "Encryption cannot compensate for excessive authority; decryption may be possible without exporting a key. The routine backup account should not independently obtain or grant itself decryption authority. Preserve an independently authorized, auditable restoration path.",
+    "references": [{"source": "controls", "section": "AC-5; AC-6; SC-12"}]
+  },
+  {
+    "id": 2026017, "domain_id": 3, "task_id": "3.6", "topic": "後量子密碼遷移規劃",
+    "q": "公司需要保護保存十五年的機密設計資料，已決定規劃後量子密碼（PQC）遷移，但尚不知道哪些系統使用易受量子威脅的公鑰演算法。沒有已確認的即時入侵。第一個最有幫助的規劃工作是什麼？",
+    "q_en": "A company must protect confidential designs for fifteen years and has decided to plan a post-quantum cryptography migration. It does not yet know which systems use quantum-vulnerable public-key algorithms. There is no confirmed active breach. What is the most useful first planning activity?",
+    "options": [
+      {"zh": "盤點密碼使用、資料保密期限與系統相依性", "en": "Inventory cryptographic use, confidentiality lifetimes, and system dependencies", "why": "先知道使用位置與保護需求，才能依風險安排遷移與互通測試。"},
+      {"zh": "先統一增加 RSA 金鑰長度，並將此視為已處理長期量子風險", "en": "First increase RSA key sizes uniformly and treat that as resolving the long-term quantum risk", "why": "加長 RSA 金鑰不會使其成為後量子演算法，也未找出其他受影響的密碼用途。"},
+      {"zh": "先取得主要供應商的 PQC 承諾，以供應商路線圖取代內部密碼盤點", "en": "First obtain major suppliers' PQC commitments and use their roadmaps instead of an internal cryptographic inventory", "why": "供應商路線圖有助規劃，但無法完整指出本公司的實際部署、資料保密需求及跨系統相依性。"},
+      {"zh": "先選定採用標準化 PQC 演算法的函式庫並核准全面採購，再調查各系統用途", "en": "First select a library implementing standardized PQC algorithms and approve enterprise-wide procurement, then investigate system uses", "why": "標準化不保證適用於所有用途；應先了解使用位置與相依性，再選方案並測試互通性。"}
+    ],
+    "ans": "A", "exp": "先盤點密碼使用位置、資料保密期限及相依性，才能依風險安排遷移與互通測試。長期資料需考慮先蒐集、後解密的風險，不應等到確認入侵才規劃；本題考遷移治理與密碼敏捷性，而非假設全產業有統一截止日。",
+    "exp_en": "Discover cryptographic uses, confidentiality lifetimes, and dependencies to prioritize migration and interoperability testing. Long-lived data raises harvest-now-decrypt-later concerns even without a confirmed breach. This tests migration governance and crypto agility, not an assumed universal industry deadline.",
+    "references": [{"source": "pqc", "section": "Cryptographic Discovery workstream; migration roadmaps"}]
+  },
+  {
+    "id": 2026018, "domain_id": 3, "task_id": "3.1", "topic": "邏輯存取控制的安全失效",
+    "q": "機密報表 API 的授權服務發生故障。系統沒有可信任的快取決策，也沒有已核准的緊急存取程序；暫停新請求不會危及人身安全。哪種失效行為最適當？",
+    "q_en": "The authorization service for a confidential-report API fails. There are no trustworthy cached decisions or approved emergency-access procedures, and suspending new requests will not endanger people. Which failure behavior is most appropriate?",
+    "options": [
+      {"zh": "依來源 IP 是否在內網，開放所有機密報表", "en": "Allow all confidential reports for requests from internal IP addresses", "why": "內網位置不能取代缺少的授權判斷。"},
+      {"zh": "要求使用者重新通過多因素驗證，再給予報表唯讀存取", "en": "Require users to repeat MFA, then grant read-only report access", "why": "重新驗證身分不等於取得特定報表的授權；唯讀仍可能洩露機密。"},
+      {"zh": "依應用程式日誌中的上次成功請求，推定使用者仍有相同權限", "en": "Infer current permissions from the user's last successful request in application logs", "why": "歷史存取成功不保證目前仍有權限；本題也未提供可信的快取授權決策。"},
+      {"zh": "拒絕無法確認授權的新請求，告警並啟動復原", "en": "Deny new requests whose authorization cannot be established, alert, and recover", "why": "在本題限制下採安全失效，防止故障意外擴大存取權。"}
+    ],
+    "ans": "D", "exp": "這是邏輯資料存取場景，不是逃生門。Fail secure 應依威脅與安全需求設計，不能直接推論所有實體安全裝置都應鎖死。",
+    "exp_en": "For this logical data-access scenario, failure must not grant extra authority. Do not generalize this decision to emergency egress or other life-safety systems.",
+    "references": [{"source": "controls", "section": "SC-24, Fail in Known State; AC-3"}]
+  },
+  {
+    "id": 2026019, "domain_id": 3, "task_id": "3.5", "topic": "不可變映像的保護邊界",
+    "q": "平台部署容器前會驗證映像簽章，平常透過替換映像更新。架構師因此宣稱不需監控執行中的設定或權限變更。安全審查應如何回應這項主張？",
+    "q_en": "A platform verifies image signatures before deploying containers and normally updates them by replacing images. An architect therefore says runtime configuration and privilege changes no longer need monitoring. How should the security review respond to this claim?",
+    "options": [
+      {"zh": "將簽章驗證增加為每次容器重啟時執行，即可取代執行期權限監控", "en": "Verifying the image signature at every container restart can replace runtime privilege monitoring", "why": "再次驗證映像仍只檢查簽章涵蓋的內容，不能偵測所有外部設定與執行期權限變更。"},
+      {"zh": "映像完整性不涵蓋所有執行期權限、掛載與設定", "en": "Image integrity does not cover every runtime privilege, mount, or configuration", "why": "不可變映像降低部分漂移，但執行環境與外部設定仍有獨立風險。"},
+      {"zh": "只要啟用唯讀根檔案系統，掛載磁碟區與編排設定就會受到相同保護", "en": "A read-only root filesystem extends the same protection to mounted volumes and orchestration settings", "why": "根檔案系統唯讀不會自動將另行掛載的磁碟區或編排控制平面的設定設為唯讀。"},
+      {"zh": "縮短自動重建週期，即可用重建取代執行期設定與權限監控", "en": "Shortening automatic rebuild intervals lets rebuilding replace runtime configuration and privilege monitoring", "why": "重建可限制部分持續性，但不必然修正外部權限或設定，也無法取代對執行期濫用的偵測。"}
+    ],
+    "ans": "B", "exp": "映像簽章可驗證簽署來源與映像完整性，但不證明映像沒有弱點，也不涵蓋所有部署後的可變狀態。部署設定、機密資訊（secrets）、執行權限及掛載資源仍須存取控制與變更監控。",
+    "exp_en": "Image signatures can verify signing provenance and image integrity, not freedom from vulnerabilities or every mutable deployment surface. Configuration, secrets, runtime privileges, and mounted resources still require access control and change monitoring.",
+    "references": [{"source": "controls", "section": "CM-2; CM-3; CM-6; SI-7"}]
+  },
+  {
+    "id": 2026020, "domain_id": 3, "task_id": "3.5", "topic": "OT 修補與人身安全",
+    "q": "製造廠發現控制設備有遠端可利用弱點。可用修補程式可能影響即時控制，現場尚無遭入侵跡象。工程團隊已確認可立即限制網路曝露而不影響安全操作。哪個處理方式最合適？",
+    "q_en": "A manufacturer discovers a remotely exploitable flaw in control equipment. A patch may affect real-time control, and no compromise is observed. Engineering has confirmed that network exposure can be restricted immediately without impairing safe operation. What is the most appropriate treatment?",
+    "options": [
+      {"zh": "依弱點嚴重度在下一班次直接安裝修補，部署後再檢查即時控制", "en": "Install the patch next shift based on vulnerability severity and check real-time control afterward", "why": "嚴重度影響優先順序，但不能取代部署前對時序、可靠性及人身安全的驗證。"},
+      {"zh": "保留現有網路曝露，等下一次年度停機再評估修補", "en": "Retain current network exposure and defer patch assessment until the next annual shutdown", "why": "已知可立即安全降低曝露，沒有必要讓風險持續到年度停機；也不應延後開始驗證。"},
+      {"zh": "先降低曝露，與工程人員驗證修補並安排受控變更", "en": "Reduce exposure, validate the patch with engineering, and schedule a controlled change", "why": "兼顧即時風險降低與安全可靠運作，而非在修補和營運之間二選一。"},
+      {"zh": "取得廠商的一般相容性聲明後，在維護窗口部署並省略廠內驗證", "en": "Obtain the vendor's general compatibility statement, then deploy in a maintenance window without plant-specific validation", "why": "廠商聲明與維護窗口有用，但不能證明本廠控制流程、整合相依性及安全需求均不受影響。"}
+    ],
+    "ans": "C", "exp": "OT 變更須兼顧人身安全、可靠性與營運限制。先採已評估為安全的曝露降低措施，並與工程及廠商驗證修補、安排受控部署與復原方案。沒有入侵跡象不等於沒有風險；若威脅或操作條件改變，須重新評估。",
+    "exp_en": "OT changes must account for safety, reliability, and operational constraints. Apply exposure reductions assessed as safe, validate the patch with engineering and the vendor, and plan controlled deployment and recovery. No observed compromise does not mean no risk; reassess if threats or operating conditions change.",
+    "references": [{"source": "ot", "section": "Sections 5.3.1-5.3.2; 6.2.11, Flaw Remediation and Patch Management"}]
+  }
+]

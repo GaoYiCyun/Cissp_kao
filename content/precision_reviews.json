@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-10-16",
+  "items": [
+    {
+      "id": 993,
+      "expected_hash": "281eee374f071ebba4898b4ed11ff889c11d1f587ead983dbb9fa766e1e46792",
+      "category": "translation_and_scope",
+      "reason": "minimum age 被直譯為年齡；既有輪替政策情境不可誤讀為現代建議。",
+      "references": ["https://pages.nist.gov/800-63-4/sp800-63b.html"],
+      "changes": {
+        "a": "較長的密碼最短使用期限",
+        "exp": "本題限定既有每 30 天變更密碼的政策，詢問防止再次使用舊密碼的設定，因此選密碼歷史。最短使用期限限制兩次變更之間的時間，不等同密碼歷史。本題不是建議採用 30 天輪替：NIST SP 800-63B-4 的密碼驗證要求不允許定期強制變更，發現密碼遭洩漏的證據時則應強制變更。其他適用制度需另行確認。",
+        "exp_en": "Within the stated existing 30-day-change policy, password history addresses reuse of previous passwords. Minimum password age limits the interval between changes; it is not password history. The scenario is not a recommendation to adopt periodic rotation. NIST SP 800-63B-4 prohibits periodic forced password changes and requires a change when there is evidence of compromise. Other applicable regimes must be assessed separately."
+      }
+    },
+    {
+      "id": 1117,
+      "expected_hash": "867e6864f5048c5fe2e1423af86ee5504e90769e6989052d2b8d25fb48da3cea",
+      "category": "explanation_precision",
+      "reason": "需區分鹽值防預計算與密碼雜湊成本抵抗離線猜測，不應把碰撞攻擊當作唯一理由。",
+      "references": ["https://pages.nist.gov/800-63-4/sp800-63b.html"],
+      "changes": {
+        "exp": "答案是加鹽：為每筆密碼使用適當的隨機鹽值，讓相同密碼不直接共用同一份預計算結果。鹽值不必保密，也不能單獨阻止攻擊者逐筆猜測。密碼儲存還需使用適合密碼的雜湊機制與成本參數；直接使用快速 MD5、SHA-1 或單純重複雜湊，不能取代此設計。",
+        "exp_en": "Salting prevents direct reuse of precomputed results across password records. Salts need not be secret and do not by themselves stop per-record guessing. Password storage also needs a suitable password-hashing scheme and cost factor. Fast MD5 or SHA-1 hashing, or simply hashing twice, is not a substitute."
+      }
+    },
+    {
+      "id": 1150,
+      "expected_hash": "a99d13ca58aafaea31badb467e70de3c0df56820e21ba74042c2e20cbf7cb618",
+      "category": "current_standard_scope",
+      "reason": "無定期到期日不表示外洩後也不用更換；補明 NIST 指引版本與適用前提。",
+      "references": ["https://pages.nist.gov/800-63-4/sp800-63b.html"],
+      "changes": {
+        "q": "Grayson 依 NIST SP 800-63B-4 制定使用者密碼政策。目前沒有密碼遭洩漏的證據，也無其他適用規範要求輪替。應設定何種定期到期期限？",
+        "q_en": "Grayson is designing a user password policy under NIST SP 800-63B-4. There is no evidence of password compromise and no other applicable requirement for rotation. What periodic expiration interval should he set?",
+        "d": "不設定定期強制到期期限",
+        "d_en": "No periodic forced expiration",
+        "exp": "依 NIST SP 800-63B-4，不應要求使用者定期強制變更密碼；若有密碼遭洩漏的證據，則必須強制變更。選項的「無」僅指無固定週期，不代表密碼永不需要更換，也不能直接套用為所有法規或合約的要求。",
+        "exp_en": "NIST SP 800-63B-4 prohibits periodic forced password changes and requires a change when there is evidence of compromise. No expiration means no fixed cycle, not that a password must never be changed or that every regulatory regime has identical requirements."
+      }
+    },
+    {
+      "id": 1224,
+      "expected_hash": "df1357ef499d4a709e95e51c3c866b99694760c09100a05277ac8c9559b52aaa",
+      "category": "technical_error",
+      "reason": "HttpOnly 限制腳本存取 cookie，不會禁止腳本執行；Secure 不是完整防劫持保證。",
+      "references": ["https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie"],
+      "changes": {
+        "exp": "在所列選項中選 Secure，讓瀏覽器只透過安全通道傳送該 cookie。它不等同全面防止工作階段劫持，也不會單獨建立 TLS。HttpOnly 限制 JavaScript 透過 document.cookie 等介面存取該 cookie，不會阻止腳本執行，也不代表要求未加密 HTTP。省略 Domain 可建立 host-only cookie；指定 example.com 則涵蓋該網域及子網域。實務上需搭配適當的 HttpOnly、SameSite、工作階段失效與 TLS 設定。",
+        "exp_en": "Secure is the best of the listed choices: the browser sends that cookie only over a secure channel. It does not establish TLS by itself or prevent every form of session hijacking. HttpOnly prevents JavaScript access to that cookie through interfaces such as document.cookie; it does not stop script execution or require unencrypted HTTP. Omitting Domain creates a host-only cookie, while specifying example.com includes its subdomains. Combine appropriate HttpOnly, SameSite, session expiration, and TLS settings."
+      }
+    },
+    {
+      "id": 523,
+      "expected_hash": "8c31c42a195d18d08b1cd5464526b7f75c0fd9f4349191bb927d52ab5474ff0f",
+      "category": "outdated_note",
+      "reason": "2024 補充仍把 v4.0 稱為現行版本；不能僅從交易金額推定所有商戶的驗證義務。",
+      "references": ["https://blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1"],
+      "changes": {
+        "exp": "在所列選項中，合格安全評估師（QSA）進行第三方評估最符合題目對大型組織評估方式的描述。但不能僅由交易金額判定特定商戶必須採用的驗證方式，仍須確認支付品牌與收單機構要求。版本提醒：PCI SSC 公告 PCI DSS v4.0 於 2024-12-31 退役，更新為 v4.0.1；原有「v4.0 是現行標準」註記不應再沿用。",
+        "exp_en": "A third-party assessment by a Qualified Security Assessor best fits the choices and the stated large-organization context. Transaction value alone does not establish a merchant's validation obligations; payment-brand and acquirer requirements must be checked. PCI SSC announced retirement of PCI DSS v4.0 on 31 December 2024 in favor of v4.0.1, so the previous note describing v4.0 as current must not be reused."
+      }
+    }
+  ]
+}

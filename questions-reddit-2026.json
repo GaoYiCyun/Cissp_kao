@@ -1,0 +1,3332 @@
+[
+  {
+    "id": 2026101,
+    "q": "製造商正在評選遠端設備維護供應商，尚未選定廠商或簽約。董事會要求先取得可支持選商決策的安全證據，而不是立即部署控制。哪項工作最符合目前階段的要求？",
+    "q_en": "A manufacturer is evaluating remote equipment-maintenance suppliers; none has been selected or contracted. The board wants security evidence to support supplier selection, not immediate control deployment. Which activity best meets the current requirement?",
+    "ans": "B",
+    "exp": "此題以具體階段與產出區分工作，不把 due diligence 簡化為永遠先做、due care 永遠後做。選商前應建立供應商風險認識；選定後仍需持續監督與執行控制。",
+    "exp_en": "The explicit stage and deliverable distinguish the activities. Pre-selection diligence informs supplier decisions; ongoing oversight and control implementation remain necessary afterward. The terms are not a universal one-time sequence.",
+    "domain_id": 1,
+    "task_id": "1.11",
+    "topic": "採購決策前的盡職調查",
+    "discussion_sources": [
+      {
+        "title": "Due Diligence vs Due care",
+        "url": "https://www.reddit.com/r/cissp/comments/1u8v5zu/due_diligence_vs_due_care/",
+        "published_at": "2026-06-18",
+        "checked_at": "2026-10-24",
+        "kind": "concept_ambiguity",
+        "note": "較早的補充討論；含商業練習題轉貼，因此不重製其題幹、選項或答案，只採用應清楚界定評估與執行工作的教學方向。"
+      }
+    ],
+    "num": 1,
+    "detailed_exp": "此題以具體階段與產出區分工作，不把 due diligence 簡化為永遠先做、due care 永遠後做。選商前應建立供應商風險認識；選定後仍需持續監督與執行控制。",
+    "domain": "Domain 1: 安全與風險管理",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST CSF 2.0 / GV.SC-06: planning and due diligence before formal supplier relationships",
+    "references": [
+      {
+        "title": "NIST CSF 2.0",
+        "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+        "section": "GV.SC-06: planning and due diligence before formal supplier relationships",
+        "checked_at": "2026-10-24"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 1,
+      "reviewed_at": "2026-10-24",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "已逐題檢查 2026101 至 2026110。改善與情境相關的干擾選項；區分雙人控制與多帳號、數位簽章與防降版；備援線路增加 CP-8(2) 依據。逃生要求改用 OSHA 1910.36(d)(1)-(2)，說明僅為美國規範例證，未推廣成全球法規。所有答案字母維持不變，未發現尚未解決的競爭答案或中英矛盾。"
+    },
+    "a": "以候選廠商承諾簽約後啟用 MFA 作為完成安全評估的依據",
+    "a_en": "Treat each candidate's promise to enable MFA after contracting as a completed security assessment",
+    "opt_a_exp": "未來控制承諾可以納入契約，但不能取代選商前對實際設計、紀錄與證據的評估。",
+    "b": "比較候選廠商的存取設計、事件紀錄及證據缺口",
+    "b_en": "Compare candidates' access designs, incident records, and evidence gaps",
+    "opt_b_exp": "提供選商前所需的風險資訊，符合本題明定的評估目的。",
+    "c": "先規劃上線後的連線錄影，以錄影計畫取代目前候選廠商的證據比較",
+    "c_en": "Plan post-deployment session recording instead of comparing current candidate evidence",
+    "opt_c_exp": "錄影計畫屬後續監督安排，尚未提供選商決策所需的候選廠商風險證據。",
+    "d": "先訂定各候選廠商適用的違約賠償金額，再以此取代安全證據比較",
+    "d_en": "Set breach indemnity amounts for each candidate and use them instead of comparing security evidence",
+    "opt_d_exp": "契約可分配部分損失，但賠償金額不能證明候選廠商的安全能力。",
+    "content_hash": "807996a544907510f58a2da0ad4d890c99d38a425132f35e3965f6d2026eb8d1"
+  },
+  {
+    "id": 2026102,
+    "q": "系統通過年度組態合規檢查後，新增了對外開放的客戶介面。檢查未涵蓋新介面，目前也沒有事故證據。主管問：原有合規結論是否足以證明新增介面的風險可接受？安全顧問應如何回答？",
+    "q_en": "After passing its annual configuration-compliance check, a system adds an internet-facing customer interface. The check did not cover it, and there is no evidence of an incident. A manager asks whether the existing compliance conclusion proves the new interface's risk is acceptable. How should the security advisor respond?",
+    "ans": "A",
+    "exp": "合規檢查與風險評估回答不同問題。新的存取路徑改變了分析條件，需重新建立有範圍的風險判斷。",
+    "exp_en": "Compliance checks and risk assessments answer different questions. A new access path changes the assumptions and requires a scoped reassessment rather than an automatic safety or failure conclusion.",
+    "domain_id": 1,
+    "task_id": "1.9",
+    "topic": "合規證據與風險估計",
+    "discussion_sources": [
+      {
+        "title": "Failed CISSP: struggling with the gap between the official practice questions and the real exam",
+        "url": "https://www.reddit.com/r/cissp/comments/1wjtcwy/failed_cissp_struggling_with_the_gap_between_the/",
+        "published_at": "2026-09-18",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考閱讀情境限制、比較各選項適用性的學習討論，不採用考場回憶或將留言當答案依據。"
+      }
+    ],
+    "num": 2,
+    "detailed_exp": "合規檢查與風險評估回答不同問題。新的存取路徑改變了分析條件，需重新建立有範圍的風險判斷。",
+    "domain": "Domain 1: 安全與風險管理",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-30 Rev.1 / Section 3.2: conduct the assessment; Section 3.4: maintain the assessment",
+    "references": [
+      {
+        "title": "NIST SP 800-30 Rev.1",
+        "url": "https://csrc.nist.gov/pubs/sp/800/30/r1/final",
+        "section": "Section 3.2: conduct the assessment; Section 3.4: maintain the assessment",
+        "checked_at": "2026-10-24"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 1,
+      "reviewed_at": "2026-10-24",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "已逐題檢查 2026101 至 2026110。改善與情境相關的干擾選項；區分雙人控制與多帳號、數位簽章與防降版；備援線路增加 CP-8(2) 依據。逃生要求改用 OSHA 1910.36(d)(1)-(2)，說明僅為美國規範例證，未推廣成全球法規。所有答案字母維持不變，未發現尚未解決的競爭答案或中英矛盾。"
+    },
+    "a": "需要評估新曝露的威脅、弱點、可能性及衝擊，再作風險決策",
+    "a_en": "Assess threats, vulnerabilities, likelihood, and impact for the new exposure before the risk decision",
+    "opt_a_exp": "既有檢查範圍未涵蓋變更，應更新風險依據，而非直接推論安全或不安全。",
+    "b": "年度檢查仍在有效期間，因此足以支持新介面的風險接受",
+    "b_en": "The annual check is still current, so it supports accepting the new interface's risk",
+    "opt_b_exp": "日期仍新不表示範圍涵蓋變更。",
+    "c": "以目前沒有事故紀錄為依據，沿用新增介面前的風險等級",
+    "c_en": "Retain the pre-change risk rating because no incidents have been recorded",
+    "opt_c_exp": "未觀察到事故不能證明新增曝露沒有改變風險。",
+    "d": "只重跑原有組態檢查，通過後即可接受新介面的風險",
+    "d_en": "Rerun only the original configuration check and accept the new interface's risk if it passes",
+    "opt_d_exp": "重複範圍未涵蓋新介面的檢查，不能補足變更後的風險依據。",
+    "content_hash": "5f412ffd0b532a547211052eafbdfe066185f0782e014e92e9734fb1cddf9562"
+  },
+  {
+    "id": 2026103,
+    "q": "公司政策規定敏感資料的存取須經資料所有者核准。更換工單工具後，員工仍找不到送審入口，但核准權責沒有改變。哪項修訂最直接解決此問題並保留原有治理要求？",
+    "q_en": "Policy requires data-owner approval for sensitive-data access. After a ticketing-tool replacement, employees cannot find where to submit requests, but approval responsibilities have not changed. Which revision most directly solves this problem while retaining the governance requirement?",
+    "ans": "D",
+    "exp": "政策表達要求與責任；程序描述如何執行。本題只改變執行工具，應更新受控程序、通知使用者，並保留核准要求。",
+    "exp_en": "Policy defines requirements and responsibilities; procedures describe execution. Update controlled procedures and communicate the new workflow without removing approval requirements.",
+    "domain_id": 1,
+    "task_id": "1.6",
+    "topic": "政策與程序的分工",
+    "discussion_sources": [
+      {
+        "title": "UPDATE: I PASSED CISSP at 100 questions! My experience and a big THANK YOU!",
+        "url": "https://www.reddit.com/r/cissp/comments/1xco6a7/update_i_passed_cissp_at_100_questions_my/",
+        "published_at": "2026-10-22",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考先讀清楚問題與辨別合理干擾選項的練習方向；分數與通過經驗不是題庫正確率或通過率證據。"
+      }
+    ],
+    "num": 3,
+    "detailed_exp": "政策表達要求與責任；程序描述如何執行。本題只改變執行工具，應更新受控程序、通知使用者，並保留核准要求。",
+    "domain": "Domain 1: 安全與風險管理",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes) / AC-1: policy and procedures",
+    "references": [
+      {
+        "title": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "section": "AC-1: policy and procedures",
+        "checked_at": "2026-10-24"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 1,
+      "reviewed_at": "2026-10-24",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "已逐題檢查 2026101 至 2026110。改善與情境相關的干擾選項；區分雙人控制與多帳號、數位簽章與防降版；備援線路增加 CP-8(2) 依據。逃生要求改用 OSHA 1910.36(d)(1)-(2)，說明僅為美國規範例證，未推廣成全球法規。所有答案字母維持不變，未發現尚未解決的競爭答案或中英矛盾。"
+    },
+    "a": "將核准責任移交工單工具管理員，讓其直接處理申請",
+    "a_en": "Transfer approval responsibility to the ticketing-tool administrator to process requests directly",
+    "opt_a_exp": "工具維運責任不等於資料存取核准權，且題目沒有要求改變權責。",
+    "b": "將工具操作步驟直接增訂於公司政策，讓每次介面更動都走政策核准",
+    "b_en": "Add tool-specific steps directly to corporate policy, requiring policy approval for every UI change",
+    "opt_b_exp": "雖能記載入口，但將易變步驟放入高層政策增加不必要的治理變更；受控程序更符合本題範圍。",
+    "c": "重新公告資料所有者核准政策，但保留舊工具的申請程序",
+    "c_en": "Reissue the data-owner approval policy while retaining the old tool's request procedure",
+    "opt_c_exp": "重申要求仍未告訴員工如何在新工具送審，操作缺口依然存在。",
+    "d": "更新申請程序與工具指引，仍要求資料所有者核准",
+    "d_en": "Update the request procedure and tool instructions while retaining data-owner approval",
+    "opt_d_exp": "將穩定的政策要求與可變動的操作步驟分開處理。",
+    "content_hash": "1b065247f95a66e1babca777ac5bbe4ad2dc1c5e5d54a7d6a53447c048769232"
+  },
+  {
+    "id": 2026104,
+    "q": "分析師獲准將完整機密資料集匯出至受控分析環境。資料內容未變，但匯出檔沒有沿用來源系統的機密標示。依既有分級政策，最適當的處理是什麼？",
+    "q_en": "An analyst is authorized to export a complete confidential dataset into a controlled analytics environment. Its content is unchanged, but the exported file lacks the source system's confidentiality marking. Under the existing classification policy, what is the most appropriate action?",
+    "ans": "B",
+    "exp": "不要把沒有標籤誤讀為沒有敏感性。資料複本仍需依內容與分級政策處理，並維護必要的安全屬性。",
+    "exp_en": "Missing a label does not remove sensitivity. Copies must retain appropriate security attributes and handling based on their content and classification policy.",
+    "domain_id": 2,
+    "task_id": "2.2",
+    "topic": "匯出資料的分級與處理要求",
+    "discussion_sources": [
+      {
+        "title": "Failed CISSP: struggling with the gap between the official practice questions and the real exam",
+        "url": "https://www.reddit.com/r/cissp/comments/1wjtcwy/failed_cissp_struggling_with_the_gap_between_the/",
+        "published_at": "2026-09-18",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考閱讀情境限制、比較各選項適用性的學習討論，不採用考場回憶或將留言當答案依據。"
+      }
+    ],
+    "num": 4,
+    "detailed_exp": "不要把沒有標籤誤讀為沒有敏感性。資料複本仍需依內容與分級政策處理，並維護必要的安全屬性。",
+    "domain": "Domain 2: 資產安全",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes) / AC-16: security and privacy attributes; MP-3: media marking",
+    "references": [
+      {
+        "title": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "section": "AC-16: security and privacy attributes; MP-3: media marking",
+        "checked_at": "2026-10-24"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 1,
+      "reviewed_at": "2026-10-24",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "已逐題檢查 2026101 至 2026110。改善與情境相關的干擾選項；區分雙人控制與多帳號、數位簽章與防降版；備援線路增加 CP-8(2) 依據。逃生要求改用 OSHA 1910.36(d)(1)-(2)，說明僅為美國規範例證，未推廣成全球法規。所有答案字母維持不變，未發現尚未解決的競爭答案或中英矛盾。"
+    },
+    "a": "依匯出格式自動改為內部一般資料",
+    "a_en": "Automatically downgrade it to general internal data based on its export format",
+    "opt_a_exp": "格式變更不會自行降低資料敏感度。",
+    "b": "保留原分級，補上適用標示並落實相應處理控制",
+    "b_en": "Retain the classification, apply appropriate markings, and enforce the corresponding handling controls",
+    "opt_b_exp": "分級與保護需求隨內容及政策而定，不因遺漏標示消失。",
+    "c": "沿用分析環境的一般內部分級，不另保留資料集的機密標示",
+    "c_en": "Apply the analytics environment's general internal classification without retaining the dataset's confidential marking",
+    "opt_c_exp": "目的環境的預設等級不能取代未改變內容的既有分級要求。",
+    "d": "只保留匯出稽核紀錄，不再處理檔案標示",
+    "d_en": "Retain only export audit records and leave the marking issue unresolved",
+    "opt_d_exp": "稽核軌跡不能取代政策要求的標示與處理。",
+    "content_hash": "4f2110819e090a7f11a13bcd9b9b2cf0f73c7c039b1983c5056ab5df6cfaedcf"
+  },
+  {
+    "id": 2026105,
+    "q": "兩年前的產品設計文件仍標為機密，部分設計已公開，但文件也包含尚未發布的製造參數。政策規定重新分級須由資料所有者審查核准。員工想直接將整份文件公開。最適當的下一步是什麼？",
+    "q_en": "A two-year-old design document is still confidential. Some design details are public, but it also contains unreleased manufacturing parameters. Policy requires data-owner review and approval for reclassification. An employee wants to publish the entire document. What is the best next step?",
+    "ans": "C",
+    "exp": "重新分級不是單靠時間或檔名決定。應依剩餘內容、影響與指定權責審查，避免把部分資訊公開誤推為全部可公開。",
+    "exp_en": "Reclassification depends on remaining content, impact, and authorized review, not age alone. Partial public disclosure does not authorize publication of the entire document.",
+    "domain_id": 2,
+    "task_id": "2.1",
+    "topic": "重新分級須有內容與授權依據",
+    "discussion_sources": [
+      {
+        "title": "UPDATE: I PASSED CISSP at 100 questions! My experience and a big THANK YOU!",
+        "url": "https://www.reddit.com/r/cissp/comments/1xco6a7/update_i_passed_cissp_at_100_questions_my/",
+        "published_at": "2026-10-22",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考先讀清楚問題與辨別合理干擾選項的練習方向；分數與通過經驗不是題庫正確率或通過率證據。"
+      }
+    ],
+    "num": 5,
+    "detailed_exp": "重新分級不是單靠時間或檔名決定。應依剩餘內容、影響與指定權責審查，避免把部分資訊公開誤推為全部可公開。",
+    "domain": "Domain 2: 資產安全",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes) / AC-16: changes to security attributes; AC-22: review of publicly accessible content",
+    "references": [
+      {
+        "title": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "section": "AC-16: changes to security attributes; AC-22: review of publicly accessible content",
+        "checked_at": "2026-10-24"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 1,
+      "reviewed_at": "2026-10-24",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "已逐題檢查 2026101 至 2026110。改善與情境相關的干擾選項；區分雙人控制與多帳號、數位簽章與防降版；備援線路增加 CP-8(2) 依據。逃生要求改用 OSHA 1910.36(d)(1)-(2)，說明僅為美國規範例證，未推廣成全球法規。所有答案字母維持不變，未發現尚未解決的競爭答案或中英矛盾。"
+    },
+    "a": "依文件年齡將整份文件自動降級",
+    "a_en": "Automatically downgrade the whole document based on age",
+    "opt_a_exp": "題目未提供自動到期降級規則，而且仍有未公開內容。",
+    "b": "既然部分設計已公開，就移除整份文件的機密標示",
+    "b_en": "Remove the classification because some design details are public",
+    "opt_b_exp": "部分公開不表示所有內容已公開。",
+    "c": "由資料所有者評估剩餘敏感內容並核准適當的發布版本",
+    "c_en": "Have the data owner assess remaining sensitive content and approve an appropriate release version",
+    "opt_c_exp": "對內容進行有授權的審查，可決定維持分級或釋出經刪修的版本。",
+    "d": "由員工自行刪除其認為敏感的段落後直接發布",
+    "d_en": "Let the employee remove passages they consider sensitive and publish without further review",
+    "opt_d_exp": "刪修可能有用，但仍須由政策指定的資料所有者審查核准，不能自行判定已無敏感內容。",
+    "content_hash": "2745295fb70180b6180da4139d7ada1e8f66b2b8236ef4a85a064dd6cb8b5d73"
+  },
+  {
+    "id": 2026106,
+    "q": "系統要求兩名不同的授權人員共同核准金鑰匯出。開發團隊提議讓同一管理員先用日常帳號，再用其管理員帳號核准，以便快速完成。這個設計的主要問題是什麼？",
+    "q_en": "A system requires two different authorized people to approve a key export. Developers propose letting one administrator approve first with a daily account and then with an admin account for speed. What is the main problem?",
+    "ans": "A",
+    "exp": "本題考核控制設計是否達成職責分離。多帳號、多因素與多人核准是不同概念。",
+    "exp_en": "Multiple accounts, multiple authentication factors, and multiple approving people are distinct. Control design must enforce the intended separation between people.",
+    "domain_id": 3,
+    "task_id": "3.1",
+    "topic": "雙人控制與多帳號的差異",
+    "discussion_sources": [
+      {
+        "title": "Failed CISSP: struggling with the gap between the official practice questions and the real exam",
+        "url": "https://www.reddit.com/r/cissp/comments/1wjtcwy/failed_cissp_struggling_with_the_gap_between_the/",
+        "published_at": "2026-09-18",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考閱讀情境限制、比較各選項適用性的學習討論，不採用考場回憶或將留言當答案依據。"
+      }
+    ],
+    "num": 6,
+    "detailed_exp": "本題考核控制設計是否達成職責分離。多帳號、多因素與多人核准是不同概念。",
+    "domain": "Domain 3: 安全架構與工程",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes) / AC-5: separation of duties",
+    "references": [
+      {
+        "title": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "section": "AC-5: separation of duties",
+        "checked_at": "2026-10-24"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 1,
+      "reviewed_at": "2026-10-24",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "已逐題檢查 2026101 至 2026110。改善與情境相關的干擾選項；區分雙人控制與多帳號、數位簽章與防降版；備援線路增加 CP-8(2) 依據。逃生要求改用 OSHA 1910.36(d)(1)-(2)，說明僅為美國規範例證，未推廣成全球法規。所有答案字母維持不變，未發現尚未解決的競爭答案或中英矛盾。"
+    },
+    "a": "兩個帳號仍由同一人控制，未達兩名獨立人員核准的要求",
+    "a_en": "Both accounts are controlled by one person, so the two-person approval requirement is unmet",
+    "opt_a_exp": "雙人核准的目的在於分散控制權，而不只是增加登入次數。",
+    "b": "只要記錄兩次成功登入，就已滿足兩人核准要求",
+    "b_en": "Two logged successful logins satisfy the two-person requirement",
+    "opt_b_exp": "登入事件數不等於獨立決策者人數。",
+    "c": "只要兩個帳號使用不同 MFA 裝置，就不再有職責分離問題",
+    "c_en": "Different MFA devices eliminate the separation-of-duties issue",
+    "opt_c_exp": "不同驗證裝置仍可由同一人持有，沒有分散核准權。",
+    "d": "主要缺口是未錄製操作；加入不可竄改錄影即可滿足雙人核准",
+    "d_en": "The main gap is missing session recording; tamper-resistant recording would satisfy dual approval",
+    "opt_d_exp": "錄影提供事後證據，但不會讓同一人的兩次操作成為兩名獨立人員的事前核准。",
+    "content_hash": "f2247fb50f700af36d938ddc6fad3064bea92f0443956dab2bbdb0895d216e41"
+  },
+  {
+    "id": 2026107,
+    "q": "設備下載的是未加密的韌體，安裝前會使用受信任的供應商公鑰驗證數位簽章。金鑰未遭入侵，驗證機制也正確執行。此機制最直接提供哪項保證？",
+    "q_en": "A device downloads unencrypted firmware and verifies its digital signature using a trusted supplier public key before installation. The keys are uncompromised and verification works correctly. What assurance does this mechanism most directly provide?",
+    "ans": "D",
+    "exp": "簽章支持完整性與簽署來源驗證，不自動提供保密、無漏洞或防降版保證。舊版韌體也可能具有有效簽章，須另行執行版本政策。",
+    "exp_en": "A signature supports integrity and signing-source authentication, not confidentiality, vulnerability freedom, or downgrade prevention. Older firmware can also have a valid signature, so version policy requires separate enforcement.",
+    "domain_id": 3,
+    "task_id": "3.6",
+    "topic": "數位簽章不等於保密",
+    "discussion_sources": [
+      {
+        "title": "UPDATE: I PASSED CISSP at 100 questions! My experience and a big THANK YOU!",
+        "url": "https://www.reddit.com/r/cissp/comments/1xco6a7/update_i_passed_cissp_at_100_questions_my/",
+        "published_at": "2026-10-22",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考先讀清楚問題與辨別合理干擾選項的練習方向；分數與通過經驗不是題庫正確率或通過率證據。"
+      }
+    ],
+    "num": 7,
+    "detailed_exp": "簽章支持完整性與簽署來源驗證，不自動提供保密、無漏洞或防降版保證。舊版韌體也可能具有有效簽章，須另行執行版本政策。",
+    "domain": "Domain 3: 安全架構與工程",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes) / SI-7(15): code authentication; SC-13: cryptographic protection",
+    "references": [
+      {
+        "title": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "section": "SI-7(15): code authentication; SC-13: cryptographic protection",
+        "checked_at": "2026-10-24"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 1,
+      "reviewed_at": "2026-10-24",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "已逐題檢查 2026101 至 2026110。改善與情境相關的干擾選項；區分雙人控制與多帳號、數位簽章與防降版；備援線路增加 CP-8(2) 依據。逃生要求改用 OSHA 1910.36(d)(1)-(2)，說明僅為美國規範例證，未推廣成全球法規。所有答案字母維持不變，未發現尚未解決的競爭答案或中英矛盾。"
+    },
+    "a": "只有取得私人下載權限的人才能讀取韌體內容",
+    "a_en": "Only people with private download authorization can read the firmware",
+    "opt_a_exp": "題目明定未加密；簽章不隱藏內容。",
+    "b": "韌體內部程式碼不存在任何可利用弱點",
+    "b_en": "The firmware contains no exploitable code vulnerabilities",
+    "opt_b_exp": "合法簽署的程式仍可能有缺陷或惡意邏輯。",
+    "c": "已簽署的韌體必定是最新版本，不可能被降版重播",
+    "c_en": "The signed firmware must be the latest version and cannot be replayed as a downgrade",
+    "opt_c_exp": "舊版的有效簽章仍可通過驗證；防降版需要額外的版本或新鮮度檢查。",
+    "d": "收到的內容與受信任簽署金鑰所簽內容一致",
+    "d_en": "The received content matches what was signed by the trusted signing key",
+    "opt_d_exp": "在所列前提下，簽章驗證支持內容完整性及簽署金鑰來源驗證。",
+    "content_hash": "56ac3f17ec35184e8ad69e858ecda3f953aaf98683d460bde3848873b998c611"
+  },
+  {
+    "id": 2026108,
+    "q": "資料中心計畫在出口加裝門禁，以防止設備被帶走。設計卻會在斷電時將人員鎖在機房內，且沒有其他合規逃生路徑。哪項要求應優先影響設計修正？",
+    "q_en": "A data center plans exit access control to prevent equipment removal. The design would trap people inside during a power failure, with no other compliant evacuation route. Which requirement should take priority when revising the design?",
+    "ans": "B",
+    "exp": "資訊資產保護必須協調適用的生命安全要求。美國 OSHA 1910.36(d)(1)-(2) 明定內側開啟出口與設備失效時的逃生要求，作為此設計原則的具體例證；其他地區仍須查核當地規範。本題已排除替代合規路徑，不推定所有門禁必須採同一失效模式。",
+    "exp_en": "Asset protection must respect applicable life-safety requirements. US OSHA 1910.36(d)(1)-(2) explicitly addresses opening exits from inside and egress when devices fail, illustrating this design principle; other jurisdictions require their own applicable-code checks. The scenario excludes alternate compliant egress and does not prescribe one failure mode for every door.",
+    "domain_id": 3,
+    "task_id": "3.9",
+    "topic": "多層實體保護與緊急逃生",
+    "discussion_sources": [
+      {
+        "title": "Failed CISSP: struggling with the gap between the official practice questions and the real exam",
+        "url": "https://www.reddit.com/r/cissp/comments/1wjtcwy/failed_cissp_struggling_with_the_gap_between_the/",
+        "published_at": "2026-09-18",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考閱讀情境限制、比較各選項適用性的學習討論，不採用考場回憶或將留言當答案依據。"
+      }
+    ],
+    "num": 8,
+    "detailed_exp": "資訊資產保護必須協調適用的生命安全要求。美國 OSHA 1910.36(d)(1)-(2) 明定內側開啟出口與設備失效時的逃生要求，作為此設計原則的具體例證；其他地區仍須查核當地規範。本題已排除替代合規路徑，不推定所有門禁必須採同一失效模式。",
+    "domain": "Domain 3: 安全架構與工程",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "US OSHA 29 CFR 1910.36: exit routes (US regulatory example, not a universal jurisdictional rule) / 29 CFR 1910.36(d)(1)-(2): opening exit doors from inside; device failure must not restrict emergency use (US regulatory example)",
+    "references": [
+      {
+        "title": "US OSHA 29 CFR 1910.36: exit routes (US regulatory example, not a universal jurisdictional rule)",
+        "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.36",
+        "section": "29 CFR 1910.36(d)(1)-(2): opening exit doors from inside; device failure must not restrict emergency use (US regulatory example)",
+        "checked_at": "2026-10-24"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 1,
+      "reviewed_at": "2026-10-24",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "已逐題檢查 2026101 至 2026110。改善與情境相關的干擾選項；區分雙人控制與多帳號、數位簽章與防降版；備援線路增加 CP-8(2) 依據。逃生要求改用 OSHA 1910.36(d)(1)-(2)，說明僅為美國規範例證，未推廣成全球法規。所有答案字母維持不變，未發現尚未解決的競爭答案或中英矛盾。"
+    },
+    "a": "維持停電時出口鎖閉，將資產損失降到最低",
+    "a_en": "Keep exits locked during outages to minimize asset loss",
+    "opt_a_exp": "不能為資產保護犧牲題目明確指出的人身逃生安全。",
+    "b": "提供符合適用安全要求的逃生方式，再搭配資產保護控制",
+    "b_en": "Provide egress that meets applicable safety requirements, alongside asset-protection controls",
+    "opt_b_exp": "設計需兼顧安全撤離，可另用監控與資產管制降低竊取風險。",
+    "c": "只增加門禁備援電池，仍在電力耗盡時將出口鎖閉",
+    "c_en": "Add only backup batteries while keeping the exit locked when power is exhausted",
+    "opt_c_exp": "備援電力可延後失效，但沒有消除最終受困的逃生缺口。",
+    "d": "要求受困人員致電遠端保全，待身分查核後才由外部開門",
+    "d_en": "Require trapped staff to call remote security and await external unlocking after identity checks",
+    "opt_d_exp": "依賴遠端人員與通訊服務不等於提供可自行使用的緊急逃生方式。",
+    "content_hash": "4603712448a273b7191d461f9e23e0196e9882870580f9b006830170443cd855"
+  },
+  {
+    "id": 2026109,
+    "q": "公開網站只允許 HTTPS 連線，但授權測試仍可透過正常 TLS 通道送入惡意的應用層輸入。團隊正在評選能在 TLS 終止後分析 HTTP 請求的補充控制。哪個選項最直接符合此需求？",
+    "q_en": "A public website permits only HTTPS, yet authorized testing can submit malicious application-layer input through valid TLS sessions. The team is evaluating an additional control that analyzes HTTP requests after TLS termination. Which option most directly meets this requirement?",
+    "ans": "C",
+    "exp": "控制必須看得見要分析的資料。WAF 是補充防護，不保證攔截所有攻擊，也不能取代修正應用程式中的根本弱點。",
+    "exp_en": "A control needs visibility into the data it analyzes. A WAF is supplementary; it neither guarantees detection of every attack nor replaces correction of application vulnerabilities.",
+    "domain_id": 4,
+    "task_id": "4.1",
+    "topic": "加密通道與應用攻擊的控制邊界",
+    "discussion_sources": [
+      {
+        "title": "Exam is Next Week",
+        "url": "https://www.reddit.com/r/cissp/comments/1wpgf6n/exam_is_next_week/",
+        "published_at": "2026-09-24",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考網路概念應放入情境判斷的練習方向，不採用任何對實際考題內容的推測。"
+      }
+    ],
+    "num": 9,
+    "detailed_exp": "控制必須看得見要分析的資料。WAF 是補充防護，不保證攔截所有攻擊，也不能取代修正應用程式中的根本弱點。",
+    "domain": "Domain 4: 通訊與網路安全",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes) / SC-7: boundary protection; SI-4: system monitoring",
+    "references": [
+      {
+        "title": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "section": "SC-7: boundary protection; SI-4: system monitoring",
+        "checked_at": "2026-10-24"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 1,
+      "reviewed_at": "2026-10-24",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "已逐題檢查 2026101 至 2026110。改善與情境相關的干擾選項；區分雙人控制與多帳號、數位簽章與防降版；備援線路增加 CP-8(2) 依據。逃生要求改用 OSHA 1910.36(d)(1)-(2)，說明僅為美國規範例證，未推廣成全球法規。所有答案字母維持不變，未發現尚未解決的競爭答案或中英矛盾。"
+    },
+    "a": "只依 IP 與連接埠判斷的封包過濾規則",
+    "a_en": "Packet-filter rules based only on IP addresses and ports",
+    "opt_a_exp": "這種規則不分析題目指定的 HTTP 請求內容。",
+    "b": "僅依來源 IP 的請求速率限制 HTTPS 連線",
+    "b_en": "Rate-limit HTTPS connections solely by source IP request rate",
+    "opt_b_exp": "速率限制可降低大量請求的影響，但不能分析低速惡意 HTTP 內容。",
+    "c": "能看見解密後請求並套用適當規則的 WAF",
+    "c_en": "A WAF with visibility into decrypted requests and appropriate rules",
+    "opt_c_exp": "其可在指定位置分析 HTTP 內容，符合此補充控制的可見性需求。",
+    "d": "僅提高同一 TLS 連線的對稱式金鑰長度",
+    "d_en": "Only increase the symmetric key length on the same TLS connection",
+    "opt_d_exp": "提升通道密碼強度不會使已解密的惡意輸入變成安全。",
+    "content_hash": "95a51b667b3e39b14949a115c68c61a7643e3b942641a832016d809a6badbcb8"
+  },
+  {
+    "id": 2026110,
+    "q": "公司向兩家電信商購買備援線路，但兩條線路都經過同一座橋上的纜線管道。管理階層最關心該管道損壞時仍能維持連線。哪項改善最直接處理這個風險？",
+    "q_en": "A company buys redundant links from two carriers, but both use the same cable conduit on a bridge. Management's priority is connectivity if that conduit is damaged. Which improvement most directly addresses this risk?",
+    "ans": "A",
+    "exp": "備援設計要查核相依性與實體路徑，不只是計算供應商或設備數量。",
+    "exp_en": "Redundancy requires checking dependencies and physical paths, not merely counting suppliers or devices.",
+    "domain_id": 4,
+    "task_id": "4.1",
+    "topic": "備援線路的共同失效點",
+    "discussion_sources": [
+      {
+        "title": "Exam is Next Week",
+        "url": "https://www.reddit.com/r/cissp/comments/1wpgf6n/exam_is_next_week/",
+        "published_at": "2026-09-24",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考網路概念應放入情境判斷的練習方向，不採用任何對實際考題內容的推測。"
+      }
+    ],
+    "num": 10,
+    "detailed_exp": "備援設計要查核相依性與實體路徑，不只是計算供應商或設備數量。",
+    "domain": "Domain 4: 通訊與網路安全",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes) / CP-8(2): single points of failure and shared physical lines; CP-8(3): separation of primary and alternate providers",
+    "references": [
+      {
+        "title": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "section": "CP-8(2): single points of failure and shared physical lines; CP-8(3): separation of primary and alternate providers",
+        "checked_at": "2026-10-24"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 1,
+      "reviewed_at": "2026-10-24",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "已逐題檢查 2026101 至 2026110。改善與情境相關的干擾選項；區分雙人控制與多帳號、數位簽章與防降版；備援線路增加 CP-8(2) 依據。逃生要求改用 OSHA 1910.36(d)(1)-(2)，說明僅為美國規範例證，未推廣成全球法規。所有答案字母維持不變，未發現尚未解決的競爭答案或中英矛盾。"
+    },
+    "a": "驗證並安排不共用該失效路徑的替代連線",
+    "a_en": "Verify and arrange an alternate connection that avoids the shared failure path",
+    "opt_a_exp": "供應商不同不等於路徑獨立，需處理實際共同失效點。",
+    "b": "將兩條既有線路都升級到更高頻寬",
+    "b_en": "Upgrade both existing links to higher bandwidth",
+    "opt_b_exp": "頻寬增加仍無法避開同一實體管道損壞。",
+    "c": "在兩條既有線路間啟用更快的自動路由切換",
+    "c_en": "Enable faster automatic routing failover between the two existing links",
+    "opt_c_exp": "自動切換有助單線故障，但兩條線路同時因共用管道受損而中斷時，沒有可用替代路徑。",
+    "d": "要求兩家供應商提高故障時的費用抵扣",
+    "d_en": "Negotiate larger service credits from both carriers",
+    "opt_d_exp": "費用抵扣補償部分損失，不能維持故障當下的連線。",
+    "content_hash": "070059a4a72566db40110836ae2c576a8c73ae0082850b67964e59ec24a83c56"
+  },
+  {
+    "id": 2026111,
+    "q": "瀏覽器與反向代理間使用 TLS，但代理至應用伺服器的連線是明文。稽核要求傳輸中的客戶資料在這兩個網路區段都受到保密保護。哪項變更最直接補足目前缺口？",
+    "q_en": "TLS protects traffic between browsers and a reverse proxy, but proxy-to-application-server traffic is plaintext. An audit requirement calls for confidentiality of customer data in transit on both network segments. Which change most directly closes the gap?",
+    "ans": "C",
+    "exp": "必須追蹤實際資料路徑與 TLS 終止位置。首頁顯示安全連線不代表所有後端區段已加密。",
+    "exp_en": "Trace the actual data path and TLS termination points. A browser's secure-connection indicator does not establish encryption on backend segments.",
+    "domain_id": 4,
+    "task_id": "4.3",
+    "topic": "通道端點與明文區段",
+    "discussion_sources": [
+      {
+        "title": "Exam is Next Week",
+        "url": "https://www.reddit.com/r/cissp/comments/1wpgf6n/exam_is_next_week/",
+        "published_at": "2026-09-24",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考網路概念應放入情境判斷的練習方向，不採用任何對實際考題內容的推測。"
+      }
+    ],
+    "num": 11,
+    "detailed_exp": "必須追蹤實際資料路徑與 TLS 終止位置。首頁顯示安全連線不代表所有後端區段已加密。",
+    "domain": "Domain 4: 通訊與網路安全",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes) / SC-8: transmission confidentiality and integrity; SC-23: session authenticity",
+    "references": [
+      {
+        "title": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "section": "SC-8: transmission confidentiality and integrity; SC-23: session authenticity",
+        "checked_at": "2026-10-24"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 2,
+      "reviewed_at": "2026-10-24",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "已逐題檢查 2026111 至 2026120。補清緊急存取在故障期間的驗證與日誌能力；抽查母體改為指定期間的正式部署。偵測題設定 TP=80、FN=20、FP=40，使 recall 80% 與 precision 約 66.7% 不同，且不誤稱 NIST 控制是公式來源。保管鏈改引 NIST 800-86 第 3.1.2 節。架構變更改為事件匯流排情境以減少題幹重複。答案字母不變，未發現未解決的競爭答案；難度仍未實測。"
+    },
+    "a": "只在瀏覽器至代理間要求用戶端憑證，後端仍使用 HTTP",
+    "a_en": "Require client certificates only between browser and proxy while retaining HTTP on the backend",
+    "opt_a_exp": "加強前端連線驗證不會加密代理至應用伺服器的明文區段。",
+    "b": "只替資料庫的儲存磁碟啟用加密",
+    "b_en": "Only enable encryption on database storage disks",
+    "opt_b_exp": "靜態資料加密不涵蓋代理至應用的傳輸區段。",
+    "c": "在代理至應用間建立正確驗證端點的加密通道",
+    "c_en": "Establish an encrypted proxy-to-application channel with proper endpoint validation",
+    "opt_c_exp": "直接保護原先明文的區段，並避免連至未驗證的端點。",
+    "d": "將後端移至專用 VLAN 並限制來源 IP，但仍傳送明文",
+    "d_en": "Move the backend to a dedicated VLAN and restrict source IPs while retaining plaintext traffic",
+    "opt_d_exp": "分段可減少曝露，但未提供題目要求的該區段傳輸保密。",
+    "content_hash": "3094f97fc37959c43d9db523aa42a335ca77c7936ab0bac46ab49790e633346d"
+  },
+  {
+    "id": 2026112,
+    "q": "四位管理員共用 root 密碼及同一個 MFA 裝置，系統只記錄 root 操作。公司要求能將每個管理動作歸屬到特定人員。哪項改善最直接符合此要求？",
+    "q_en": "Four administrators share a root password and one MFA device, and the system logs only root activity. The company requires each administrative action to be attributable to an individual. Which improvement most directly meets this requirement?",
+    "ans": "D",
+    "exp": "MFA 提升身分驗證強度，但多人共用一組身分不會自動產生個人可歸責性。",
+    "exp_en": "MFA can strengthen authentication, but a shared identity does not automatically provide individual accountability.",
+    "domain_id": 5,
+    "task_id": "5.2",
+    "topic": "共用帳號與個人可歸責性",
+    "discussion_sources": [
+      {
+        "title": "Failed CISSP: struggling with the gap between the official practice questions and the real exam",
+        "url": "https://www.reddit.com/r/cissp/comments/1wjtcwy/failed_cissp_struggling_with_the_gap_between_the/",
+        "published_at": "2026-09-18",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考閱讀情境限制、比較各選項適用性的學習討論，不採用考場回憶或將留言當答案依據。"
+      }
+    ],
+    "num": 12,
+    "detailed_exp": "MFA 提升身分驗證強度，但多人共用一組身分不會自動產生個人可歸責性。",
+    "domain": "Domain 5: 身分識別與存取管理 (IAM)",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes) / IA-2: unique identification; AU-3: audit record content",
+    "references": [
+      {
+        "title": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "section": "IA-2: unique identification; AU-3: audit record content",
+        "checked_at": "2026-10-24"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 2,
+      "reviewed_at": "2026-10-24",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "已逐題檢查 2026111 至 2026120。補清緊急存取在故障期間的驗證與日誌能力；抽查母體改為指定期間的正式部署。偵測題設定 TP=80、FN=20、FP=40，使 recall 80% 與 precision 約 66.7% 不同，且不誤稱 NIST 控制是公式來源。保管鏈改引 NIST 800-86 第 3.1.2 節。架構變更改為事件匯流排情境以減少題幹重複。答案字母不變，未發現未解決的競爭答案；難度仍未實測。"
+    },
+    "a": "每週更換共用密碼，但維持原有操作紀錄格式",
+    "a_en": "Rotate the shared password weekly while retaining the existing logs",
+    "opt_a_exp": "輪替共用秘密不會在操作紀錄中識別個別管理員。",
+    "b": "保留共用登入，另以值班表推定每筆 root 操作的人員",
+    "b_en": "Retain shared login and infer the operator for each root action from the duty roster",
+    "opt_b_exp": "值班表顯示預定責任，不證明誰實際執行某筆操作，尤其多人可同時登入。",
+    "c": "集中保存不可竄改的 root 指令紀錄，但不記錄個人登入身分",
+    "c_en": "Centrally retain tamper-resistant root command logs without recording individual login identities",
+    "opt_c_exp": "保護日誌完整性有價值，但若缺少個人身分關聯，仍無法可靠歸責。",
+    "d": "使用個人身分登入並受控提權，保留原始身分的操作軌跡",
+    "d_en": "Use individual logins and controlled elevation with audit trails retaining the originating identity",
+    "opt_d_exp": "將操作連回個人身分，即使執行時使用高權限環境仍可追溯。",
+    "content_hash": "287a7c31d8a4e5b0fee601d2153376c6b4b9b69e79afc5dd49632414751d1c13"
+  },
+  {
+    "id": 2026113,
+    "q": "員工使用有效 MFA 登入差旅系統。前端隱藏其他員工的報銷資料，但變更請求中的 report_id 後，後端仍會回傳別人的報銷單。最直接缺少哪項控制？",
+    "q_en": "An employee signs into an expense system with valid MFA. The UI hides other employees' claims, but changing report_id in a request makes the backend return another person's claim. Which control is most directly missing?",
+    "ans": "A",
+    "exp": "Authentication 確認身分；authorization 決定對資源可做什麼。題目缺口位於後者，前端隱藏不是安全邊界。",
+    "exp_en": "Authentication establishes identity; authorization determines allowed resource operations. UI hiding does not enforce a server-side security boundary.",
+    "domain_id": 5,
+    "task_id": "5.4",
+    "topic": "登入成功與物件授權",
+    "discussion_sources": [
+      {
+        "title": "UPDATE: I PASSED CISSP at 100 questions! My experience and a big THANK YOU!",
+        "url": "https://www.reddit.com/r/cissp/comments/1xco6a7/update_i_passed_cissp_at_100_questions_my/",
+        "published_at": "2026-10-22",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考先讀清楚問題與辨別合理干擾選項的練習方向；分數與通過經驗不是題庫正確率或通過率證據。"
+      }
+    ],
+    "num": 13,
+    "detailed_exp": "Authentication 確認身分；authorization 決定對資源可做什麼。題目缺口位於後者，前端隱藏不是安全邊界。",
+    "domain": "Domain 5: 身分識別與存取管理 (IAM)",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes) / AC-3: access enforcement",
+    "references": [
+      {
+        "title": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "section": "AC-3: access enforcement",
+        "checked_at": "2026-10-24"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 2,
+      "reviewed_at": "2026-10-24",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "已逐題檢查 2026111 至 2026120。補清緊急存取在故障期間的驗證與日誌能力；抽查母體改為指定期間的正式部署。偵測題設定 TP=80、FN=20、FP=40，使 recall 80% 與 precision 約 66.7% 不同，且不誤稱 NIST 控制是公式來源。保管鏈改引 NIST 800-86 第 3.1.2 節。架構變更改為事件匯流排情境以減少題幹重複。答案字母不變，未發現未解決的競爭答案；難度仍未實測。"
+    },
+    "a": "在伺服器端對每次請求的指定物件執行授權檢查",
+    "a_en": "Server-side authorization checks for the requested object on every request",
+    "opt_a_exp": "必須驗證此使用者是否可存取指定報銷單，不能只驗證已登入。",
+    "b": "在每次讀取報銷單前再次要求 MFA",
+    "b_en": "Require MFA again before every claim retrieval",
+    "opt_b_exp": "重新確認身分仍未判斷該身分是否有權讀取指定物件。",
+    "c": "將前端隱藏欄位改為混淆過的 JavaScript",
+    "c_en": "Replace hidden UI fields with obfuscated JavaScript",
+    "opt_c_exp": "客戶端仍可自行組合請求，混淆不構成後端授權。",
+    "d": "在後端只檢查使用者是否屬於一般員工角色",
+    "d_en": "Check only whether the user has the general employee role on the backend",
+    "opt_d_exp": "一般員工角色可允許使用差旅系統，但不能據此授權讀取每位員工的報銷單。",
+    "content_hash": "3259964b22142a9ad4d89eaa5bec6e49560bf4acfea5f8f755eef6f03ab2dc80"
+  },
+  {
+    "id": 2026114,
+    "q": "醫療系統需要在正常授權服務中斷時，仍允許值班人員依核准的緊急程序存取必要資料。哪個 break-glass 設計最能同時支持可用性與問責？",
+    "q_en": "A healthcare system must let on-call staff access necessary records under an approved emergency procedure when normal authorization services fail. Which break-glass design best supports both availability and accountability?",
+    "ans": "B",
+    "exp": "緊急程序不是免除控制，而是預先設計並受限的例外路徑。需依組織政策建立可在故障條件下運作的身分驗證與紀錄機制。",
+    "exp_en": "Emergency access is a predesigned, bounded exception, not an exemption from controls. Its authentication and logging must remain viable under the specified outage conditions.",
+    "domain_id": 5,
+    "task_id": "5.5",
+    "topic": "緊急存取的控制設計",
+    "discussion_sources": [
+      {
+        "title": "Failed CISSP: struggling with the gap between the official practice questions and the real exam",
+        "url": "https://www.reddit.com/r/cissp/comments/1wjtcwy/failed_cissp_struggling_with_the_gap_between_the/",
+        "published_at": "2026-09-18",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考閱讀情境限制、比較各選項適用性的學習討論，不採用考場回憶或將留言當答案依據。"
+      }
+    ],
+    "num": 14,
+    "detailed_exp": "緊急程序不是免除控制，而是預先設計並受限的例外路徑。需依組織政策建立可在故障條件下運作的身分驗證與紀錄機制。",
+    "domain": "Domain 5: 身分識別與存取管理 (IAM)",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes) / AC-2(2): temporary and emergency accounts; AC-6: least privilege; AU-12: audit generation",
+    "references": [
+      {
+        "title": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "section": "AC-2(2): temporary and emergency accounts; AC-6: least privilege; AU-12: audit generation",
+        "checked_at": "2026-10-24"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 2,
+      "reviewed_at": "2026-10-24",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "已逐題檢查 2026111 至 2026120。補清緊急存取在故障期間的驗證與日誌能力；抽查母體改為指定期間的正式部署。偵測題設定 TP=80、FN=20、FP=40，使 recall 80% 與 precision 約 66.7% 不同，且不誤稱 NIST 控制是公式來源。保管鏈改引 NIST 800-86 第 3.1.2 節。架構變更改為事件匯流排情境以減少題幹重複。答案字母不變，未發現未解決的競爭答案；難度仍未實測。"
+    },
+    "a": "使用本機共用緊急帳號，設定到期時間，但日誌只記錄共用名稱",
+    "a_en": "Use an expiring local shared emergency account whose logs retain only the shared name",
+    "opt_a_exp": "本機帳號及期限支持故障期間存取，但缺少個人識別仍不能支持問責。",
+    "b": "使用不依賴故障服務的驗證與紀錄機制，記錄個人及原因，限時授予必要權限並覆核",
+    "b_en": "Use authentication and logging independent of the failed service, record identity and reason, and grant time-limited necessary access with subsequent review",
+    "opt_b_exp": "明確保留故障期間可運作的例外路徑，同時限制範圍、期限並支持個人追溯。",
+    "c": "預先給所有值班人員永久緊急權限，靠每月檢視日誌控制使用",
+    "c_en": "Pregrant permanent emergency privileges to all on-call staff and rely on monthly log reviews",
+    "opt_c_exp": "事後審查有價值，但永久權限未限制於緊急期間，擴大不必要的存取曝露。",
+    "d": "將正常授權服務恢復設為緊急存取的唯一先決條件",
+    "d_en": "Make restoration of normal authorization the sole prerequisite for emergency access",
+    "opt_d_exp": "這無法滿足題目指定的正常服務中斷期間存取需求。",
+    "content_hash": "8b1ac1d69661246585584e8e044ddf47c4f63cb91bf37dcf5c0557f83fb8b506"
+  },
+  {
+    "id": 2026115,
+    "q": "評估人員要確認「上季所有正式版本均在部署前完成核准」是否實際執行。團隊提供核准程序文件及主管訪談。哪項追加證據最直接補足執行面的判斷？",
+    "q_en": "An assessor must determine whether every production release last quarter was approved before deployment. The team provides the approval procedure and a manager interview. Which additional evidence most directly supports assessment of actual execution?",
+    "ans": "D",
+    "exp": "訪談與文件有助了解設計；本題要查核上季所有正式部署，應從完整部署母體追查事前核准，並確認紀錄完整性與可靠性。只比總數或只抽已核准工單，可能漏掉未授權部署；這不表示所有稽核一律禁止抽樣。",
+    "exp_en": "Documents and interviews explain design. For this claim about every quarterly production deployment, trace the complete deployment population to prior approvals and check record completeness and reliability. Matching totals or sampling only approved tickets can miss unauthorized deployments; this does not prohibit sampling in all audits.",
+    "domain_id": 6,
+    "task_id": "6.3",
+    "topic": "程序存在與實際執行的證據",
+    "discussion_sources": [
+      {
+        "title": "Failed CISSP: struggling with the gap between the official practice questions and the real exam",
+        "url": "https://www.reddit.com/r/cissp/comments/1wjtcwy/failed_cissp_struggling_with_the_gap_between_the/",
+        "published_at": "2026-09-18",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考閱讀情境限制、比較各選項適用性的學習討論，不採用考場回憶或將留言當答案依據。"
+      }
+    ],
+    "num": 15,
+    "detailed_exp": "訪談與文件有助了解設計；本題要查核上季所有正式部署，應從完整部署母體追查事前核准，並確認紀錄完整性與可靠性。只比總數或只抽已核准工單，可能漏掉未授權部署；這不表示所有稽核一律禁止抽樣。",
+    "domain": "Domain 6: 安全評估與測試",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes) / CA-2: control assessments; CM-3: configuration change control and retained records",
+    "references": [
+      {
+        "title": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "section": "CA-2: control assessments; CM-3: configuration change control and retained records",
+        "checked_at": "2026-10-24"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 2,
+      "reviewed_at": "2026-10-24",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "已逐題檢查 2026111 至 2026120。補清緊急存取在故障期間的驗證與日誌能力；抽查母體改為指定期間的正式部署。偵測題設定 TP=80、FN=20、FP=40，使 recall 80% 與 precision 約 66.7% 不同，且不誤稱 NIST 控制是公式來源。保管鏈改引 NIST 800-86 第 3.1.2 節。架構變更改為事件匯流排情境以減少題幹重複。答案字母不變，未發現未解決的競爭答案；難度仍未實測。"
+    },
+    "a": "只檢查目前部署工具的核准閘門設定",
+    "a_en": "Inspect only the deployment tool's current approval-gate configuration",
+    "opt_a_exp": "目前設定可支持設計判斷，但不證明上季所有部署均經該閘門並完成事前核准。",
+    "b": "比對上季核准單總數與部署總數，數量相同就判定合格",
+    "b_en": "Compare quarterly approval and deployment totals and pass the control if counts match",
+    "opt_b_exp": "相同總數可能包含重複、未部署或事後核准的單據，仍須逐項連結部署與核准時間。",
+    "c": "從上季已核准工單中抽取樣本，確認其部署均成功",
+    "c_en": "Sample approved tickets from last quarter and confirm their deployments succeeded",
+    "opt_c_exp": "從已核准工單出發會漏掉未經核准的部署，且部署成功不是事前核准的證據。",
+    "d": "對照上季正式部署全集與可追溯的部署前核准紀錄",
+    "d_en": "Reconcile the complete production-deployment population for the quarter with traceable prior approvals",
+    "opt_d_exp": "將範圍內實際部署與核准時間連結，能查核是否遺漏或事後補單。",
+    "content_hash": "c1d7975dfadd1ded2c7742013f7c1ba011c010bc096e33401a0f44d712ae9319"
+  },
+  {
+    "id": 2026116,
+    "q": "一次受控測試包含 100 個已標記的攻擊案例，偵測規則對其中 80 個發出告警；另有 40 個正常案例觸發誤報，每個案例最多計一次告警。主管要知道實際攻擊中有多少比例被偵測到，以評估漏報情形。應報告哪項結果？",
+    "q_en": "A controlled test includes 100 labeled attack cases, of which 80 trigger alerts; 40 benign cases also trigger false alerts. Each case contributes at most one alert. A manager wants the proportion of actual attacks detected to assess missed detections. Which result should be reported?",
+    "ans": "C",
+    "exp": "TP=80、FN=20、FP=40。主管要的是 recall = TP/(TP+FN) = 80/100 = 80%；precision = TP/(TP+FP) = 80/120，約為 66.7%。正常案例總數未提供，不能計算誤報率 FP/(FP+TN)。本題的比率依定義推算；引用控制只支持監測與指標情境，並非公式來源，也不保證正式環境成效。",
+    "exp_en": "TP=80, FN=20, and FP=40. The requested recall is TP/(TP+FN) = 80/100 = 80%; precision is TP/(TP+FP) = 80/120, approximately 66.7%. The benign-case total is unknown, so the false-positive rate FP/(FP+TN) cannot be calculated. These ratios follow their definitions; the cited controls support the monitoring and metrics context, not the formulas or a guarantee of production effectiveness.",
+    "domain_id": 6,
+    "task_id": "6.4",
+    "topic": "偵測率與告警精確率",
+    "discussion_sources": [
+      {
+        "title": "UPDATE: I PASSED CISSP at 100 questions! My experience and a big THANK YOU!",
+        "url": "https://www.reddit.com/r/cissp/comments/1xco6a7/update_i_passed_cissp_at_100_questions_my/",
+        "published_at": "2026-10-22",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考先讀清楚問題與辨別合理干擾選項的練習方向；分數與通過經驗不是題庫正確率或通過率證據。"
+      }
+    ],
+    "num": 16,
+    "detailed_exp": "TP=80、FN=20、FP=40。主管要的是 recall = TP/(TP+FN) = 80/100 = 80%；precision = TP/(TP+FP) = 80/120，約為 66.7%。正常案例總數未提供，不能計算誤報率 FP/(FP+TN)。本題的比率依定義推算；引用控制只支持監測與指標情境，並非公式來源，也不保證正式環境成效。",
+    "domain": "Domain 6: 安全評估與測試",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes) / SI-4: system monitoring; CA-7(a): monitoring metrics (context only; ratios calculated from the measurement definitions)",
+    "references": [
+      {
+        "title": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "section": "SI-4: system monitoring; CA-7(a): monitoring metrics (context only; ratios calculated from the measurement definitions)",
+        "checked_at": "2026-10-24"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 2,
+      "reviewed_at": "2026-10-24",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "已逐題檢查 2026111 至 2026120。補清緊急存取在故障期間的驗證與日誌能力；抽查母體改為指定期間的正式部署。偵測題設定 TP=80、FN=20、FP=40，使 recall 80% 與 precision 約 66.7% 不同，且不誤稱 NIST 控制是公式來源。保管鏈改引 NIST 800-86 第 3.1.2 節。架構變更改為事件匯流排情境以減少題幹重複。答案字母不變，未發現未解決的競爭答案；難度仍未實測。"
+    },
+    "a": "20%，以漏報的 20 個攻擊除以全部 100 個攻擊",
+    "a_en": "20%, dividing 20 missed attacks by all 100 attacks",
+    "opt_a_exp": "這是漏報率 FN/(TP+FN)，不是被偵測到的攻擊比例。",
+    "b": "66.7%，以偵測到的 80 個攻擊除以全部 120 個告警",
+    "b_en": "66.7%, dividing 80 detected attacks by all 120 alerts",
+    "opt_b_exp": "這是 precision = TP/(TP+FP)，衡量告警中真正攻擊的比例，不是實際攻擊的偵測率。",
+    "c": "80%，以偵測到的 80 個攻擊除以全部 100 個攻擊",
+    "c_en": "80%, dividing 80 detected attacks by all 100 attack cases",
+    "opt_c_exp": "recall = TP / (TP + FN) = 80 / 100。",
+    "d": "57.1%，以偵測到的 80 個攻擊除以 100 個攻擊加 40 個誤報案例",
+    "d_en": "57.1%, dividing 80 detected attacks by 100 attacks plus 40 false-positive cases",
+    "opt_d_exp": "此分母混合全部攻擊與正常誤報，不是 recall 的實際攻擊母體，也不是 precision 的告警母體。",
+    "content_hash": "07d6fcad6acf7eef3061077230b221f0788e9a8f4e331be58a993d2d1ec5e8ba"
+  },
+  {
+    "id": 2026117,
+    "q": "調查員取得磁碟映像並計算雜湊值。映像已移交兩次，但沒有記錄接收者、時間與移交原因。雜湊仍相同。哪項不足仍需處理？",
+    "q_en": "An investigator images a disk and calculates a hash. The image has been transferred twice without records of recipients, times, or reasons. Its hash remains unchanged. Which deficiency still needs attention?",
+    "ans": "D",
+    "exp": "雜湊可支持內容一致性的判斷，不會自動產生保管鏈。NIST SP 800-86 第 3.1.2 節區分完整性比對與保管人員、操作及時間紀錄。應保留原紀錄，將後續查證與未能證實的缺口如實記載，不把推測補寫成當時紀錄；不推定任何司法管轄區必然採納或排除證據。",
+    "exp_en": "A matching hash supports content consistency but does not create a chain of custody. NIST SP 800-86 Section 3.1.2 distinguishes integrity checks from records of custodians, actions, and times. Preserve the original record and document later corroboration and unresolved gaps honestly rather than presenting estimates as contemporaneous facts. No automatic legal-admissibility conclusion is implied.",
+    "domain_id": 7,
+    "task_id": "7.1",
+    "topic": "證據完整性與保管鏈的不同目的",
+    "discussion_sources": [
+      {
+        "title": "Failed CISSP: struggling with the gap between the official practice questions and the real exam",
+        "url": "https://www.reddit.com/r/cissp/comments/1wjtcwy/failed_cissp_struggling_with_the_gap_between_the/",
+        "published_at": "2026-09-18",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考閱讀情境限制、比較各選項適用性的學習討論，不採用考場回憶或將留言當答案依據。"
+      }
+    ],
+    "num": 17,
+    "detailed_exp": "雜湊可支持內容一致性的判斷，不會自動產生保管鏈。NIST SP 800-86 第 3.1.2 節區分完整性比對與保管人員、操作及時間紀錄。應保留原紀錄，將後續查證與未能證實的缺口如實記載，不把推測補寫成當時紀錄；不推定任何司法管轄區必然採納或排除證據。",
+    "domain": "Domain 7: 安全營運",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-86 (2006): forensic collection and custody principles / Section 3.1.2, Acquiring the Data, pp. 3-3 to 3-4: integrity verification and chain-of-custody documentation",
+    "references": [
+      {
+        "title": "NIST SP 800-86 (2006): forensic collection and custody principles",
+        "url": "https://csrc.nist.gov/pubs/sp/800/86/final",
+        "section": "Section 3.1.2, Acquiring the Data, pp. 3-3 to 3-4: integrity verification and chain-of-custody documentation",
+        "checked_at": "2026-10-24"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 2,
+      "reviewed_at": "2026-10-24",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "已逐題檢查 2026111 至 2026120。補清緊急存取在故障期間的驗證與日誌能力；抽查母體改為指定期間的正式部署。偵測題設定 TP=80、FN=20、FP=40，使 recall 80% 與 precision 約 66.7% 不同，且不誤稱 NIST 控制是公式來源。保管鏈改引 NIST 800-86 第 3.1.2 節。架構變更改為事件匯流排情境以減少題幹重複。答案字母不變，未發現未解決的競爭答案；難度仍未實測。"
+    },
+    "a": "尚缺第二種雜湊比對；兩種皆相同即可結束移交查核",
+    "a_en": "A second hash comparison is missing; matching both hashes would close the transfer review",
+    "opt_a_exp": "增加完整性比對不會識別誰在何時保管證據或執行何種操作。",
+    "b": "尚缺現任保管者的數位簽章；補簽即可證明之前的移交",
+    "b_en": "The current custodian's digital signature is missing; adding it would establish the earlier transfers",
+    "opt_b_exp": "現在的簽章可支持目前聲明的來源，不能單獨證明未記錄的歷史移交。",
+    "c": "尚缺封存控制；現在改成唯讀即可補足過去保管紀錄",
+    "c_en": "Immutable storage is missing; making the image read-only now would fill the earlier custody record gaps",
+    "opt_c_exp": "未來保護措施不能回溯產生歷史保管事實，仍須如實查明並標示缺口。",
+    "d": "保管鏈缺少可追溯的移交紀錄，應如實調查及記錄缺口",
+    "d_en": "The custody chain lacks traceable transfer records; investigate and document the gaps accurately",
+    "opt_d_exp": "內容未變與保管過程可追溯是不同要求，應補充可證實的事實而非捏造。",
+    "content_hash": "18d7612eb16354ab254b1feca5bc32a084f3f7c334761eb86b0625ff896f5ad6"
+  },
+  {
+    "id": 2026118,
+    "q": "公司此次演練只需確認業務、法務與資訊團隊在災難情境中的通報、決策與交接責任，並明定不得切換或中斷正式服務。哪種方法最符合這次目標？",
+    "q_en": "This exercise only needs to validate notification, decision, and handoff responsibilities among business, legal, and IT teams during a disaster scenario. Production failover or interruption is prohibited. Which method best fits this objective?",
+    "ans": "A",
+    "exp": "演練方法要對應目標與風險限制。桌上演練可檢視流程，但不能因此宣稱技術復原時間或完整復原能力已驗證。",
+    "exp_en": "Choose an exercise to match its objectives and constraints. A tabletop can examine procedures but cannot by itself validate technical recovery times or full recovery capability.",
+    "domain_id": 7,
+    "task_id": "7.12",
+    "topic": "依演練目標選擇方法",
+    "discussion_sources": [
+      {
+        "title": "UPDATE: I PASSED CISSP at 100 questions! My experience and a big THANK YOU!",
+        "url": "https://www.reddit.com/r/cissp/comments/1xco6a7/update_i_passed_cissp_at_100_questions_my/",
+        "published_at": "2026-10-22",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考先讀清楚問題與辨別合理干擾選項的練習方向；分數與通過經驗不是題庫正確率或通過率證據。"
+      }
+    ],
+    "num": 18,
+    "detailed_exp": "演練方法要對應目標與風險限制。桌上演練可檢視流程，但不能因此宣稱技術復原時間或完整復原能力已驗證。",
+    "domain": "Domain 7: 安全營運",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes) / CP-4: contingency plan testing, including tabletop exercises",
+    "references": [
+      {
+        "title": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "section": "CP-4: contingency plan testing, including tabletop exercises",
+        "checked_at": "2026-10-24"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 2,
+      "reviewed_at": "2026-10-24",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "已逐題檢查 2026111 至 2026120。補清緊急存取在故障期間的驗證與日誌能力；抽查母體改為指定期間的正式部署。偵測題設定 TP=80、FN=20、FP=40，使 recall 80% 與 precision 約 66.7% 不同，且不誤稱 NIST 控制是公式來源。保管鏈改引 NIST 800-86 第 3.1.2 節。架構變更改為事件匯流排情境以減少題幹重複。答案字母不變，未發現未解決的競爭答案；難度仍未實測。"
+    },
+    "a": "以引導式情境桌上演練檢視角色、決策與聯絡流程",
+    "a_en": "Use a facilitated tabletop scenario to examine roles, decisions, and communication flows",
+    "opt_a_exp": "符合跨團隊流程驗證目的，且不需要切換正式服務。",
+    "b": "由各部門分別閱讀計畫並簽名，不進行共同情境討論",
+    "b_en": "Have each department read and sign off on the plan separately without a joint scenario discussion",
+    "opt_b_exp": "個別閱讀可發現文件問題，但不足以檢視跨部門互動中的決策與交接。",
+    "c": "只執行單一資料庫備份還原而不邀請其他團隊",
+    "c_en": "Restore one database backup without involving the other teams",
+    "opt_c_exp": "技術還原不能單獨驗證題目指定的跨團隊責任及通報。",
+    "d": "在隔離備援環境平行重播交易，只量測系統處理時間",
+    "d_en": "Replay transactions in an isolated standby environment and measure only system processing time",
+    "opt_d_exp": "雖不影響正式服務，技術處理效能仍不是本次要檢視的跨團隊通報與決策責任。",
+    "content_hash": "2fb040403a37a52c88d292e07a7302e3c582b89d1b91607e895136aa4f040ec5"
+  },
+  {
+    "id": 2026119,
+    "q": "訂單服務原本透過 API 閘道驗證合作夥伴簽章與訊息新鮮度，再更新出貨狀態。新版本改由外部事件匯流排直接觸發背景工作，卻尚未確認原有驗證由誰執行。正式發布前最適當的安全設計工作是什麼？",
+    "q_en": "An order service originally verifies partner signatures and message freshness at an API gateway before updating shipment status. A new version lets an external event bus trigger background workers directly, but responsibility for the original checks is unconfirmed. What is the most appropriate security design activity before release?",
+    "ans": "B",
+    "exp": "威脅模型應隨架構、資料流及信任邊界變更而更新。重點是確認安全需求仍由實際控制滿足，而非假設雲端服務已代為處理。",
+    "exp_en": "Update threat analysis when architecture, data flows, or trust boundaries change. Verify that real controls still meet security requirements rather than assuming the cloud service replaces them.",
+    "domain_id": 8,
+    "task_id": "8.1",
+    "topic": "架構變更後更新威脅模型",
+    "discussion_sources": [
+      {
+        "title": "Failed CISSP: struggling with the gap between the official practice questions and the real exam",
+        "url": "https://www.reddit.com/r/cissp/comments/1wjtcwy/failed_cissp_struggling_with_the_gap_between_the/",
+        "published_at": "2026-09-18",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考閱讀情境限制、比較各選項適用性的學習討論，不採用考場回憶或將留言當答案依據。"
+      }
+    ],
+    "num": 19,
+    "detailed_exp": "威脅模型應隨架構、資料流及信任邊界變更而更新。重點是確認安全需求仍由實際控制滿足，而非假設雲端服務已代為處理。",
+    "domain": "Domain 8: 軟體開發安全",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-218, SSDF v1.1 / PW.1.1: risk modeling; PW.1.2: track requirements, risks, and design decisions",
+    "references": [
+      {
+        "title": "NIST SP 800-218, SSDF v1.1",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf",
+        "section": "PW.1.1: risk modeling; PW.1.2: track requirements, risks, and design decisions",
+        "checked_at": "2026-10-24"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 2,
+      "reviewed_at": "2026-10-24",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "已逐題檢查 2026111 至 2026120。補清緊急存取在故障期間的驗證與日誌能力；抽查母體改為指定期間的正式部署。偵測題設定 TP=80、FN=20、FP=40，使 recall 80% 與 precision 約 66.7% 不同，且不誤稱 NIST 控制是公式來源。保管鏈改引 NIST 800-86 第 3.1.2 節。架構變更改為事件匯流排情境以減少題幹重複。答案字母不變，未發現未解決的競爭答案；難度仍未實測。"
+    },
+    "a": "只要事件匯流排使用 TLS，就視為原有訊息驗證已被取代",
+    "a_en": "Treat event-bus TLS as a replacement for the original message checks",
+    "opt_a_exp": "通道保護不會自動保留原始合作夥伴簽章與訊息新鮮度驗證。",
+    "b": "更新資料流與信任邊界分析，確認處理前的驗證控制",
+    "b_en": "Update data-flow and trust-boundary analysis and establish checks before processing",
+    "opt_b_exp": "路徑改變可能繞過既有安全控制，需要重新分析並確認執行位置。",
+    "c": "只確認事件符合 JSON 結構，便允許背景工作更新狀態",
+    "c_en": "Check only that events match the JSON schema before allowing workers to update status",
+    "opt_c_exp": "格式正確的事件仍可能被偽造或重播，結構驗證不能取代來源與新鮮度檢查。",
+    "d": "沿用舊威脅模型，因為更新出貨狀態的業務規則沒有改變",
+    "d_en": "Reuse the old threat model because shipment-status business rules are unchanged",
+    "opt_d_exp": "業務目的未變不表示資料路徑、信任邊界或驗證責任未變。",
+    "content_hash": "c71628a0deddcaabb791d1784e58391248c552db6b25fe25f4b4b052f9e8eb63"
+  },
+  {
+    "id": 2026120,
+    "q": "CI 對某個軟體產物完成安全測試，但部署時只依可被覆寫的 latest 標籤下載檔案。測試與部署之間可能有人替換該標籤指向的內容。哪個控制最直接確保部署的是已核准產物？",
+    "q_en": "CI completes security tests on a software artifact, but deployment downloads it using a mutable latest tag. The tag may point to different content between testing and deployment. Which control most directly ensures deployment of the approved artifact?",
+    "ans": "C",
+    "exp": "核准必須綁定明確產物，且核准紀錄本身需受保護。比對摘要可確認是否為核准內容，不代表核准內容絕無漏洞。",
+    "exp_en": "Approval must identify a specific artifact, and the approval evidence itself must be protected. Digest verification establishes correspondence to approved content, not the absence of vulnerabilities.",
+    "domain_id": 8,
+    "task_id": "8.2",
+    "topic": "測試通過的產物與實際部署產物",
+    "discussion_sources": [
+      {
+        "title": "UPDATE: I PASSED CISSP at 100 questions! My experience and a big THANK YOU!",
+        "url": "https://www.reddit.com/r/cissp/comments/1xco6a7/update_i_passed_cissp_at_100_questions_my/",
+        "published_at": "2026-10-22",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考先讀清楚問題與辨別合理干擾選項的練習方向；分數與通過經驗不是題庫正確率或通過率證據。"
+      }
+    ],
+    "num": 20,
+    "detailed_exp": "核准必須綁定明確產物，且核准紀錄本身需受保護。比對摘要可確認是否為核准內容，不代表核准內容絕無漏洞。",
+    "domain": "Domain 8: 軟體開發安全",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-218, SSDF v1.1 / PS.2.1: provide mechanisms to verify software release integrity; PS.3.1: archive and protect releases",
+    "references": [
+      {
+        "title": "NIST SP 800-218, SSDF v1.1",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf",
+        "section": "PS.2.1: provide mechanisms to verify software release integrity; PS.3.1: archive and protect releases",
+        "checked_at": "2026-10-24"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 2,
+      "reviewed_at": "2026-10-24",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "已逐題檢查 2026111 至 2026120。補清緊急存取在故障期間的驗證與日誌能力；抽查母體改為指定期間的正式部署。偵測題設定 TP=80、FN=20、FP=40，使 recall 80% 與 precision 約 66.7% 不同，且不誤稱 NIST 控制是公式來源。保管鏈改引 NIST 800-86 第 3.1.2 節。架構變更改為事件匯流排情境以減少題幹重複。答案字母不變，未發現未解決的競爭答案；難度仍未實測。"
+    },
+    "a": "只記錄測試當時的 latest 標籤文字",
+    "a_en": "Record only the literal latest tag at test time",
+    "opt_a_exp": "可變標籤相同不代表內容相同。",
+    "b": "只限制登錄庫的推送帳號，但繼續以可覆寫標籤代表核准結果",
+    "b_en": "Restrict registry push accounts but continue using the mutable tag to represent approval",
+    "opt_b_exp": "限制寫入有助降低風險，仍未將核准綁定特定內容；合法寫入或帳號遭入侵仍可改變標籤指向。",
+    "c": "將核准綁定不可變內容摘要，部署前核驗受保護的核准紀錄與摘要",
+    "c_en": "Bind approval to an immutable content digest and verify the protected approval record and digest before deployment",
+    "opt_c_exp": "將核准結果與特定內容連結，並防止攻擊者僅替換標籤或偽造預期摘要。",
+    "d": "將標籤改名為 approved-latest，但仍允許任意覆寫",
+    "d_en": "Rename the tag approved-latest while allowing arbitrary overwrites",
+    "opt_d_exp": "語意上看似已核准的名稱不提供內容完整性。",
+    "content_hash": "3aa450ce53d8690a30bba81702df53886a4262c8aa963c4230ab17afb39d8d3b"
+  },
+  {
+    "id": 2026121,
+    "q": "依本題的簡化模型，一項資產價值為新臺幣 200 萬元，每次事件損失比例為 25%，年發生率為 0.4。某控制每年花費 8 萬元，僅將年發生率降至 0.1。忽略其他成本及效益，導入後每年淨預期效益為多少？",
+    "q_en": "In this simplified model, an asset is worth TWD 2 million, the loss fraction per event is 25%, and annual occurrence frequency is 0.4. A control costs TWD 80,000 annually and only reduces that frequency to 0.1. Ignoring other costs and benefits, what is the net expected annual benefit?",
+    "ans": "A",
+    "exp": "SLE=200萬×25%=50萬；ALE 前後為20萬與5萬；淨效益=20萬−5萬−8萬=7萬。這是題設的期望值計算，不是保證收益，也不是單獨決定實際投資的完整風險模型。",
+    "exp_en": "SLE is TWD 500,000; ALE falls from TWD 200,000 to 50,000. Net benefit is 200,000 minus 50,000 minus 80,000, or 70,000. This is an expected-value calculation under the stated assumptions, not guaranteed savings or a complete investment model.",
+    "domain_id": 1,
+    "task_id": "1.9",
+    "topic": "預期損失與控制成本",
+    "item_type": "calculation",
+    "discussion_sources": [
+      {
+        "title": "UPDATE: I PASSED CISSP at 100 questions! My experience and a big THANK YOU!",
+        "url": "https://www.reddit.com/r/cissp/comments/1xco6a7/update_i_passed_cissp_at_100_questions_my/",
+        "published_at": "2026-10-22",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考先讀清楚問題與辨別合理干擾選項的練習方向；分數與通過經驗不是題庫正確率或通過率證據。"
+      }
+    ],
+    "num": 21,
+    "detailed_exp": "SLE=200萬×25%=50萬；ALE 前後為20萬與5萬；淨效益=20萬−5萬−8萬=7萬。這是題設的期望值計算，不是保證收益，也不是單獨決定實際投資的完整風險模型。",
+    "domain": "Domain 1: 安全與風險管理",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-30 Rev.1 / Section 3.2: likelihood and impact assessment; numerical result follows the explicit question assumptions",
+    "references": [
+      {
+        "title": "NIST SP 800-30 Rev.1",
+        "url": "https://csrc.nist.gov/pubs/sp/800/30/r1/final",
+        "section": "Section 3.2: likelihood and impact assessment; numerical result follows the explicit question assumptions",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 3,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026121至2026130，保留預期損失計算結果，改善其他九題的干擾選項。明定復原與核對為串行時間；清除驗收與密碼學清除前提分開。完整性模型以FreeBSD mac_biba明確規則為例，排除豁免及重新標記。修正資料生命週期與去識別考點編號。主代理再檢查全部中英內容及來源適用範圍，未發現未解決的競爭答案；不是獨立正確率或難度測量。"
+    },
+    "a": "新臺幣 7 萬元",
+    "a_en": "TWD 70,000",
+    "opt_a_exp": "每次損失 50 萬，預期年損失減少 15 萬，再扣 8 萬成本。",
+    "b": "新臺幣 15 萬元",
+    "b_en": "TWD 150,000",
+    "opt_b_exp": "這是減少的預期損失，尚未扣除控制成本。",
+    "c": "新臺幣 12 萬元",
+    "c_en": "TWD 120,000",
+    "opt_c_exp": "這是原年損失減控制成本，漏算控制後仍有的年損失。",
+    "d": "新臺幣 5 萬元",
+    "d_en": "TWD 50,000",
+    "opt_d_exp": "這是導入控制後的預期年損失，不是淨效益。",
+    "content_hash": "631d0bc0b2a5a8201dd11d4311191b51b1d94baf86961bff8dc97e07aa552688"
+  },
+  {
+    "id": 2026122,
+    "q": "企業買了網路保險，保單賠付部分事件應變費用，但排除服務中斷收入損失。主管因此主張刪除可用性風險登錄。安全經理應如何修正此判斷？",
+    "q_en": "A cyber policy covers some incident-response expenses but excludes revenue lost during outages. A manager proposes removing availability risk from the risk register. How should the security manager correct this conclusion?",
+    "ans": "B",
+    "exp": "風險移轉受契約條款、限額與除外責任限制。不能把部分財務補償等同風險消失。題目已提供承保範圍，不推定各地保險法或特定保單條款。",
+    "exp_en": "Transfer is bounded by contractual coverage, limits, and exclusions. Partial financial reimbursement does not eliminate risk. Coverage is stipulated here; no jurisdiction-specific insurance rule is assumed.",
+    "domain_id": 1,
+    "task_id": "1.9",
+    "topic": "保險承保範圍與剩餘風險",
+    "item_type": "risk_tradeoff",
+    "discussion_sources": [
+      {
+        "title": "Failed CISSP: struggling with the gap between the official practice questions and the real exam",
+        "url": "https://www.reddit.com/r/cissp/comments/1wjtcwy/failed_cissp_struggling_with_the_gap_between_the/",
+        "published_at": "2026-09-18",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考閱讀情境限制、比較各選項適用性的學習討論，不採用考場回憶或將留言當答案依據。"
+      }
+    ],
+    "num": 22,
+    "detailed_exp": "風險移轉受契約條款、限額與除外責任限制。不能把部分財務補償等同風險消失。題目已提供承保範圍，不推定各地保險法或特定保單條款。",
+    "domain": "Domain 1: 安全與風險管理",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST CSF 2.0 / GV.RM and ID.RA: risk strategy and risk-response decisions",
+    "references": [
+      {
+        "title": "NIST CSF 2.0",
+        "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+        "section": "GV.RM and ID.RA: risk strategy and risk-response decisions",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 3,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026121至2026130，保留預期損失計算結果，改善其他九題的干擾選項。明定復原與核對為串行時間；清除驗收與密碼學清除前提分開。完整性模型以FreeBSD mac_biba明確規則為例，排除豁免及重新標記。修正資料生命週期與去識別考點編號。主代理再檢查全部中英內容及來源適用範圍，未發現未解決的競爭答案；不是獨立正確率或難度測量。"
+    },
+    "a": "將未承保的收入損失移至財務清冊，並關閉安全清冊中的可用性風險",
+    "a_en": "Move uncovered revenue loss to the finance register and close availability risk in the security register",
+    "opt_a_exp": "跨部門記錄可以協調，但不能因此略去尚未處理的可用性風險。",
+    "b": "保留未承保的損失風險，持續評估及處理",
+    "b_en": "Retain, assess, and treat the risk of uncovered losses",
+    "opt_b_exp": "收入損失並未被承保，仍需由組織作風險決策。",
+    "c": "依保單理賠上限等比例降低事件發生率",
+    "c_en": "Reduce event frequency in proportion to the policy payout limit",
+    "opt_c_exp": "保單改變部分財務後果，不是事件發生率的控制。",
+    "d": "保留原風險估計，但將剩餘風險自動標為已接受",
+    "d_en": "Retain the original estimate but automatically mark residual risk as accepted",
+    "opt_d_exp": "購買保險不等於有權者已接受所有未承保風險。",
+    "content_hash": "5f791afb0824ad6edcc966761ec1a853058e95afa681e901893874158329f8de"
+  },
+  {
+    "id": 2026123,
+    "q": "人資已核准高權限員工於下午三點非自願離職，且要求面談開始時同步撤銷存取，以免提前通知引起風險。尚未到面談時間。安全團隊現在最適合做什麼？",
+    "q_en": "HR has approved an involuntary termination of a privileged employee at 3 p.m. and requires access revocation when the meeting starts to avoid advance warning. The meeting has not begun. What should security do now?",
+    "ans": "C",
+    "exp": "終止任用需協調人資、安全與資產負責人，範圍包括活動工作階段、實體及遠端存取。這是已核准情境的執行準備，不宣稱所有離職都必須在同一時點處理。",
+    "exp_en": "Termination requires coordination across HR, security, and asset owners, including active sessions and physical and remote access. This is preparation for an approved scenario, not a universal timing rule for every termination.",
+    "domain_id": 1,
+    "task_id": "1.8",
+    "topic": "離職程序的協調時點",
+    "item_type": "process_sequence",
+    "discussion_sources": [
+      {
+        "title": "UPDATE: I PASSED CISSP at 100 questions! My experience and a big THANK YOU!",
+        "url": "https://www.reddit.com/r/cissp/comments/1xco6a7/update_i_passed_cissp_at_100_questions_my/",
+        "published_at": "2026-10-22",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考先讀清楚問題與辨別合理干擾選項的練習方向；分數與通過經驗不是題庫正確率或通過率證據。"
+      }
+    ],
+    "num": 23,
+    "detailed_exp": "終止任用需協調人資、安全與資產負責人，範圍包括活動工作階段、實體及遠端存取。這是已核准情境的執行準備，不宣稱所有離職都必須在同一時點處理。",
+    "domain": "Domain 1: 安全與風險管理",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes) / PS-4: personnel termination; AC-2: account management",
+    "references": [
+      {
+        "title": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "section": "PS-4: personnel termination; AC-2: account management",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 3,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026121至2026130，保留預期損失計算結果，改善其他九題的干擾選項。明定復原與核對為串行時間；清除驗收與密碼學清除前提分開。完整性模型以FreeBSD mac_biba明確規則為例，排除豁免及重新標記。修正資料生命週期與去識別考點編號。主代理再檢查全部中英內容及來源適用範圍，未發現未解決的競爭答案；不是獨立正確率或難度測量。"
+    },
+    "a": "立即停用所有帳號，將提前完成視為較安全的執行方式",
+    "a_en": "Disable all accounts immediately as a safer early execution",
+    "opt_a_exp": "題設已核准同步時點，提前執行可能洩露離職安排。",
+    "b": "準備於面談結束後撤銷，以便員工在面談期間交接",
+    "b_en": "Prepare revocation after the meeting so the employee can hand over work during it",
+    "opt_b_exp": "延後撤銷不符合面談開始時同步執行的要求。",
+    "c": "盤點帳號與工作階段，準備在核准時點同步撤銷並確認結果",
+    "c_en": "Inventory accounts and sessions and prepare coordinated revocation and verification at the approved time",
+    "opt_c_exp": "先準備執行範圍與協調機制，才能按核准時點完整撤銷。",
+    "d": "準備在三點重設主要密碼，將其視為涵蓋所有存取的撤銷方案",
+    "d_en": "Prepare a 3 p.m. primary-password reset as the complete revocation plan",
+    "opt_d_exp": "單一密碼重設未必涵蓋其他帳號、實體存取或活動工作階段。",
+    "content_hash": "256189a26e95d198cf6b546f7eaa937506c998c8b2410e28937be46fa5ecb069"
+  },
+  {
+    "id": 2026124,
+    "q": "經核准的業務衝擊分析指出，訂單服務中斷最多可容忍 6 小時；技術服務恢復後還需 2 小時核對資料，才能恢復業務。技術復原目標自中斷起算，核對必須在技術復原後串行進行。若技術復原目標設為 5 小時，主要問題是什麼？",
+    "q_en": "An approved business impact analysis allows at most six hours of order-service disruption. After technical restoration, two more hours are needed for reconciliation before business resumes. The technical recovery target runs from disruption; reconciliation must follow restoration sequentially. What is the main problem with a five-hour technical recovery target?",
+    "ans": "D",
+    "exp": "在題設的串行流程中，技術復原至多可用4小時；5+2=7小時不符合6小時上限。實際目標還可能需要緩衝。不得只看伺服器已啟動就宣稱業務已恢復。",
+    "exp_en": "For this sequential process, technical recovery has at most four hours; five plus two exceeds six. Real targets may also need margin. Starting servers alone does not establish business resumption.",
+    "domain_id": 1,
+    "task_id": "1.7",
+    "topic": "復原目標與可容忍中斷的關係",
+    "item_type": "constraint_analysis",
+    "discussion_sources": [
+      {
+        "title": "UPDATE: I PASSED CISSP at 100 questions! My experience and a big THANK YOU!",
+        "url": "https://www.reddit.com/r/cissp/comments/1xco6a7/update_i_passed_cissp_at_100_questions_my/",
+        "published_at": "2026-10-22",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考先讀清楚問題與辨別合理干擾選項的練習方向；分數與通過經驗不是題庫正確率或通過率證據。"
+      }
+    ],
+    "num": 24,
+    "detailed_exp": "在題設的串行流程中，技術復原至多可用4小時；5+2=7小時不符合6小時上限。實際目標還可能需要緩衝。不得只看伺服器已啟動就宣稱業務已恢復。",
+    "domain": "Domain 1: 安全與風險管理",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-34 Rev.1 (2010): contingency planning principles / Section 3.2: business impact analysis; recovery time and work recovery considerations",
+    "references": [
+      {
+        "title": "NIST SP 800-34 Rev.1 (2010): contingency planning principles",
+        "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final",
+        "section": "Section 3.2: business impact analysis; recovery time and work recovery considerations",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 3,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026121至2026130，保留預期損失計算結果，改善其他九題的干擾選項。明定復原與核對為串行時間；清除驗收與密碼學清除前提分開。完整性模型以FreeBSD mac_biba明確規則為例，排除豁免及重新標記。修正資料生命週期與去識別考點編號。主代理再檢查全部中英內容及來源適用範圍，未發現未解決的競爭答案；不是獨立正確率或難度測量。"
+    },
+    "a": "技術復原目標小於六小時，因此已符合業務容忍上限",
+    "a_en": "The technical recovery target is below six hours, so the business limit is met",
+    "opt_a_exp": "漏算恢復業務前必要的兩小時核對。",
+    "b": "應將資料復原點目標設為兩小時，以抵銷核對所需時間",
+    "b_en": "Set the recovery point objective to two hours to offset reconciliation time",
+    "opt_b_exp": "RPO 限制資料損失時間窗，不會抵銷串行處理時間。",
+    "c": "應將可容忍中斷改為七小時，使其與技術計畫一致",
+    "c_en": "Change the tolerable disruption to seven hours to match the technical plan",
+    "opt_c_exp": "技術計畫應符合已核准的業務需求，不能自行反向放寬需求。",
+    "d": "加上核對需七小時，超過六小時業務容忍上限",
+    "d_en": "Restoration plus reconciliation takes seven hours, exceeding the six-hour business limit",
+    "opt_d_exp": "必須保留技術復原後恢復業務的必要時間。",
+    "content_hash": "ffabab937c4fc6bbef0ec209f27f159ec7ee605a7436c480849a9d1bb19b90db"
+  },
+  {
+    "id": 2026125,
+    "q": "採購人員完成全員釣魚信訓練後，新增了評估 SaaS 供應商的職責。主管發現他們不會判讀供應商安全證據。哪項措施最直接補足這個落差？",
+    "q_en": "Procurement staff completed organization-wide phishing training but now also assess SaaS suppliers. They cannot interpret supplier security evidence. Which measure most directly closes this gap?",
+    "ans": "B",
+    "exp": "安全意識、角色訓練與技能評量應對應工作需要。此處不否定釣魚訓練，而是辨識它無法單獨覆蓋供應商評估職責。",
+    "exp_en": "Awareness, role-based training, and skill assessment should match job needs. Phishing training remains useful but does not alone cover supplier-assessment responsibilities.",
+    "domain_id": 1,
+    "task_id": "1.12",
+    "topic": "針對新職責的安全訓練",
+    "item_type": "control_selection",
+    "discussion_sources": [
+      {
+        "title": "Passed at 112 - 90 days of prep - Resources Used",
+        "url": "https://www.reddit.com/r/cissp/comments/1xh38eb/passed_at_112_90_days_of_prep_resources_used/",
+        "published_at": "2026-10-27",
+        "checked_at": "2026-11-04",
+        "kind": "learning_method",
+        "note": "只採用避免過度明顯關鍵字、以情境比較選項的編題方向。貼文對練習工具難度及成效的說法是個人經驗，未用作答案或通過率依據；不是題目轉載。"
+      }
+    ],
+    "num": 25,
+    "detailed_exp": "安全意識、角色訓練與技能評量應對應工作需要。此處不否定釣魚訓練，而是辨識它無法單獨覆蓋供應商評估職責。",
+    "domain": "Domain 1: 安全與風險管理",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes) / AT-3: role-based training",
+    "references": [
+      {
+        "title": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "section": "AT-3: role-based training",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 3,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026121至2026130，保留預期損失計算結果，改善其他九題的干擾選項。明定復原與核對為串行時間；清除驗收與密碼學清除前提分開。完整性模型以FreeBSD mac_biba明確規則為例，排除豁免及重新標記。修正資料生命週期與去識別考點編號。主代理再檢查全部中英內容及來源適用範圍，未發現未解決的競爭答案；不是獨立正確率或難度測量。"
+    },
+    "a": "增加採購人員釣魚模擬演練的頻率及回饋",
+    "a_en": "Increase phishing simulations and feedback for procurement staff",
+    "opt_a_exp": "改善另一項技能，未直接訓練供應商證據判讀。",
+    "b": "以供應商證據案例進行角色訓練，並評量判讀能力",
+    "b_en": "Provide role-based supplier-evidence exercises and assess interpretation skills",
+    "opt_b_exp": "內容與評量直接對應新增職責。",
+    "c": "提供通用供應商問卷，並以填寫完整率評量人員能力",
+    "c_en": "Provide a standard supplier questionnaire and assess staff by completion rate",
+    "opt_c_exp": "填寫完整不證明能判斷證據的範圍、限制與相關性。",
+    "d": "由安全團隊代為審查本季供應商，維持採購訓練內容不變",
+    "d_en": "Have security review this quarter's suppliers without changing procurement training",
+    "opt_d_exp": "可暫時支援作業，但未補足採購角色本身的技能落差。",
+    "content_hash": "9f31655e5ec34f1d0327aff295aa4f7e18ff8b72d9b56b81c8f82e79bc6c86d5"
+  },
+  {
+    "id": 2026126,
+    "q": "公司依核准標準清除一批待轉售儲存媒體。工具均顯示成功，但尚未檢視驗證結果或判定是否符合機密資料的處置要求。現在最適當的決策是什麼？",
+    "q_en": "An organization sanitizes storage media for resale under an approved standard. Tools report success, but verification results have not been reviewed and suitability for the confidential data has not been determined. What is the best decision now?",
+    "ans": "A",
+    "exp": "NIST SP 800-88 Rev.2 將媒體清除納入管理方案並區分驗證與有效性判定。方法須適合媒體、敏感性與後續用途；本題不指定通用覆寫次數。",
+    "exp_en": "NIST SP 800-88 Rev.2 treats sanitization as a managed program and distinguishes verification from validation. Methods must suit media, sensitivity, and disposition; no universal overwrite count is assumed.",
+    "domain_id": 2,
+    "task_id": "2.4",
+    "topic": "清除完成訊息與驗收判定",
+    "item_type": "evidence_evaluation",
+    "discussion_sources": [
+      {
+        "title": "Passed at 112 - 90 days of prep - Resources Used",
+        "url": "https://www.reddit.com/r/cissp/comments/1xh38eb/passed_at_112_90_days_of_prep_resources_used/",
+        "published_at": "2026-10-27",
+        "checked_at": "2026-11-04",
+        "kind": "learning_method",
+        "note": "只採用避免過度明顯關鍵字、以情境比較選項的編題方向。貼文對練習工具難度及成效的說法是個人經驗，未用作答案或通過率依據；不是題目轉載。"
+      }
+    ],
+    "num": 26,
+    "detailed_exp": "NIST SP 800-88 Rev.2 將媒體清除納入管理方案並區分驗證與有效性判定。方法須適合媒體、敏感性與後續用途；本題不指定通用覆寫次數。",
+    "domain": "Domain 2: 資產安全",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-88 Rev.2 (2025): Guidelines for Media Sanitization / Sanitization verification and validation; sanitization program and disposition decisions",
+    "references": [
+      {
+        "title": "NIST SP 800-88 Rev.2 (2025): Guidelines for Media Sanitization",
+        "url": "https://csrc.nist.gov/pubs/sp/800/88/r2/final",
+        "section": "Sanitization verification and validation; sanitization program and disposition decisions",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 3,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026121至2026130，保留預期損失計算結果，改善其他九題的干擾選項。明定復原與核對為串行時間；清除驗收與密碼學清除前提分開。完整性模型以FreeBSD mac_biba明確規則為例，排除豁免及重新標記。修正資料生命週期與去識別考點編號。主代理再檢查全部中英內容及來源適用範圍，未發現未解決的競爭答案；不是獨立正確率或難度測量。"
+    },
+    "a": "完成驗證結果審查與適用性確認後再核准放行",
+    "a_en": "Review verification results and validate suitability before authorizing release",
+    "opt_a_exp": "執行成功訊息與滿足保密處置要求的判定不同。",
+    "b": "保存工具成功報告作為最終驗收，直接核准放行",
+    "b_en": "Retain tool-success reports as final acceptance and authorize release",
+    "opt_b_exp": "工具執行結果不能取代符合資料處置要求的有效性判定。",
+    "c": "在另一套工具重做相同作業，以第二次成功訊息取代適用性審查",
+    "c_en": "Repeat the same operation with another tool and substitute its success message for suitability review",
+    "opt_c_exp": "重複作業未解決方法是否適合媒體與資料要求的判定。",
+    "d": "取得買方保密承諾後放行，將結果審查納入月度稽核",
+    "d_en": "Release under a buyer NDA and defer results review to the monthly audit",
+    "opt_d_exp": "保密承諾不能取代放行前應完成的清除驗收。",
+    "content_hash": "67b65cff35b622638940083daf927e554bf5bc9133bbbe2d62146f5ae764a9ec"
+  },
+  {
+    "id": 2026127,
+    "q": "研究資料移除了姓名，卻保留精確生日、郵遞區號及罕見疾病。接收者可取得公開人口資料。審查者為何不能只因姓名已刪除就判定可公開發布？",
+    "q_en": "A research dataset removes names but retains exact birth dates, postal codes, and rare diagnoses. Recipients can access public demographic data. Why is removing names alone insufficient to approve public release?",
+    "ans": "C",
+    "exp": "移除直接識別資訊不等於消除所有再識別路徑。應依發布環境與可用外部資料評估風險，選擇適合的處理及發布限制；不宣稱任何固定欄位處理可保證完全匿名。",
+    "exp_en": "Removing direct identifiers does not eliminate every reidentification path. Assess release context and auxiliary data, then choose suitable transformations and release restrictions; no fixed field treatment guarantees anonymity.",
+    "domain_id": 2,
+    "task_id": "2.6",
+    "topic": "去識別資料的再識別風險",
+    "item_type": "failure_diagnosis",
+    "discussion_sources": [
+      {
+        "title": "Failed CISSP: struggling with the gap between the official practice questions and the real exam",
+        "url": "https://www.reddit.com/r/cissp/comments/1wjtcwy/failed_cissp_struggling_with_the_gap_between_the/",
+        "published_at": "2026-09-18",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考閱讀情境限制、比較各選項適用性的學習討論，不採用考場回憶或將留言當答案依據。"
+      }
+    ],
+    "num": 27,
+    "detailed_exp": "移除直接識別資訊不等於消除所有再識別路徑。應依發布環境與可用外部資料評估風險，選擇適合的處理及發布限制；不宣稱任何固定欄位處理可保證完全匿名。",
+    "domain": "Domain 2: 資產安全",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-188: De-Identifying Government Datasets / Sections 3 and 4: quasi-identifiers, re-identification, and de-identification approaches",
+    "references": [
+      {
+        "title": "NIST SP 800-188: De-Identifying Government Datasets",
+        "url": "https://csrc.nist.gov/pubs/sp/800/188/final",
+        "section": "Sections 3 and 4: quasi-identifiers, re-identification, and de-identification approaches",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 3,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026121至2026130，保留預期損失計算結果，改善其他九題的干擾選項。明定復原與核對為串行時間；清除驗收與密碼學清除前提分開。完整性模型以FreeBSD mac_biba明確規則為例，排除豁免及重新標記。修正資料生命週期與去識別考點編號。主代理再檢查全部中英內容及來源適用範圍，未發現未解決的競爭答案；不是獨立正確率或難度測量。"
+    },
+    "a": "刪除姓名後資料完整性無法驗證，因此不能再信任研究結論",
+    "a_en": "Removing names makes data integrity unverifiable, so research conclusions cannot be trusted",
+    "opt_a_exp": "題目關心可識別性；移除姓名不必然破壞統計資料完整性。",
+    "b": "必須先確認姓名對照表已加密，對照表加密後即可公開其餘欄位",
+    "b_en": "The name lookup table must be encrypted before the remaining fields can be released publicly",
+    "opt_b_exp": "即使對照表受保護，外部資料連結仍可能識別個人。",
+    "c": "欄位組合可能與外部資料連結而再識別個人",
+    "c_en": "Attribute combinations may link to external data and reidentify individuals",
+    "opt_c_exp": "間接識別欄位及背景資料會影響再識別風險。",
+    "d": "應評估各欄位單獨識別個人的能力，不必合併考慮欄位",
+    "d_en": "Each field should be evaluated for identification on its own, without combining fields",
+    "opt_d_exp": "看似不具識別性的欄位組合仍可能形成獨特紀錄。",
+    "content_hash": "ddbda4245bb84a0e2318f4a98a98b63775411898a0f57e9f0043ab705c1fba71"
+  },
+  {
+    "id": 2026128,
+    "q": "資料所有者已核准薪資檔案的分級及可存取角色。資料保管者正在設定儲存平台。哪項工作最符合保管者在此情境的責任？",
+    "q_en": "The data owner has approved classification and permitted access roles for payroll files. The custodian is configuring the storage platform. Which activity best fits the custodian's responsibility here?",
+    "ans": "D",
+    "exp": "題目已界定角色：所有者決定資料的業務保護要求，保管者依要求執行技術及操作措施。實際角色名稱與責任仍由組織政策指定。",
+    "exp_en": "The scenario defines the roles: the owner sets business protection requirements, and the custodian implements technical and operational measures. Actual role names and assignments depend on organizational policy.",
+    "domain_id": 2,
+    "task_id": "2.4",
+    "topic": "資料保管者與所有者的權責分工",
+    "item_type": "role_assignment",
+    "discussion_sources": [
+      {
+        "title": "UPDATE: I PASSED CISSP at 100 questions! My experience and a big THANK YOU!",
+        "url": "https://www.reddit.com/r/cissp/comments/1xco6a7/update_i_passed_cissp_at_100_questions_my/",
+        "published_at": "2026-10-22",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考先讀清楚問題與辨別合理干擾選項的練習方向；分數與通過經驗不是題庫正確率或通過率證據。"
+      }
+    ],
+    "num": 28,
+    "detailed_exp": "題目已界定角色：所有者決定資料的業務保護要求，保管者依要求執行技術及操作措施。實際角色名稱與責任仍由組織政策指定。",
+    "domain": "Domain 2: 資產安全",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes) / AC-2: assigned account-management responsibilities; AC-3: access enforcement; CP-9: backup",
+    "references": [
+      {
+        "title": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "section": "AC-2: assigned account-management responsibilities; AC-3: access enforcement; CP-9: backup",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 3,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026121至2026130，保留預期損失計算結果，改善其他九題的干擾選項。明定復原與核對為串行時間；清除驗收與密碼學清除前提分開。完整性模型以FreeBSD mac_biba明確規則為例，排除豁免及重新標記。修正資料生命週期與去識別考點編號。主代理再檢查全部中英內容及來源適用範圍，未發現未解決的競爭答案；不是獨立正確率或難度測量。"
+    },
+    "a": "依平台加密能力重新決定資料分級，並回報所有者",
+    "a_en": "Reclassify data based on platform encryption capability and notify the owner",
+    "opt_a_exp": "技術能力不能取代所有者依業務衝擊作出的分類決策。",
+    "b": "核准新增薪資讀取角色，再請所有者於季度複核確認",
+    "b_en": "Approve a new payroll-reader role and obtain owner confirmation at quarterly review",
+    "opt_b_exp": "執行角色不應自行擴大已核准的業務存取範圍。",
+    "c": "接受不啟用備份的剩餘風險，以符合平台容量限制",
+    "c_en": "Accept residual risk from omitting backups to meet platform capacity limits",
+    "opt_c_exp": "題設未授權保管者接受偏離保護要求的業務風險。",
+    "d": "落實核准的存取設定、備份及日誌並回報偏差",
+    "d_en": "Implement approved access, backup, and logging controls and report deviations",
+    "opt_d_exp": "把治理要求落實到平台操作，並維持可追溯性。",
+    "content_hash": "1cfda9d7294e34c42ac41eca634413d23552230240d4ea2ff9fcec04c17ac2a3"
+  },
+  {
+    "id": 2026129,
+    "q": "FreeBSD 系統啟用 mac_biba 政策，測試程序標記為 biba/low，正式薪資檔標記為 biba/high。程序嘗試直接寫入該檔案，沒有政策豁免或重新標記，其他存取檢查皆通過。Biba 政策應如何處理？",
+    "q_en": "A FreeBSD system enforces mac_biba. A test process labeled biba/low attempts to write directly to a production payroll file labeled biba/high. There is no policy exemption or relabeling, and all other access checks pass. How should Biba handle the write?",
+    "ans": "A",
+    "exp": "此題依 FreeBSD Handbook 的 mac_biba 標籤規則：biba/low 不可寫入 biba/high，以防低可信程序修改高完整性資料。一般檔案權限仍須受強制政策限制；此題不包含豁免或重新標記。",
+    "exp_en": "Under the FreeBSD Handbook's mac_biba label rules, biba/low cannot write to biba/high, preventing less-trusted processes from modifying higher-integrity data. Ordinary file permissions remain subject to mandatory policy; exemptions and relabeling are excluded here.",
+    "domain_id": 3,
+    "task_id": "3.2",
+    "topic": "完整性模型中的低信任寫入",
+    "item_type": "model_application",
+    "discussion_sources": [
+      {
+        "title": "Passed at 112 - 90 days of prep - Resources Used",
+        "url": "https://www.reddit.com/r/cissp/comments/1xh38eb/passed_at_112_90_days_of_prep_resources_used/",
+        "published_at": "2026-10-27",
+        "checked_at": "2026-11-04",
+        "kind": "learning_method",
+        "note": "只採用避免過度明顯關鍵字、以情境比較選項的編題方向。貼文對練習工具難度及成效的說法是個人經驗，未用作答案或通過率依據；不是題目轉載。"
+      }
+    ],
+    "num": 29,
+    "detailed_exp": "此題依 FreeBSD Handbook 的 mac_biba 標籤規則：biba/low 不可寫入 biba/high，以防低可信程序修改高完整性資料。一般檔案權限仍須受強制政策限制；此題不包含豁免或重新標記。",
+    "domain": "Domain 3: 安全架構與工程",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "FreeBSD Handbook: Mandatory Access Control, Biba integrity policy / FreeBSD Handbook, The MAC Biba Module: biba/low and biba/high; no-write-up rule",
+    "references": [
+      {
+        "title": "FreeBSD Handbook: Mandatory Access Control, Biba integrity policy",
+        "url": "https://docs.freebsd.org/en/books/handbook/mac/",
+        "section": "FreeBSD Handbook, The MAC Biba Module: biba/low and biba/high; no-write-up rule",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 3,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026121至2026130，保留預期損失計算結果，改善其他九題的干擾選項。明定復原與核對為串行時間；清除驗收與密碼學清除前提分開。完整性模型以FreeBSD mac_biba明確規則為例，排除豁免及重新標記。修正資料生命週期與去識別考點編號。主代理再檢查全部中英內容及來源適用範圍，未發現未解決的競爭答案；不是獨立正確率或難度測量。"
+    },
+    "a": "拒絕寫入，避免低完整性主體污染高完整性資料",
+    "a_en": "Deny the write to prevent a low-integrity subject contaminating higher-integrity data",
+    "opt_a_exp": "嚴格完整性政策禁止由低完整性向高完整性寫入。",
+    "b": "允許寫入，因為禁止向下寫入才可維持完整性",
+    "b_en": "Allow the write because integrity requires prohibiting writes downward",
+    "opt_b_exp": "將機密性政策的方向與此完整性政策混淆。",
+    "c": "允許寫入，因為檔案權限已授予該程序寫入權",
+    "c_en": "Allow the write because file permissions grant the process write access",
+    "opt_c_exp": "通過其他權限檢查不代表可繞過強制完整性政策。",
+    "d": "允許寫入，只需在寫完後降低正式資料的可信度",
+    "d_en": "Allow the write and lower the production data's trust afterward",
+    "opt_d_exp": "這不是題設的嚴格 Biba 寫入限制。",
+    "content_hash": "607b5b9c61aef150ee618ac21e666632ebbb0475d9d9c21f151940a6798ee4f9"
+  },
+  {
+    "id": 2026130,
+    "q": "瀏覽器會驗證付款金額必須大於零，但 API 直接信任瀏覽器送來的數值。測試員不經網頁就能送入負金額。最適當的設計修正是什麼？",
+    "q_en": "A browser checks that payment amounts are positive, but the API trusts values sent by the browser. A tester bypasses the page and submits a negative amount. What is the best design correction?",
+    "ans": "B",
+    "exp": "客戶端驗證改善使用體驗，但不構成可信任邊界。服務端應驗證資料型態、範圍及業務不變條件；加密傳輸也不會使惡意輸入自動安全。",
+    "exp_en": "Client validation improves usability but is not a trust boundary. The server must enforce types, ranges, and business invariants; transport encryption does not make malicious input safe.",
+    "domain_id": 3,
+    "task_id": "3.1",
+    "topic": "信任邊界內外的輸入驗證",
+    "item_type": "architecture_review",
+    "discussion_sources": [
+      {
+        "title": "Passed at 112 - 90 days of prep - Resources Used",
+        "url": "https://www.reddit.com/r/cissp/comments/1xh38eb/passed_at_112_90_days_of_prep_resources_used/",
+        "published_at": "2026-10-27",
+        "checked_at": "2026-11-04",
+        "kind": "learning_method",
+        "note": "只採用避免過度明顯關鍵字、以情境比較選項的編題方向。貼文對練習工具難度及成效的說法是個人經驗，未用作答案或通過率依據；不是題目轉載。"
+      }
+    ],
+    "num": 30,
+    "detailed_exp": "客戶端驗證改善使用體驗，但不構成可信任邊界。服務端應驗證資料型態、範圍及業務不變條件；加密傳輸也不會使惡意輸入自動安全。",
+    "domain": "Domain 3: 安全架構與工程",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes) / SI-10: information input validation; SA-8: security and privacy engineering principles",
+    "references": [
+      {
+        "title": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "section": "SI-10: information input validation; SA-8: security and privacy engineering principles",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 3,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026121至2026130，保留預期損失計算結果，改善其他九題的干擾選項。明定復原與核對為串行時間；清除驗收與密碼學清除前提分開。完整性模型以FreeBSD mac_biba明確規則為例，排除豁免及重新標記。修正資料生命週期與去識別考點編號。主代理再檢查全部中英內容及來源適用範圍，未發現未解決的競爭答案；不是獨立正確率或難度測量。"
+    },
+    "a": "在共用 JavaScript 函式庫加入正值檢查，要求所有網頁使用",
+    "a_en": "Add positive-value checks to a shared JavaScript library used by all pages",
+    "opt_a_exp": "仍未限制繞過網頁而直接呼叫 API 的請求。",
+    "b": "在受信任的伺服器邊界驗證金額及業務規則",
+    "b_en": "Validate amounts and business rules at the trusted server boundary",
+    "opt_b_exp": "伺服器必須對不可信輸入執行自己的限制。",
+    "c": "在 API 驗證付款者身分，並接受該使用者傳入的所有數值",
+    "c_en": "Authenticate the payer at the API and accept all values from that user",
+    "opt_c_exp": "已驗證的使用者仍可能提交違反業務規則的金額。",
+    "d": "在 API 結構描述中要求數值型態，不增加範圍限制",
+    "d_en": "Require a numeric type in the API schema without adding range constraints",
+    "opt_d_exp": "負數仍是合法數值型態，未滿足正值業務規則。",
+    "content_hash": "c0c193ffb34b63a8930cccb674e9392231d57ee112c33d02fa2bc480a0ae5475"
+  },
+  {
+    "id": 2026131,
+    "q": "產品預計維護十五年，目前演算法符合政策。架構審查希望未來更換演算法時不必修改每個業務模組。哪項設計最符合這個目標？",
+    "q_en": "A product will be maintained for fifteen years, and its current algorithms comply with policy. Reviewers want future algorithm replacement without modifying every business module. Which design best supports this goal?",
+    "ans": "C",
+    "exp": "密碼敏捷性是能受控地替換演算法、協定與相關金鑰管理，不是讓使用者任選弱演算法。更換仍需政策、測試與防降級措施。",
+    "exp_en": "Cryptographic agility supports controlled replacement of algorithms, protocols, and related key management. It does not mean unrestricted selection of weak algorithms; policy, testing, and downgrade protection remain necessary.",
+    "domain_id": 3,
+    "task_id": "3.6",
+    "topic": "密碼演算法彈性與遷移成本",
+    "item_type": "architecture_review",
+    "discussion_sources": [
+      {
+        "title": "Passed at 112 - 90 days of prep - Resources Used",
+        "url": "https://www.reddit.com/r/cissp/comments/1xh38eb/passed_at_112_90_days_of_prep_resources_used/",
+        "published_at": "2026-10-27",
+        "checked_at": "2026-11-04",
+        "kind": "learning_method",
+        "note": "只採用避免過度明顯關鍵字、以情境比較選項的編題方向。貼文對練習工具難度及成效的說法是個人經驗，未用作答案或通過率依據；不是題目轉載。"
+      }
+    ],
+    "num": 31,
+    "detailed_exp": "密碼敏捷性是能受控地替換演算法、協定與相關金鑰管理，不是讓使用者任選弱演算法。更換仍需政策、測試與防降級措施。",
+    "domain": "Domain 3: 安全架構與工程",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST CSWP 39upd1: Crypto Agility (updated 2026-06-29) / CSWP 39 upd1: Section 3 modular implementations; Section 4.2 modular components",
+    "references": [
+      {
+        "title": "NIST CSWP 39upd1: Crypto Agility (updated 2026-06-29)",
+        "url": "https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final",
+        "section": "CSWP 39 upd1: Section 3 modular implementations; Section 4.2 modular components",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 4,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026131至2026140。將重複的分段與橫向移動題改為VPN長期私鑰外洩後的信任重建；將近似的物件授權測試改為需求到測試的可追溯性。密碼敏捷性引用2026-06-29更新的CSWP39upd1；聯邦工作階段依NIST800-63C第四版5.9節。OAuth授權同意改列5.4。改善干擾選項並保留明確情境限制。主代理再次檢查中英內容及來源，無未解決競爭答案；未經人工專家盲測。"
+    },
+    "a": "以統一編碼規範要求各模組直接呼叫目前演算法",
+    "a_en": "Require each module to call the current algorithm directly under one coding standard",
+    "opt_a_exp": "規範一致不會消除業務模組對特定演算法的耦合。",
+    "b": "在集中設定檔列出替代演算法名稱，維持各模組現有實作",
+    "b_en": "List replacement algorithms in central configuration while retaining existing module implementations",
+    "opt_b_exp": "設定選項若缺少可替換的介面與實作，不能完成遷移。",
+    "c": "透過受控介面集中管理密碼選擇及版本，測試替換相容性",
+    "c_en": "Manage cryptographic choices and versions through controlled interfaces and test replacement compatibility",
+    "opt_c_exp": "可替換且可測試的邊界降低各模組耦合，但仍須避免降級與設定錯誤。",
+    "d": "選擇目前安全裕度最大的演算法，將介面重構延到淘汰時",
+    "d_en": "Select the algorithm with the largest current security margin and defer interface refactoring until retirement",
+    "opt_d_exp": "安全裕度不能取代降低未來替換成本的架構設計。",
+    "content_hash": "e04f6d2820971e690aefe2cc0e2db973cae20b904687db26d87c5791266c3131"
+  },
+  {
+    "id": 2026132,
+    "q": "雲端工作負載採用經正確部署的可信任執行環境，以減少主機管理員讀取執行中敏感記憶體的風險。應用程式仍把個資寫到對外公開的日誌儲存桶。哪項結論最適當？",
+    "q_en": "A cloud workload uses a correctly deployed trusted execution environment to reduce host administrators' access to sensitive memory in use. The application still writes personal data to a public log bucket. Which conclusion is most appropriate?",
+    "ans": "D",
+    "exp": "應依威脅模型辨別控制保護範圍。執行環境隔離不會自動審查應用程式刻意輸出的敏感資訊。",
+    "exp_en": "Evaluate protection within the threat model. Execution isolation does not automatically police sensitive information deliberately emitted by the application.",
+    "domain_id": 3,
+    "task_id": "3.5",
+    "topic": "機密運算保護邊界",
+    "item_type": "assurance_limits",
+    "discussion_sources": [
+      {
+        "title": "Failed CISSP: struggling with the gap between the official practice questions and the real exam",
+        "url": "https://www.reddit.com/r/cissp/comments/1wjtcwy/failed_cissp_struggling_with_the_gap_between_the/",
+        "published_at": "2026-09-18",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考閱讀情境限制、比較各選項適用性的學習討論，不採用考場回憶或將留言當答案依據。"
+      }
+    ],
+    "num": 32,
+    "detailed_exp": "應依威脅模型辨別控制保護範圍。執行環境隔離不會自動審查應用程式刻意輸出的敏感資訊。",
+    "domain": "Domain 3: 安全架構與工程",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes) / SC-39: process isolation; AU-3: audit record content; AC-3: access enforcement",
+    "references": [
+      {
+        "title": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "section": "SC-39: process isolation; AU-3: audit record content; AC-3: access enforcement",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 4,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026131至2026140。將重複的分段與橫向移動題改為VPN長期私鑰外洩後的信任重建；將近似的物件授權測試改為需求到測試的可追溯性。密碼敏捷性引用2026-06-29更新的CSWP39upd1；聯邦工作階段依NIST800-63C第四版5.9節。OAuth授權同意改列5.4。改善干擾選項並保留明確情境限制。主代理再次檢查中英內容及來源，無未解決競爭答案；未經人工專家盲測。"
+    },
+    "a": "保留日誌內容與公開權限，改以執行環境證明作為日誌保護證據",
+    "a_en": "Retain log content and public access, using execution-environment attestation as evidence of log protection",
+    "opt_a_exp": "執行環境證明不會改變輸出目的地的存取控制。",
+    "b": "保留公開權限，為儲存桶啟用由平台透明解密的靜態加密",
+    "b_en": "Retain public access and enable at-rest bucket encryption transparently decrypted by the platform",
+    "opt_b_exp": "授權公開讀取時平台仍會提供明文，未修正曝露。",
+    "c": "保留日誌權限，將工作負載遷到專用主機並限制管理員",
+    "c_en": "Retain log permissions and move the workload to dedicated hosts with restricted administrators",
+    "opt_c_exp": "改變運算主機隔離不會限制公開的日誌讀取路徑。",
+    "d": "記憶體保護不涵蓋此輸出，仍須修正日誌內容與存取權限",
+    "d_en": "Memory protection does not cover this output; log content and access still need correction",
+    "opt_d_exp": "必須沿資料路徑處理輸出，不能將局部保障推廣至整個系統。",
+    "content_hash": "dd0b6a0873b1c92f0a8b2e800f80f4a9143e7f14448e8a7610715ab98fa367a4"
+  },
+  {
+    "id": 2026133,
+    "q": "防火牆採第一個符合規則即決定的模型，依序為：1. 允許測試網段到資料庫的任何流量；2. 拒絕測試網段到資料庫 TCP 5432；3. 預設拒絕。測試主機仍能連線 5432。哪個修改最直接實現既定拒絕要求？",
+    "q_en": "A firewall uses first-match evaluation: 1. allow any traffic from the test subnet to the database; 2. deny test-subnet TCP 5432 to the database; 3. default deny. Test hosts can still connect to 5432. Which change most directly enforces the intended denial?",
+    "ans": "A",
+    "exp": "本題明定第一符合模型，不能假定所有設備都使用同一規則語意。修改後仍應測試允許及拒絕案例，避免影響其他必要連線。",
+    "exp_en": "The question explicitly specifies first-match evaluation; not every product uses identical semantics. Test allowed and denied cases after the change to detect unintended effects.",
+    "domain_id": 4,
+    "task_id": "4.1",
+    "topic": "防火牆規則順序判讀",
+    "item_type": "rule_interpretation",
+    "discussion_sources": [
+      {
+        "title": "Exam is Next Week",
+        "url": "https://www.reddit.com/r/cissp/comments/1wpgf6n/exam_is_next_week/",
+        "published_at": "2026-09-24",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考網路概念應放入情境判斷的練習方向，不採用任何對實際考題內容的推測。"
+      }
+    ],
+    "num": 33,
+    "detailed_exp": "本題明定第一符合模型，不能假定所有設備都使用同一規則語意。修改後仍應測試允許及拒絕案例，避免影響其他必要連線。",
+    "domain": "Domain 4: 通訊與網路安全",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-41 Rev.1 (2009): firewall policy and inspection principles / Section 4: firewall policy and rulesets; ruleset ordering",
+    "references": [
+      {
+        "title": "NIST SP 800-41 Rev.1 (2009): firewall policy and inspection principles",
+        "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final",
+        "section": "Section 4: firewall policy and rulesets; ruleset ordering",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 4,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026131至2026140。將重複的分段與橫向移動題改為VPN長期私鑰外洩後的信任重建；將近似的物件授權測試改為需求到測試的可追溯性。密碼敏捷性引用2026-06-29更新的CSWP39upd1；聯邦工作階段依NIST800-63C第四版5.9節。OAuth授權同意改列5.4。改善干擾選項並保留明確情境限制。主代理再次檢查中英內容及來源，無未解決競爭答案；未經人工專家盲測。"
+    },
+    "a": "將特定的 5432 拒絕規則移至廣泛允許規則之前",
+    "a_en": "Place the specific 5432 denial before the broad allow rule",
+    "opt_a_exp": "第一個規則原先已允許連線，後面的拒絕不會執行。",
+    "b": "將同一條 5432 拒絕規則放在廣泛允許之後、預設拒絕之前",
+    "b_en": "Place the same 5432 denial after the broad allow but before default deny",
+    "opt_b_exp": "這正是會被廣泛允許遮蔽的位置。",
+    "c": "只啟用第二條規則的日誌功能",
+    "c_en": "Enable logging only on the second rule",
+    "opt_c_exp": "流量不會匹配到第二條規則，日誌設定不改變決策。",
+    "d": "將廣泛允許規則改成只允許 TCP，仍放在第一條",
+    "d_en": "Narrow the broad allow to TCP but keep it first",
+    "opt_d_exp": "5432 連線仍符合先行的 TCP 允許規則。",
+    "content_hash": "6a7c4ac37fd040cb3a5c902ce0c8da55cacc2c5753da13e5a298b6ffa2caf77d"
+  },
+  {
+    "id": 2026134,
+    "q": "狀態式防火牆允許內部主機建立外連並接收對應回應，但未提供應用內容檢查。主管說所有被允許的回應一定不含惡意內容。哪項回答最正確？",
+    "q_en": "A stateful firewall allows internal hosts to initiate outbound connections and receive corresponding responses but performs no application-content inspection. A manager claims every permitted response must be free of malicious content. Which response is correct?",
+    "ans": "B",
+    "exp": "狀態檢查判斷封包是否符合連線追蹤與政策，不提供未部署的應用掃描保證。不同防火牆產品可能附加其他功能，本題已排除。",
+    "exp_en": "State inspection evaluates tracked connections and policy, not absent content-scanning capabilities. Products may add other features, but the scenario excludes them.",
+    "domain_id": 4,
+    "task_id": "4.1",
+    "topic": "狀態防火牆與應用安全的差別",
+    "item_type": "assurance_limits",
+    "discussion_sources": [
+      {
+        "title": "Exam is Next Week",
+        "url": "https://www.reddit.com/r/cissp/comments/1wpgf6n/exam_is_next_week/",
+        "published_at": "2026-09-24",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考網路概念應放入情境判斷的練習方向，不採用任何對實際考題內容的推測。"
+      }
+    ],
+    "num": 34,
+    "detailed_exp": "狀態檢查判斷封包是否符合連線追蹤與政策，不提供未部署的應用掃描保證。不同防火牆產品可能附加其他功能，本題已排除。",
+    "domain": "Domain 4: 通訊與網路安全",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-41 Rev.1 (2009): firewall policy and inspection principles / Section 2: stateful inspection and application-proxy capabilities",
+    "references": [
+      {
+        "title": "NIST SP 800-41 Rev.1 (2009): firewall policy and inspection principles",
+        "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final",
+        "section": "Section 2: stateful inspection and application-proxy capabilities",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 4,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026131至2026140。將重複的分段與橫向移動題改為VPN長期私鑰外洩後的信任重建；將近似的物件授權測試改為需求到測試的可追溯性。密碼敏捷性引用2026-06-29更新的CSWP39upd1；聯邦工作階段依NIST800-63C第四版5.9節。OAuth授權同意改列5.4。改善干擾選項並保留明確情境限制。主代理再次檢查中英內容及來源，無未解決競爭答案；未經人工專家盲測。"
+    },
+    "a": "狀態表已確認回應對應既有請求，因此可作為檔案安全判定",
+    "a_en": "The state table links the response to a request, so it can serve as a file-safety verdict",
+    "opt_a_exp": "請求與回應的關聯不等於回應內容無惡意。",
+    "b": "連線狀態符合政策不代表回應的內容安全",
+    "b_en": "Matching an allowed connection state does not establish content safety",
+    "opt_b_exp": "內容仍可包含惡意檔案或應用攻擊。",
+    "c": "若限制外連目的埠為 443，狀態符合就足以確認內容安全",
+    "c_en": "If outbound connections are restricted to port 443, matching state establishes content safety",
+    "opt_c_exp": "目的埠限制不提供未部署的內容檢查。",
+    "d": "只要連線由經管理的端點發起，回應就可繼承端點的安全狀態",
+    "d_en": "Responses can inherit endpoint safety when a managed endpoint initiates the connection",
+    "opt_d_exp": "受管理端點也可能取得惡意遠端內容。",
+    "content_hash": "b7976e263e23efc569f3be03284d5513c7af4e10c76cf02c49d56c16c033f2a7"
+  },
+  {
+    "id": 2026135,
+    "q": "辦公室以 802.1X 驗證設備後授予網路存取。一台合法設備通過驗證後才被惡意程式入侵。哪項說明最能解釋為何仍須監測與限制其網路活動？",
+    "q_en": "An office grants network access after 802.1X device authentication. A legitimate device becomes compromised after authentication. Why are monitoring and constraints on its activity still necessary?",
+    "ans": "C",
+    "exp": "網路准入、端點狀態與持續監測是互補控制。事件發生後可依政策調整授權或隔離，不應把一次驗證當永久授權。",
+    "exp_en": "Network admission, endpoint posture, and ongoing monitoring are complementary. Policy may require reevaluation or isolation after a change; one authentication is not permanent authorization.",
+    "domain_id": 4,
+    "task_id": "4.2",
+    "topic": "802.1X 與驗證後的設備監測",
+    "item_type": "failure_diagnosis",
+    "discussion_sources": [
+      {
+        "title": "Exam is Next Week",
+        "url": "https://www.reddit.com/r/cissp/comments/1wpgf6n/exam_is_next_week/",
+        "published_at": "2026-09-24",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考網路概念應放入情境判斷的練習方向，不採用任何對實際考題內容的推測。"
+      }
+    ],
+    "num": 35,
+    "detailed_exp": "網路准入、端點狀態與持續監測是互補控制。事件發生後可依政策調整授權或隔離，不應把一次驗證當永久授權。",
+    "domain": "Domain 4: 通訊與網路安全",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-207: Zero Trust Architecture / Section 2.1: dynamic access policy and monitoring of asset security posture",
+    "references": [
+      {
+        "title": "NIST SP 800-207: Zero Trust Architecture",
+        "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+        "section": "Section 2.1: dynamic access policy and monitoring of asset security posture",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 4,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026131至2026140。將重複的分段與橫向移動題改為VPN長期私鑰外洩後的信任重建；將近似的物件授權測試改為需求到測試的可追溯性。密碼敏捷性引用2026-06-29更新的CSWP39upd1；聯邦工作階段依NIST800-63C第四版5.9節。OAuth授權同意改列5.4。改善干擾選項並保留明確情境限制。主代理再次檢查中英內容及來源，無未解決競爭答案；未經人工專家盲測。"
+    },
+    "a": "驗證後的事件應等到設備下次重新驗證，再調整網路權限",
+    "a_en": "Post-authentication incidents should wait for the next reauthentication before access changes",
+    "opt_a_exp": "安全狀態改變後，等待固定驗證週期可能延長曝露。",
+    "b": "將重新驗證間隔縮短，便可取代對驗證後行為的觀測",
+    "b_en": "Shorter reauthentication intervals can replace observation of post-admission behavior",
+    "opt_b_exp": "重複驗證憑證不能取代偵測設備遭入侵的行為證據。",
+    "c": "存取時驗證不等於持續可信，後續風險狀態仍可能改變",
+    "c_en": "Admission authentication does not establish permanent trust; risk can change afterward",
+    "opt_c_exp": "必須考慮驗證後狀態變動與最小必要存取。",
+    "d": "若設備憑證未遭竊取，後續事件應僅由應用層控制處理",
+    "d_en": "If the device certificate was not stolen, subsequent incidents should be handled only by application controls",
+    "opt_d_exp": "憑證仍有效的遭入侵設備也可能需要限制網路存取。",
+    "content_hash": "0438aa44084ee58f3b2b6d26d418d4d2d7ffe1c1bfcb6c0cf350b843dc7bc517"
+  },
+  {
+    "id": 2026136,
+    "q": "兩地 IPsec VPN 使用閘道憑證驗證對端。分公司閘道的長期私鑰已確認外洩，舊憑證仍被總部接受。目前沒有證據顯示總部遭入侵。團隊已隔離分公司閘道並備妥乾淨替代設備。重新建立通道前，哪項措施最直接阻止持有舊私鑰者冒充分公司？",
+    "q_en": "A site-to-site IPsec VPN authenticates peers with gateway certificates. The branch gateway's long-term private key is confirmed exposed, and headquarters still accepts its certificate. There is no evidence of headquarters compromise. The branch gateway is isolated and a clean replacement is ready. Before reconnecting, which measure most directly prevents impersonation using the old private key?",
+    "ans": "D",
+    "exp": "短期通道金鑰更新不能修復已外洩的長期對端驗證憑證。應建立新的可信憑證，並確認對端實際拒絕舊憑證；不能只在發證端登記撤銷而不驗證執行效果。本題聚焦對端信任重建，而不是分段限制橫向移動。",
+    "exp_en": "Refreshing short-term tunnel keys does not repair compromised long-term peer credentials. Establish new trusted credentials and verify that the peer rejects the old ones; recording revocation without enforcement is insufficient. This item addresses restoration of peer trust, not segmentation against lateral movement.",
+    "domain_id": 4,
+    "task_id": "4.3",
+    "topic": "VPN 閘道憑證外洩後的信任重建",
+    "item_type": "process_sequence",
+    "discussion_sources": [
+      {
+        "title": "Exam is Next Week",
+        "url": "https://www.reddit.com/r/cissp/comments/1wpgf6n/exam_is_next_week/",
+        "published_at": "2026-09-24",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考網路概念應放入情境判斷的練習方向，不採用任何對實際考題內容的推測。"
+      }
+    ],
+    "num": 36,
+    "detailed_exp": "短期通道金鑰更新不能修復已外洩的長期對端驗證憑證。應建立新的可信憑證，並確認對端實際拒絕舊憑證；不能只在發證端登記撤銷而不驗證執行效果。本題聚焦對端信任重建，而不是分段限制橫向移動。",
+    "domain": "Domain 4: 通訊與網路安全",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes) / SC-12: cryptographic key establishment and management; IA-5: compromised authenticator management; SC-17: public key infrastructure certificates",
+    "references": [
+      {
+        "title": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "section": "SC-12: cryptographic key establishment and management; IA-5: compromised authenticator management; SC-17: public key infrastructure certificates",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 4,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026131至2026140。將重複的分段與橫向移動題改為VPN長期私鑰外洩後的信任重建；將近似的物件授權測試改為需求到測試的可追溯性。密碼敏捷性引用2026-06-29更新的CSWP39upd1；聯邦工作階段依NIST800-63C第四版5.9節。OAuth授權同意改列5.4。改善干擾選項並保留明確情境限制。主代理再次檢查中英內容及來源，無未解決競爭答案；未經人工專家盲測。"
+    },
+    "a": "提高通道金鑰更換頻率，沿用原閘道憑證",
+    "a_en": "Increase tunnel rekeying frequency while retaining the gateway certificate",
+    "opt_a_exp": "舊私鑰仍能用於對端驗證，換短期金鑰未移除冒充能力。",
+    "b": "清除目前安全關聯，讓替代設備使用原私鑰重新協商",
+    "b_en": "Clear current security associations and renegotiate from the replacement using the original private key",
+    "opt_b_exp": "乾淨設備無法使已外洩私鑰恢復秘密性。",
+    "c": "為替代設備簽發新憑證，但保留舊憑證的接受設定供回復使用",
+    "c_en": "Issue a new certificate but retain acceptance of the old one for rollback",
+    "opt_c_exp": "只增加新憑證而未拒絕舊憑證，冒充路徑仍在。",
+    "d": "在乾淨設備產生新金鑰及憑證，並確認總部拒絕已外洩的舊憑證",
+    "d_en": "Generate new keys and a certificate on the clean device and verify that headquarters rejects the compromised certificate",
+    "opt_d_exp": "同時建立新信任與移除舊憑證的驗證能力。",
+    "content_hash": "5bfa809e585da2398e1293e2de456788441ffe19a69602cce4375ec76cd3ca4f"
+  },
+  {
+    "id": 2026137,
+    "q": "使用者遺失唯一驗證器，來電要求服務台把帳號綁到新的裝置。組織有已核准的身分復原程序，但尚未完成。哪項做法最適當？",
+    "q_en": "A user loses their only authenticator and calls the help desk to bind a new device. An approved account-recovery procedure exists but has not been completed. What is the best action?",
+    "ans": "A",
+    "exp": "強驗證也可能被薄弱的復原流程繞過。依適用保證等級與組織程序執行復原、綁定、通知及撤銷；不聲稱所有服務都需同一組證件。",
+    "exp_en": "Weak recovery can bypass strong authentication. Apply assurance-appropriate recovery, binding, notification, and revocation procedures; no universal identity-document requirement is implied.",
+    "domain_id": 5,
+    "task_id": "5.2",
+    "topic": "遺失驗證器的復原路徑",
+    "item_type": "process_sequence",
+    "discussion_sources": [
+      {
+        "title": "Passed at 112 - 90 days of prep - Resources Used",
+        "url": "https://www.reddit.com/r/cissp/comments/1xh38eb/passed_at_112_90_days_of_prep_resources_used/",
+        "published_at": "2026-10-27",
+        "checked_at": "2026-11-04",
+        "kind": "learning_method",
+        "note": "只採用避免過度明顯關鍵字、以情境比較選項的編題方向。貼文對練習工具難度及成效的說法是個人經驗，未用作答案或通過率依據；不是題目轉載。"
+      }
+    ],
+    "num": 37,
+    "detailed_exp": "強驗證也可能被薄弱的復原流程繞過。依適用保證等級與組織程序執行復原、綁定、通知及撤銷；不聲稱所有服務都需同一組證件。",
+    "domain": "Domain 5: 身分識別與存取管理 (IAM)",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-63B-4 (2025): Authentication and Authenticator Management / Authenticator management: account recovery, binding, notifications, and invalidation",
+    "references": [
+      {
+        "title": "NIST SP 800-63B-4 (2025): Authentication and Authenticator Management",
+        "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+        "section": "Authenticator management: account recovery, binding, notifications, and invalidation",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 4,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026131至2026140。將重複的分段與橫向移動題改為VPN長期私鑰外洩後的信任重建；將近似的物件授權測試改為需求到測試的可追溯性。密碼敏捷性引用2026-06-29更新的CSWP39upd1；聯邦工作階段依NIST800-63C第四版5.9節。OAuth授權同意改列5.4。改善干擾選項並保留明確情境限制。主代理再次檢查中英內容及來源，無未解決競爭答案；未經人工專家盲測。"
+    },
+    "a": "依核准程序先完成復原驗證再綁定，並處理遺失驗證器的撤銷與通知",
+    "a_en": "Verify recovery under the approved procedure before binding, and handle revocation and notification for the lost authenticator",
+    "opt_a_exp": "新綁定須有足夠的復原證據，遺失驗證器的撤銷與通知也須依程序處理。",
+    "b": "由直屬主管以電子郵件背書後綁定，略過核准的復原驗證",
+    "b_en": "Bind after the line manager endorses the request by email, bypassing approved recovery verification",
+    "opt_b_exp": "主管背書未被題設定義為核准的復原驗證方式。",
+    "c": "先核發臨時登入權杖，讓使用者登入後自行完成復原驗證",
+    "c_en": "Issue a temporary sign-in token first and let the user complete recovery verification after login",
+    "opt_c_exp": "先給存取權再驗證身分會繞過復原的信任關卡。",
+    "d": "發送通知到帳號既有信箱，若一小時內無人反對就綁定",
+    "d_en": "Notify the existing mailbox and bind if no objection arrives within an hour",
+    "opt_d_exp": "通知與未反對不能取代核准的復原驗證。",
+    "content_hash": "36f6fb5596b24757df751111de984241c9da27e7b4ef5f8d9f1429946b08357e"
+  },
+  {
+    "id": 2026138,
+    "q": "員工帳號已在 IdP 停用，但某 SaaS 的既有工作階段仍可使用到隔日。公司要求離職時立即終止該應用存取。主要缺少哪項能力？",
+    "q_en": "An employee's account is disabled at the IdP, but an existing SaaS session remains usable until the next day. Policy requires application access to end immediately at termination. Which capability is principally missing?",
+    "ans": "B",
+    "exp": "聯邦登入後的 IdP 與依賴方工作階段可能有不同生命週期。必須測試實際撤銷延遲；短效權杖能限制時間窗，但本身不保證立即終止。",
+    "exp_en": "IdP and relying-party sessions can have separate lifecycles. Test actual revocation latency; short-lived tokens bound exposure but do not alone guarantee immediate termination.",
+    "domain_id": 5,
+    "task_id": "5.5",
+    "topic": "停用帳號與既有工作階段",
+    "item_type": "failure_diagnosis",
+    "discussion_sources": [
+      {
+        "title": "Passed at 112 - 90 days of prep - Resources Used",
+        "url": "https://www.reddit.com/r/cissp/comments/1xh38eb/passed_at_112_90_days_of_prep_resources_used/",
+        "published_at": "2026-10-27",
+        "checked_at": "2026-11-04",
+        "kind": "learning_method",
+        "note": "只採用避免過度明顯關鍵字、以情境比較選項的編題方向。貼文對練習工具難度及成效的說法是個人經驗，未用作答案或通過率依據；不是題目轉載。"
+      }
+    ],
+    "num": 38,
+    "detailed_exp": "聯邦登入後的 IdP 與依賴方工作階段可能有不同生命週期。必須測試實際撤銷延遲；短效權杖能限制時間窗，但本身不保證立即終止。",
+    "domain": "Domain 5: 身分識別與存取管理 (IAM)",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-63C-4 (2025): Federation and Assertions / Section 5.9: reauthentication; independent IdP and RP sessions",
+    "references": [
+      {
+        "title": "NIST SP 800-63C-4 (2025): Federation and Assertions",
+        "url": "https://pages.nist.gov/800-63-4/sp800-63c.html",
+        "section": "Section 5.9: reauthentication; independent IdP and RP sessions",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 4,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026131至2026140。將重複的分段與橫向移動題改為VPN長期私鑰外洩後的信任重建；將近似的物件授權測試改為需求到測試的可追溯性。密碼敏捷性引用2026-06-29更新的CSWP39upd1；聯邦工作階段依NIST800-63C第四版5.9節。OAuth授權同意改列5.4。改善干擾選項並保留明確情境限制。主代理再次檢查中英內容及來源，無未解決競爭答案；未經人工專家盲測。"
+    },
+    "a": "在 IdP 撤銷重新整理權杖，將其視為終止所有 SaaS 本機工作階段",
+    "a_en": "Revoke refresh tokens at the IdP as a substitute for ending all local SaaS sessions",
+    "opt_a_exp": "應用本機工作階段未必再依賴該 IdP 權杖。",
+    "b": "協調應用端的工作階段及相關權杖撤銷",
+    "b_en": "Coordinate revocation of application sessions and relevant tokens",
+    "opt_b_exp": "IdP 停用不必然即時終止所有依賴方的獨立工作階段。",
+    "c": "將 SaaS 工作階段期限縮短為十五分鐘，視為符合立即終止",
+    "c_en": "Reduce SaaS session lifetime to fifteen minutes and treat that as immediate termination",
+    "opt_c_exp": "縮短最長曝露時間仍不符合立即終止的明確要求。",
+    "d": "在 IdP 強制下次登入使用 MFA，維持應用既有工作階段",
+    "d_en": "Require MFA at the next IdP login while retaining existing application sessions",
+    "opt_d_exp": "既有工作階段可能不觸發下一次 IdP 登入。",
+    "content_hash": "2a58c331febec10b51956c81c2f6772a4e1ac61676a413868b383b64587e9332"
+  },
+  {
+    "id": 2026139,
+    "q": "員工以抗釣魚 MFA 登入後，對第三方應用授予讀取全部雲端郵件的 OAuth 權限。該應用不需要郵件來完成其工作。哪項措施最直接處理這個風險？",
+    "q_en": "After signing in with phishing-resistant MFA, an employee grants a third-party application OAuth permission to read all cloud mail. Mail access is unnecessary for its function. Which measure most directly addresses this risk?",
+    "ans": "C",
+    "exp": "抗釣魚驗證並不保證使用者同意的授權符合最小權限。OAuth 授權範圍與應用同意需獨立治理；不能把成功登入當作所有後續授權都安全。",
+    "exp_en": "Phishing-resistant authentication does not guarantee that consented permissions follow least privilege. Govern OAuth scopes and application consent separately from successful login.",
+    "domain_id": 5,
+    "task_id": "5.4",
+    "topic": "身分驗證與 OAuth 授權同意",
+    "item_type": "risk_tradeoff",
+    "discussion_sources": [
+      {
+        "title": "Passed at 112 - 90 days of prep - Resources Used",
+        "url": "https://www.reddit.com/r/cissp/comments/1xh38eb/passed_at_112_90_days_of_prep_resources_used/",
+        "published_at": "2026-10-27",
+        "checked_at": "2026-11-04",
+        "kind": "learning_method",
+        "note": "只採用避免過度明顯關鍵字、以情境比較選項的編題方向。貼文對練習工具難度及成效的說法是個人經驗，未用作答案或通過率依據；不是題目轉載。"
+      }
+    ],
+    "num": 39,
+    "detailed_exp": "抗釣魚驗證並不保證使用者同意的授權符合最小權限。OAuth 授權範圍與應用同意需獨立治理；不能把成功登入當作所有後續授權都安全。",
+    "domain": "Domain 5: 身分識別與存取管理 (IAM)",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes) / AC-6: least privilege; AC-3: access enforcement",
+    "references": [
+      {
+        "title": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "section": "AC-6: least privilege; AC-3: access enforcement",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 4,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026131至2026140。將重複的分段與橫向移動題改為VPN長期私鑰外洩後的信任重建；將近似的物件授權測試改為需求到測試的可追溯性。密碼敏捷性引用2026-06-29更新的CSWP39upd1；聯邦工作階段依NIST800-63C第四版5.9節。OAuth授權同意改列5.4。改善干擾選項並保留明確情境限制。主代理再次檢查中英內容及來源，無未解決競爭答案；未經人工專家盲測。"
+    },
+    "a": "只要求員工再次使用同一 MFA 核准登入",
+    "a_en": "Only require the employee to repeat the same MFA sign-in",
+    "opt_a_exp": "確認身分不會使不必要的應用授權合理化。",
+    "b": "信任已通過供應商驗證的應用，保留現有授權並追蹤登入",
+    "b_en": "Trust vendor-verified applications, retaining grants while monitoring sign-ins",
+    "opt_b_exp": "供應商真實性與登入監測不能使不必要的郵件範圍合理化。",
+    "c": "撤銷不必要的授權，限制應用同意範圍並審查高風險權限",
+    "c_en": "Revoke unnecessary grants, constrain consent, and review high-risk scopes",
+    "opt_c_exp": "直接處理應用取得過多資源權限的問題。",
+    "d": "縮短第三方應用權杖壽命，保留其自動續期及完整郵件權限",
+    "d_en": "Shorten application token lifetimes while retaining automatic renewal and full mail access",
+    "opt_d_exp": "縮短權杖期限未移除持續可取得的不必要權限。",
+    "content_hash": "530eb7423cd69da5ffce8835558c1bebbedca98adcf8e05906bb3f60797ef979"
+  },
+  {
+    "id": 2026140,
+    "q": "安全測試報表列出 120 個案例全部通過，但沒有指出各案例對應哪些核准的安全需求。評估目標是判斷是否有需求未被測試，而非重新測試特定漏洞。哪項新增工作最直接支持此目標？",
+    "q_en": "A security report lists 120 passing test cases but does not identify which approved security requirements each case covers. The assessment objective is to determine whether any requirements remain untested, not to retest a particular vulnerability. Which additional activity most directly supports that objective?",
+    "ans": "D",
+    "exp": "測試通過數不能顯示需求覆蓋是否完整。應將核准需求追溯至測試、預期結果與執行證據，辨識沒有測試或證據的需求。覆蓋矩陣有助評估完整性，但不證明系統沒有漏洞。",
+    "exp_en": "Pass counts do not establish requirements coverage. Trace approved requirements to tests, expected outcomes, and execution evidence to identify untested or unsupported requirements. A coverage matrix supports completeness assessment but does not prove absence of vulnerabilities.",
+    "domain_id": 6,
+    "task_id": "6.2",
+    "topic": "安全需求與測試案例的可追溯性",
+    "item_type": "test_design",
+    "discussion_sources": [
+      {
+        "title": "Passed at 112 - 90 days of prep - Resources Used",
+        "url": "https://www.reddit.com/r/cissp/comments/1xh38eb/passed_at_112_90_days_of_prep_resources_used/",
+        "published_at": "2026-10-27",
+        "checked_at": "2026-11-04",
+        "kind": "learning_method",
+        "note": "只採用避免過度明顯關鍵字、以情境比較選項的編題方向。貼文對練習工具難度及成效的說法是個人經驗，未用作答案或通過率依據；不是題目轉載。"
+      }
+    ],
+    "num": 40,
+    "detailed_exp": "測試通過數不能顯示需求覆蓋是否完整。應將核准需求追溯至測試、預期結果與執行證據，辨識沒有測試或證據的需求。覆蓋矩陣有助評估完整性，但不證明系統沒有漏洞。",
+    "domain": "Domain 6: 安全評估與測試",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-218, SSDF v1.1 / PW.8.1: testing scope and design; PW.8.2: testing and documenting results against security requirements",
+    "references": [
+      {
+        "title": "NIST SP 800-218, SSDF v1.1",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf",
+        "section": "PW.8.1: testing scope and design; PW.8.2: testing and documenting results against security requirements",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 4,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026131至2026140。將重複的分段與橫向移動題改為VPN長期私鑰外洩後的信任重建；將近似的物件授權測試改為需求到測試的可追溯性。密碼敏捷性引用2026-06-29更新的CSWP39upd1；聯邦工作階段依NIST800-63C第四版5.9節。OAuth授權同意改列5.4。改善干擾選項並保留明確情境限制。主代理再次檢查中英內容及來源，無未解決競爭答案；未經人工專家盲測。"
+    },
+    "a": "將目前案例各重跑一次，確認結果可重現",
+    "a_en": "Rerun each existing case to confirm reproducibility",
+    "opt_a_exp": "可重現性不會揭露沒有任何案例對應的需求。",
+    "b": "依案例嚴重度加權計算通過率",
+    "b_en": "Calculate a severity-weighted pass rate",
+    "opt_b_exp": "加權現有案例仍無法識別被遺漏的需求。",
+    "c": "與前一版本比較案例總數，確認測試數量未減少",
+    "c_en": "Compare test counts with the previous release to confirm no decrease",
+    "opt_c_exp": "數量不代表案例與目前需求之間的對應。",
+    "d": "建立需求到案例及執行證據的對照，列出未覆蓋的需求",
+    "d_en": "Map requirements to test cases and execution evidence and list uncovered requirements",
+    "opt_d_exp": "直接以核准需求為母體檢查測試覆蓋缺口。",
+    "content_hash": "7a8bc6a3700dcc6714e56c96833e4b468c6755c8a77bb053c59b2bb8e29d9025"
+  },
+  {
+    "id": 2026141,
+    "q": "團隊完成程式原始碼掃描，但部署環境另由反向代理加入 HTTP 回應標頭。審查要確認正式候選環境實際送出的安全標頭是否正確。哪項測試最直接補足這項資訊？",
+    "q_en": "A team scans source code, but a reverse proxy separately adds HTTP response headers in deployment. Reviewers need to verify the headers actually emitted by the release-candidate environment. Which test most directly supplies that information?",
+    "ans": "B",
+    "exp": "測試方法要對應問題與觀察層級。靜態分析、相依分析及執行時檢查互補；此題不宣稱動態測試能找出所有漏洞。",
+    "exp_en": "Match the test method to the question and observation layer. Static, dependency, and runtime checks complement each other; dynamic checks do not find every vulnerability.",
+    "domain_id": 6,
+    "task_id": "6.2",
+    "topic": "靜態與動態測試覆蓋的差異",
+    "item_type": "test_design",
+    "discussion_sources": [
+      {
+        "title": "Passed at 112 - 90 days of prep - Resources Used",
+        "url": "https://www.reddit.com/r/cissp/comments/1xh38eb/passed_at_112_90_days_of_prep_resources_used/",
+        "published_at": "2026-10-27",
+        "checked_at": "2026-11-04",
+        "kind": "learning_method",
+        "note": "只採用避免過度明顯關鍵字、以情境比較選項的編題方向。貼文對練習工具難度及成效的說法是個人經驗，未用作答案或通過率依據；不是題目轉載。"
+      }
+    ],
+    "num": 41,
+    "detailed_exp": "測試方法要對應問題與觀察層級。靜態分析、相依分析及執行時檢查互補；此題不宣稱動態測試能找出所有漏洞。",
+    "domain": "Domain 6: 安全評估與測試",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-218, SSDF v1.1 / PW.7: review human-readable code; PW.8: test executable code",
+    "references": [
+      {
+        "title": "NIST SP 800-218, SSDF v1.1",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf",
+        "section": "PW.7: review human-readable code; PW.8: test executable code",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 5,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026141至2026150。將共同災害題改為共享備援機房容量競爭；將修補例外到期題改為不可逆資料結構變更的回復準備。明定修復率採同月發現母體；事件改善改列7.6。XSS題改為一般div的innerHTML並要求保留字元顯示純文字，區分文字API、富文字清理與CSP。保留各題答案位置，主代理檢查全部中英敘述及來源，未發現未解決競爭答案；難度與鑑別度尚未實測。"
+    },
+    "a": "審查應用程式中設定標頭的程式碼，據此判定外部回應",
+    "a_en": "Review application code that sets headers and infer externally returned headers",
+    "opt_a_exp": "代理可能加入或改寫標頭，程式碼不足以代表外部實際回應。",
+    "b": "對候選環境送出測試請求並檢查實際回應標頭",
+    "b_en": "Send test requests to the candidate environment and inspect actual response headers",
+    "opt_b_exp": "觀察部署後的端到端行為，補足原始碼掃描的範圍。",
+    "c": "直接呼叫應用伺服器，繞過代理檢查回應標頭",
+    "c_en": "Call the application server directly, bypassing the proxy, to inspect headers",
+    "opt_c_exp": "繞過會設定標頭的代理，未驗證候選部署的完整路徑。",
+    "d": "審查代理設定範本，將其視為已部署回應的證據",
+    "d_en": "Review the proxy configuration template as evidence of deployed responses",
+    "opt_d_exp": "範本不證明設定已載入或對所有目標路徑生效。",
+    "content_hash": "ea016b3dad39c6dc4dbe051438dea598916b028fb178a9151ecd24190bda62e0"
+  },
+  {
+    "id": 2026142,
+    "q": "一月新發現 40 個弱點，其中 20 個當月修復；二月新發現 100 個，其中 50 個當月修復。報表只比較修復數量，宣稱修復率大幅上升。若此處修復率定義為當月發現且當月修復數除以當月發現數，正確判斷是什麼？",
+    "q_en": "Of 40 vulnerabilities newly found in January, 20 are fixed that month; of 100 newly found in February, 50 are fixed that month. A report compares fix counts and claims a large increase in remediation rate. Here, rate means vulnerabilities found and fixed in the same month divided by those found that month. What is the correct conclusion?",
+    "ans": "C",
+    "exp": "此題限定同月母體，避免積壓問題混入分母。仍需嚴重度、曝露時間與母體完整性等資料評估風險，不能只由相同百分比推論風險相同。",
+    "exp_en": "The definition fixes the monthly population to avoid mixing backlog into the denominator. Severity, exposure duration, and population completeness are still needed; equal percentages do not establish equal risk.",
+    "domain_id": 6,
+    "task_id": "6.4",
+    "topic": "弱點修復率的分母變動",
+    "item_type": "metric_interpretation",
+    "discussion_sources": [
+      {
+        "title": "UPDATE: I PASSED CISSP at 100 questions! My experience and a big THANK YOU!",
+        "url": "https://www.reddit.com/r/cissp/comments/1xco6a7/update_i_passed_cissp_at_100_questions_my/",
+        "published_at": "2026-10-22",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考先讀清楚問題與辨別合理干擾選項的練習方向；分數與通過經驗不是題庫正確率或通過率證據。"
+      }
+    ],
+    "num": 42,
+    "detailed_exp": "此題限定同月母體，避免積壓問題混入分母。仍需嚴重度、曝露時間與母體完整性等資料評估風險，不能只由相同百分比推論風險相同。",
+    "domain": "Domain 6: 安全評估與測試",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes) / CA-7: monitoring metrics; SI-2: flaw remediation (context; arithmetic uses the stated definition)",
+    "references": [
+      {
+        "title": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "section": "CA-7: monitoring metrics; SI-2: flaw remediation (context; arithmetic uses the stated definition)",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 5,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026141至2026150。將共同災害題改為共享備援機房容量競爭；將修補例外到期題改為不可逆資料結構變更的回復準備。明定修復率採同月發現母體；事件改善改列7.6。XSS題改為一般div的innerHTML並要求保留字元顯示純文字，區分文字API、富文字清理與CSP。保留各題答案位置，主代理檢查全部中英敘述及來源，未發現未解決競爭答案；難度與鑑別度尚未實測。"
+    },
+    "a": "修復率由 20% 升至 50%",
+    "a_en": "The rate rose from 20% to 50%",
+    "opt_a_exp": "把修復數誤當百分比。",
+    "b": "二月修復率是 250%",
+    "b_en": "February's remediation rate is 250%",
+    "opt_b_exp": "50/20 比較的是修復數量，分母不是二月發現數。",
+    "c": "兩月皆為 50%，數量增加不等同此比率提高",
+    "c_en": "Both months are 50%; increased volume is not an increase in this rate",
+    "opt_c_exp": "20/40 與50/100 都等於50%。",
+    "d": "兩月合計修復率為 100%，因為兩個月的百分比相加",
+    "d_en": "The combined remediation rate is 100%, obtained by adding the monthly percentages",
+    "opt_d_exp": "百分比不能直接相加；合計為70/140，仍是50%。",
+    "content_hash": "1a8e3f228a7a5174e6c9a874467b6411888d2ac890f9e4c22ac6685190fa24be"
+  },
+  {
+    "id": 2026143,
+    "q": "同一位工程師設計、部署並操作關鍵控制，現在也被指定對該控制提供獨立稽核意見。哪種安排最能處理自我審查風險，同時利用其技術知識？",
+    "q_en": "One engineer designs, deploys, and operates a critical control and is now asked to provide an independent audit opinion on it. Which arrangement best addresses self-review risk while using that expertise?",
+    "ans": "D",
+    "exp": "自評可有價值，但不應誤標為獨立稽核。獨立性程度依目的與風險決定，獨立評估者不必在所有情境都來自公司外部。",
+    "exp_en": "Self-assessment can be useful but should not be mislabeled as independent audit. The needed independence depends on purpose and risk; external employment is not mandatory in every case.",
+    "domain_id": 6,
+    "task_id": "6.5",
+    "topic": "稽核獨立性與自我審查",
+    "item_type": "role_assignment",
+    "discussion_sources": [
+      {
+        "title": "Failed CISSP: struggling with the gap between the official practice questions and the real exam",
+        "url": "https://www.reddit.com/r/cissp/comments/1wjtcwy/failed_cissp_struggling_with_the_gap_between_the/",
+        "published_at": "2026-09-18",
+        "checked_at": "2026-10-24",
+        "kind": "learning_method",
+        "note": "只參考閱讀情境限制、比較各選項適用性的學習討論，不採用考場回憶或將留言當答案依據。"
+      }
+    ],
+    "num": 43,
+    "detailed_exp": "自評可有價值，但不應誤標為獨立稽核。獨立性程度依目的與風險決定，獨立評估者不必在所有情境都來自公司外部。",
+    "domain": "Domain 6: 安全評估與測試",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes) / CA-2(1): independent assessors or assessment teams",
+    "references": [
+      {
+        "title": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "section": "CA-2(1): independent assessors or assessment teams",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 5,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026141至2026150。將共同災害題改為共享備援機房容量競爭；將修補例外到期題改為不可逆資料結構變更的回復準備。明定修復率採同月發現母體；事件改善改列7.6。XSS題改為一般div的innerHTML並要求保留字元顯示純文字，區分文字API、富文字清理與CSP。保留各題答案位置，主代理檢查全部中英敘述及來源，未發現未解決競爭答案；難度與鑑別度尚未實測。"
+    },
+    "a": "由工程師完成判斷，改由未參與建置的主管代為簽署",
+    "a_en": "Let the engineer make the judgments and have an uninvolved manager sign them",
+    "opt_a_exp": "僅改簽署者不會建立對證據與結論的獨立評估。",
+    "b": "由工程師執行自評，並在報告揭露利益衝突後標示為獨立稽核",
+    "b_en": "Have the engineer self-assess and label it an independent audit after disclosing the conflict",
+    "opt_b_exp": "揭露衝突不等於消除自我審查，仍可標示為自評而非獨立稽核。",
+    "c": "由曾共同操作此控制的輪值同事提供唯一的獨立意見",
+    "c_en": "Have a rotation colleague who also operated the control provide the sole independent opinion",
+    "opt_c_exp": "同樣參與受查作業的人員仍有自我審查問題。",
+    "d": "由適當獨立的評估者作判斷，工程師提供證據及技術說明",
+    "d_en": "Use an appropriately independent assessor for judgments, with the engineer supplying evidence and technical explanations",
+    "opt_d_exp": "保留專業支援並分離受查作業與獨立結論責任。",
+    "content_hash": "0d2e06b59a0b7865f0bcb7c4996954a7f91c1d18fa714e2c71acc57342575306"
+  },
+  {
+    "id": 2026144,
+    "q": "服務在事件後已恢復，調查也確認一項跨部門通報缺口。主管準備關閉事件。哪項作法最能確保這個缺口不只停留在會議紀錄？",
+    "q_en": "Service is restored after an incident, and the investigation identifies a cross-team notification gap. Management plans to close the incident. Which action best ensures the gap does not remain merely a meeting note?",
+    "ans": "A",
+    "exp": "事件後的經驗應回饋治理、準備與偵測應變能力。此題使用 NIST SP 800-61 Rev.3 的持續改善觀點，不把舊版固定階段當唯一可用模型。",
+    "exp_en": "Lessons should feed governance, preparation, detection, and response capabilities. This follows the continual-improvement perspective of NIST SP 800-61 Rev.3 rather than treating an older phase model as the only valid approach.",
+    "domain_id": 7,
+    "task_id": "7.6",
+    "topic": "事件結案與改善追蹤",
+    "item_type": "process_sequence",
+    "discussion_sources": [
+      {
+        "title": "Passed at 112 - 90 days of prep - Resources Used",
+        "url": "https://www.reddit.com/r/cissp/comments/1xh38eb/passed_at_112_90_days_of_prep_resources_used/",
+        "published_at": "2026-10-27",
+        "checked_at": "2026-11-04",
+        "kind": "learning_method",
+        "note": "只採用避免過度明顯關鍵字、以情境比較選項的編題方向。貼文對練習工具難度及成效的說法是個人經驗，未用作答案或通過率依據；不是題目轉載。"
+      }
+    ],
+    "num": 44,
+    "detailed_exp": "事件後的經驗應回饋治理、準備與偵測應變能力。此題使用 NIST SP 800-61 Rev.3 的持續改善觀點，不把舊版固定階段當唯一可用模型。",
+    "domain": "Domain 7: 安全營運",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-61 Rev.3 (2025): Incident Response Recommendations / ID.IM: improvements identified from evaluations, tests, exercises, and operational execution",
+    "references": [
+      {
+        "title": "NIST SP 800-61 Rev.3 (2025): Incident Response Recommendations",
+        "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+        "section": "ID.IM: improvements identified from evaluations, tests, exercises, and operational execution",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 5,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026141至2026150。將共同災害題改為共享備援機房容量競爭；將修補例外到期題改為不可逆資料結構變更的回復準備。明定修復率採同月發現母體；事件改善改列7.6。XSS題改為一般div的innerHTML並要求保留字元顯示純文字，區分文字API、富文字清理與CSP。保留各題答案位置，主代理檢查全部中英敘述及來源，未發現未解決競爭答案；難度與鑑別度尚未實測。"
+    },
+    "a": "指定改善負責人、期限及驗證方式，追蹤到完成",
+    "a_en": "Assign an owner, deadline, and validation method and track the improvement to completion",
+    "opt_a_exp": "把發現轉為可問責及可驗證的改善工作。",
+    "b": "將改善建議納入結案報告，以主管簽核代表改善完成",
+    "b_en": "Include the recommendation in the closure report and treat management sign-off as completion",
+    "opt_b_exp": "簽核報告不證明通報缺口已被修正及驗證。",
+    "c": "寄送更新後通報流程給各部門，以寄送成功作為結案證據",
+    "c_en": "Email the updated notification procedure to departments and use delivery confirmation as closure evidence",
+    "opt_c_exp": "寄送成功未證明跨部門人員能依流程完成通報。",
+    "d": "將缺口排入明年度演練議程，不另建立改善追蹤",
+    "d_en": "Put the gap on next year's exercise agenda without a separate corrective-action record",
+    "opt_d_exp": "排入議程未建立目前缺口的負責人、期限與完成驗證。",
+    "content_hash": "2e074fcdfa23ed18c5d98282feb2042e11abcd698edb6e3e10d2dcf798fb1dd3"
+  },
+  {
+    "id": 2026145,
+    "q": "某企業的備援機房位於不同災害區，交通與技術相容性已驗證。但供應商將同一批復原設備承諾給多個客戶，區域災害可能使客戶同時啟用。簽約前，哪項評估最直接確認企業能否在復原期限內取得必要資源？",
+    "q_en": "An alternate site is in a separate hazard region, with access and technical compatibility verified. However, its provider promises the same recovery equipment to multiple customers who may activate concurrently during a regional disaster. Before signing, which assessment most directly determines whether the organization can obtain needed resources within its recovery deadline?",
+    "ans": "B",
+    "exp": "地點獨立與設備相容性不足以證明災難時有容量可用。共享備援服務應檢視同時啟用情境、資源分配優先順序與可履行的容量承諾，並對照復原需求。本題評估容量競爭，而非重複檢查共同實體路徑。",
+    "exp_en": "Site independence and compatibility do not establish available disaster-time capacity. Assess concurrent activation, allocation priority, and enforceable capacity commitments against recovery requirements. The objective is capacity contention, not common physical-path exposure.",
+    "domain_id": 7,
+    "task_id": "7.10",
+    "topic": "共享備援機房的同時需求與容量保證",
+    "item_type": "risk_tradeoff",
+    "discussion_sources": [
+      {
+        "title": "Passed at 112 - 90 days of prep - Resources Used",
+        "url": "https://www.reddit.com/r/cissp/comments/1xh38eb/passed_at_112_90_days_of_prep_resources_used/",
+        "published_at": "2026-10-27",
+        "checked_at": "2026-11-04",
+        "kind": "learning_method",
+        "note": "只採用避免過度明顯關鍵字、以情境比較選項的編題方向。貼文對練習工具難度及成效的說法是個人經驗，未用作答案或通過率依據；不是題目轉載。"
+      }
+    ],
+    "num": 45,
+    "detailed_exp": "地點獨立與設備相容性不足以證明災難時有容量可用。共享備援服務應檢視同時啟用情境、資源分配優先順序與可履行的容量承諾，並對照復原需求。本題評估容量競爭，而非重複檢查共同實體路徑。",
+    "domain": "Domain 7: 安全營運",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes) / CP-7: alternate processing site agreements; CP-7(4): priority of service",
+    "references": [
+      {
+        "title": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "section": "CP-7: alternate processing site agreements; CP-7(4): priority of service",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 5,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026141至2026150。將共同災害題改為共享備援機房容量競爭；將修補例外到期題改為不可逆資料結構變更的回復準備。明定修復率採同月發現母體；事件改善改列7.6。XSS題改為一般div的innerHTML並要求保留字元顯示純文字，區分文字API、富文字清理與CSP。保留各題答案位置，主代理檢查全部中英敘述及來源，未發現未解決競爭答案；難度與鑑別度尚未實測。"
+    },
+    "a": "查核供應商過去單一客戶演練的最快復原時間",
+    "a_en": "Review the provider's fastest recovery time in a single-customer exercise",
+    "opt_a_exp": "單一客戶測試未涵蓋多客戶同時啟用的資源競爭。",
+    "b": "確認多客戶同時啟用時的保留容量、分配優先順序及交付承諾",
+    "b_en": "Verify reserved capacity, allocation priority, and delivery commitments during concurrent customer activations",
+    "opt_b_exp": "直接評估共享資源能否在所需時間內取得。",
+    "c": "確認未達復原期限時的賠償金額足以支付每月服務費",
+    "c_en": "Confirm that compensation for missed recovery deadlines covers monthly service fees",
+    "opt_c_exp": "財務補償不會保證災難期間取得必要容量。",
+    "d": "以機房標示的總設備容量與本企業需求直接比較",
+    "d_en": "Compare the site's advertised total equipment capacity directly with the organization's needs",
+    "opt_d_exp": "總容量未扣除其他同時啟用客戶的資源需求。",
+    "content_hash": "34ae815deb866be05e875dcb38f1c3c820d6efd20773edd0e0f1dfe480fea864"
+  },
+  {
+    "id": 2026146,
+    "q": "雲端帳單持續出現一台主機，但資產清冊沒有紀錄，也找不到維運負責人。團隊尚不知道其用途與資料內容。最適當的下一步是什麼？",
+    "q_en": "A cloud bill keeps listing a host that is absent from the asset inventory and has no known operational owner. Its purpose and data are unknown. What is the best next step?",
+    "ans": "C",
+    "exp": "資產管理需將實際資源與清冊核對，明確指定責任並管理生命週期。盤查不是授權任意存取敏感內容，仍應遵循既有權限與證據保護流程。",
+    "exp_en": "Reconcile real resources with inventory, assign ownership, and manage lifecycle. Investigation does not authorize unrestricted access to sensitive contents; existing permissions and evidence procedures still apply.",
+    "domain_id": 7,
+    "task_id": "7.3",
+    "topic": "無人維護的資產與組態盤點",
+    "item_type": "evidence_evaluation",
+    "discussion_sources": [
+      {
+        "title": "Passed at 112 - 90 days of prep - Resources Used",
+        "url": "https://www.reddit.com/r/cissp/comments/1xh38eb/passed_at_112_90_days_of_prep_resources_used/",
+        "published_at": "2026-10-27",
+        "checked_at": "2026-11-04",
+        "kind": "learning_method",
+        "note": "只採用避免過度明顯關鍵字、以情境比較選項的編題方向。貼文對練習工具難度及成效的說法是個人經驗，未用作答案或通過率依據；不是題目轉載。"
+      }
+    ],
+    "num": 46,
+    "detailed_exp": "資產管理需將實際資源與清冊核對，明確指定責任並管理生命週期。盤查不是授權任意存取敏感內容，仍應遵循既有權限與證據保護流程。",
+    "domain": "Domain 7: 安全營運",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes) / CM-8: system component inventory and accountability information",
+    "references": [
+      {
+        "title": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "section": "CM-8: system component inventory and accountability information",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 5,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026141至2026150。將共同災害題改為共享備援機房容量競爭；將修補例外到期題改為不可逆資料結構變更的回復準備。明定修復率採同月發現母體；事件改善改列7.6。XSS題改為一般div的innerHTML並要求保留字元顯示純文字，區分文字API、富文字清理與CSP。保留各題答案位置，主代理檢查全部中英敘述及來源，未發現未解決競爭答案；難度與鑑別度尚未實測。"
+    },
+    "a": "依標準清理程序立即關機，以停機後收到的報修辨識負責人",
+    "a_en": "Shut it down under a standard cleanup procedure and identify the owner from resulting support calls",
+    "opt_a_exp": "尚未確認依賴與業務衝擊，不宜用停機當盤查手段。",
+    "b": "依帳單成本中心自動指定負責人，直接套用標準生產基準",
+    "b_en": "Assign ownership from the billing cost center and immediately apply the standard production baseline",
+    "opt_b_exp": "付款歸屬不等於維運責任，未知用途下直接套用設定可能造成影響。",
+    "c": "依授權盤查用途、資料、相依性與負責人，補登後決定保留或受控退役",
+    "c_en": "Investigate purpose, data, dependencies, and ownership under authorization, register it, then decide on retention or controlled retirement",
+    "opt_c_exp": "先建立可作決策的資產事實，避免無依據刪除或放任。",
+    "d": "先以未知用途補登清冊，待下季盤點才調查責任與相依性",
+    "d_en": "Register it with an unknown purpose and defer ownership and dependency investigation until next quarter",
+    "opt_d_exp": "補登只是開始，延後釐清仍保留無人負責的管理缺口。",
+    "content_hash": "05160eae8ff27722d313b2c87cdc5fdcab7c856633a9bf9cc2102babc2efb9a3"
+  },
+  {
+    "id": 2026147,
+    "q": "例行維護計畫將在資料庫套用安全修補，並執行不可直接逆轉的結構轉換。測試環境已確認修補有效，停機時段也已核准，但計畫只列出解除安裝修補程式作為回復方式。沒有緊急攻擊。變更審查者在放行前最應要求什麼？",
+    "q_en": "A routine maintenance plan applies a database security patch and performs a schema conversion that cannot be directly reversed. Testing confirms the fix works, and the outage window is approved, but the plan lists only patch uninstallation as rollback. There is no emergency attack. What should the change reviewer require before release?",
+    "ans": "D",
+    "exp": "功能與安全測試通過，不代表失敗時可以恢復相容的系統與資料狀態。不可直接逆轉的結構變更需可執行並經驗證的回復方案及觸發條件；解除安裝程式不一定回復資料。本題聚焦例行變更的回復就緒，不是修補優先順序或風險例外到期。",
+    "exp_en": "Passing functional and security tests does not establish recovery to compatible system and data states. A non-reversible schema change needs an executable, validated recovery plan and trigger criteria; uninstalling software may not restore data. This tests routine-change rollback readiness, not patch priority or exception expiry.",
+    "domain_id": 7,
+    "task_id": "7.9",
+    "topic": "修補變更的回復可行性",
+    "item_type": "change_readiness",
+    "discussion_sources": [
+      {
+        "title": "Passed at 112 - 90 days of prep - Resources Used",
+        "url": "https://www.reddit.com/r/cissp/comments/1xh38eb/passed_at_112_90_days_of_prep_resources_used/",
+        "published_at": "2026-10-27",
+        "checked_at": "2026-11-04",
+        "kind": "learning_method",
+        "note": "只採用避免過度明顯關鍵字、以情境比較選項的編題方向。貼文對練習工具難度及成效的說法是個人經驗，未用作答案或通過率依據；不是題目轉載。"
+      }
+    ],
+    "num": 47,
+    "detailed_exp": "功能與安全測試通過，不代表失敗時可以恢復相容的系統與資料狀態。不可直接逆轉的結構變更需可執行並經驗證的回復方案及觸發條件；解除安裝程式不一定回復資料。本題聚焦例行變更的回復就緒，不是修補優先順序或風險例外到期。",
+    "domain": "Domain 7: 安全營運",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes) / CM-3: configuration change control; CM-3(2): testing, validation, and documentation of changes; CP-10: system recovery and reconstitution",
+    "references": [
+      {
+        "title": "NIST SP 800-53 Rev.5 (publication page includes Release 5.2.0 changes)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+        "section": "CM-3: configuration change control; CM-3(2): testing, validation, and documentation of changes; CP-10: system recovery and reconstitution",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 5,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026141至2026150。將共同災害題改為共享備援機房容量競爭；將修補例外到期題改為不可逆資料結構變更的回復準備。明定修復率採同月發現母體；事件改善改列7.6。XSS題改為一般div的innerHTML並要求保留字元顯示純文字，區分文字API、富文字清理與CSP。保留各題答案位置，主代理檢查全部中英敘述及來源，未發現未解決競爭答案；難度與鑑別度尚未實測。"
+    },
+    "a": "增加修補後的弱點掃描次數，再依原計畫放行",
+    "a_en": "Increase post-patch vulnerability scans and release under the existing plan",
+    "opt_a_exp": "掃描確認漏洞狀態，不證明資料結構轉換失敗時能復原。",
+    "b": "取得資料庫管理員對解除安裝步驟的書面簽核",
+    "b_en": "Obtain the database administrator's written approval of the uninstall steps",
+    "opt_b_exp": "簽核本身無法使不可逆的資料轉換被解除安裝還原。",
+    "c": "將停機時段延長一倍，保留原回復步驟",
+    "c_en": "Double the maintenance window while retaining existing rollback steps",
+    "opt_c_exp": "延長時間不能修正缺少可行資料回復路徑的問題。",
+    "d": "驗證能回到相容程式及資料狀態的回復方案，並訂定啟動條件",
+    "d_en": "Validate recovery to compatible software and data states and define recovery triggers",
+    "opt_d_exp": "直接補足不可逆資料變更未被原回復步驟涵蓋的缺口。",
+    "content_hash": "518eb8ca215de2b576069a8115749bca2ae3485f03159d3790b4388b05f144a2"
+  },
+  {
+    "id": 2026148,
+    "q": "測試團隊想找出檔案解析器處理畸形輸入時的記憶體錯誤，已具備可隔離執行及觀察當機的測試環境。哪種方法最直接符合目標？",
+    "q_en": "A team wants to find memory errors in a file parser when it handles malformed input. An isolated environment can execute the parser and observe crashes. Which method most directly fits?",
+    "ans": "A",
+    "exp": "Fuzzing 是尋找異常的測試技術，不是無漏洞證明。發現當機後需保存輸入、分析原因並加入回歸測試。",
+    "exp_en": "Fuzzing discovers anomalies but does not prove absence of vulnerabilities. Preserve triggering inputs, analyze causes, and add regression tests.",
+    "domain_id": 8,
+    "task_id": "8.3",
+    "topic": "Fuzzing 發現與根因修復",
+    "item_type": "test_design",
+    "discussion_sources": [
+      {
+        "title": "Passed at 112 - 90 days of prep - Resources Used",
+        "url": "https://www.reddit.com/r/cissp/comments/1xh38eb/passed_at_112_90_days_of_prep_resources_used/",
+        "published_at": "2026-10-27",
+        "checked_at": "2026-11-04",
+        "kind": "learning_method",
+        "note": "只採用避免過度明顯關鍵字、以情境比較選項的編題方向。貼文對練習工具難度及成效的說法是個人經驗，未用作答案或通過率依據；不是題目轉載。"
+      }
+    ],
+    "num": 48,
+    "detailed_exp": "Fuzzing 是尋找異常的測試技術，不是無漏洞證明。發現當機後需保存輸入、分析原因並加入回歸測試。",
+    "domain": "Domain 8: 軟體開發安全",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-218, SSDF v1.1 / PW.8: executable testing, including fuzzing; RV.3: root-cause analysis",
+    "references": [
+      {
+        "title": "NIST SP 800-218, SSDF v1.1",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf",
+        "section": "PW.8: executable testing, including fuzzing; RV.3: root-cause analysis",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 5,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026141至2026150。將共同災害題改為共享備援機房容量競爭；將修補例外到期題改為不可逆資料結構變更的回復準備。明定修復率採同月發現母體；事件改善改列7.6。XSS題改為一般div的innerHTML並要求保留字元顯示純文字，區分文字API、富文字清理與CSP。保留各題答案位置，主代理檢查全部中英敘述及來源，未發現未解決競爭答案；難度與鑑別度尚未實測。"
+    },
+    "a": "以模糊測試產生或變異輸入，監測異常並重現根因",
+    "a_en": "Generate or mutate inputs with fuzzing, monitor failures, and reproduce root causes",
+    "opt_a_exp": "可探索未預期輸入路徑，異常仍需分析而不是直接當成可利用證明。",
+    "b": "審查解析器程式碼的記憶體配置慣例，不執行輸入測試",
+    "b_en": "Review memory-allocation conventions in parser code without executing input tests",
+    "opt_b_exp": "程式碼審查可互補，但未直接利用題設環境探索畸形輸入觸發的執行異常。",
+    "c": "以大量有效範例檔進行負載測試，監測處理量",
+    "c_en": "Load-test with many valid sample files and monitor throughput",
+    "opt_c_exp": "重點是有效輸入的效能，非探索畸形輸入錯誤路徑。",
+    "d": "比對解析器相依套件版本與已知漏洞公告",
+    "d_en": "Compare parser dependency versions against known-vulnerability advisories",
+    "opt_d_exp": "可識別已知套件問題，未直接發現此解析器對新畸形輸入的記憶體錯誤。",
+    "content_hash": "95fcae9f6e88e46883ae57c08a71531dd2599f0f38e9779aa3188243402d8191"
+  },
+  {
+    "id": 2026149,
+    "q": "應用將使用者備註指定給一般 div 元素的 innerHTML，瀏覽器因而將備註當作標記解析，測試已觸發 XSS。需求是保留備註字元並顯示為純文字，而非支援富文字。哪項修改最直接符合需求？",
+    "q_en": "An application assigns user comments to an ordinary div element's innerHTML. The browser parses the comments as markup, and testing has triggered XSS. The requirement is to preserve comment characters and display them as plain text, not rich text. Which change most directly meets it?",
+    "ans": "B",
+    "exp": "一般 div 的 textContent 可將輸入當作文字；若伺服器產生 HTML，應使用對應 HTML 文字內容情境的輸出編碼。不要將不可信內容插入 script 或 style 元素，也不要把此編碼法通用於 JavaScript、URL 或 CSS。",
+    "exp_en": "An ordinary div's textContent treats input as text; server-generated HTML requires encoding for the HTML text-content context. Do not insert untrusted content into script or style elements or generalize this encoding to JavaScript, URL, or CSS contexts.",
+    "domain_id": 8,
+    "task_id": "8.5",
+    "topic": "輸出編碼的使用情境",
+    "item_type": "code_review",
+    "discussion_sources": [
+      {
+        "title": "Passed at 112 - 90 days of prep - Resources Used",
+        "url": "https://www.reddit.com/r/cissp/comments/1xh38eb/passed_at_112_90_days_of_prep_resources_used/",
+        "published_at": "2026-10-27",
+        "checked_at": "2026-11-04",
+        "kind": "learning_method",
+        "note": "只採用避免過度明顯關鍵字、以情境比較選項的編題方向。貼文對練習工具難度及成效的說法是個人經驗，未用作答案或通過率依據；不是題目轉載。"
+      }
+    ],
+    "num": 49,
+    "detailed_exp": "一般 div 的 textContent 可將輸入當作文字；若伺服器產生 HTML，應使用對應 HTML 文字內容情境的輸出編碼。不要將不可信內容插入 script 或 style 元素，也不要把此編碼法通用於 JavaScript、URL 或 CSS。",
+    "domain": "Domain 8: 軟體開發安全",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "OWASP Cross Site Scripting Prevention Cheat Sheet / Output Encoding for HTML Contexts; Safe Sinks",
+    "references": [
+      {
+        "title": "OWASP Cross Site Scripting Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+        "section": "Output Encoding for HTML Contexts; Safe Sinks",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 5,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026141至2026150。將共同災害題改為共享備援機房容量競爭；將修補例外到期題改為不可逆資料結構變更的回復準備。明定修復率採同月發現母體；事件改善改列7.6。XSS題改為一般div的innerHTML並要求保留字元顯示純文字，區分文字API、富文字清理與CSP。保留各題答案位置，主代理檢查全部中英敘述及來源，未發現未解決競爭答案；難度與鑑別度尚未實測。"
+    },
+    "a": "移除 script 標籤後，繼續以 innerHTML 插入其餘內容",
+    "a_en": "Remove script tags and continue inserting the remaining content with innerHTML",
+    "opt_a_exp": "事件處理屬性等其他路徑仍可能執行，且刪除標記不符合保留原字元的要求。",
+    "b": "使用安全文字 API 或符合 HTML 文字情境的輸出編碼",
+    "b_en": "Use a safe text API or output encoding appropriate for the HTML text context",
+    "opt_b_exp": "讓不可信內容被視為文字，而非可執行標記。",
+    "c": "以允許部分格式標籤的 HTML 清理器處理後插入",
+    "c_en": "Sanitize HTML with an allowlist permitting some formatting tags before insertion",
+    "opt_c_exp": "富文字清理可用於另一種需求，但本題要求保留字元並顯示為純文字。",
+    "d": "加入禁止行內腳本的 CSP，保留 innerHTML 插入方式",
+    "d_en": "Add a CSP blocking inline scripts while retaining innerHTML insertion",
+    "opt_d_exp": "CSP 可縱深防禦，但不會使原始標記顯示為純文字。",
+    "content_hash": "bdd5f17a73c3a5d43c528bba1dafe820b46be92aec5d0ec59dc2c16d319bf1eb"
+  },
+  {
+    "id": 2026150,
+    "q": "候選軟體依賴的關鍵元件已停止維護，目前掃描未發現已知漏洞。合約需要五年支援。採購評估最應補查哪項資訊？",
+    "q_en": "A proposed software product depends on a critical component that is no longer maintained. Current scans find no known vulnerabilities, but the contract requires five years of support. What should procurement most importantly investigate next?",
+    "ans": "D",
+    "exp": "沒有已知漏洞不等於可維護或沒有未知風險。取得軟體時應評估相依元件、維護安排、支援生命週期及可驗證的契約要求。",
+    "exp_en": "No known findings does not establish maintainability or absence of unknown risks. Acquisition should assess dependencies, maintenance arrangements, support lifecycle, and verifiable contractual requirements.",
+    "domain_id": 8,
+    "task_id": "8.4",
+    "topic": "停止維護元件的採購決策",
+    "item_type": "risk_tradeoff",
+    "discussion_sources": [
+      {
+        "title": "Passed at 112 - 90 days of prep - Resources Used",
+        "url": "https://www.reddit.com/r/cissp/comments/1xh38eb/passed_at_112_90_days_of_prep_resources_used/",
+        "published_at": "2026-10-27",
+        "checked_at": "2026-11-04",
+        "kind": "learning_method",
+        "note": "只採用避免過度明顯關鍵字、以情境比較選項的編題方向。貼文對練習工具難度及成效的說法是個人經驗，未用作答案或通過率依據；不是題目轉載。"
+      }
+    ],
+    "num": 50,
+    "detailed_exp": "沒有已知漏洞不等於可維護或沒有未知風險。取得軟體時應評估相依元件、維護安排、支援生命週期及可驗證的契約要求。",
+    "domain": "Domain 8: 軟體開發安全",
+    "practice_test": null,
+    "source_bank": "reddit-2026",
+    "source_page": 0,
+    "source_reference": "NIST SP 800-218, SSDF v1.1 / PW.4: reuse well-secured software; PO.1: security requirements, including third-party components",
+    "references": [
+      {
+        "title": "NIST SP 800-218, SSDF v1.1",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf",
+        "section": "PW.4: reuse well-secured software; PO.1: security requirements, including third-party components",
+        "checked_at": "2026-11-04"
+      }
+    ],
+    "outline_version": "2024-04-15",
+    "content_status": "approved",
+    "reviewer_type": "agent_editorial",
+    "quality_flags": [
+      "original_ai_authored",
+      "ai_editorial_review",
+      "references_attached"
+    ],
+    "shuffle_safe": true,
+    "is_translated": true,
+    "editorial_review": {
+      "batch": 5,
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "independent_validation": false,
+      "notes": "逐題檢查2026141至2026150。將共同災害題改為共享備援機房容量競爭；將修補例外到期題改為不可逆資料結構變更的回復準備。明定修復率採同月發現母體；事件改善改列7.6。XSS題改為一般div的innerHTML並要求保留字元顯示純文字，區分文字API、富文字清理與CSP。保留各題答案位置，主代理檢查全部中英敘述及來源，未發現未解決競爭答案；難度與鑑別度尚未實測。"
+    },
+    "a": "確認元件目前仍有大量使用者，據此推估五年修補可得性",
+    "a_en": "Confirm a large current user base and infer five-year patch availability",
+    "opt_a_exp": "使用量不能證明有人負責未來元件維護。",
+    "b": "增加採購驗收掃描的工具數量，以多工具無發現作為支援證據",
+    "b_en": "Increase acceptance-scanning tools and use multiple clean results as support evidence",
+    "opt_b_exp": "更廣的當前掃描不建立未來修補能力與責任。",
+    "c": "要求五年產品技術支援承諾，不另確認相依元件是否包含在內",
+    "c_en": "Obtain a five-year product help-desk commitment without checking dependency coverage",
+    "opt_c_exp": "一般技術支援不一定包含停止維護元件的安全修補或替換。",
+    "d": "查核供應商的元件維護或替換責任、修復能力與支援期限",
+    "d_en": "Verify component maintenance or replacement responsibilities, remediation capability, and support duration",
+    "opt_d_exp": "直接評估五年期間面對新漏洞的處理能力與契約責任。",
+    "content_hash": "d8634b22e43c756f38c84269d4cb40b04da46d7a1b6c308f5e6de0aa3f2510e0"
+  }
+]

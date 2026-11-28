@@ -600,14 +600,14 @@ def apply_candidate(
         value = normalize_zh_text(candidate.get(target, ""), field_name=target)
         if value and (overwrite or not clean_text(getattr(question, target, ""))):
             setattr(question, target, value)
-    question.translation_status = "human_reviewed"
+    question.translation_status = "ai_reviewed"
     question.translation_model = model
     question.translation_prompt_version = PROMPT_VERSION
     question.termbase_version = termbase_version()
     question.qa_validator_version = QA_VALIDATOR_VERSION
     question.qa_status = "rule_passed"
     question.qa_reasons = "{}"
-    question.reviewed_by = "admin"
+    question.reviewed_by = "ai_reviewer"
     question.reviewed_at = datetime.utcnow()
     question.translation_run_id = run_id
     question.ai_enriched_at = datetime.utcnow()

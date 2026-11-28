@@ -1,0 +1,31 @@
+{
+  "outline": {"title": "CISSP Exam Outline (effective 2024-04-15)", "version": "2024-04-15", "url": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline", "next_effective_date": "2027-04-15", "checked_at": "2026-10-17"},
+  "weights": {"1": 16, "2": 10, "3": 13, "4": 13, "5": 13, "6": 12, "7": 13, "8": 10},
+  "allocation": {"1": 8, "2": 5, "3": 7, "4": 7, "5": 6, "6": 6, "7": 6, "8": 5},
+  "allocation_method": "largest_remainder; equal remainders use ascending domain_id; 50 questions cannot exactly represent 13%",
+  "checked_at": "2026-10-17",
+  "sources": {
+    "csf2": {"title": "NIST CSF 2.0 (2024)", "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"},
+    "controls": {"title": "NIST SP 800-53 Rev.5, control catalog (see publication page for Release 5.2.0 updates)", "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"},
+    "assessment": {"title": "NIST SP 800-53A Rev.5", "url": "https://csrc.nist.gov/pubs/sp/800/53/a/r5/final"},
+    "continuity": {"title": "NIST SP 800-34 Rev.1", "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final"},
+    "ethics": {"title": "ISC2 Code of Ethics", "url": "https://www.isc2.org/ethics"},
+    "ai_rmf": {"title": "NIST AI Risk Management Framework", "url": "https://www.nist.gov/itl/ai-risk-management-framework"},
+    "sanitize": {"title": "NIST SP 800-88 Rev.2 (2025)", "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-88r2.pdf"},
+    "zero_trust": {"title": "NIST SP 800-207", "url": "https://csrc.nist.gov/pubs/sp/800/207/final"},
+    "aws_shared": {"title": "AWS Shared Responsibility Model", "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-risk-and-compliance/shared-responsibility-model.html"},
+    "pqc": {"title": "NIST NCCoE Migration to Post-Quantum Cryptography", "url": "https://www.nccoe.nist.gov/applied-cryptography/migration-to-pqc"},
+    "ot": {"title": "NIST SP 800-82 Rev.3", "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final"},
+    "tls": {"title": "IETF RFC 9325 (BCP 195)", "url": "https://www.rfc-editor.org/rfc/rfc9325.html"},
+    "dnssec": {"title": "IETF RFC 4033", "url": "https://www.rfc-editor.org/rfc/rfc4033.html"},
+    "eap_tls": {"title": "IETF RFC 9190", "url": "https://www.rfc-editor.org/rfc/rfc9190.html"},
+    "authn": {"title": "NIST SP 800-63B-4 (2025)", "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"},
+    "federation": {"title": "NIST SP 800-63C-4 (2025)", "url": "https://pages.nist.gov/800-63-4/sp800-63c.html"},
+    "abac": {"title": "NIST SP 800-162", "url": "https://csrc.nist.gov/pubs/sp/800/162/upd2/final"},
+    "ir": {"title": "NIST SP 800-61 Rev.3 (2025)", "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf"},
+    "kev": {"title": "CISA Known Exploited Vulnerabilities Catalog", "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"},
+    "ssdf": {"title": "NIST SP 800-218, SSDF v1.1", "url": "https://csrc.nist.gov/pubs/sp/800/218/final"},
+    "sql": {"title": "OWASP SQL Injection Prevention Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"},
+    "llm": {"title": "OWASP LLM01:2025 Prompt Injection", "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"}
+  }
+}

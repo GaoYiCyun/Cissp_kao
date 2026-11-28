@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <!-- Styles -->
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=dff9c54c43">
 </head>
 <body>
 
@@ -55,27 +55,46 @@
 
           <form id="quizSetupForm" onsubmit="return false;">
             <div class="form-group">
-              <label><i class="fa-solid fa-shield-halved"></i> 題庫品質篩選</label>
+              <label for="setupBank"><i class="fa-solid fa-database"></i> 題庫來源</label>
+              <select id="setupBank" class="form-select">
+              <option value="reddit-2026">Reddit 討論啟發 50 題・2026-11 擴充</option>
+              <option value="original-2026">原創情境題 50 題・2026-10 查證</option>
+                <option value="official">官方題本＋2024 補充題</option>
+                <option value="classic">鴻鵠精選題庫</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="setupQuality"><i class="fa-solid fa-shield-halved"></i> 題庫品質篩選</label>
               <select id="setupQuality" class="form-select">
-                <option value="approved">嚴格模式：僅使用 QA 通過題目</option>
-                <option value="all">完整練習：包含尚待人工複核題目</option>
+                <option value="approved">標準練習：排除需要原書附圖的題目</option>
+                <option value="all">完整練習：包含需要原書附圖的題目</option>
               </select>
               <p class="field-help" id="qualityPoolSummary">正在載入題庫品質資料...</p>
+              <p class="field-help"><a id="reviewBankLink" href="review.html">題庫審查／新舊版本比較（會顯示答案）</a></p>
             </div>
 
             <!-- Domain Selection -->
             <div class="form-group">
-              <label><i class="fa-solid fa-layer-group"></i> 測驗領域 (CISSP Domains)</label>
+              <label for="setupDomain"><i class="fa-solid fa-layer-group"></i> 測驗領域 (CISSP Domains)</label>
               <select id="setupDomain" class="form-select">
                 <option value="ALL">🌐 全領域混合練習 (All 8 Domains)</option>
-                <option value="Domain 1">Domain 1: 安全與風險管理 (Security & Risk Management)</option>
-                <option value="Domain 2">Domain 2: 資產安全 (Asset Security)</option>
-                <option value="Domain 3">Domain 3: 安全架構與工程 (Security Architecture & Engineering)</option>
-                <option value="Domain 4">Domain 4: 通訊與網路安全 (Communication & Network Security)</option>
-                <option value="Domain 5">Domain 5: 身分識別與存取管理 (Identity & Access Management)</option>
-                <option value="Domain 6">Domain 6: 安全評估與測試 (Security Assessment & Testing)</option>
-                <option value="Domain 7">Domain 7: 安全營運 (Security Operations)</option>
-                <option value="Domain 8">Domain 8: 軟體開發安全 (Software Development Security)</option>
+                <optgroup label="CISSP 八大知識領域">
+                  <option value="Domain 1">Domain 1: 安全與風險管理 (Security & Risk Management)</option>
+                  <option value="Domain 2">Domain 2: 資產安全 (Asset Security)</option>
+                  <option value="Domain 3">Domain 3: 安全架構與工程 (Security Architecture & Engineering)</option>
+                  <option value="Domain 4">Domain 4: 通訊與網路安全 (Communication & Network Security)</option>
+                  <option value="Domain 5">Domain 5: 身分識別與存取管理 (Identity & Access Management)</option>
+                  <option value="Domain 6">Domain 6: 安全評估與測試 (Security Assessment & Testing)</option>
+                  <option value="Domain 7">Domain 7: 安全營運 (Security Operations)</option>
+                  <option value="Domain 8">Domain 8: 軟體開發安全 (Software Development Security)</option>
+                </optgroup>
+                <optgroup label="官方全真模擬測驗 (Practice Tests)">
+                  <option value="Practice Test 1">Practice Test 1: 全真模擬測驗 1</option>
+                  <option value="Practice Test 2">Practice Test 2: 全真模擬測驗 2</option>
+                  <option value="Practice Test 3">Practice Test 3: 全真模擬測驗 3</option>
+                  <option value="Practice Test 4">Practice Test 4: 全真模擬測驗 4</option>
+                </optgroup>
               </select>
             </div>
 
@@ -87,6 +106,7 @@
                 <button type="button" class="pill-btn" data-count="25">25 題</button>
                 <button type="button" class="pill-btn" data-count="50">50 題</button>
                 <button type="button" class="pill-btn" data-count="100">100 題</button>
+                <button type="button" class="pill-btn" data-count="125">125 題 (全卷模考)</button>
               </div>
             </div>
 
@@ -105,13 +125,15 @@
                   <input type="radio" name="answerMode" value="exam">
                   <div>
                     <strong><i class="fa-solid fa-stopwatch"></i> 模擬考試模式</strong>
-                    <p>依八大領域權重抽題，全部答完後顯示總分與領域報告。</p>
+                    <p>盡量依八大領域權重抽題；不足時以其他領域補足。非官方 CAT 模擬。</p>
                   </div>
                 </label>
               </div>
             </div>
 
-            <button type="button" class="btn btn-primary btn-block" id="startQuizBtn">
+            <p id="coverageStatus" role="status" aria-live="polite">正在載入逐題進度...</p>
+            <p class="setup-hint">未做題優先：目前篩選的整輪完成後才重複。即時模式作答後記錄，考試模式交卷後記錄；未答題不算完成，錯題重刷不影響輪次。進度保存在此瀏覽器，可匯出備份；舊版累計數無法還原逐題紀錄。</p>
+            <button type="button" class="btn btn-primary btn-block" id="startQuizBtn" disabled>
               <i class="fa-solid fa-play"></i> 開始練習測驗
             </button>
           </form>
@@ -191,11 +213,13 @@
           <div class="quiz-progress-text">
             <span>題目 <strong id="currentQuestionNum">1</strong> / <span id="totalQuestionsNum">10</span></span>
             <span class="domain-pill" id="currentDomainTag">Domain 1: 安全與風險管理</span>
-            <span class="quality-pill" id="currentQualityTag">QA 通過</span>
+            <span class="quality-pill" id="currentQualityTag">審核狀態載入中</span>
+            <span class="scenario-pill" id="currentScenarioTag" style="display: none;"></span>
           </div>
           <div class="quiz-actions-top">
             <button class="icon-btn" id="toggleEnBtn" title="切換英文原題 (快速鍵: E)"><i class="fa-solid fa-language"></i> 英文原題 <span class="kbd-hint">E</span></button>
             <button class="icon-btn" id="bookmarkToggleBtn" title="收藏此題 (快速鍵: S)"><i class="fa-regular fa-bookmark"></i> 收藏 <span class="kbd-hint">S</span></button>
+            <button class="icon-btn" id="copyQuestionBtn" title="複製題目 (快速鍵: Y)"><i class="fa-solid fa-copy"></i> 複製 <span class="kbd-hint">Y</span></button>
             <div class="timer-box" id="quizTimerBox"><i class="fa-solid fa-clock"></i> <span id="quizTimerText">00:00</span></div>
           </div>
         </div>
@@ -219,7 +243,7 @@
         <!-- Instant Explanation Box -->
         <div class="explanation-box" id="explanationBox" style="display:none;">
           <div class="exp-header" id="expHeader">
-            <i class="fa-solid fa-circle-check"></i> <span id="expResultText">回答正確！</span>
+            <span id="expResultText">回答正確！</span>
           </div>
           <div class="exp-body" id="expBodyText">
             <!-- Explanation injected via JS -->
@@ -233,7 +257,7 @@
             <button class="btn btn-gold" id="showExpBtn" style="display:none;"><i class="fa-solid fa-lightbulb"></i> 查看解析</button>
           </div>
           <button class="btn btn-primary" id="nextQuestionBtn">下一題 <i class="fa-solid fa-chevron-right"></i> <span class="kbd-hint">N</span></button>
-          <button class="btn btn-success" id="submitExamBtn" style="display:none;"><i class="fa-solid fa-paper-plane"></i> 提交試卷</button>
+          <button class="btn btn-success" id="submitExamBtn"><i class="fa-solid fa-paper-plane"></i> 提交試卷</button>
         </div>
       </div>
 
@@ -282,6 +306,17 @@
 
         <div id="examReviewContainer" style="display:none; margin-top:28px; text-align:left; border-top:1px solid var(--border-color); padding-top:24px;">
           <h3 style="margin-bottom:16px; color:var(--text-main);"><i class="fa-solid fa-clipboard-check"></i> 測驗逐題詳解與檢討</h3>
+          <div class="exam-review-toolbar" id="examReviewToolbar">
+            <div class="review-segmented" id="examReviewFilterGroup" role="tablist" aria-label="篩選檢視題目">
+              <button type="button" class="review-seg-btn active" data-review-filter="wrong" role="tab" aria-selected="true">錯題 (0)</button>
+              <button type="button" class="review-seg-btn" data-review-filter="unanswered" role="tab" aria-selected="false">未作答 (0)</button>
+              <button type="button" class="review-seg-btn" data-review-filter="all" role="tab" aria-selected="false">全部 (0)</button>
+            </div>
+            <button type="button" class="btn btn-gold exam-retry-wrong-btn" id="retrySessionWrongBtn" style="display:none;">
+              <i class="fa-solid fa-rotate-right"></i> 重刷這次的錯題
+            </button>
+          </div>
+          <div class="exam-review-empty" id="examReviewEmpty" style="display:none;"></div>
           <div id="examReviewList"></div>
         </div>
       </div>
@@ -408,6 +443,7 @@
   <div class="toast-container" id="toastContainer"></div>
 
   <!-- Scripts -->
-  <script src="script.js"></script>
+  <script src="quiz-core.js?v=d687af2034"></script>
+  <script src="script.js?v=c14f3ca14f"></script>
 </body>
 </html>

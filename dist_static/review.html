@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>題庫審查與版本比較</title>
+  <link rel="stylesheet" href="styles.css?v=dff9c54c43">
+  <link rel="stylesheet" href="review.css?v=4484b6d3cb">
+  <script src="quiz-core.js?v=d687af2034" defer></script>
+  <script src="review.js?v=326066c9a6" defer></script>
+</head>
+<body>
+<main class="container main-content">
+  <a id="returnToPractice" href="index.html">返回練習</a>
+  <h1>題庫審查與版本比較</h1>
+  <p>此區會顯示答案。風險提示不等於錯題判定；AI 編修不等於官方或獨立認證。</p>
+  <p id="reviewSummary" role="status">正在載入審查資料...</p>
+  <details><summary>考點覆蓋與風險分布</summary><div id="coverage"></div></details>
+  <div class="review-controls">
+    <label for="reviewBank">題庫</label>
+    <select id="reviewBank" class="form-select">
+      <option value="official">既有題庫與修訂比較</option>
+      <option value="original-2026">原創情境題 50 題・每批 10 題審查</option>
+      <option value="reddit-2026">Reddit 討論啟發 50 題・每批 10 題審查</option>
+    </select>
+    <label for="reviewSearch">題號／關鍵字</label>
+    <input id="reviewSearch" type="search" class="form-select" placeholder="例如 1839、SQL、風險">
+    <label for="reviewFilter">篩選</label>
+    <select id="reviewFilter" class="form-select">
+      <option value="all">全部</option>
+      <option value="precision">已附來源的精確性修訂</option>
+      <option value="approved">可練習（非正確率保證）</option>
+      <option value="provisional">語意待查證</option>
+      <option value="excluded">已隔離／去重</option>
+      <option value="near_duplicate_candidate">近似題候選</option>
+      <option value="source_missing">缺來源</option>
+      <option value="english_options_missing">缺英文選項</option>
+      <option value="answer_length_cue">答案長度提示</option>
+    </select>
+  </div>
+  <details id="batchReviewPanel" hidden><summary>每 10 題的編輯複審紀錄</summary><div id="batchReviewNotes"></div></details>
+  <p id="pageStatus" role="status"></p>
+  <section id="reviewRows" aria-label="題目比較"></section>
+  <div class="review-controls"><button id="reviewPrev" class="btn" type="button" disabled>上一頁</button><button id="reviewNext" class="btn" type="button" disabled>下一頁</button></div>
+</main>
+</body>
+</html>

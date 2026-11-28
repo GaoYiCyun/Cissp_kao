@@ -1,0 +1,602 @@
+{
+  "schema_version": 1,
+  "bank_version": "dc6d099b918e0921",
+  "notice": "Reddit 公開學習討論啟發的原創題，非貼文題目轉載、非官方或考試回憶題。討論只提供教學方向，答案依據另列正式來源。AI 編輯複審不等於人工專家驗證或獨立正確率測量。",
+  "domain_counts": {
+    "1": 8,
+    "2": 5,
+    "3": 7,
+    "4": 7,
+    "5": 6,
+    "6": 6,
+    "7": 6,
+    "8": 5
+  },
+  "domain_weights": {
+    "1": 16,
+    "2": 10,
+    "3": 13,
+    "4": 13,
+    "5": 13,
+    "6": 12,
+    "7": 13,
+    "8": 10
+  },
+  "task_coverage": {
+    "1.11": 1,
+    "1.12": 1,
+    "1.6": 1,
+    "1.7": 1,
+    "1.8": 1,
+    "1.9": 3,
+    "2.1": 1,
+    "2.2": 1,
+    "2.4": 2,
+    "2.6": 1,
+    "3.1": 2,
+    "3.2": 1,
+    "3.5": 1,
+    "3.6": 2,
+    "3.9": 1,
+    "4.1": 4,
+    "4.2": 1,
+    "4.3": 2,
+    "5.2": 2,
+    "5.4": 2,
+    "5.5": 2,
+    "6.2": 2,
+    "6.3": 1,
+    "6.4": 2,
+    "6.5": 1,
+    "7.1": 1,
+    "7.10": 1,
+    "7.12": 1,
+    "7.3": 1,
+    "7.6": 1,
+    "7.9": 1,
+    "8.1": 1,
+    "8.2": 1,
+    "8.3": 1,
+    "8.4": 1,
+    "8.5": 1
+  },
+  "issue_counts": {
+    "answer_length_cue": 9
+  },
+  "batches": [
+    {
+      "batch": 1,
+      "question_ids": [
+        2026101,
+        2026102,
+        2026103,
+        2026104,
+        2026105,
+        2026106,
+        2026107,
+        2026108,
+        2026109,
+        2026110
+      ],
+      "reviewed_at": "2026-10-24",
+      "reviewer_type": "separate_ai_editorial",
+      "status": "editorial_pass",
+      "content_sha256": "330b6302c607f631dfad22dca8b1ce27ac03bea9ce3377cf12bb561029f0999e",
+      "checks": [
+        "single_best_answer",
+        "bilingual_equivalence",
+        "distractor_plausibility",
+        "outline_alignment",
+        "primary_source_scope",
+        "discussion_provenance"
+      ],
+      "notes": "已逐題檢查 2026101 至 2026110。改善與情境相關的干擾選項；區分雙人控制與多帳號、數位簽章與防降版；備援線路增加 CP-8(2) 依據。逃生要求改用 OSHA 1910.36(d)(1)-(2)，說明僅為美國規範例證，未推廣成全球法規。所有答案字母維持不變，未發現尚未解決的競爭答案或中英矛盾。",
+      "unresolved": []
+    },
+    {
+      "batch": 2,
+      "question_ids": [
+        2026111,
+        2026112,
+        2026113,
+        2026114,
+        2026115,
+        2026116,
+        2026117,
+        2026118,
+        2026119,
+        2026120
+      ],
+      "reviewed_at": "2026-10-24",
+      "reviewer_type": "separate_ai_editorial",
+      "status": "editorial_pass",
+      "content_sha256": "f97e3dbd67ed063a5e9a2db58df4dbd6e303fe4f85a9114b106a0699247982b5",
+      "checks": [
+        "single_best_answer",
+        "bilingual_equivalence",
+        "distractor_plausibility",
+        "outline_alignment",
+        "primary_source_scope",
+        "discussion_provenance"
+      ],
+      "notes": "已逐題檢查 2026111 至 2026120。補清緊急存取在故障期間的驗證與日誌能力；抽查母體改為指定期間的正式部署。偵測題設定 TP=80、FN=20、FP=40，使 recall 80% 與 precision 約 66.7% 不同，且不誤稱 NIST 控制是公式來源。保管鏈改引 NIST 800-86 第 3.1.2 節。架構變更改為事件匯流排情境以減少題幹重複。答案字母不變，未發現未解決的競爭答案；難度仍未實測。",
+      "unresolved": []
+    },
+    {
+      "batch": 3,
+      "question_ids": [
+        2026121,
+        2026122,
+        2026123,
+        2026124,
+        2026125,
+        2026126,
+        2026127,
+        2026128,
+        2026129,
+        2026130
+      ],
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "status": "editorial_pass",
+      "content_sha256": "b30d1fcfec7b4fd6493f24fe05b251c082f2c72ba07c786c175e69b76649cb84",
+      "checks": [
+        "single_best_answer",
+        "bilingual_equivalence",
+        "distractor_plausibility",
+        "outline_alignment",
+        "primary_source_scope",
+        "cross_bank_objective_comparison"
+      ],
+      "notes": "逐題檢查2026121至2026130，保留預期損失計算結果，改善其他九題的干擾選項。明定復原與核對為串行時間；清除驗收與密碼學清除前提分開。完整性模型以FreeBSD mac_biba明確規則為例，排除豁免及重新標記。修正資料生命週期與去識別考點編號。主代理再檢查全部中英內容及來源適用範圍，未發現未解決的競爭答案；不是獨立正確率或難度測量。",
+      "unresolved": []
+    },
+    {
+      "batch": 4,
+      "question_ids": [
+        2026131,
+        2026132,
+        2026133,
+        2026134,
+        2026135,
+        2026136,
+        2026137,
+        2026138,
+        2026139,
+        2026140
+      ],
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "status": "editorial_pass",
+      "content_sha256": "ac58c1f716df46adec2cf7c2647718ef706b7519451ad652d2ac5b15ab907441",
+      "checks": [
+        "single_best_answer",
+        "bilingual_equivalence",
+        "distractor_plausibility",
+        "outline_alignment",
+        "primary_source_scope",
+        "cross_bank_objective_comparison"
+      ],
+      "notes": "逐題檢查2026131至2026140。將重複的分段與橫向移動題改為VPN長期私鑰外洩後的信任重建；將近似的物件授權測試改為需求到測試的可追溯性。密碼敏捷性引用2026-06-29更新的CSWP39upd1；聯邦工作階段依NIST800-63C第四版5.9節。OAuth授權同意改列5.4。改善干擾選項並保留明確情境限制。主代理再次檢查中英內容及來源，無未解決競爭答案；未經人工專家盲測。",
+      "unresolved": []
+    },
+    {
+      "batch": 5,
+      "question_ids": [
+        2026141,
+        2026142,
+        2026143,
+        2026144,
+        2026145,
+        2026146,
+        2026147,
+        2026148,
+        2026149,
+        2026150
+      ],
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "status": "editorial_pass",
+      "content_sha256": "22d01e87aa9da253008557a20f4e04d16bdd52ba6b5c417e54db1d1c0a9ea4e8",
+      "checks": [
+        "single_best_answer",
+        "bilingual_equivalence",
+        "distractor_plausibility",
+        "outline_alignment",
+        "primary_source_scope",
+        "cross_bank_objective_comparison"
+      ],
+      "notes": "逐題檢查2026141至2026150。將共同災害題改為共享備援機房容量競爭；將修補例外到期題改為不可逆資料結構變更的回復準備。明定修復率採同月發現母體；事件改善改列7.6。XSS題改為一般div的innerHTML並要求保留字元顯示純文字，區分文字API、富文字清理與CSP。保留各題答案位置，主代理檢查全部中英敘述及來源，未發現未解決競爭答案；難度與鑑別度尚未實測。",
+      "unresolved": []
+    }
+  ],
+  "items": [
+    {
+      "id": 2026101,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026102,
+      "status": "approved",
+      "issues": [
+        "answer_length_cue"
+      ],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026103,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026104,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026105,
+      "status": "approved",
+      "issues": [
+        "answer_length_cue"
+      ],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026106,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026107,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026108,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026109,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026110,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026111,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026112,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026113,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026114,
+      "status": "approved",
+      "issues": [
+        "answer_length_cue"
+      ],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026115,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026116,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026117,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026118,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026119,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026120,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026121,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026122,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026123,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026124,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026125,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026126,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026127,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026128,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026129,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026130,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026131,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026132,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026133,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026134,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026135,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026136,
+      "status": "approved",
+      "issues": [
+        "answer_length_cue"
+      ],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026137,
+      "status": "approved",
+      "issues": [
+        "answer_length_cue"
+      ],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026138,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026139,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026140,
+      "status": "approved",
+      "issues": [
+        "answer_length_cue"
+      ],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026141,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026142,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026143,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026144,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026145,
+      "status": "approved",
+      "issues": [
+        "answer_length_cue"
+      ],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026146,
+      "status": "approved",
+      "issues": [
+        "answer_length_cue"
+      ],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026147,
+      "status": "approved",
+      "issues": [
+        "answer_length_cue"
+      ],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026148,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026149,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    },
+    {
+      "id": 2026150,
+      "status": "approved",
+      "issues": [],
+      "original": null,
+      "related_ids": []
+    }
+  ],
+  "item_type_counts": {
+    "architecture_review": 2,
+    "assurance_limits": 2,
+    "calculation": 1,
+    "change_readiness": 1,
+    "code_review": 1,
+    "constraint_analysis": 1,
+    "control_selection": 1,
+    "evidence_evaluation": 2,
+    "failure_diagnosis": 3,
+    "legacy_unclassified": 20,
+    "metric_interpretation": 1,
+    "model_application": 1,
+    "process_sequence": 4,
+    "risk_tradeoff": 4,
+    "role_assignment": 2,
+    "rule_interpretation": 1,
+    "test_design": 3
+  }
+}

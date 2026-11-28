@@ -1,0 +1,167 @@
+{
+  "108": {
+    "q_en": "Helen’s company uses a simple data lifecycle as shown in the figure here. What stage should come first in their data lifecycle?",
+    "q": "海倫的公司使用如圖所示的簡單資料生命週期。他們的資料生命週期中應該首先出現哪個階段？"
+  },
+  "247": {
+    "q_en": "In the ring protection model shown here, what ring contains the operating system's kernel?",
+    "q": "在如下圖所示的保護環模型中，哪個環包含作業系統的核心？"
+  },
+  "202": {
+    "q_en": "Referring to the figure shown here, what is the earliest stage of a fire where it is possible to use detection technology to identify it?",
+    "q": "根據這裡顯示的圖形，火災的最早階段是什麼時候可以使用檢測技術來識別它？"
+  },
+  "389": {
+    "q_en": "Derek wants to deploy redundant core routers, as shown in the diagram. What model of high availability clustering will provide him with the greatest throughput?",
+    "q": "Derek 想要部署冗餘的核心路由器，如圖所示。哪種高可用性叢集模型將為他提供最大的吞吐量？"
+  },
+  "492": {
+    "q_en": "What type of authorization mechanism is shown in the following chart?",
+    "q": "以下圖表顯示的是什麼類型的授權機制？"
+  },
+  "601": {
+    "q_en": "Mary is reviewing the availability controls for the system architecture shown here. What technology is shown that provides fault tolerance for the database servers?",
+    "q": "Mary正在審查這裡顯示的系統架構的可用性控制。圖中顯示了哪種為資料庫伺服器提供容錯的技術？"
+  },
+  "647": {
+    "q_en": "Evan detects an attack against a server in his organization and examines the TCP flags on a series of packets, shown in the following diagram. What type of attack most likely took place?",
+    "q": "Evan 檢測到針對其組織中伺服器的攻擊，並檢查了一系列封包上的 TCP 標誌，如下圖所示。最有可能發生了哪種類型的攻擊？"
+  },
+  "710": {
+    "q_en": "In the diagram shown here, which is an example of a method?",
+    "q": "在這裡顯示的圖中，哪一項是方法的例子？"
+  },
+  "711": {
+    "q_en": "Wanda is reviewing the application development documentation used by her organization and finds the lifecycle illustration shown here. What application development method is her organization using?",
+    "q": "Wanda 正在審查她的組織使用的應用程式開發文件，並發現了這裡顯示的生命週期說明。她的組織使用的是哪種應用程式開發方法？"
+  },
+  "770": {
+    "q_en": "David is working on developing a project schedule for a software development effort, and he comes across the chart shown here. What type of chart is this?",
+    "q": "David 正在為一個軟體開發專案制定進度表，他看到了這裡顯示的圖表。這是什麼類型的圖表？"
+  },
+  "776": {
+    "q_en": "What software development model is shown in the figure?",
+    "q": "圖中顯示的是哪種軟體開發模型？"
+  },
+  "828": {
+    "q_en": "In the database table shown here, which column would be the best candidate for a primary key?",
+    "q": "在這裡顯示的資料庫表中，哪一欄最適合用作主鍵？"
+  },
+  "891": {
+    "q_en": "What type of risk assessment uses tools such as the one shown here?",
+    "q": "哪種類型的風險評估使用諸如這裡所示的工具？"
+  },
+  "908": {
+    "q_en": "In the figure shown here, Harry’s request to read the data file is blocked. Harry has a Secret security clearance, and the data file has a Top Secret classification. What principle of the Bell–LaPadula model blocked this request?",
+    "q": "在這裡顯示的圖中，Harry 讀取資料檔案的請求被阻止。Harry 具有機密 (Secret) 安全許可，而該資料檔案的分類為最高機密 (Top Secret)。是哪個 Bell-LaPadula 模型的原則阻止了這個請求？"
+  },
+  "942": {
+    "q_en": "In this diagram of the TCP three-way handshake, what should system A send to system B in step 3?",
+    "q": "在這個 TCP 三向交握的圖示中，系統 A 在第 3 步應該發送什麼給系統 B？"
+  },
+  "1055": {
+    "q_en": "In the image shown here, what does system B send to system A at step 2 of the three-way TCP handshake?",
+    "q": "在這裡顯示的圖像中，系統 B 在三向 TCP 交握的第 2 步發送給系統 A 什麼？"
+  },
+  "1087": {
+    "q_en": "In the ring protection model shown here, what ring contains user programs and applications?",
+    "q": "在這裡顯示的保護環模型中，哪個環包含用戶程式和應用程式？"
+  },
+  "1131": {
+    "q_en": "What code review process is shown here?",
+    "q": "這裡顯示的是哪種程式碼審查過程？"
+  },
+  "1182": {
+    "q_en": "What software development lifecycle model is shown in the following illustration?",
+    "q": "下圖顯示的是哪種軟體開發生命週期模型？"
+  },
+  "1210": {
+    "q_en": "The following figure shows an example of an attack where Mal, the attacker, has redirected traffic from a user’s system to their own, allowing them to read TLS encrypted traffic. Which of the following terms best describes this attack?",
+    "q": "下圖顯示了一個攻擊示例，其中攻擊者 Mal 將來自用戶系統的流量重定向到他們自己的系統，從而使他們能夠讀取 TLS 加密流量。以下哪個術語最能描述這種攻擊？"
+  },
+  "1274": {
+    "q_en": "In the diagram shown here, Harry is prevented from reading a file at a higher classification level than his security clearance. What security model prevents this behavior?",
+    "q": "在這裡顯示的圖中，Harry 被阻止讀取分類級別高於其安全許可的文件。什麼安全模型可以防止這種行為？"
+  },
+  "1285": {
+    "q_en": "What step is missing from the IR process cycle diagram shown here?",
+    "q": "在這裡顯示的事件響應 (IR) 過程週期圖中缺少哪個步驟？"
+  },
+  "212": {
+    "q": "在這裡顯示的圖中，Sally因為Biba完整性模型而被阻止讀取該檔案。Sally擁有秘密級別的安全許可，而該檔案的分類為機密。正在強制執行Biba模型的哪一原則？"
+  },
+  "226": {
+    "q": "在這裡顯示的圖中，Harry 寫入資料檔案的請求被阻擋。Harry 擁有秘密安全許可，而資料檔案的分類為機密。是什麼 Bell-LaPadula 模型的原則阻擋了這個請求？"
+  },
+  "234": {
+    "q": "在這裡顯示的圖中，Sally 被 Biba 完整性模型阻止寫入數據文件。Sally 擁有秘密安全許可，而該文件被分類為最高機密。什麼原則阻止她寫入該文件？"
+  },
+  "400": {
+    "q": "Mikayla 正在檢視她組織的 VoIP 環境配置，並發現一個顯示以下設計的圖示。她應該表達什麼擔憂？"
+  },
+  "434": {
+    "q": "以下表格顯示的是什麼類型的存取控制方案？"
+  },
+  "773": {
+    "q_en": "What part of the security review process are the input parameters shown in the diagram used for?",
+    "q": "安全審查過程中，圖示中顯示的輸入參數用於哪個部分？"
+  },
+  "909": {
+    "q_en": "Norm is starting a new software project with a vendor that uses an SDLC approach to development. When he arrives on the job, he receives a document that has the sections shown here. What type of planning document is this?",
+    "q": "Norm 正在與一個使用 SDLC 方法進行開發的供應商開始一個新的軟體專案。當他到達工作時，他收到了一份包含以下部分的文件。這是什麼類型的規劃文件？"
+  },
+  "81": {
+    "q_en": "The Domer Industries risk assessment team recently conducted a qualitative risk assessment and developed a matrix similar to the one shown here. Which quadrant contains the risks that require the most immediate attention?",
+    "q": "Domer Industries 的風險評估團隊最近進行了一次定性風險評估，並開發了一個類似於這裡顯示的矩陣。哪個象限包含需要最立即關注的風險？"
+  },
+  "87": {
+    "q_en": "Alan is performing threat modeling and decides that it would be useful to decompose the system into the core elements shown here. What tool is he using?",
+    "q": "艾倫正在進行威脅建模，並決定將系統分解為這裡顯示的核心元素。請問他正在使用什麼工具？"
+  },
+  "152": {
+    "q_en": "Ben is following the National Institute of Standards and Technology (NIST) Special Publication 800-88 guidelines for sanitization and disposition as shown here. He is handling information that his organization classified as sensitive, which is a moderate security categorization in the NIST model. If the media is going to be sold as surplus, what process does Ben need to follow?",
+    "q": "本遵循國家標準與技術研究所 (NIST) 的特殊出版物 800-88 指導方針進行資料消毒和處置。他正在處理其組織分類為敏感的資訊，這在 NIST 模型中屬於中等安全性分類。如果媒體將作為剩餘物出售，本需要遵循什麼流程？"
+  },
+  "88": {
+    "q_en": "Craig is selecting the site for a new data center and must choose a location somewhere within the United States. He obtained the earthquake risk map shown here from the United States Geological Survey. Which of the following would be the safest location to build his facility if he were primarily concerned with earthquake risk?",
+    "q": "克雷格正在選擇一個新的資料中心位置，必須在美國境內選擇一個地點。他從美國地質調查局獲得了這裡顯示的地震風險地圖。如果他主要擔心地震風險，以下哪個地點建設他的設施是最安全的？"
+  },
+  "474": {
+    "q_en": "What type of authentication scenario is shown in the following diagram?",
+    "q": "以下圖示顯示的是哪種類型的身分驗證場景？"
+  },
+  "544": {
+    "q_en": "As part of his role as a security manager, Jacob provides the following chart to his organization’s management team. What type of measurement is he providing for them?",
+    "q": "作為安全經理的角色，Jacob 向其組織的管理團隊提供了以下圖表。他為他們提供了什麼類型的測量？"
+  },
+  "612": {
+    "q_en": "As Gary designs the program, he uses the matrix shown here. What principle of information security does this matrix most directly help enforce?"
+  },
+  "166": {
+    "q_en": "What issue is the validation portion of the NIST SP 800-88 sample certificate of sanitization (shown here) intended to help prevent?"
+  },
+  "173": {
+    "q_en": "NIST SP 800-60 provides a process shown in the following diagram to assess information systems. What process does this diagram show?"
+  },
+  "756": {
+    "q_en": "Jason is reviewing the documentation for a software development project and comes across the diagram shown here. What type of diagram is he examining?"
+  },
+  "631": {
+    "q_en": "Sam is responsible for backing up his company’s primary file server. He configured a backup schedule that performs full backups every Monday evening at 9 p.m. and differential backups on other days of the week at that same time. Files change according to the information shown in the following figure. How many files will be copied in Wednesday’s backup?"
+  },
+  "1018": {
+    "q_en": "Grace is considering the use of new identification cards in her organization that will be used for physical access control. She comes across the sample card shown here and is unsure of the technology it uses. What type of card is this?"
+  },
+  "62": {
+    "q_en": "The following graphic shows the NIST risk management framework with step 4 missing. What is the missing step?",
+    "q": "下圖顯示了 NIST 風險管理框架，但缺少第 4 步。缺少的步驟是什麼？"
+  },
+  "749": {
+    "q": "Chris 正在檢查他計畫在組織中使用的開源應用程式的程式碼。他發現以下程式碼片段：這裡發生了什麼類型的攻擊？",
+    "q_en": "Chris is reviewing the code of an open source application that he is planning to use in his organization. He finds the code excerpt shown here: What type of attack is taking place?"
+  },
+  "1070": {
+    "q_en": "Cameron is responsible for backing up his company’s primary file server. He configured a backup schedule that performs full backups every Monday evening at 9 p.m. and incremental backups on other days of the week at that same time. Based on the file modifications shown in the figure, how many files will be copied in Wednesday’s backup?",
+    "q": "Cameron 負責備份他公司的主要檔案伺服器。他配置了一個備份計畫，每週一晚上 9 點進行完整備份，其他日子則在同一時間進行增量備份。依下圖所示的檔案異動紀錄，星期三的備份將複製多少檔案？"
+  }
+}

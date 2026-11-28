@@ -26,5 +26,6 @@ tools/caddy/
 
 # wrangler files
 .wrangler
+.static-preview-cache/
 .dev.vars*
 !.dev.vars.example

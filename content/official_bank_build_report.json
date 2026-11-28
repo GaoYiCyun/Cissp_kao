@@ -1,0 +1,30 @@
+{
+  "manifest_version": "bff3f4858007d0c1",
+  "published": 1750,
+  "status_counts": {
+    "approved": 1750,
+    "provisional": 0
+  },
+  "domain_counts": {
+    "1": 248,
+    "2": 191,
+    "3": 232,
+    "4": 221,
+    "5": 231,
+    "6": 199,
+    "7": 236,
+    "8": 192
+  },
+  "flag_counts": {
+    "official_book_answer_key": 1300,
+    "currency_note_2024": 26,
+    "rewritten_single_answer": 62,
+    "figure_attached": 108,
+    "scenario_restored": 145,
+    "corrected": 50,
+    "precision_reviewed_2026_10_16": 5,
+    "ai_generated_2024_outline": 50,
+    "ai_generated_practice": 400
+  },
+  "excluded": []
+}

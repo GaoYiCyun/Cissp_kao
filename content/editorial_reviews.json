@@ -1,0 +1,176 @@
+{
+  "9": {
+    "content_hash": "66af89a4b5913188b082a56a7ee6c6af9b9a59398005242b1cec9021db5009bb",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+  },
+  "14": {
+    "content_hash": "2e0547376ea11428646ed06e3105e65eb9f3007104e859485caa9de5fa3d0c54",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+  },
+  "17": {
+    "content_hash": "70445d5d80db8b1ae39742d5b3bd2a28cc84e79da42aa872b18cb8823d4ae8dd",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+  },
+  "26": {
+    "content_hash": "a28d89498c601d6e3f79159a76c9e4cbc8678ca607cad27f27733dcf4127e065",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+  },
+  "49": {
+    "content_hash": "d86696629b362f4a18a981e184ce3ef60c34e12bdd20b8d915ffcd886edc5873",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+  },
+  "53": {
+    "content_hash": "34159058c961510929bb2a459beb01eedd1a390652e2bb6ed8930e29d823f0c3",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://csrc.nist.gov/glossary/term/rules_of_engagement"
+  },
+  "1170": {
+    "content_hash": "f89620a7a32ea5fe5715b8a7ae6991e3bfd2f602ec2a7ea7dd07f68e2af42a84",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+  },
+  "1839": {
+    "content_hash": "c70eb957d93c19a70f9a32a649fd82bd2ffd58e40e0d05d125eaec642cf7da89",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://csrc.nist.gov/pubs/sp/800/88/r2/final"
+  },
+  "1852": {
+    "content_hash": "7e1ad3659b2385a54393a9a0282e40b33a031622564518ec2af1dcf23cd26fae",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+  },
+  "1900": {
+    "content_hash": "f92646203a7cbeccc778d6b8dc373a0f7c659c1b754feacd49d91d9604462ab8",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+  },
+  "1901": {
+    "content_hash": "80268e7cecb860c9c04465eb3c21afc6e2390d965b6c73dec6102bb02b06d933",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+  },
+  "1902": {
+    "content_hash": "26404b5eb094229c74004caf260e55d95a4989c13a1e22ca2b31eb2d7e21059a",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+  },
+  "1903": {
+    "content_hash": "d9a0e1e0bf181b93e4de63670836170bcf7cd7033cb8ec509a7aa257f817d5c8",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+  },
+  "1904": {
+    "content_hash": "1ca41aaac646ff25160a9fd4d74b9c69a646962d91d415884834d510de28998e",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+  },
+  "1905": {
+    "content_hash": "364a207eb4c331af82dd5afb00ba5287a541b1ac671cf80e28dd1f366e9d2f7f",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+  },
+  "1906": {
+    "content_hash": "d7c06e77821ff13b365fd3b90968d005ebb99ccb7437236537f0f113a4bd7588",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+  },
+  "1907": {
+    "content_hash": "31421d3b8c06ce2e60548c6b026be9d155c3e6110e74367ed4d113c8c2aadb86",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+  },
+  "1908": {
+    "content_hash": "eeac5c473eccf779d2c35f787c98f4f7a6e86d515a09d2acda70feebf1b521d3",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+  },
+  "1909": {
+    "content_hash": "917528c3b21c098cdbcddf1f135ea36d03d5dcf9fdd4b8c0dbc45c7cba5bff9f",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+  },
+  "1910": {
+    "content_hash": "e0769ab2529ff5da47ae9eea6536573432f8fcbb36e15f39540a9333ae532c17",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+  },
+  "1911": {
+    "content_hash": "85823b4357dd158d74031f26a301b84d70c3d1c40618f5479d5b88cec2ff6170",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+  },
+  "1912": {
+    "content_hash": "aefba532e7c45894a2748867e81c80f660311ba5bb400c421dcdfb4ad3f94106",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+  },
+  "1913": {
+    "content_hash": "d46f9509f852b722a11fc16addae6a4ec85a660178a9b23fb6bd391d5d18c84a",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+  },
+  "1914": {
+    "content_hash": "a4cd6740371d172f28c313302d5d58ff04732dd44eb5254490d7baef5761773d",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+  },
+  "1915": {
+    "content_hash": "4369699391eae267623e1a05c2220a46413aa32b4a3d3f516ee6436929904aff",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+  },
+  "1916": {
+    "content_hash": "ebf38421bd003cd9935f3a95efd1a3bac3a65216970be6947ddbbfef3394c25b",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+  },
+  "1917": {
+    "content_hash": "fe279c4c446e458cc0a088442e97494b28873cf4434c6395b045016a85971861",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+  },
+  "1918": {
+    "content_hash": "d4d543636a17f73ce171095ca9efdac66a0c9211b1ebbdf98643a407c84a5fc5",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+  },
+  "1919": {
+    "content_hash": "2b391a829760bcd6ad6786be10c86087c26bbf9f4daaf45ce72b314c07f9e6bd",
+    "reviewed_at": "2026-09-11",
+    "reviewer_type": "agent_editorial",
+    "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+  }
+}

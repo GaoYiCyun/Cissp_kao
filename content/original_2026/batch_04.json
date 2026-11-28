@@ -1,0 +1,142 @@
+[
+  {
+    "id": 2026031, "domain_id": 5, "task_id": "5.5", "topic": "職務異動與權限累積",
+    "q": "員工從採購轉到應付帳款部門。原有建立供應商權限若與新取得的核准付款權限並存，將違反職務分離。人資已確認轉調生效日，沒有雙重職務需求。IAM 團隊最應如何處理？",
+    "q_en": "An employee moves from procurement to accounts payable. Retaining supplier-creation rights alongside new payment-approval rights would violate separation of duties. HR has confirmed the effective date, with no dual-role requirement. What should IAM do?",
+    "options": [
+      {"zh": "立即新增付款權限，舊權限保留到下一次季度存取審查", "en": "Grant payment access immediately and retain old rights until the next quarterly access review", "why": "定期審查不能取代已知轉調事件的即時權限調整；期間仍存在職務衝突。"},
+      {"zh": "於轉調生效時撤除衝突的舊權限，再套用已核准的新職務權限", "en": "Remove conflicting old rights at the effective transition, then apply approved access for the new role", "why": "轉調流程需協調撤銷與新增，依核准結果避免產生可同時使用互斥權限的期間。"},
+      {"zh": "把採購與付款權限分配到該員工的兩個具名帳號", "en": "Assign procurement and payment rights to two separate named accounts belonging to the employee", "why": "職務分離針對可執行互斥動作的人員；同一人控制兩個帳號仍保有衝突權限。"},
+      {"zh": "保留兩組權限，改由主管每日覆核該員工的付款紀錄", "en": "Retain both sets of rights and have a supervisor review the employee's payments daily", "why": "事後覆核可增加偵測能力，但題目沒有雙重職務需求，不應以此取代撤除已不需要的衝突權限。"}
+    ],
+    "ans": "B", "exp": "帳號生命週期不只包含到職與離職；轉調需重新對齊最小權限與職務分離。",
+    "exp_en": "Access lifecycle management includes movers, not only joiners and leavers. Reconcile access with the new role and separation-of-duties constraints at the transition.",
+    "references": [{"source": "controls", "section": "AC-2; AC-5; PS-5"}]
+  },
+  {
+    "id": 2026032, "domain_id": 5, "task_id": "5.5", "topic": "工作負載身分與秘密管理",
+    "q": "六個雲端服務共用一組寫入設定檔的長效管理員 API 金鑰。調查發現其中一個服務曾外洩設定檔，該金鑰已撤銷。平台支援工作負載身分與短效憑證。哪個後續設計最能降低再次發生時的影響？",
+    "q_en": "Six cloud services share a long-lived administrator API key stored in configuration files. One service exposed a file, and the key has now been revoked. The platform supports workload identity and short-lived credentials. Which redesign best limits impact from recurrence?",
+    "options": [
+      {"zh": "將共用管理員金鑰移到秘密保管庫，允許六個服務取用並每日輪替", "en": "Store a shared administrator key in a secrets vault, allow all six services to retrieve it, and rotate it daily", "why": "保管庫與輪替有幫助，但任一服務取得的金鑰仍具共用管理員權限，影響範圍未充分縮小。"},
+      {"zh": "為各服務建立獨立長效管理員金鑰，分別存入秘密保管庫", "en": "Give each service a separate long-lived administrator key stored in a secrets vault", "why": "可改善歸責性，但長效且過大的管理員權限仍擴大單一服務失陷的影響。"},
+      {"zh": "各服務使用獨立工作負載身分與最小權限短效憑證", "en": "Give each service its own workload identity and least-privilege short-lived credentials", "why": "縮小共享影響範圍與憑證曝露時間，並提高個別服務可歸責性。"},
+      {"zh": "讓六個服務共用一個工作負載身分，取得短效管理員憑證", "en": "Have all six services share one workload identity that obtains short-lived administrator credentials", "why": "短效可縮短憑證有效時間，但共用身分與管理員權限仍無法限制各服務的授權範圍。"}
+    ],
+    "ans": "C", "exp": "撤銷已外洩秘密是即時處置；本題問完成處置後的身分架構改善。短效憑證仍需安全發行、權限控制與監控。",
+    "exp_en": "Revocation addresses the exposed credential; the question asks about the subsequent identity design. Short-lived credentials still need secure issuance, authorization, and monitoring.",
+    "references": [{"source": "controls", "section": "IA-5; AC-2; AC-6"}]
+  },
+  {
+    "id": 2026033, "domain_id": 5, "task_id": "5.4", "topic": "ABAC 的屬性可信度",
+    "q": "機密資料平台依使用者部門與專案屬性作 ABAC 決策，但這些屬性可由使用者在個人設定頁自行修改，後端未向權威來源驗證。最應優先修正什麼？",
+    "q_en": "A confidential-data platform uses department and project attributes for ABAC decisions, but users can edit those attributes in their profiles and the backend does not verify them against an authoritative source. What should be fixed first?",
+    "options": [
+      {"zh": "讓授權屬性由受信任來源管理，控制更新並確保新鮮度", "en": "Manage authorization attributes through trusted sources with controlled, timely updates", "why": "政策再精確，若屬性可任意偽造，授權結果仍不可信。"},
+      {"zh": "加密屬性資料庫與政策引擎間的傳輸，維持現有更新流程", "en": "Encrypt transport between the attribute store and policy engine while retaining the update process", "why": "傳輸保護不能使使用者自行填報的部門與專案成為可信授權依據。"},
+      {"zh": "將使用者填報的屬性封裝成伺服器簽章的權杖供授權使用", "en": "Package user-supplied attributes into server-signed tokens for authorization", "why": "簽章可證明權杖未被修改，卻不能證明簽發前未經核實的屬性是真的。"},
+      {"zh": "縮短授權屬性的快取時間，每次更新後立即重新評估", "en": "Shorten attribute cache lifetimes and reevaluate access immediately after each update", "why": "提高更新時效只會更快採用使用者自行變更的值，未解決屬性來源不可信的問題。"}
+    ],
+    "ans": "A", "exp": "ABAC 依賴主體、客體與環境屬性；屬性的來源、完整性及更新時效本身就是授權設計的一部分。",
+    "exp_en": "ABAC decisions depend on subject, object, and environmental attributes. Attribute authority, integrity, and freshness are part of authorization security, not merely administrative details.",
+    "references": [{"source": "abac", "section": "Attribute management and operational considerations"}]
+  },
+  {
+    "id": 2026034, "domain_id": 6, "task_id": "6.1", "topic": "滲透測試授權邊界",
+    "q": "外部測試人員已簽 NDA，但只收到口頭指示「盡量測」。目標系統包含第三方代管服務，尚無書面範圍、允許技術與停止條件。測試負責人下一步最應做什麼？",
+    "q_en": "External testers have signed an NDA but received only a verbal instruction to 'test thoroughly.' Targets include third-party hosted services. Written scope, permitted techniques, and stop conditions are missing. What should the test lead do next?",
+    "options": [
+      {"zh": "先對候選目標執行低強度主動掃描，取得結果後再確認範圍", "en": "Run low-intensity active scans against candidate targets before confirming scope", "why": "降低強度不會產生測試授權；掃描本身也應在已核准的範圍與限制內。"},
+      {"zh": "以 NDA 與測試服務採購單作為依據，由測試人員自行決定範圍", "en": "Use the NDA and testing purchase order as the basis for testers to select the scope themselves", "why": "保密與採購文件不會自動授權測試人員自行擴定資產、技術及風險邊界。"},
+      {"zh": "請客戶技術窗口確認時段，即開始測試其付費使用的所有代管資產", "en": "Confirm a window with the client's technical contact, then test every hosted asset the client pays to use", "why": "付費使用服務不代表可採取所有測試手段；仍須確認適當授權與供應商適用的測試限制。"},
+      {"zh": "取得適當的書面授權，確認範圍、第三方限制及測試與停止規則", "en": "Obtain appropriate written authorization and agree scope, third-party constraints, and test and stop rules", "why": "測試前需界定誰授權哪些資產與手段，以及何時停止，並確認第三方相關限制。"}
+    ],
+    "ans": "D", "exp": "測試要有可驗證的授權與 rules of engagement（測試規則）。NDA、採購單或一般口頭期待不能自動取代明確範圍。",
+    "exp_en": "Testing needs verifiable authorization and rules of engagement, including third-party constraints. Confidentiality obligations are not blanket permission to test.",
+    "references": [{"source": "controls", "section": "CA-8, Penetration Testing; CA-2"}]
+  },
+  {
+    "id": 2026035, "domain_id": 6, "task_id": "6.2", "topic": "具憑證掃描的保證程度",
+    "q": "內部伺服器未使用憑證的掃描沒有發現高風險問題，但多項軟體版本與本機設定無法從網路辨識。團隊要提高對已安裝修補及設定狀態的掌握。哪個做法最適當？",
+    "q_en": "An unauthenticated scan finds no high-risk issues on internal servers, but several software versions and local settings are not remotely observable. The team wants better evidence of installed patches and configurations. What is the most appropriate next step?",
+    "options": [
+      {"zh": "經授權執行具憑證的檢查並保護所用憑證，再驗證重要發現", "en": "Perform authorized authenticated checks with protected credentials and validate significant findings", "why": "提高對本機狀態的可見度，仍需確認工具涵蓋與發現是否正確。"},
+      {"zh": "使用另一套不提供憑證的掃描器，比對兩者從網路取得的服務版本", "en": "Use another unauthenticated scanner and compare remotely observed service versions", "why": "另一工具可能補足部分偵測，但仍無法直接檢查題目指出不可從網路觀察的本機狀態。"},
+      {"zh": "將同一套未使用憑證的掃描改為每日執行，追蹤結果是否變化", "en": "Run the same unauthenticated scan daily and track changes in results", "why": "增加頻率可縮短偵測延遲，但不會消除缺乏本機存取造成的可見度限制。"},
+      {"zh": "將已核准的修補部署計畫與掃描結果對照，據此確認安裝狀態", "en": "Compare approved patch deployment plans with scan results to confirm installation status", "why": "計畫代表預期執行的工作，不足以證明每台主機實際安裝的修補與設定。"}
+    ],
+    "ans": "A", "exp": "具憑證的掃描可增加對主機內部狀態的可見度，但不是完整安全證明。應管理掃描權限、範圍、誤報與漏報。",
+    "exp_en": "Authenticated checks improve visibility but do not prove complete security. Manage scan privileges, coverage, false positives, and false negatives.",
+    "references": [{"source": "controls", "section": "RA-5; RA-5(5), Privileged Access"}]
+  },
+  {
+    "id": 2026036, "domain_id": 6, "task_id": "6.1", "topic": "抽樣偏差與查核結論",
+    "q": "稽核員要評估整體企業的修補控制，卻只抽樣一個使用新自動化平台的辦公室。其他據點仍使用不同流程。稽核員打算宣稱全公司控制有效。哪項調整最能補足此企業層級結論的證據？",
+    "q_en": "An auditor evaluates enterprise patching but samples only one office using a new automated platform. Other sites use different processes. The auditor plans to conclude that controls are effective company-wide. Which adjustment best addresses the evidence gap for this enterprise-wide conclusion?",
+    "options": [
+      {"zh": "增加同一辦公室的受測主機數，降低樣本數不足的影響", "en": "Increase the number of tested hosts in the same office to address small-sample concerns", "why": "擴大同一環境的樣本仍不涵蓋其他據點的重要流程差異。"},
+      {"zh": "依據點流程差異與風險分層，補測未涵蓋的環境後再下結論", "en": "Stratify by site-process differences and risk, assess omitted environments, then draw the conclusion", "why": "補足重要控制差異的證據，才能支持企業層級而非單一辦公室的結論。"},
+      {"zh": "重新以隨機方式抽取該辦公室的主機，減少人為選樣偏差", "en": "Randomly resample hosts within that office to reduce selection bias", "why": "辦公室內的隨機抽樣仍排除了其他流程，不能代表整個企業。"},
+      {"zh": "延長該辦公室的觀察期間，涵蓋更多次修補週期", "en": "Extend observation of that office across more patch cycles", "why": "時間上的涵蓋增加不會補上其他據點與流程的證據缺口。"}
+    ],
+    "ans": "B", "exp": "查核結論要對齊證據範圍。不同環境可能需分層抽樣或額外測試，而不是用單一成熟據點代表所有據點。",
+    "exp_en": "Align assurance claims with evidence coverage. Distinct environments may require stratification or additional assessment; one mature site cannot automatically represent all sites.",
+    "references": [{"source": "assessment", "section": "Assessment depth and coverage; assessment plan"}]
+  },
+  {
+    "id": 2026037, "domain_id": 6, "task_id": "6.4", "topic": "修補結案證據",
+    "q": "測試曾證明低權限使用者可越權讀取其他部門紀錄。開發者提交修正並把工單標為完成，但尚無重新測試結果。評估團隊應如何決定是否結案？",
+    "q_en": "Testing demonstrated that a low-privilege user could read another department's records. A developer submits a fix and marks the ticket complete, but no retest exists. How should the assessment team decide whether to close the finding?",
+    "options": [
+      {"zh": "取得另一位開發者的程式碼審查核准，即視為修補驗證完成", "en": "Treat another developer's code-review approval as completed remediation validation", "why": "同儕審查有價值，但未直接證明原越權路徑在修正後的執行環境中已被阻擋。"},
+      {"zh": "確認一般功能測試通過，即結束此授權問題的追蹤", "en": "Close the authorization finding once general functional tests pass", "why": "正常功能通過不代表測試涵蓋跨部門越權及負向授權案例。"},
+      {"zh": "重測原越權路徑及相關回歸案例，保存結果", "en": "Retest the original authorization failure and related regressions, retaining results", "why": "直接驗證修正是否解決發現，並確認正常與相鄰情境未被破壞。"},
+      {"zh": "觀察一週未收到新的越權警示後，依此將發現結案", "en": "Close the finding after a week without new unauthorized-access alerts", "why": "沒有警示可能是沒有觸發情境或偵測不足，不能取代對已知缺陷的針對性驗證。"}
+    ],
+    "ans": "C", "exp": "結案須有對應風險的驗證證據。修正狀態與驗證狀態應分開追蹤。",
+    "exp_en": "Close findings based on evidence that the relevant risk was addressed. Track implementation and validation separately.",
+    "references": [{"source": "controls", "section": "CA-5; CA-2; SI-2"}]
+  },
+  {
+    "id": 2026038, "domain_id": 6, "task_id": "6.2", "topic": "跨租戶 API 授權測試",
+    "q": "SaaS API 以不易猜測的 UUID 指定發票。程式已驗證使用者登入，但測試人員不確定是否檢查發票所屬租戶。在已授權的測試環境中，哪個測試最能直接驗證這項控制？",
+    "q_en": "A SaaS API identifies invoices with hard-to-guess UUIDs. It authenticates users, but testers do not know whether it checks the invoice's tenant. In an authorized test environment, which test most directly validates that control?",
+    "options": [
+      {"zh": "以租戶 A 的帳號請求大量隨機 UUID，確認未回傳發票", "en": "Request many random UUIDs using a tenant-A account and confirm that no invoices are returned", "why": "隨機值可能沒有對應物件；找不到物件不能證明對已存在的跨租戶物件會執行授權。"},
+      {"zh": "以租戶 A 的低權限帳號讀取 A 所屬且已授權的測試發票", "en": "Read an authorized tenant-A test invoice using a low-privilege tenant-A account", "why": "合法存取成功是正常案例，未測試伺服器是否拒絕跨租戶的存取。"},
+      {"zh": "不提供登入權杖，請求已知屬於租戶 B 的測試發票", "en": "Request a known tenant-B test invoice without an authentication token", "why": "此測試檢查未登入存取，沒有驗證已登入但屬於錯誤租戶的物件授權。"},
+      {"zh": "以租戶 A 的低權限帳號請求已知屬於租戶 B 的測試發票", "en": "Request a known tenant-B test invoice using a low-privilege tenant-A account", "why": "在授權測試環境使用已知跨租戶物件，直接確認伺服器是否拒絕不合法存取。"}
+    ],
+    "ans": "D", "exp": "測試應使用獲授權的測試資料，不需猜中真實客戶的 UUID。不可猜測性與物件層授權是不同控制。",
+    "exp_en": "Use authorized test data and known cross-tenant objects. Unpredictable identifiers do not replace server-side object authorization.",
+    "references": [{"source": "controls", "section": "AC-3; CA-2, testing access enforcement"}]
+  },
+  {
+    "id": 2026039, "domain_id": 6, "task_id": "6.3", "topic": "備份控制的有效性證據",
+    "q": "備份儀表板連續三十天顯示成功，但公司從未還原包含金鑰、設定與資料庫的完整服務。稽核目標是評估能否在需求時間內恢復可用服務。哪項證據最有說服力？",
+    "q_en": "A backup dashboard reports success for thirty consecutive days, but the company has never restored the full service with keys, configuration, and database. The audit objective is whether usable service can be recovered within required time. Which evidence is strongest?",
+    "options": [
+      {"zh": "備份檔與來源檔案的雜湊比對全部一致的紀錄", "en": "Records showing that all backup-file hashes match their source files", "why": "檔案一致性是有用證據，但未證明金鑰與相依服務可用，或完整服務能在期限內復原。"},
+      {"zh": "桌上演練中各團隊確認復原步驟與預估耗時的紀錄", "en": "Tabletop records confirming recovery steps and each team's estimated duration", "why": "桌上演練可檢查程序與協調，但估計時間不等於實際還原與服務驗證結果。"},
+      {"zh": "具代表性的完整服務還原演練紀錄，包含實測耗時、資料與功能驗證", "en": "Representative full-service restoration exercise records with measured time, data checks, and functional validation", "why": "以實際復原結果驗證業務可用性與耗時，直接對應查核目標。"},
+      {"zh": "已核准的備份排程、保留期限與成功作業的完整歷程", "en": "Approved backup schedules, retention settings, and a complete history of successful jobs", "why": "可支持備份程序有執行，但不證明完整服務能在要求時間內恢復。"}
+    ],
+    "ans": "C", "exp": "備份成功、還原成功與業務復原成功是不同層次。查核證據要包含服務相依性、資料可用性與實際耗時。",
+    "exp_en": "Backup-job success, restoration success, and business recovery are distinct. Assess dependencies, usable data, and measured time against the recovery objective.",
+    "references": [{"source": "controls", "section": "CP-4; CP-9(1); CP-10"}]
+  },
+  {
+    "id": 2026040, "domain_id": 7, "task_id": "7.6", "topic": "正在外傳時的遏止與證據",
+    "q": "SOC 已確認一台員工筆電正持續外傳機密資料。應變計畫授權分析人員使用 EDR 網路隔離，這不會影響人身安全，且可保留後續蒐證通道。完整磁碟映像需要數小時。最適當的立即行動是什麼？",
+    "q_en": "The SOC confirms that an employee laptop is actively exfiltrating confidential data. The response plan authorizes EDR network isolation, with no life-safety impact and a retained investigation channel. Full disk imaging would take hours. What is the most appropriate immediate action?",
+    "options": [
+      {"zh": "先完成完整磁碟映像，再執行隔離以避免改變蒐證環境", "en": "Complete full disk imaging before isolation to avoid changing the evidence environment", "why": "在已有安全、獲授權的遏止手段下，為完整映像延遲隔離會讓外傳持續數小時。"},
+      {"zh": "依計畫隔離筆電並記錄處置，隨後保全可取得的證據", "en": "Isolate under the response plan, document the action, and preserve available evidence", "why": "先限制持續損害，同時維持可追溯的應變及證據處理。"},
+      {"zh": "立即強制關閉筆電電源，記錄時間並安排離線磁碟蒐證", "en": "Immediately power off the laptop, document the time, and arrange offline disk acquisition", "why": "可停止外傳，但會失去揮發性證據；題目已有可遏止外傳並保留蒐證通道的隔離方法。"},
+      {"zh": "先重設使用者的目錄密碼，保持筆電連線以便觀察後續活動", "en": "Reset the user's directory password first and keep the laptop connected to observe activity", "why": "重設密碼不保證終止現有工作階段或惡意程式的網路連線，無法可靠停止目前外傳。"}
+    ],
+    "ans": "B", "exp": "NIST SP 800-61 Rev.3 將事件應變放在整體風險管理中。處置依已知影響與授權選擇，不把『蒐證永遠先於遏止』當成僵硬規則。",
+    "exp_en": "NIST SP 800-61 Rev.3 integrates response with risk management. Given active harm and an authorized safe containment path, do not turn evidence collection into a rigid rule that delays containment indefinitely.",
+    "references": [{"source": "ir", "section": "Respond: RS.MI; RS.AN"}]
+  }
+]

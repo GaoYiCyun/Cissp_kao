@@ -1,0 +1,24 @@
+name: Static release checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python scripts/update_all_stores.py --check
+      - run: python -m unittest discover -s tests -p test_update_all_stores.py -v
+      - run: python -m unittest discover -s tests -p test_precision_review.py -v
+      - run: python -m unittest discover -s tests -p test_original_bank.py -v
+      - run: python -m unittest discover -s tests -p test_reddit_bank.py -v
+      - run: node --check script.js
+      - run: node --check review.js
+      - run: node --check quiz-core.js
+      - run: node --test tests/quiz-core.test.cjs tests/scenario-sets.test.cjs tests/original-bank.test.cjs tests/reddit-bank.test.cjs

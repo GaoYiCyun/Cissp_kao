@@ -296,7 +296,8 @@ class TranslationWorkflowTests(unittest.TestCase):
             )
             self.assertEqual(run.status, "ready")
             self.assertEqual(first_question.prompt_zh, "修復題目 1")
-            self.assertEqual(first_question.translation_status, "human_reviewed")
+            self.assertEqual(first_question.translation_status, "ai_reviewed")
+            self.assertEqual(first_question.reviewed_by, "ai_reviewer")
         finally:
             db.close()
 

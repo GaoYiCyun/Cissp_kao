@@ -1,0 +1,142 @@
+[
+  {
+    "id": 2026021, "domain_id": 4, "task_id": "4.1", "topic": "分段與橫向移動",
+    "q": "公司把財務伺服器與一般工作站放入不同 VLAN，但路由器仍允許兩個 VLAN 間的所有流量。測試顯示一般工作站可連到不應開放給它們的財務資料庫管理介面。在保留必要業務流量的同時，哪個變更最直接阻止這種管理存取？",
+    "q_en": "Finance servers and general workstations use different VLANs, but the router permits all traffic between them. Testing shows that general workstations can reach the finance database's administrative interface, which they should not be able to access. Which change most directly blocks this management access while preserving required business traffic?",
+    "options": [
+      {"zh": "把資料庫再移入專用 VLAN，沿用允許所有跨 VLAN 流量的規則", "en": "Move the database to another dedicated VLAN while retaining permit-all inter-VLAN rules", "why": "增加邏輯分段但保留全面放行，仍無法阻止一般工作站連入管理介面。"},
+      {"zh": "要求資料庫管理連線使用 TLS，維持目前允許連入的來源", "en": "Require TLS for database management connections while retaining the permitted sources", "why": "TLS 保護傳輸，不會自行限制哪些網路來源可接觸管理介面。"},
+      {"zh": "部署被動式 IDS，針對跨 VLAN 的管理連線發出警示", "en": "Deploy a passive IDS to alert on inter-VLAN management connections", "why": "警示可提高可見度，但被動偵測不會強制阻擋不必要的管理路徑。"},
+      {"zh": "在區域邊界強制最小必要流量，限制管理路徑", "en": "Enforce least-required interzone flows and restrict management paths", "why": "分段需要實際的存取政策與執行點，不能只建立邏輯標籤。"}
+    ],
+    "ans": "D", "exp": "VLAN 有助邏輯分隔，但若路由全面放行，預期的隔離效果就不存在。須以 ACL、防火牆或等效控制限制已定義的必要通訊。",
+    "exp_en": "A VLAN boundary alone does not enforce the desired access policy when routing permits everything. Apply ACLs, firewalls, or equivalent controls to explicitly required flows.",
+    "references": [{"source": "controls", "section": "SC-7; AC-4"}]
+  },
+  {
+    "id": 2026022, "domain_id": 4, "task_id": "4.1", "topic": "TLS 版本與相容性",
+    "q": "對外 API 仍允許 TLS 1.0、1.2 與 1.3。已確認所有合法客戶端都支援安全設定的 TLS 1.2，但部分尚不支援 1.3。依 RFC 9325，在維持這些客戶端連線能力的前提下，哪個變更最適當？",
+    "q_en": "An internet-facing API permits TLS 1.0, 1.2, and 1.3. All legitimate clients support securely configured TLS 1.2, but some do not yet support 1.3. Under RFC 9325, which change is most appropriate while maintaining connectivity for these clients?",
+    "options": [
+      {"zh": "優先協商 TLS 1.3，但保留 TLS 1.0 作為相容性備援", "en": "Prefer TLS 1.3 but retain TLS 1.0 as a compatibility fallback", "why": "優先使用新版本不等於停用舊版本；題目也沒有 TLS 1.0 的相容性需求。"},
+      {"zh": "以 TLS 1.1 取代 TLS 1.0，保留 1.2 與 1.3", "en": "Replace TLS 1.0 with TLS 1.1 while retaining 1.2 and 1.3", "why": "RFC 9325 同樣禁止協商 TLS 1.1，這不是適當的最低版本。"},
+      {"zh": "停用 TLS 1.0，保留安全設定的 1.2，並優先協商 1.3", "en": "Disable TLS 1.0, retain securely configured 1.2, and prefer negotiating 1.3", "why": "移除舊版本風險，同時維持合法客戶端需求，讓支援者優先使用 1.3。"},
+      {"zh": "立即僅允許 TLS 1.3，要求剩餘客戶端完成升級後再連線", "en": "Immediately allow only TLS 1.3 and require remaining clients to upgrade before reconnecting", "why": "此舉不符合題目維持既有合法客戶端連線能力的要求；RFC 9325 仍允許安全設定的 TLS 1.2。"}
+    ],
+    "ans": "C", "exp": "分清楚協定版本與安全設定。RFC 9325 禁用 TLS 1.0/1.1，並非宣稱所有 TLS 1.2 部署都不安全；題目也已界定相容性範圍。",
+    "exp_en": "Distinguish protocol version from configuration. RFC 9325 rules out TLS 1.0/1.1, not every securely configured TLS 1.2 deployment. The scenario explicitly establishes client compatibility needs.",
+    "references": [{"source": "tls", "section": "Section 3.1, Protocol Versions"}]
+  },
+  {
+    "id": 2026023, "domain_id": 4, "task_id": "4.3", "topic": "廠商遠端維護通道",
+    "q": "設備廠商每月需要遠端維護單一伺服器兩小時。目前使用永久開放、可連到整個伺服器網段的共用 VPN 帳號。哪個方案最能在維持維護能力下縮小風險？",
+    "q_en": "A vendor needs two hours of remote maintenance on one server each month. It currently uses a shared VPN account with permanent access to the entire server subnet. Which design best reduces exposure while retaining maintenance capability?",
+    "options": [
+      {"zh": "改用個人帳號與 MFA，但保留整個伺服器網段的常態存取", "en": "Use individual accounts and MFA while retaining standing access to the entire server subnet", "why": "改善身分驗證，但仍保留超出兩小時、單一伺服器需求的存取範圍。"},
+      {"zh": "採個人帳號與 MFA、限時核准及僅達目標的受控通道", "en": "Use individual accounts with MFA, time-limited approval, and a target-restricted channel", "why": "同時處理共用身分、存取時間與網路範圍，可再搭配維護紀錄。"},
+      {"zh": "讓共用帳號僅於兩小時維護時段連到目標，並錄製操作", "en": "Restrict the shared account to the target during the two-hour window and record sessions", "why": "限制時間與目標有幫助，但共用身分仍難以可靠歸責到個別維護人員。"},
+      {"zh": "改用個人帳號與 MFA 連到目標跳板，全年保持通道可用", "en": "Use individual accounts and MFA through a target-specific jump host with year-round availability", "why": "縮小目的地與改善身分控制，但保留不必要的常態存取，未符合短暫維護需求。"}
+    ],
+    "ans": "B", "exp": "安全遠端維護要控制誰、何時、到哪裡以及做了什麼。僅有加密通道不代表存取範圍合理。",
+    "exp_en": "Remote maintenance needs bounded identity, timing, destination, and accountability. Encryption alone does not justify unrestricted reachability.",
+    "references": [{"source": "controls", "section": "AC-17; MA-4; AC-6"}]
+  },
+  {
+    "id": 2026024, "domain_id": 4, "task_id": "4.1", "topic": "上游頻寬型 DDoS",
+    "q": "網站遭遇大量流量攻擊，已使機房對外線路飽和；本地防火牆的 CPU 使用率仍低。合法使用者的封包在抵達機房前就被壅塞丟棄。哪個改善最直接處理目前瓶頸？",
+    "q_en": "A volumetric attack saturates a site's external circuit while its local firewall CPU remains lightly loaded. Legitimate packets are dropped by congestion before reaching the facility. Which improvement most directly addresses the current bottleneck?",
+    "options": [
+      {"zh": "協調上游業者在流量進入瓶頸前進行分流或清洗", "en": "Coordinate upstream diversion or scrubbing before traffic reaches the bottleneck", "why": "必須在受限線路之前處理攻擊流量，才能改善已被占滿的傳輸路徑。"},
+      {"zh": "只在機房內增加一台 CPU 更快的防火牆", "en": "Only add a faster-CPU firewall inside the facility", "why": "本地 CPU 並非瓶頸，流量抵達前已耗盡對外線路。"},
+      {"zh": "在機房內的 WAF 啟用每個來源 IP 的 HTTP 請求速率限制", "en": "Enable per-source-IP HTTP request rate limits on the on-premises WAF", "why": "本地 WAF 處理請求時，流量已通過飽和線路，不能釋放上游瓶頸的容量。"},
+      {"zh": "在相同對外線路後方增加網頁伺服器與負載平衡容量", "en": "Add web servers and load-balancing capacity behind the same external circuit", "why": "增加應用處理容量不會增加已飽和線路的可用頻寬。"}
+    ],
+    "ans": "A", "exp": "選擇控制要對準瓶頸位置。上游緩解也需事先設計與驗證，並非任何清洗服務都能保證完全消除攻擊。",
+    "exp_en": "Place mitigation where the capacity bottleneck occurs. Upstream arrangements require preparation and validation; no scrubbing service guarantees immunity from every attack.",
+    "references": [{"source": "controls", "section": "SC-5, Denial-of-Service Protection"}]
+  },
+  {
+    "id": 2026025, "domain_id": 4, "task_id": "4.1", "topic": "DNSSEC 與 DNS 隱私",
+    "q": "公司為網域啟用 DNSSEC，使用者也透過驗證解析器查詢。主管因此認為網路上的旁觀者再也看不到查詢的網域名稱。哪項說明最準確？",
+    "q_en": "A company enables DNSSEC for its domain, and clients use a validating resolver. A manager concludes that network observers can no longer see queried domain names. Which explanation is most accurate?",
+    "options": [
+      {"zh": "DNSSEC 會加密解析器到權威伺服器的查詢，但不保護用戶端這一段", "en": "DNSSEC encrypts resolver-to-authoritative queries but leaves the client-to-resolver path unprotected", "why": "DNSSEC 不會自動加密其中任一段 DNS 傳輸；驗證與傳輸機密性是不同功能。"},
+      {"zh": "DNSSEC 簽章可隱藏查詢名稱，但回應中的 IP 位址仍可見", "en": "DNSSEC signatures hide query names, although IP addresses in responses remain visible", "why": "數位簽章不會隱藏被簽署的資料，也不會隱藏查詢名稱。"},
+      {"zh": "DNSSEC 驗證資料真偽與完整性，不等於查詢加密", "en": "DNSSEC validates authenticity and integrity, not query confidentiality", "why": "查詢隱私需要另行評估傳輸保護及信任邊界。"},
+      {"zh": "只要使用驗證解析器，用戶端到解析器的傳輸就會自動加密", "en": "Using a validating resolver automatically encrypts transport between the client and resolver", "why": "解析器驗證 DNSSEC 不表示用戶端已設定加密的 DNS 傳輸。"}
+    ],
+    "ans": "C", "exp": "DNSSEC 提供 DNS 資料來源認證與完整性驗證，不提供查詢機密性。用戶端到解析器的傳輸保護須另行設定，也不能因此推論解析器後續的查詢路徑同樣加密。",
+    "exp_en": "DNSSEC provides DNS data-origin authentication and integrity, not query confidentiality. Client-to-resolver transport protection requires separate configuration and does not imply encryption of the resolver's subsequent query paths.",
+    "references": [{"source": "dnssec", "section": "Sections 3 and 4, provided and excluded services"}]
+  },
+  {
+    "id": 2026026, "domain_id": 4, "task_id": "4.1", "topic": "企業 Wi-Fi 的伺服器驗證",
+    "q": "企業 Wi-Fi 使用 EAP-TLS。管理員為減少連線問題，讓受管筆電接受任何驗證伺服器憑證。鄰近出現冒用公司 SSID 的存取點。哪個修正最直接改善用戶端對驗證伺服器的信任判斷？",
+    "q_en": "Enterprise Wi-Fi uses EAP-TLS. To reduce connection problems, managed laptops accept any authentication-server certificate. A nearby access point impersonates the corporate SSID. Which correction most directly improves client authentication of the server?",
+    "options": [
+      {"zh": "限制筆電只連到已登錄的存取點 BSSID，保留目前憑證設定", "en": "Restrict laptops to registered access-point BSSIDs while retaining the certificate settings", "why": "BSSID 可被冒用，也不能作為驗證伺服器的密碼學身分證據。"},
+      {"zh": "重新簽發所有用戶端憑證，但維持接受任意伺服器憑證", "en": "Reissue all client certificates while continuing to accept any server certificate", "why": "用戶端憑證用於讓伺服器驗證用戶端，不能補上反方向的伺服器驗證缺口。"},
+      {"zh": "接受任何公開 CA 的有效憑證，不限制預期伺服器名稱", "en": "Accept any certificate chaining to a public CA without restricting expected server names", "why": "攻擊者可能取得其他名稱的有效憑證；信任鏈有效不代表就是本公司授權的驗證伺服器。"},
+      {"zh": "設定預期伺服器名稱與信任錨，拒絕未通過名稱或憑證驗證的連線", "en": "Configure expected server names and trust anchors, rejecting connections that fail name or certificate validation", "why": "讓用戶端驗證預期伺服器，而不是僅相信網路名稱或任意有效憑證。"}
+    ],
+    "ans": "D", "exp": "EAP-TLS 的安全性需要正確驗證對端身分。這項修正處理伺服器信任缺口，不代表可以免除其他無線網路控制。",
+    "exp_en": "EAP-TLS depends on correctly validating the peer's identity. Fixing server validation closes this trust gap without replacing other wireless security controls.",
+    "references": [{"source": "eap_tls", "section": "Section 2.2, certificate validation and server name matching"}]
+  },
+  {
+    "id": 2026027, "domain_id": 4, "task_id": "4.2", "topic": "網路管理平面的隔離",
+    "q": "一般員工網段可直接連到交換器的 SSH 管理介面，雖然尚須管理員密碼才能登入。公司希望縮小網路設備管理面的攻擊面。哪個調整最適當？",
+    "q_en": "Employee networks can directly reach switches' SSH management interfaces, although administrator credentials are still required. The company wants to reduce exposure of network-device management. Which change is most appropriate?",
+    "options": [
+      {"zh": "改成僅允許 SSH 金鑰登入，維持員工網段的連線能力", "en": "Require SSH key authentication while keeping the interfaces reachable from employee networks", "why": "改善登入驗證，但管理服務仍暴露給一般員工網段，未直接縮小可連入的來源。"},
+      {"zh": "只允許受控管理網段或跳板連入，並保留身分驗證", "en": "Allow access only from controlled management networks or jump hosts, retaining authentication", "why": "在身分控制之外縮小可接觸管理面的來源，形成多層保護。"},
+      {"zh": "把 SSH 移到非預設埠，保留原有身分驗證與來源規則", "en": "Move SSH to a nondefault port while retaining authentication and source rules", "why": "埠號仍可被發現；這不等同於限制可接觸管理面的網路來源。"},
+      {"zh": "限制 SSH 登入失敗次數，並集中監控所有登入嘗試", "en": "Rate-limit failed SSH logins and centrally monitor all login attempts", "why": "可降低猜密碼風險與改善偵測，但未縮小管理服務對員工網段的曝露。"}
+    ],
+    "ans": "B", "exp": "資料平面與管理平面的需求不同。限制管理來源、使用加密協定與個別身分控制，可降低不必要曝露。",
+    "exp_en": "Management and user-data traffic have different trust requirements. Restrict management origins while retaining encrypted protocols and individual authentication.",
+    "references": [{"source": "controls", "section": "SC-7; AC-17; IA-2"}]
+  },
+  {
+    "id": 2026028, "domain_id": 5, "task_id": "5.2", "topic": "抗網路釣魚的多因素驗證",
+    "q": "公司曾遭攻擊者即時轉送密碼與一次性代碼到真正登入網站。高權限管理員需要能抵抗此類驗證轉送的方案。下列何者最適合？",
+    "q_en": "Attackers have relayed passwords and one-time codes in real time to the company's real login site. Privileged administrators need authentication resistant to this type of relay. Which option is most appropriate?",
+    "options": [
+      {"zh": "使用綁定網站來源且需 PIN 或生物特徵啟用的 FIDO2 安全金鑰", "en": "Use an origin-bound FIDO2 security key requiring PIN or biometric activation", "why": "綁定驗證網站的密碼學驗證，搭配啟用因素，可抵抗本題的假站驗證轉送。"},
+      {"zh": "使用密碼與驗證器應用程式產生的 TOTP，每個代碼限用一次", "en": "Use a password and authenticator-app TOTP, accepting each code only once", "why": "單次使用可防止同一代碼重複使用，但攻擊者仍可搶先即時轉送有效代碼。"},
+      {"zh": "使用密碼與簡訊 OTP，並縮短代碼有效期限", "en": "Use a password and SMS OTP with a shorter validity period", "why": "縮短有效期不會將代碼綁定網站，仍可能在有效期內被即時轉送。"},
+      {"zh": "使用密碼與需比對登入畫面數字的推播核准", "en": "Use a password and push approval requiring number matching with the login page", "why": "數字比對可降低誤按推播的風險，但釣魚網站仍可轉送數字並誘使用戶核准，沒有網站來源綁定。"}
+    ],
+    "ans": "A", "exp": "本題威脅是驗證資料被假網站即時轉送，抗釣魚性依賴協定與驗證器綁定，而非只增加秘密數量。仍須防護端點與登入後工作階段。",
+    "exp_en": "The threat is real-time credential relay. Origin-bound cryptographic authentication addresses it more directly than extra shared secrets. Endpoint and post-login session security remain necessary.",
+    "references": [{"source": "authn", "section": "Section 3.2.5, Phishing Resistance"}]
+  },
+  {
+    "id": 2026029, "domain_id": 5, "task_id": "5.2", "topic": "密碼政策的適用依據",
+    "q": "某服務明確採用 NIST SP 800-63B-4 的密碼要求，沒有其他強制輪替規定，也沒有密碼已外洩的證據。現行規定每 30 天強制換密碼。最適當的調整是什麼？",
+    "q_en": "A service explicitly follows NIST SP 800-63B-4 password requirements. No other mandatory rotation rule applies, and there is no evidence of compromise. Its current policy forces password changes every 30 days. What is the most appropriate adjustment?",
+    "options": [
+      {"zh": "把例行輪替延長為每 90 天，並檢查常見或已外洩密碼", "en": "Extend routine rotation to every 90 days and screen for common or compromised passwords", "why": "密碼封鎖清單是必要防護之一，但不會使仍屬例行到期的 90 天輪替符合題目指定要求。"},
+      {"zh": "一般帳號取消例行輪替，但管理員仍每 30 天強制更換", "en": "Remove routine rotation for ordinary accounts but retain 30-day expiration for administrators", "why": "題目未提供管理員的其他強制規定；指定 NIST 要求不以管理員身分作為例行輪替的例外。"},
+      {"zh": "取消例行輪替，外洩時增加 MFA 驗證而不強制換密碼", "en": "Remove routine rotation and require additional MFA, rather than a password change, after compromise", "why": "增加驗證不能取代有密碼外洩證據時必須更換密碼的要求。"},
+      {"zh": "停止例行到期輪替，保留外洩時強制更換與其他防護", "en": "Stop routine expiration while retaining compromise-triggered changes and other safeguards", "why": "區分沒有外洩的例行輪替與已知外洩後的必要處置。"}
+    ],
+    "ans": "D", "exp": "答案受題目指定的 NIST 版本及沒有其他規定這兩項前提約束；不能推論所有產業契約都不准輪替。其他密碼防護仍須保留。",
+    "exp_en": "The answer is scoped to the named NIST version and absence of overriding requirements. Removing routine expiration does not remove other password safeguards or compromise response.",
+    "references": [{"source": "authn", "section": "Section 3.1.1.2, Password Verifiers"}]
+  },
+  {
+    "id": 2026030, "domain_id": 5, "task_id": "5.3", "topic": "聯邦身分斷言的接收對象",
+    "q": "應用 A 收到受信任 IdP 簽發且簽章有效的登入斷言，但其 audience 僅包含應用 B，不包含 A。斷言仍在有效期限內。應用 A 應如何處理？",
+    "q_en": "Application A receives a login assertion signed correctly by its trusted identity provider, but its audience contains only application B, not A. The assertion has not expired. What should application A do?",
+    "options": [
+      {"zh": "拒絕此斷言，要求取得供應用 A 使用的有效斷言", "en": "Reject it and require a valid assertion intended for application A", "why": "可信簽章與有效時間不能取代接收對象驗證。"},
+      {"zh": "接受斷言，因為 A 與 B 都信任同一個 IdP", "en": "Accept the assertion because A and B trust the same identity provider", "why": "共用 IdP 不會讓簽發給 B 的斷言自動適用於 A。"},
+      {"zh": "確認斷言尚未使用過後接受，並記錄它以防重播", "en": "Accept after confirming the assertion has not been used, then record it to prevent replay", "why": "重播檢查與接收對象檢查是獨立要求；首次出現也不能補救 audience 不符。"},
+      {"zh": "接受斷言，但先限制為低權限工作階段直到下次登入", "en": "Accept the assertion but limit it to a low-privilege session until the next login", "why": "降低工作階段權限不能使不適用於 A 的斷言成為有效登入憑據。"}
+    ],
+    "ans": "A", "exp": "Federation 驗證不只檢查簽章，還要確認發行者、接收對象、有效期與適用的重播防護。這裡單憑 audience 不符即應拒絕。",
+    "exp_en": "Federation requires more than signature verification: issuer, audience, validity, and applicable replay protections matter. The audience mismatch alone requires rejection here.",
+    "references": [{"source": "federation", "section": "Assertion validation; audience restriction"}]
+  }
+]

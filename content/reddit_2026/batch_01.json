@@ -1,0 +1,112 @@
+[
+  {
+    "id":2026101,"domain_id":1,"task_id":"1.11","topic":"採購決策前的盡職調查","inspiration":["diligence"],
+    "q":"製造商正在評選遠端設備維護供應商，尚未選定廠商或簽約。董事會要求先取得可支持選商決策的安全證據，而不是立即部署控制。哪項工作最符合目前階段的要求？",
+    "q_en":"A manufacturer is evaluating remote equipment-maintenance suppliers; none has been selected or contracted. The board wants security evidence to support supplier selection, not immediate control deployment. Which activity best meets the current requirement?",
+    "options":[
+      {"zh":"以候選廠商承諾簽約後啟用 MFA 作為完成安全評估的依據","en":"Treat each candidate's promise to enable MFA after contracting as a completed security assessment","why":"未來控制承諾可以納入契約，但不能取代選商前對實際設計、紀錄與證據的評估。"},
+      {"zh":"比較候選廠商的存取設計、事件紀錄及證據缺口","en":"Compare candidates' access designs, incident records, and evidence gaps","why":"提供選商前所需的風險資訊，符合本題明定的評估目的。"},
+      {"zh":"先規劃上線後的連線錄影，以錄影計畫取代目前候選廠商的證據比較","en":"Plan post-deployment session recording instead of comparing current candidate evidence","why":"錄影計畫屬後續監督安排，尚未提供選商決策所需的候選廠商風險證據。"},
+      {"zh":"先訂定各候選廠商適用的違約賠償金額，再以此取代安全證據比較","en":"Set breach indemnity amounts for each candidate and use them instead of comparing security evidence","why":"契約可分配部分損失，但賠償金額不能證明候選廠商的安全能力。"}
+    ],"ans":"B","exp":"此題以具體階段與產出區分工作，不把 due diligence 簡化為永遠先做、due care 永遠後做。選商前應建立供應商風險認識；選定後仍需持續監督與執行控制。","exp_en":"The explicit stage and deliverable distinguish the activities. Pre-selection diligence informs supplier decisions; ongoing oversight and control implementation remain necessary afterward. The terms are not a universal one-time sequence.","references":[{"source":"csf2","section":"GV.SC-06: planning and due diligence before formal supplier relationships"}]
+  },
+  {
+    "id":2026102,"domain_id":1,"task_id":"1.9","topic":"合規證據與風險估計","inspiration":["interpretation"],
+    "q":"系統通過年度組態合規檢查後，新增了對外開放的客戶介面。檢查未涵蓋新介面，目前也沒有事故證據。主管問：原有合規結論是否足以證明新增介面的風險可接受？安全顧問應如何回答？",
+    "q_en":"After passing its annual configuration-compliance check, a system adds an internet-facing customer interface. The check did not cover it, and there is no evidence of an incident. A manager asks whether the existing compliance conclusion proves the new interface's risk is acceptable. How should the security advisor respond?",
+    "options":[
+      {"zh":"需要評估新曝露的威脅、弱點、可能性及衝擊，再作風險決策","en":"Assess threats, vulnerabilities, likelihood, and impact for the new exposure before the risk decision","why":"既有檢查範圍未涵蓋變更，應更新風險依據，而非直接推論安全或不安全。"},
+      {"zh":"年度檢查仍在有效期間，因此足以支持新介面的風險接受","en":"The annual check is still current, so it supports accepting the new interface's risk","why":"日期仍新不表示範圍涵蓋變更。"},
+      {"zh":"以目前沒有事故紀錄為依據，沿用新增介面前的風險等級","en":"Retain the pre-change risk rating because no incidents have been recorded","why":"未觀察到事故不能證明新增曝露沒有改變風險。"},
+      {"zh":"只重跑原有組態檢查，通過後即可接受新介面的風險","en":"Rerun only the original configuration check and accept the new interface's risk if it passes","why":"重複範圍未涵蓋新介面的檢查，不能補足變更後的風險依據。"}
+    ],"ans":"A","exp":"合規檢查與風險評估回答不同問題。新的存取路徑改變了分析條件，需重新建立有範圍的風險判斷。","exp_en":"Compliance checks and risk assessments answer different questions. A new access path changes the assumptions and requires a scoped reassessment rather than an automatic safety or failure conclusion.","references":[{"source":"risk","section":"Section 3.2: conduct the assessment; Section 3.4: maintain the assessment"}]
+  },
+  {
+    "id":2026103,"domain_id":1,"task_id":"1.6","topic":"政策與程序的分工","inspiration":["reasoning"],
+    "q":"公司政策規定敏感資料的存取須經資料所有者核准。更換工單工具後，員工仍找不到送審入口，但核准權責沒有改變。哪項修訂最直接解決此問題並保留原有治理要求？",
+    "q_en":"Policy requires data-owner approval for sensitive-data access. After a ticketing-tool replacement, employees cannot find where to submit requests, but approval responsibilities have not changed. Which revision most directly solves this problem while retaining the governance requirement?",
+    "options":[
+      {"zh":"將核准責任移交工單工具管理員，讓其直接處理申請","en":"Transfer approval responsibility to the ticketing-tool administrator to process requests directly","why":"工具維運責任不等於資料存取核准權，且題目沒有要求改變權責。"},
+      {"zh":"將工具操作步驟直接增訂於公司政策，讓每次介面更動都走政策核准","en":"Add tool-specific steps directly to corporate policy, requiring policy approval for every UI change","why":"雖能記載入口，但將易變步驟放入高層政策增加不必要的治理變更；受控程序更符合本題範圍。"},
+      {"zh":"重新公告資料所有者核准政策，但保留舊工具的申請程序","en":"Reissue the data-owner approval policy while retaining the old tool's request procedure","why":"重申要求仍未告訴員工如何在新工具送審，操作缺口依然存在。"},
+      {"zh":"更新申請程序與工具指引，仍要求資料所有者核准","en":"Update the request procedure and tool instructions while retaining data-owner approval","why":"將穩定的政策要求與可變動的操作步驟分開處理。"}
+    ],"ans":"D","exp":"政策表達要求與責任；程序描述如何執行。本題只改變執行工具，應更新受控程序、通知使用者，並保留核准要求。","exp_en":"Policy defines requirements and responsibilities; procedures describe execution. Update controlled procedures and communicate the new workflow without removing approval requirements.","references":[{"source":"controls","section":"AC-1: policy and procedures"}]
+  },
+  {
+    "id":2026104,"domain_id":2,"task_id":"2.2","topic":"匯出資料的分級與處理要求","inspiration":["interpretation"],
+    "q":"分析師獲准將完整機密資料集匯出至受控分析環境。資料內容未變，但匯出檔沒有沿用來源系統的機密標示。依既有分級政策，最適當的處理是什麼？",
+    "q_en":"An analyst is authorized to export a complete confidential dataset into a controlled analytics environment. Its content is unchanged, but the exported file lacks the source system's confidentiality marking. Under the existing classification policy, what is the most appropriate action?",
+    "options":[
+      {"zh":"依匯出格式自動改為內部一般資料","en":"Automatically downgrade it to general internal data based on its export format","why":"格式變更不會自行降低資料敏感度。"},
+      {"zh":"保留原分級，補上適用標示並落實相應處理控制","en":"Retain the classification, apply appropriate markings, and enforce the corresponding handling controls","why":"分級與保護需求隨內容及政策而定，不因遺漏標示消失。"},
+      {"zh":"沿用分析環境的一般內部分級，不另保留資料集的機密標示","en":"Apply the analytics environment's general internal classification without retaining the dataset's confidential marking","why":"目的環境的預設等級不能取代未改變內容的既有分級要求。"},
+      {"zh":"只保留匯出稽核紀錄，不再處理檔案標示","en":"Retain only export audit records and leave the marking issue unresolved","why":"稽核軌跡不能取代政策要求的標示與處理。"}
+    ],"ans":"B","exp":"不要把沒有標籤誤讀為沒有敏感性。資料複本仍需依內容與分級政策處理，並維護必要的安全屬性。","exp_en":"Missing a label does not remove sensitivity. Copies must retain appropriate security attributes and handling based on their content and classification policy.","references":[{"source":"controls","section":"AC-16: security and privacy attributes; MP-3: media marking"}]
+  },
+  {
+    "id":2026105,"domain_id":2,"task_id":"2.1","topic":"重新分級須有內容與授權依據","inspiration":["reasoning"],
+    "q":"兩年前的產品設計文件仍標為機密，部分設計已公開，但文件也包含尚未發布的製造參數。政策規定重新分級須由資料所有者審查核准。員工想直接將整份文件公開。最適當的下一步是什麼？",
+    "q_en":"A two-year-old design document is still confidential. Some design details are public, but it also contains unreleased manufacturing parameters. Policy requires data-owner review and approval for reclassification. An employee wants to publish the entire document. What is the best next step?",
+    "options":[
+      {"zh":"依文件年齡將整份文件自動降級","en":"Automatically downgrade the whole document based on age","why":"題目未提供自動到期降級規則，而且仍有未公開內容。"},
+      {"zh":"既然部分設計已公開，就移除整份文件的機密標示","en":"Remove the classification because some design details are public","why":"部分公開不表示所有內容已公開。"},
+      {"zh":"由資料所有者評估剩餘敏感內容並核准適當的發布版本","en":"Have the data owner assess remaining sensitive content and approve an appropriate release version","why":"對內容進行有授權的審查，可決定維持分級或釋出經刪修的版本。"},
+      {"zh":"由員工自行刪除其認為敏感的段落後直接發布","en":"Let the employee remove passages they consider sensitive and publish without further review","why":"刪修可能有用，但仍須由政策指定的資料所有者審查核准，不能自行判定已無敏感內容。"}
+    ],"ans":"C","exp":"重新分級不是單靠時間或檔名決定。應依剩餘內容、影響與指定權責審查，避免把部分資訊公開誤推為全部可公開。","exp_en":"Reclassification depends on remaining content, impact, and authorized review, not age alone. Partial public disclosure does not authorize publication of the entire document.","references":[{"source":"controls","section":"AC-16: changes to security attributes; AC-22: review of publicly accessible content"}]
+  },
+  {
+    "id":2026106,"domain_id":3,"task_id":"3.1","topic":"雙人控制與多帳號的差異","inspiration":["interpretation"],
+    "q":"系統要求兩名不同的授權人員共同核准金鑰匯出。開發團隊提議讓同一管理員先用日常帳號，再用其管理員帳號核准，以便快速完成。這個設計的主要問題是什麼？",
+    "q_en":"A system requires two different authorized people to approve a key export. Developers propose letting one administrator approve first with a daily account and then with an admin account for speed. What is the main problem?",
+    "options":[
+      {"zh":"兩個帳號仍由同一人控制，未達兩名獨立人員核准的要求","en":"Both accounts are controlled by one person, so the two-person approval requirement is unmet","why":"雙人核准的目的在於分散控制權，而不只是增加登入次數。"},
+      {"zh":"只要記錄兩次成功登入，就已滿足兩人核准要求","en":"Two logged successful logins satisfy the two-person requirement","why":"登入事件數不等於獨立決策者人數。"},
+      {"zh":"只要兩個帳號使用不同 MFA 裝置，就不再有職責分離問題","en":"Different MFA devices eliminate the separation-of-duties issue","why":"不同驗證裝置仍可由同一人持有，沒有分散核准權。"},
+      {"zh":"主要缺口是未錄製操作；加入不可竄改錄影即可滿足雙人核准","en":"The main gap is missing session recording; tamper-resistant recording would satisfy dual approval","why":"錄影提供事後證據，但不會讓同一人的兩次操作成為兩名獨立人員的事前核准。"}
+    ],"ans":"A","exp":"本題考核控制設計是否達成職責分離。多帳號、多因素與多人核准是不同概念。","exp_en":"Multiple accounts, multiple authentication factors, and multiple approving people are distinct. Control design must enforce the intended separation between people.","references":[{"source":"controls","section":"AC-5: separation of duties"}]
+  },
+  {
+    "id":2026107,"domain_id":3,"task_id":"3.6","topic":"數位簽章不等於保密","inspiration":["reasoning"],
+    "q":"設備下載的是未加密的韌體，安裝前會使用受信任的供應商公鑰驗證數位簽章。金鑰未遭入侵，驗證機制也正確執行。此機制最直接提供哪項保證？",
+    "q_en":"A device downloads unencrypted firmware and verifies its digital signature using a trusted supplier public key before installation. The keys are uncompromised and verification works correctly. What assurance does this mechanism most directly provide?",
+    "options":[
+      {"zh":"只有取得私人下載權限的人才能讀取韌體內容","en":"Only people with private download authorization can read the firmware","why":"題目明定未加密；簽章不隱藏內容。"},
+      {"zh":"韌體內部程式碼不存在任何可利用弱點","en":"The firmware contains no exploitable code vulnerabilities","why":"合法簽署的程式仍可能有缺陷或惡意邏輯。"},
+      {"zh":"已簽署的韌體必定是最新版本，不可能被降版重播","en":"The signed firmware must be the latest version and cannot be replayed as a downgrade","why":"舊版的有效簽章仍可通過驗證；防降版需要額外的版本或新鮮度檢查。"},
+      {"zh":"收到的內容與受信任簽署金鑰所簽內容一致","en":"The received content matches what was signed by the trusted signing key","why":"在所列前提下，簽章驗證支持內容完整性及簽署金鑰來源驗證。"}
+    ],"ans":"D","exp":"簽章支持完整性與簽署來源驗證，不自動提供保密、無漏洞或防降版保證。舊版韌體也可能具有有效簽章，須另行執行版本政策。","exp_en":"A signature supports integrity and signing-source authentication, not confidentiality, vulnerability freedom, or downgrade prevention. Older firmware can also have a valid signature, so version policy requires separate enforcement.","references":[{"source":"controls","section":"SI-7(15): code authentication; SC-13: cryptographic protection"}]
+  },
+  {
+    "id":2026108,"domain_id":3,"task_id":"3.9","topic":"多層實體保護與緊急逃生","inspiration":["interpretation"],
+    "q":"資料中心計畫在出口加裝門禁，以防止設備被帶走。設計卻會在斷電時將人員鎖在機房內，且沒有其他合規逃生路徑。哪項要求應優先影響設計修正？",
+    "q_en":"A data center plans exit access control to prevent equipment removal. The design would trap people inside during a power failure, with no other compliant evacuation route. Which requirement should take priority when revising the design?",
+    "options":[
+      {"zh":"維持停電時出口鎖閉，將資產損失降到最低","en":"Keep exits locked during outages to minimize asset loss","why":"不能為資產保護犧牲題目明確指出的人身逃生安全。"},
+      {"zh":"提供符合適用安全要求的逃生方式，再搭配資產保護控制","en":"Provide egress that meets applicable safety requirements, alongside asset-protection controls","why":"設計需兼顧安全撤離，可另用監控與資產管制降低竊取風險。"},
+      {"zh":"只增加門禁備援電池，仍在電力耗盡時將出口鎖閉","en":"Add only backup batteries while keeping the exit locked when power is exhausted","why":"備援電力可延後失效，但沒有消除最終受困的逃生缺口。"},
+      {"zh":"要求受困人員致電遠端保全，待身分查核後才由外部開門","en":"Require trapped staff to call remote security and await external unlocking after identity checks","why":"依賴遠端人員與通訊服務不等於提供可自行使用的緊急逃生方式。"}
+    ],"ans":"B","exp":"資訊資產保護必須協調適用的生命安全要求。美國 OSHA 1910.36(d)(1)-(2) 明定內側開啟出口與設備失效時的逃生要求，作為此設計原則的具體例證；其他地區仍須查核當地規範。本題已排除替代合規路徑，不推定所有門禁必須採同一失效模式。","exp_en":"Asset protection must respect applicable life-safety requirements. US OSHA 1910.36(d)(1)-(2) explicitly addresses opening exits from inside and egress when devices fail, illustrating this design principle; other jurisdictions require their own applicable-code checks. The scenario excludes alternate compliant egress and does not prescribe one failure mode for every door.","references":[{"source":"egress","section":"29 CFR 1910.36(d)(1)-(2): opening exit doors from inside; device failure must not restrict emergency use (US regulatory example)"}]
+  },
+  {
+    "id":2026109,"domain_id":4,"task_id":"4.1","topic":"加密通道與應用攻擊的控制邊界","inspiration":["network"],
+    "q":"公開網站只允許 HTTPS 連線，但授權測試仍可透過正常 TLS 通道送入惡意的應用層輸入。團隊正在評選能在 TLS 終止後分析 HTTP 請求的補充控制。哪個選項最直接符合此需求？",
+    "q_en":"A public website permits only HTTPS, yet authorized testing can submit malicious application-layer input through valid TLS sessions. The team is evaluating an additional control that analyzes HTTP requests after TLS termination. Which option most directly meets this requirement?",
+    "options":[
+      {"zh":"只依 IP 與連接埠判斷的封包過濾規則","en":"Packet-filter rules based only on IP addresses and ports","why":"這種規則不分析題目指定的 HTTP 請求內容。"},
+      {"zh":"僅依來源 IP 的請求速率限制 HTTPS 連線","en":"Rate-limit HTTPS connections solely by source IP request rate","why":"速率限制可降低大量請求的影響，但不能分析低速惡意 HTTP 內容。"},
+      {"zh":"能看見解密後請求並套用適當規則的 WAF","en":"A WAF with visibility into decrypted requests and appropriate rules","why":"其可在指定位置分析 HTTP 內容，符合此補充控制的可見性需求。"},
+      {"zh":"僅提高同一 TLS 連線的對稱式金鑰長度","en":"Only increase the symmetric key length on the same TLS connection","why":"提升通道密碼強度不會使已解密的惡意輸入變成安全。"}
+    ],"ans":"C","exp":"控制必須看得見要分析的資料。WAF 是補充防護，不保證攔截所有攻擊，也不能取代修正應用程式中的根本弱點。","exp_en":"A control needs visibility into the data it analyzes. A WAF is supplementary; it neither guarantees detection of every attack nor replaces correction of application vulnerabilities.","references":[{"source":"controls","section":"SC-7: boundary protection; SI-4: system monitoring"}]
+  },
+  {
+    "id":2026110,"domain_id":4,"task_id":"4.1","topic":"備援線路的共同失效點","inspiration":["network"],
+    "q":"公司向兩家電信商購買備援線路，但兩條線路都經過同一座橋上的纜線管道。管理階層最關心該管道損壞時仍能維持連線。哪項改善最直接處理這個風險？",
+    "q_en":"A company buys redundant links from two carriers, but both use the same cable conduit on a bridge. Management's priority is connectivity if that conduit is damaged. Which improvement most directly addresses this risk?",
+    "options":[
+      {"zh":"驗證並安排不共用該失效路徑的替代連線","en":"Verify and arrange an alternate connection that avoids the shared failure path","why":"供應商不同不等於路徑獨立，需處理實際共同失效點。"},
+      {"zh":"將兩條既有線路都升級到更高頻寬","en":"Upgrade both existing links to higher bandwidth","why":"頻寬增加仍無法避開同一實體管道損壞。"},
+      {"zh":"在兩條既有線路間啟用更快的自動路由切換","en":"Enable faster automatic routing failover between the two existing links","why":"自動切換有助單線故障，但兩條線路同時因共用管道受損而中斷時，沒有可用替代路徑。"},
+      {"zh":"要求兩家供應商提高故障時的費用抵扣","en":"Negotiate larger service credits from both carriers","why":"費用抵扣補償部分損失，不能維持故障當下的連線。"}
+    ],"ans":"A","exp":"備援設計要查核相依性與實體路徑，不只是計算供應商或設備數量。","exp_en":"Redundancy requires checking dependencies and physical paths, not merely counting suppliers or devices.","references":[{"source":"controls","section":"CP-8(2): single points of failure and shared physical lines; CP-8(3): separation of primary and alternate providers"}]
+  }
+]

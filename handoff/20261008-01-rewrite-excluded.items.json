@@ -1,0 +1,999 @@
+[
+ {
+  "id": 15,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 1, Q15",
+  "q_en": "You are completing a review of the controls used to protect a media storage facility in your organization and would like to properly categorize each control that is currently in place. Which of the following control categories accurately describe a fence around a facility? (Select all that apply.)",
+  "options_en": {
+   "A": "Physical",
+   "B": "Detective",
+   "C": "Deterrent",
+   "D": "Preventive"
+  },
+  "book_answer": "A,C,D",
+  "book_explanation_en": "A fence does not have the ability to detect intrusions. It does, however, have the ability to prevent and deter an intrusion. Fences are an example of a physical control.",
+  "q_zh_existing": "您正在完成對組織中媒體儲存設施所使用控制的審查，並希望正確分類目前存在的每項控制。以下哪一類控制準確描述設施周圍的圍欄？（選擇所有適用的選項。）",
+  "exp_zh_existing": "圍欄無法偵測入侵，但它能防止和威懾入侵。圍欄是物理控制的一個例子。"
+ },
+ {
+  "id": 79,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 1, Q79",
+  "q_en": "Ryan is a CISSP-certified cybersecurity professional working in a nonprofit organization. Which of the following ethical obligations apply to his work? (Select all that apply.)",
+  "options_en": {
+   "A": "(ISC)2 Code of Ethics",
+   "B": "Organizational code of ethics",
+   "C": "Federal code of ethics",
+   "D": "RFC 1087"
+  },
+  "book_answer": "A,B",
+  "book_explanation_en": "All (ISC)2 certified professionals are required to comply with the (ISC)2 Code of Ethics. All employees of an organization are required to comply with the organization’s code of ethics. The federal code of ethics (or, more formally, the Code of Ethics for Government S ervice) would not apply to a nonprofit organization, as it only applies to federal employees. RFC 1087 does provide a code of ethics for the internet, but it is not binding on any individual.",
+  "q_zh_existing": "Ryan 是一位持有 CISSP 認證的資安專業人士，工作於一家非營利組織。以下哪些倫理義務適用於他的工作？（選擇所有適用的選項。）",
+  "exp_zh_existing": "所有 (ISC)2 認證專業人士都必須遵守 (ISC)2 職業道德準則。所有組織的員工都必須遵守該組織的職業道德準則。聯邦職業道德準則（或更正式地說，政府服務職業道德準則）不適用於非營利組織，因為它僅適用於聯邦員工。RFC 1087 確實提供了互聯網的職業道德準則，但對任何個人並不具約束力。"
+ },
+ {
+  "id": 99,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 1, Q99",
+  "q_en": "Which of the following would normally be considered a supply chain risk? (Select all that apply.)",
+  "options_en": {
+   "A": "Adversary tampering with hardware prior while being shipped to the end customer",
+   "B": "Adversary hacking into a web server run by the organization in an IaaS environment",
+   "C": "Adversary using social engineering to compromise an employee of a SaaS vendor to gain access to customer accounts",
+   "D": "Adversary conducting a denial-of-service attack using a botnet"
+  },
+  "book_answer": "A,C",
+  "book_explanation_en": "Supply chain risks occur when the adversary is interfering with the delivery of goods or services from a supplier to the customer. This might involve tampering with hardware before the customer receives it or using social engineering to compromise a vendor employee. Hacking into a web server run in an IaaS environment is not a supply chain risk because the web server is already under the control of the customer. Using a botnet to conduct a denial-of-service attack does not involve any supply chain elements.",
+  "q_zh_existing": "以下哪一項通常會被視為供應鏈風險？（選擇所有適用的選項）",
+  "exp_zh_existing": "供應鏈風險發生在對手干擾從供應商到客戶的商品或服務交付時。這可能涉及在客戶收到之前篡改硬體或使用社交工程手段滲透供應商的員工。駭入在 IaaS 環境中運行的網頁伺服器並不是供應鏈風險，因為該網頁伺服器已經在客戶的控制之下。使用僵屍網路進行拒絕服務攻擊也不涉及任何供應鏈元素。"
+ },
+ {
+  "id": 100,
+  "reason": "matching_or_no_single_answer",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 1, Q100",
+  "q_en": "Match the following numbered laws or industry standards to their lettered description: Laws and industry standards 1. GLBA 2. PCI DSS 3. HIPAA 4. SOX Descriptions",
+  "options_en": {
+   "A": "A U.S. law that requires covered financial institutions to provide their customers with a privacy notice on a yearly basis",
+   "B": "A U.S. law that requires internal controls assessments, including IT transaction flows for publicly traded companies",
+   "C": "An industry standard that covers organizations that handle credit cards",
+   "D": "A U.S. law that provides data privacy and security requirements for medical information Chapter Asset Security (Domain 2) SUBDOMAINS: 2.1 Identify and classify information and assets 2.2 Establish information and asset handling requirements 2.3 Provision resources securely 2.4 Manage data lifecycle 2.5 \u0007Ensure appropriate asset retention (e.g. End-of-Life (EOL), End-of-Support (EOS)) 2.6 \u0007Determine data security controls and compliance requirements"
+  },
+  "book_answer": "",
+  "book_explanation_en": "The laws or industry standards match to the descriptions as follows: 1. GLBA: A. A U.S. law that requires covered financial institutions to provide their customers with a privacy notice on a yearly basis 2. PCI DSS: C. An industry standard that covers organizations that handle credit cards 3. HIPAA: D. A U.S. law that provides data privacy and security requirements for medical information 4. SOX: B. A U.S. law that requires internal controls assessments including IT transaction flows for publicly traded companies",
+  "q_zh_existing": "將以下編號的法律或行業標準與其字母描述進行匹配：法律和行業標準 1. GLBA 2. PCI DSS 3. HIPAA 4. SOX 描述",
+  "exp_zh_existing": "這些法律或行業標準與描述的匹配如下："
+ },
+ {
+  "id": 198,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 2, Q98",
+  "q_en": "Which of the following data roles are typically found inside of a company instead of as a third-party contracting relationship? (Select all that apply.)",
+  "options_en": {
+   "A": "Data owners",
+   "B": "Data controllers",
+   "C": "Data custodians",
+   "D": "Data processors"
+  },
+  "book_answer": "A,B,C",
+  "book_explanation_en": "Data owners, controllers, and custodians are typically found inside of a company, while data processors are typically third parties.",
+  "q_zh_existing": "以下哪些資料角色通常存在於公司內部，而不是作為第三方合約關係？（選擇所有適用的選項。）",
+  "exp_zh_existing": "資料擁有者、控制者和保管員通常存在於公司內部，而資料處理者通常是第三方。"
+ },
+ {
+  "id": 200,
+  "reason": "matching_or_no_single_answer",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 2, Q100",
+  "q_en": "Match each of the numbered data elements shown here with one of the lettered categories. You may use the categories once, more than once, or not at all. If a data element matches more than one category, choose the one that is most specific. Data elements 1. Medical records 2. Trade secrets 3. Social Security numbers 4. Driver’s license numbers Categories",
+  "options_en": {
+   "A": "Proprietary data",
+   "B": "Protected health information",
+   "C": "Personally identifiable information Chapter Security Architecture and Engineering (Domain 3) SUBDOMAINS: 3.1 \u0007Research, implement and manage engineering processes using secure design principles 3.2 \u0007Understand the fundamental concepts of security models (e.g., Biba, Star Model, Bell-LaPadula) 3.3 \u0007Select controls based upon system security requirements 3.4 \u0007Understand security capabilities of Information Systems (IS) (e.g., memory protection, Trusted Platform Module (TPM), encryption/decryption) 3.5 \u0007Assess and mitigate the vulnerabilities of security architectures, designs, and solution elements 3.6 Select and determine cryptographic solutions 3.7 Understand methods of cryptanalytic attacks 3.8 Apply security principles to site and facility design 3.9 Design site and facility security controls"
+  },
+  "book_answer": "",
+  "book_explanation_en": "The data elements match with the categories as follows: Data elements 1. Medical records: B. PHI 2. Trade secrets A. Proprietary data 3. Social Security numbers: C. PII 4. Driver’s license numbers: C. PII Medical records are an example of protected health information (PHI). Trade secrets are an example of proprietary data. Social Security numbers and driver’s license numbers are examples of PII; if they were used in a medical context, they may also be PHI, but this question does not ask you to consider them in that context.",
+  "q_zh_existing": "將這裡顯示的每個編號資料元素與字母類別進行匹配。你可以使用這些類別一次、重複使用或完全不使用。如果一個資料元素匹配多個類別，請選擇最具體的那一個。資料元素 1. 醫療記錄 2. 商業機密 3. 社會安全號碼 4. 駕駛執照號碼 類別 A. 專有資料 B. 受保護的健康資訊 C. 個人可識別資訊",
+  "exp_zh_existing": "資料元素與類別的匹配如下：資料元素"
+ },
+ {
+  "id": 236,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 3, Q36",
+  "q_en": "Which of the following statements about system development are correct? (Select all that apply.)",
+  "options_en": {
+   "A": "Systems should be designed to operate in a secure manner if the user performs no other configuration.",
+   "B": "Systems should be designed to fall back to a secure state if they experience an error.",
+   "C": "Systems should be designed to incorporate security as a design feature.",
+   "D": "Systems should be designed in a manner that keeps their functionality as simple as possible."
+  },
+  "book_answer": "A,B,C,D",
+  "book_explanation_en": "All of these statements are correct. The idea that systems should be designed to operate in a secure manner if the user performs no other configuration is the secure defaults principle. The idea that systems should be designed to fall back to a secure state if they experience an error is the fail securely principle. The idea that systems should be designed to incorporate security as a design feature is the security by design principle. The idea that systems should be designed in a manner that keeps their functionality as simple as possible is the keep it simple principle.",
+  "q_zh_existing": "關於系統開發，以下哪些敘述是正確的？（選擇所有適用的選項。）",
+  "exp_zh_existing": "這些敘述都是正確的。系統應設計為以安全的方式運作的想法是安全預設原則。如果使用者不進行其他配置，系統應設計為在發生錯誤時回退到安全狀態的想法是安全失敗原則。系統應設計為將安全性納入設計特徵的想法是設計即安全原則。系統應設計為保持其功能盡可能簡單的想法是簡單為主原則。"
+ },
+ {
+  "id": 292,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 3, Q92",
+  "q_en": "Kristen’s organization suffered a ransomware infection and has lost access to critical business data. She is considering paying the ransom to regain access to her data. Which of the following statements about this payment are correct? (Select all that apply.)",
+  "options_en": {
+   "A": "Payment of the ransom may be illegal.",
+   "B": "Payment of the ransom may result in further demands for payments.",
+   "C": "Payment of the ransom guarantees access to the decryption key.",
+   "D": "Payment of the ransom may cause a data breach."
+  },
+  "book_answer": "A,B",
+  "book_explanation_en": "Payment of a ransom often results in the release of a decryption key, but this is not guaranteed by any means. There is also no link between the payment of a ransom and a future data breach, as an attacker may choose to release confidential information regardless of whether the ransom was paid. Depending upon applicable jurisdictions, payment of a ransom may be illegal under corrupt practices laws or embargoes against terrorist organizations. For example, the U.S. Office of Foreign Assets Control (OFAC) issued an advisory in 2020 stating that ransom payments may violate sanctions. Payment of a ransom may also cause attackers to consider the victim a “mark” and demand future payments in exchange for continued access to their data.",
+  "q_zh_existing": "Kristen 的組織遭受了勒索病毒感染，並失去了對關鍵業務數據的存取權。她正在考慮支付贖金以重新獲得對數據的存取權。以下關於此支付的陳述中，哪些是正確的？（選擇所有適用的選項。）",
+  "exp_zh_existing": "支付贖金通常會導致解密金鑰的釋放，但這並不是保證。支付贖金與未來的數據洩露之間沒有直接關聯，因為攻擊者可能會選擇釋放機密信息，而不管贖金是否已支付。根據適用的法律管轄範圍，支付贖金可能在腐敗行為法或對恐怖組織的禁運下是非法的。例如，美國外國資產控制辦公室（OFAC）在2020年發出了一項建議，指出支付贖金可能違反制裁。支付贖金也可能使攻擊者將受害者視為“目標”，並要求未來的支付以換取持續訪問其數據的權利。"
+ },
+ {
+  "id": 300,
+  "reason": "matching_or_no_single_answer",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 3, Q100",
+  "q_en": "Match the following numbered security models with the appropriate lettered security descriptions: Security models 1. Clark-Wilson 2. Graham-Denning 3. Bell-LaPadula 4. Biba Descriptions",
+  "options_en": {
+   "A": "A method used to pass information over a path not normally used for communication",
+   "B": "The exploitation of the reliance of a system’s behavior on the sequence of events that occur externally",
+   "C": "The time at which the subject checks whether an object is available",
+   "D": "The time at which a subject can access an object",
+   "E": "An access method known only to the developer of the system",
+   "F": "A method that can help prevent buffer overflow attacks Chapter Communication and Network Security (Domain 4) SUBDOMAINS: 4.1 \u0007Assess and implement secure design principles in network architectures 4.2 Secure network components 4.3 \u0007Implement secure communication channels according to design"
+  },
+  "book_answer": "",
+  "book_explanation_en": "The security models match with the descriptions as follows: 1. Clark-Wilson: C. This model uses security labels to grant access to objects via transformation procedures and a restricted interface model. 2. Graham-Denning: D. This model focuses on the secure creation and deletion of subjects and objects using eight primary protection rules or actions. 3. Bell-LaPadula: A. This model blocks lower-classified objects from accessing higherclassified objects, thus ensuring confidentiality. 4. Biba: B. The * property of this model can be summarized as “no write-up.” 101. The architecture security concepts match with the descriptions as follows: 1. Time of check: C. The time at which the subject checks whether an object is available 2. Covert channel: A. A method used to pass information over a path not normally used for communication 3. Time of use: D. The time at which a subject can access an object 4. Maintenance hooks: E. An access method known only to the developer of the system 5. Parameter checking: F. A method that can help prevent buffer overflow attacks 6. Race condition: B. The exploitation of the reliance of a system’s behavior on the sequence of events that occur externally",
+  "q_zh_existing": "將以下編號的安全模型與適當的字母安全描述匹配：安全模型 1. 克拉克-威爾遜 2. 格雷厄姆-丹寧 3. 貝爾-拉帕杜拉 4. 比巴 描述",
+  "exp_zh_existing": "這些安全模型與描述的匹配如下："
+ },
+ {
+  "id": 350,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 4, Q50",
+  "q_en": "Wayne wants to deploy a secure voice communication network. Which of the following techniques should he consider? (Select all that apply.)",
+  "options_en": {
+   "A": "Use a dedicated VLAN for VoIP phones and devices.",
+   "B": "Require the use of SIPS and SRTP.",
+   "C": "Require the use of VPN for all remote VoIP devices.",
+   "D": "Implement a VoIP IPS."
+  },
+  "book_answer": "A,B",
+  "book_explanation_en": "Wayne should consider the use of a dedicated VLAN for VoIP devices to help separate them from other networked devices, and he should also require the use of SIPS and SRTP, both secure protocols that will keep his VoIP traffic encrypted. Requiring the use of VPN for all remote VoIP devices is not necessary if SIPS and SRTP are in use, and a specific IPS for VoIP is not a typical deployment in most organizations.",
+  "q_zh_existing": "Wayne 想要部署一個安全的語音通信網路。他應該考慮哪些技術？（選擇所有適用的選項。）",
+  "exp_zh_existing": "Wayne 應考慮為 VoIP 設備使用專用 VLAN，以幫助將其與其他網路設備分開，並且他還應要求使用 SIPS 和 SRTP，這兩種安全協定將保持他的 VoIP 流量加密。如果使用 SIPS 和 SRTP，則不需要要求所有遠端 VoIP 設備使用 VPN，而針對 VoIP 的特定 IPS 在大多數組織中並不是典型的部署。"
+ },
+ {
+  "id": 362,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 4, Q62",
+  "q_en": "Susan wants to use a set of nonroutable IP addresses for the location’s internal network addresses. Using your knowledge of secure network design principles and IP networking, which of the following IP ranges are usable for that purpose? (Select all that apply.)",
+  "options_en": {
+   "A": "172.16.0.0/12",
+   "B": "192.168.0.0/16",
+   "C": "128.192.0.0/24",
+   "D": "10.0.0.0/8"
+  },
+  "book_answer": "A,B,D",
+  "book_explanation_en": "RFC 1918 defines three address ranges as private (nonroutable) IP address ranges: 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16. Any of these would work, but many organizations use the 192.168.0.0/16 range for smaller sites or opt to carve out sections of the 10.0.0.0/8 range for multiple remote sites.",
+  "q_zh_existing": "Susan 想要為該地點的內部網路地址使用一組不可路由的 IP 地址。根據您對安全網路設計原則和 IP 網路的知識，以下哪些 IP 範圍可用於此目的？（選擇所有適用的選項。）",
+  "exp_zh_existing": "RFC 1918 定義了三個地址範圍作為私有（不可路由）IP 地址範圍：10.0.0.0/8、172.16.0.0/12 和 192.168.0.0/16。這些範圍中的任何一個都可以使用，但許多組織會為較小的站點使用 192.168.0.0/16 範圍，或選擇從 10.0.0.0/8 範圍中劃分出部分供多個遠端站點使用。"
+ },
+ {
+  "id": 365,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 4, Q65",
+  "q_en": "Susan wants to provide 10 gigabit network connections to devices in the facility where the new branch will operate. What connectivity options does she have for structured wiring that can meet those speeds? (Select all that apply.)",
+  "options_en": {
+   "A": "Cat5e",
+   "B": "Fiber",
+   "C": "Cat6",
+   "D": "Coaxial cable"
+  },
+  "book_answer": "B,C",
+  "book_explanation_en": "Fiber-optic cable and Cat6 cable can both run at 10 gigabit speeds. Cat5e and coaxial cable are not rated to those speeds.",
+  "q_zh_existing": "Susan 想要為新分支機構的設備提供 10 Gbps 的網路連接。她有哪些結構化布線的連接選項可以滿足這些速度？（選擇所有適用的選項。）",
+  "exp_zh_existing": "光纖電纜和 Cat6 電纜都可以以 10 Gbps 的速度運行。Cat5e 和同軸電纜不具備這些速度的等級。"
+ },
+ {
+  "id": 385,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 4, Q85",
+  "q_en": "Michelle is told that the organization that she is joining uses an SD-WAN controller architecture to manage their WAN connections. What can she assume about how the network is managed and controlled? (Select all that apply.)",
+  "options_en": {
+   "A": "The network uses predefined rules to optimize performance.",
+   "B": "The network conducts continuous monitoring to support better performance.",
+   "C": "The network uses self-learning techniques to respond to changes in the network.",
+   "D": "All connections are managed by the organization’s primary internet service provider."
+  },
+  "book_answer": "A,B,C",
+  "book_explanation_en": "SD-WAN implementations typically perform all of these functions, combining active data collection via monitoring and response via self-learning and machine intelligence techniques, and then applying predefined rules to take action to make the network perform as desired. SD-WAN does not imply or require that all connections are managed by the organization’s primary internet service provider. In fact, SD-WANs are often used to handle multiple ISPs to allow for failover and redundancy.",
+  "q_zh_existing": "米歇爾被告知她所加入的組織使用 SD-WAN 控制器架構來管理其 WAN 連接。她可以假設該網路是如何管理和控制的？（選擇所有適用的選項。）",
+  "exp_zh_existing": "SD-WAN 實施通常執行所有這些功能，結合通過監控進行的主動數據收集和通過自我學習及機器智慧技術進行的響應，然後應用預定義的規則來採取行動，使網路按預期運行。SD-WAN 並不意味著或要求所有連接都由組織的主要網際網路服務提供商管理。事實上，SD-WAN 通常用於處理多個 ISP，以實現故障轉移和冗餘。"
+ },
+ {
+  "id": 396,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 4, Q96",
+  "q_en": "What are two primary advantages that 5G networks have over 4G networks? (Select all that apply.)",
+  "options_en": {
+   "A": "Anti-jamming features",
+   "B": "Enhanced subscriber identity protection",
+   "C": "Mutual authentication capabilities",
+   "D": "Multifactor authentication"
+  },
+  "book_answer": "B,C",
+  "book_explanation_en": "5G technology includes both a new mutual authentication capability and additional protections for subscriber identities. It does not have specific anti-jamming security features and does not specifically use multifactor authentication.",
+  "q_zh_existing": "5G 網路相較於 4G 網路有哪兩個主要優勢？（選擇所有適用的選項。）",
+  "exp_zh_existing": "5G 技術包含了新的相互身分驗證能力以及對用戶身分的額外保護。它並不具備特定的抗干擾安全功能，也不特別使用多重身分驗證。"
+ },
+ {
+  "id": 442,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 5, Q42",
+  "q_en": "Nick wants to do session management for his web application. Which of the following are common web application session management techniques or methods? (Select all that apply.)",
+  "options_en": {
+   "A": "IP tracking",
+   "B": "Cookies",
+   "C": "URL rewriting",
+   "D": "TLS tokens"
+  },
+  "book_answer": "B,C",
+  "book_explanation_en": "Common session management techniques include the use of cookies, hidden form fields, URL rewriting, and built-in frameworks like Java’s HTTPSession. IP tracking may be included in session information but is not itself a complete session identifier, and TLS token binding is used to make TLS sessions more secure, not to provide session identification.",
+  "q_zh_existing": "Nick 想要為他的網頁應用程式進行會話管理。以下哪些是常見的網頁應用程式會話管理技術或方法？（選擇所有適用的選項。）",
+  "exp_zh_existing": "常見的會話管理技術包括使用 cookies、隱藏表單欄位、URL 重寫，以及像 Java 的 HTTPSession 這樣的內建框架。IP 追蹤可能包含在會話資訊中，但本身並不是完整的會話識別碼，而 TLS 令牌綁定則用於使 TLS 會話更安全，而不是提供會話識別。"
+ },
+ {
+  "id": 453,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 5, Q53",
+  "q_en": "Selah wants to provide accountability for actions performed via her organization’s main line of business application. What controls are most frequently used to provide accountability in a situation like this? (Select all that apply.)",
+  "options_en": {
+   "A": "Enable audit logging.",
+   "B": "Provide every staff member with a unique account and enable multifactor authentication.",
+   "C": "Enable timeand location-based login requirements.",
+   "D": "Provide every staff member with a unique account and require a self-selected password."
+  },
+  "book_answer": "A,B",
+  "book_explanation_en": "Audit logging when combined with user accounts that can reliably be expected to only be accessible to a specific user due to the use of multifactor authentication is frequently used to provide strong accountability for actions taken via systems and applications. A password can be shared, making it less reliable, and time and location requirements are useful security controls but do not impact accountability.",
+  "q_zh_existing": "塞拉希望為她的組織主要業務應用程式中執行的操作提供責任追查。這種情況下最常用的控制措施是什麼？（選擇所有適用的選項。）",
+  "exp_zh_existing": "當稽核日誌與可以可靠預期僅由特定使用者存取的使用者帳號結合時，因使用多因素身分驗證而經常用於提供強大的責任追查。密碼可以被分享，這使其可靠性降低，而基於時間和位置的要求是有用的安全控制，但不影響責任追查。"
+ },
+ {
+  "id": 475,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 5, Q75",
+  "q_en": "Chris wants to control access to his facility while still identifying individuals. He also wants to ensure that the individuals are the people who are being admitted without significant ongoing costs. Which solutions from the following options would meet all of these requirements? (Select all that apply.)",
+  "options_en": {
+   "A": "Security guards and photo identification badges",
+   "B": "RFID badges and readers with PIN pads",
+   "C": "Magstripe badges and readers with PIN pads",
+   "D": "Security guards and magstripe readers"
+  },
+  "book_answer": "B,C",
+  "book_explanation_en": "The best answers in the scenario that Chris faces are either RFID or magstripe readers and PIN pads. Guards create ongoing expenses, and any solution without a PIN will allow a stolen or cloned badge to be used without validating that the person accessing the building is a legitimate user. While a guard can prevent a stolen badge and PIN combination, this is only used in environments where the cost is justifiable.",
+  "q_zh_existing": "克里斯希望控制他設施的訪問，同時識別個人。他還希望確保進入的人是被允許的，而不會產生重大持續成本。以下哪些解決方案可以滿足所有這些要求？（選擇所有適用的選項。）",
+  "exp_zh_existing": "在克里斯面臨的情境中，最佳的答案是 RFID 或磁條讀取器和 PIN 鍵盤。保安人員會產生持續的開支，任何沒有 PIN 的解決方案都會允許被盜或克隆的證件在未驗證進入建築的人是否為合法用戶的情況下使用。雖然保安人員可以防止被盜的證件和 PIN 組合，但這僅在成本可接受的環境中使用。"
+ },
+ {
+  "id": 483,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 5, Q83",
+  "q_en": "Megan’s company wants to use Google accounts to allow users to quickly adopt their web application. What common cloud federation technologies will Megan need to implement? (Select all that apply.)",
+  "options_en": {
+   "A": "Kerberos",
+   "B": "OpenID",
+   "C": "OAuth",
+   "D": "RADIUS"
+  },
+  "book_answer": "B,C",
+  "book_explanation_en": "Google accounts like many cloud identity providers rely on OpenID and OAuth. Kerberos is used for on-premises environments, and RADIUS is frequently used for authentication and authorization for network devices and services like VPN.",
+  "q_zh_existing": "梅根的公司希望使用 Google 帳戶來讓用戶快速採用他們的網路應用程式。梅根需要實施什麼常見的雲端聯邦技術？（選擇所有適用的選項。）",
+  "exp_zh_existing": "Google 帳戶像許多雲端身分提供者一樣依賴於 OpenID 和 OAuth。Kerberos 用於內部環境，而 RADIUS 通常用於網路設備和服務（如 VPN）的身分驗證和授權。"
+ },
+ {
+  "id": 498,
+  "reason": "matching_or_no_single_answer",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 5, Q98",
+  "q_en": "Match the following authorization mechanisms with their descriptions: 1. Role-BAC 2. Rule BAC 3. DAC 4. ABAC 5. MAC",
+  "options_en": {
+   "A": "An access control model enforced by the operating system.",
+   "B": "Permissions or rights are granted based on parameters like an IP address, time, or other specific details that match requirements.",
+   "C": "Sometimes called policy-based access control, this model uses information about the subject to assign permissions.",
+   "D": "A model where subjects with the proper rights can assign or pass those rights to other subjects.",
+   "E": "Used to assign permissions based on job or function."
+  },
+  "book_answer": "",
+  "book_explanation_en": "1. E 2. B 3. D 4. C 5. A",
+  "q_zh_existing": "將以下授權機制與其描述配對：1. 角色基礎存取控制 (RBAC) 2. 規則基礎存取控制 (Rule BAC) 3. 動態存取控制 (DAC) 4. 基於屬性存取控制 (ABAC) 5. 強制存取控制 (MAC)",
+  "exp_zh_existing": "1. E"
+ },
+ {
+  "id": 499,
+  "reason": "matching_or_no_single_answer",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 5, Q99",
+  "q_en": "Match each of the numbered authentication techniques with the appropriate lettered category. Each technique should be matched with exactly one category. Each category may be used once, more than once, or not at all. Authentication technique 1. Password 2. ID card 3. Retinal scan 4. Smartphone token 5. Fingerprint analysis Category",
+  "options_en": {
+   "A": "Something you have",
+   "B": "Something you know",
+   "C": "Something you are"
+  },
+  "book_answer": "",
+  "book_explanation_en": "365 The security controls match with the categories as follows: 1. Password: B. Something you know 2. ID card: A. Something you have 3. Retinal scan: C. Something you are 4. Smartphone token: A. Something you have 5. Fingerprint analysis: C. Something you are",
+  "q_zh_existing": "將每種編號的身分驗證技術與適當的字母類別配對。每種技術應該與恰好一個類別配對。每個類別可以使用一次、多次或根本不使用。身分驗證技術 1. 密碼 2. 身分證 3. 視網膜掃描 4. 智慧型手機令牌 5. 指紋分析 類別 A. 擁有的東西 B. 知道的東西 C. 本身的特徵",
+  "exp_zh_existing": "安全控制與類別的配對如下："
+ },
+ {
+  "id": 500,
+  "reason": "matching_or_no_single_answer",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 5, Q100",
+  "q_en": "Match the following identity and access controls with the asset type they are best suited to protect. Each only has one option. 1. Information assets 2. Systems 3. Mobile devices 4. Facilities 5. Partner applications",
+  "options_en": {
+   "A": "Discretionary access controls",
+   "B": "Badge readers",
+   "C": "Federated identity management",
+   "D": "Biometric authentication",
+   "E": "User accounts with multifactor authentication Chapter Security Assessment and Testing (Domain 6) SUBDOMAINS: 6.1 Design and validate assessment, test, and audit strategies 6.2 Conduct security control testing 6.3 \u0007Collect security process data (e.g. technical and administrative) 6.4 Analyze test output and generate report 6.5 Conduct or facilitate security audits"
+  },
+  "book_answer": "",
+  "book_explanation_en": "1. A 2. E 3. D 4. B 5. C",
+  "q_zh_existing": "將以下身分與存取控制與其最適合保護的資產類型配對。每個選項僅有一個。1. 資訊資產 2. 系統 3. 行動設備 4. 設施 5. 夥伴應用程式",
+  "exp_zh_existing": "1. A"
+ },
+ {
+  "id": 548,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 6, Q48",
+  "q_en": "Susan is reviewing software testing coverage data and sees the information shown in the following figure. What can she determine about this testing process? (Select all answers that apply.) Software Test 100% 80% 60% 40% 20% 0% Test 1 Test 2 Test 3 Test 4 Executed Test Failed Test",
+  "options_en": {
+   "A": "The testing does not have full coverage.",
+   "B": "Test 4 completed with no failures.",
+   "C": "Test 2 failed to run successfully.",
+   "D": "The testing needs to be run a fifth time."
+  },
+  "book_answer": "B,C",
+  "book_explanation_en": "Test 2’s total failure is likely due to a failed test run, but the tests overall show continued improvement with a full success in test 4. At this point, most testing processes would consider the testing complete. This does not show coverage, and there is no reason to run a fifth run if the fourth test was successful.",
+  "q_zh_existing": "蘇珊正在檢視軟體測試覆蓋率數據，並看到以下圖表中的信息。她可以對這個測試過程做出什麼判斷？（選擇所有適用的答案。） 100% 80% 60% 40% 20% 0% 測試 1 測試 2 測試 3 執行的測試 失敗的測試 軟體測試 測試 4",
+  "exp_zh_existing": "測試 2 的總失敗可能是由於測試執行失敗，但整體測試顯示持續改善，測試 4 完全成功。在這個階段，大多數測試過程會認為測試已完成。這並不顯示覆蓋率，如果第四次測試成功，則沒有理由進行第五次測試。"
+ },
+ {
+  "id": 554,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 6, Q54",
+  "q_en": "Michelle is conducting a quantitative business impact assessment and wants to collect data to determine the dollar cost of downtime. What information would she need from outages during the previous year to calculate the cost of those outages to the business? (Select all that apply.)",
+  "options_en": {
+   "A": "The total amount of time the business was down",
+   "B": "The number of personnel hours worked to recover from the outage",
+   "C": "The business lost during the outage per hour in dollars",
+   "D": "The average employee wage per hour"
+  },
+  "book_answer": "A,B,C,D",
+  "book_explanation_en": "All of these are important for the business impact analysis to gather a total cost for downtime. Businesses lose money when they cannot operate the business, but the expense of staff time and effort is also an important consideration.",
+  "q_zh_existing": "米歇爾正在進行定量業務影響評估，並希望收集數據以確定停機的金錢成本。她需要從去年停機事件中收集哪些信息來計算這些停機對業務的成本？（選擇所有適用的選項。）",
+  "exp_zh_existing": "所有這些對於業務影響分析來說都是重要的，以便收集停機的總成本。當業務無法運作時，企業會損失金錢，但員工的時間和努力成本也是一個重要的考量。"
+ },
+ {
+  "id": 595,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 6, Q95",
+  "q_en": "Jacinda wants to measure the effectiveness of her security training as one of her security metrics. Which of the following measures are the most useful for assessing the effectiveness of security awareness training? (Select all that apply.)",
+  "options_en": {
+   "A": "How many people took the training",
+   "B": "The level of security awareness before and after the training",
+   "C": "The length of the training in hours",
+   "D": "The number of training events each individual attended this year"
+  },
+  "book_answer": "A,B",
+  "book_explanation_en": "The number of staff who took a given training and the average change in their awareness from before the training to after the training can provide insight into how many trained staff you have and how impactful the training was. Over time, this will allow you to determine if your training is helping and if awareness is increasing. The length of the training does not assess its impact; in addition, the number of events each individual attended does not mean that staff are becoming more aware.",
+  "q_zh_existing": "Jacinda 想要衡量她的安全訓練的有效性，作為她的安全指標之一。以下哪些措施對於評估安全意識訓練的有效性最有用？（選擇所有適用的選項。）",
+  "exp_zh_existing": "參加特定訓練的員工數量以及他們在訓練前後的意識平均變化可以提供有關訓練員工數量及訓練影響力的見解。隨著時間的推移，這將使您能夠確定您的訓練是否有幫助，以及意識是否在提高。訓練的時長並不評估其影響；此外，每個人參加的事件數量並不意味著員工的意識在提高。"
+ },
+ {
+  "id": 600,
+  "reason": "matching_or_no_single_answer",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 6, Q100",
+  "q_en": "Alex is using nmap to perform port scanning of a system, and he receives three different port status messages in the results. Match each of the numbered status messages with the appropriate lettered description. You should use each item exactly once. Status message 1. Open 2. Closed 3. Filtered Description",
+  "options_en": {
+   "A": "The port is accessible on the remote system, but no application is accepting connections on that port.",
+   "B": "The port is not accessible on the remote system.",
+   "C": "The port is accessible on the remote system, and an application is accepting connections on that port. Chapter Security Operations (Domain 7) SUBDOMAINS: 7.1 Understand and comply with investigations 7.2 Conduct logging and monitoring activities 7.3 \u0007Perform Configuration Management (CM) (e.g., provisioning, baselining, automation) 7.4 Apply foundational security operations concepts 7.5 Apply resource protection 7.6 Conduct incident management 7.7 \u0007Operate and maintain detective and preventative measures 7.8 \u0007Implement and support patch and vulnerability management 7.9 \u0007Understand and participate in change management processes 7.10 \u0007Implement recovery strategies 7.11 \u0007Implement Disaster Recovery (DR) processes 7.12 \u0007Test Disaster Recovery Plans (DRP) 7.13 \u0007Participate in Business Continuity (BC) planning and exercises 7.14 \u0007Implement and manage physical security 7.15 \u0007Address personnel safety and security concerns"
+  },
+  "book_answer": "",
+  "book_explanation_en": "The status messages match with the descriptions as follows: 1. Open: C. The port is accessible on the remote system and an application is accepting connections on that port. 2. Closed: B. The port is not accessible on the remote system. 3. Filtered: A. The port is accessible on the remote system, but no application is accepting connections on that port.",
+  "q_zh_existing": "Alex 正在使用 nmap 對系統進行端口掃描，他在結果中收到了三個不同的端口狀態消息。將每個編號的狀態消息與適當的字母描述匹配。您應該每個項目僅使用一次。狀態消息 1. 開放 2. 關閉 3. 過濾 描述 A. 該端口在遠端系統上可訪問，但沒有應用程式接受該端口的連接。 B. 該端口在遠端系統上不可訪問。 C. 該端口在遠端系統上可訪問，並且有應用程式接受該端口的連接。",
+  "exp_zh_existing": "狀態消息與描述的匹配如下："
+ },
+ {
+  "id": 615,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 7, Q15",
+  "q_en": "How often should Gary and his team conduct a review of the privileged access that a user has to sensitive systems? (Select all that apply.)",
+  "options_en": {
+   "A": "On a periodic basis",
+   "B": "When a user leaves the organization",
+   "C": "When a user changes roles",
+   "D": "On a daily basis"
+  },
+  "book_answer": "A,B,C",
+  "book_explanation_en": "Privileged access reviews are one of the most critical components of an organization’s security program because they ensure that only authorized users have access to perform the most sensitive operations. They should take place whenever a user with privileged access leaves the organization or changes roles as well as on a regular, recurring basis. However, it is not reasonable to expect that these time-consuming reviews would take place on a daily basis.",
+  "q_zh_existing": "Gary 和他的團隊應該多久進行一次對使用者對敏感系統的特權存取的審查？（選擇所有適用的選項。）",
+  "exp_zh_existing": "特權存取審查是組織安全計畫中最關鍵的組成部分之一，因為它們確保只有授權使用者能夠執行最敏感的操作。這些審查應在特權存取的使用者離開組織或變更角色時進行，並且應定期、定期地進行。然而，期望這些耗時的審查每天進行是不合理的。"
+ },
+ {
+  "id": 624,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 7, Q24",
+  "q_en": "Which of the following would normally be considered an example of a disaster when performing disaster recovery planning? (Select all that apply.)",
+  "options_en": {
+   "A": "Hacking incident",
+   "B": "Flood",
+   "C": "Fire",
+   "D": "Terrorism"
+  },
+  "book_answer": "A,B,C,D",
+  "book_explanation_en": "A disaster is any event that can disrupt normal IT operations and can be either natural or manmade. Hacking and terrorism are examples of manmade disasters, while flooding and fire are examples of natural disasters.",
+  "q_zh_existing": "在執行災難復原計畫時，以下哪一項通常被視為災難的例子？（選擇所有適用的項目）",
+  "exp_zh_existing": "災難是任何可以中斷正常 IT 操作的事件，可能是自然或人為的。駭客事件和恐怖主義是人為災難的例子，而洪水和火災則是自然災難的例子。"
+ },
+ {
+  "id": 630,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 7, Q30",
+  "q_en": "Beth is creating a new cybersecurity incident response team (CSIRT) and would like to determine the appropriate team membership. Which of the following groups would she normally include? (Select all that apply.)",
+  "options_en": {
+   "A": "Information security",
+   "B": "Law enforcement",
+   "C": "Senior management",
+   "D": "Public affairs"
+  },
+  "book_answer": "A,C,D",
+  "book_explanation_en": "CSIRT representation normally includes at least representatives of senior management, information security professionals, legal representatives, public affairs staff, and engineering/technical staff. Law enforcement personnel would not be included on such a team and would only be consulted as necessary.",
+  "q_zh_existing": "貝絲正在建立一個新的網路安全事件響應小組 (CSIRT)，並希望確定適當的團隊成員。以下哪一組通常會被她納入？（選擇所有適用的選項。）",
+  "exp_zh_existing": "CSIRT 的成員通常至少包括高層管理、資訊安全專業人員、法律代表、公共事務人員以及工程/技術人員。執法人員不會被納入這樣的團隊，僅在必要時進行諮詢。"
+ },
+ {
+  "id": 644,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 7, Q44",
+  "q_en": "Which one of the following is an example of a computer security incident? (Select all that apply.)",
+  "options_en": {
+   "A": "Failure of a backup to complete properly",
+   "B": "System access recorded in a log",
+   "C": "Unauthorized vulnerability scan of a file server",
+   "D": "Update of antivirus signatures"
+  },
+  "book_answer": "A,C",
+  "book_explanation_en": "Security incidents negatively affect the confidentiality, integrity, or availability of information or assets and/or violate a security policy. The unauthorized vulnerability scan of a server does violate security policy and may negatively affect the security of that system, so it qualifies as a security incident. The failure of a backup to complete properly jeopardizes availability and is, therefore, also a security incident. The logging of system access and update of antivirus signatures are all routine actions that do not violate policy or jeopardize security, so they are all events rather than incidents.",
+  "q_zh_existing": "以下哪一項是電腦安全事件的例子？（選擇所有適用的選項。）",
+  "exp_zh_existing": "安全事件對資訊或資產的機密性、完整性或可用性產生負面影響，並/或違反安全政策。對伺服器的未經授權的弱點掃描確實違反了安全政策，並可能對該系統的安全性產生負面影響，因此它符合安全事件的定義。備份未能正確完成危及可用性，因此也是一個安全事件。系統訪問的記錄和防毒簽名的更新都是不違反政策或危及安全的例行行為，因此它們都是事件而非事件。"
+ },
+ {
+  "id": 671,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 7, Q71",
+  "q_en": "Which of the following events would constitute a security incident? (Select all that apply.)",
+  "options_en": {
+   "A": "An attempted network intrusion",
+   "B": "A successful database intrusion",
+   "C": "A malware infection",
+   "D": "A successful attempt to access a file",
+   "E": "A violation of a confidentiality policy",
+   "F": "An unsuccessful attempt to remove information from a secured area"
+  },
+  "book_answer": "A,B,C,E,F",
+  "book_explanation_en": "Any attempt to undermine the security of an organization or violation of a security policy is a security incident. All of the events described meet this definition and should be treated as an incident, with one exception. A successful attempt to access a file is certainly a security event, but it is not a security incident unless it is established that the individual accessing the file was not authorized to do so.",
+  "q_zh_existing": "以下哪一項事件構成安全事件？（選擇所有適用的選項。）",
+  "exp_zh_existing": "正確答案為 A、B、C、E、F。任何試圖破壞組織安全或違反安全政策的行為都是安全事件。所有描述的事件都符合這一定義，應被視為事件，唯一的例外是：成功訪問檔案的嘗試無疑是一個安全事件，但除非確定訪問該檔案的個體未獲授權，否則不算作安全事件。"
+ },
+ {
+  "id": 672,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 7, Q72",
+  "q_en": "Amanda is configuring her organization’s firewall to implement egress filtering. Which one of the following traffic types should not be blocked by her organization’s egress filtering policy? (Select all that apply.)",
+  "options_en": {
+   "A": "Traffic rapidly scanning many IP addresses on port 22",
+   "B": "Traffic with a broadcast destination",
+   "C": "Traffic with a source address from an external network",
+   "D": "Traffic with a destination address on an external network"
+  },
+  "book_answer": "A,B,C",
+  "book_explanation_en": "Egress filtering scans outbound traffic for potential security policy violations. This includes traffic that is likely malicious, such as an outbound SSH scan on port 22. It also includes traffic that appears to be part of an attack or misconfiguration, such as sending traffic to a broadcast destination address. Finally, it includes spoofed traffic generated by internal systems, which may bear a source address from an external network. The normal traffic that the firewall should expect to see is that bearing a destination address on an external network.",
+  "q_zh_existing": "Amanda 正在配置她組織的防火牆以實施出口過濾。以下哪一種流量類型不應被她組織的出口過濾政策阻擋？（選擇所有適用的選項。）",
+  "exp_zh_existing": "出口過濾會掃描出站流量以檢查潛在的安全政策違規行為。這包括可能是惡意的流量，例如在 22 號端口上的出站 SSH 掃描。它還包括看起來是攻擊或錯誤配置的一部分的流量，例如發送流量到廣播目的地地址。最後，它還包括由內部系統生成的偽造流量，這些流量可能具有來自外部網路的源地址。防火牆應預期看到的正常流量是具有外部網路目的地地址的流量。"
+ },
+ {
+  "id": 685,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 7, Q85",
+  "q_en": "Nancy is leading an effort to modernize her organization’s antimalware protection and would like to add endpoint detection and response (EDR) capabilities. Which of the following actions are normally supported by EDR systems? (Select all that apply.)",
+  "options_en": {
+   "A": "Analyzing endpoint memory, filesystem, and network activity for signs of malicious activity",
+   "B": "Automatically isolating possible malicious activity to contain the potential damage",
+   "C": "Conducting simulated phishing campaigns",
+   "D": "Integration with threat intelligence sources"
+  },
+  "book_answer": "A,B,D",
+  "book_explanation_en": "EDR platforms do not conduct simulated phishing campaigns. The most common features of EDR systems are analyzing endpoint memory, filesystem, and network activity for signs of malicious activity; isolating possible malicious activity to contain the potential damage; integrating with threat intelligence sources; and integrating with other incident response mechanisms.",
+  "q_zh_existing": "Nancy 正在領導一項現代化她組織的反惡意軟體保護的努力，並希望增加端點偵測與回應 (EDR) 功能。以下哪些行動通常是 EDR 系統所支持的？（選擇所有適用的選項。）",
+  "exp_zh_existing": "EDR 平台不進行模擬釣魚活動。EDR 系統最常見的功能是分析端點記憶體、檔案系統和網路活動以尋找惡意活動的跡象；自動隔離可能的惡意活動以控制潛在損害；與威脅情報來源整合；以及與其他事件回應機制整合。"
+ },
+ {
+  "id": 699,
+  "reason": "matching_or_no_single_answer",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 7, Q99",
+  "q_en": "Match each of the numbered terms with its correct lettered definition: Terms 1. Honeypot 2. Honeynet 3. Pseudoflaw 4. Darknet Definitions",
+  "options_en": {
+   "A": "An intentionally designed vulnerability used to lure in an attacker",
+   "B": "A network set up with intentional vulnerabilities",
+   "C": "A system set up with intentional vulnerabilities",
+   "D": "A monitored network without any hosts"
+  },
+  "book_answer": "",
+  "book_explanation_en": "The terms match with the definitions as follows: 1. Honeypot: C. A system set up with intentional vulnerabilities 2. Honeynet: B. A network set up with intentional vulnerabilities 3. Pseudoflaw: A. An intentionally designed vulnerability used to lure in an attacker 4. Darknet: D. A monitored network without any hosts A darknet is a segment of unused network address space that should have no network activity and, therefore, may be easily used to monitor for illicit activity. A honeypot is a decoy computer system used to bait intruders into attacking. A honeynet is a network of multiple honeypots that creates a more sophisticated environment for intruders to explore. A pseudoflaw is a false vulnerability in a system that may attract an attacker.",
+  "q_zh_existing": "將每個編號的術語與其正確的字母定義匹配：術語 1. 蜜罐 2. 蜜網 3. 假弱點 4. 黑網 定義",
+  "exp_zh_existing": "這些術語與定義的匹配如下："
+ },
+ {
+  "id": 700,
+  "reason": "matching_or_no_single_answer",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 7, Q100",
+  "q_en": "Match each of the numbered types of recovery capabilities to their correct lettered definition: Terms 1. Hot site 2. Cold site 3. Warm site 4. Service bureau Definitions",
+  "options_en": {
+   "A": "An organization that can provide on-site or off-site IT services in the event of a disaster",
+   "B": "A site with dedicated storage and real-time data replication, often with shared equipment that allows restoration of service in a very short time",
+   "C": "A site that relies on shared storage and backups for recovery",
+   "D": "A rented space with power, cooling, and connectivity that can accept equipment as part of a recovery effort Chapter Software Development Security (Domain 8) SUBDOMAINS 8.1 \u0007Understand and integrate security into the Software Development Life Cycle (SDLC) 8.2 \u0007Identify and apply security controls in software development ecosystems 8.3 Assess the effectiveness of software security 8.4 Assess security impact of acquired software 8.5 Define and apply secure coding guidelines and standards"
+  },
+  "book_answer": "",
+  "book_explanation_en": "The terms match with the definitions as follows: 1. Hot site: B. A site with dedicated storage and real-time data replication, often with shared equipment that allows restoration of service in a very short time 2. Cold site: D. A rented space with power, cooling, and connectivity that can accept equipment as part of a recovery effort 3. Warm site: C. A site that relies on shared storage and backups for recovery 4. Service bureau: A. An organization that can provide on-site or off-site IT services in the event of a disaster",
+  "q_zh_existing": "將每個編號的恢復能力類型與其正確的字母定義匹配：術語 1. 熱備援站 2. 冷備援站 3. 溫備援站 4. 服務局 定義",
+  "exp_zh_existing": "這些術語與定義的匹配如下："
+ },
+ {
+  "id": 702,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 8, Q2",
+  "q_en": "Darren is conducting a threat hunting exercise and would like to look for botnet indicators of compromise. Which of the following are common ways that attackers leverage botnets? (Select all that apply.)",
+  "options_en": {
+   "A": "Mining cryptocurrency",
+   "B": "Conducting brute-force attacks",
+   "C": "Scanning for vulnerable systems",
+   "D": "Conducting man-in-the-middle attacks"
+  },
+  "book_answer": "A,B,C",
+  "book_explanation_en": "Botnets are used for a wide variety of malicious purposes, including scanning the network for vulnerable systems, conducting brute-force attacks against other systems, mining cryptocurrency, and sending out spam messages. They are not commonly used to conduct man-in-the-middle attacks, which are normally waged through DNS poisoning or similar mechanisms.",
+  "q_zh_existing": "達倫正在進行威脅獵捕演習，並希望尋找僵屍網路的妥協指標。以下哪幾項是攻擊者利用僵屍網路的常見方式？（選擇所有適用的選項。）",
+  "exp_zh_existing": "僵屍網路被用於各種惡意目的，包括掃描網路以尋找易受攻擊的系統、對其他系統進行暴力破解攻擊、挖掘加密貨幣和發送垃圾郵件。它們通常不會用於進行中間人攻擊，這通常是通過 DNS 中毒或類似機制進行的。"
+ },
+ {
+  "id": 709,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 8, Q9",
+  "q_en": "Joshua is developing a software threat modeling program for his organization. Which of the following are appropriate goals for the program? (Select all that apply.)",
+  "options_en": {
+   "A": "To reduce the number of security-related design flaws",
+   "B": "To reduce the number of security-related coding flaws",
+   "C": "To reduce the severity of non-security-related flaws",
+   "D": "To reduce the number of threat vectors"
+  },
+  "book_answer": "A,B,C",
+  "book_explanation_en": "Software threat modeling is designed to reduce the number of security-related design and coding flaws as well as the severity of other flaws. The developer or evaluator of software has no control over the threat environment, because it is external to the organization.",
+  "q_zh_existing": "Joshua 正在為他的組織開發一個軟體威脅建模程序。以下哪項是該程序的適當目標？（選擇所有適用的選項。）",
+  "exp_zh_existing": "軟體威脅建模旨在減少與安全相關的設計和程式碼缺陷的數量，以及其他缺陷的嚴重性。軟體的開發者或評估者無法控制威脅環境，因為它是組織外部的。"
+ },
+ {
+  "id": 793,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 8, Q93",
+  "q_en": "Brian is helping implement a new software testing methodology for his organization and would like to review the completeness of his toolkit. Which of the following would be considered dynamic application security testing (DAST) tools? (Select all that apply.)",
+  "options_en": {
+   "A": "Code review",
+   "B": "Fuzzing",
+   "C": "Static analysis",
+   "D": "Web application vulnerability scanning"
+  },
+  "book_answer": "B,D",
+  "book_explanation_en": "Dynamic application security tools conduct their testing by actually executing the code. This is the case for both fuzzing and web application vulnerability scanning. Code reviews and static analysis packages analyze the code itself but do not execute it, making them static application security testing (SAST) tools.",
+  "q_zh_existing": "Brian 正在協助實施一種新的軟體測試方法，並希望檢視他的工具包的完整性。以下哪一項會被視為動態應用程式安全測試 (DAST) 工具？（選擇所有適用的選項。）",
+  "exp_zh_existing": "動態應用程式安全工具通過實際執行程式碼來進行測試。模糊測試和網頁應用程式漏洞掃描都是這樣的情況。程式碼審查和靜態分析工具分析程式碼本身，但不執行它，因此它們是靜態應用程式安全測試 (SAST) 工具。"
+ },
+ {
+  "id": 799,
+  "reason": "matching_or_no_single_answer",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 8, Q99",
+  "q_en": "Match the numbered code testing methods to their lettered definition: Code testing methods 1. Regression testing 2. Integration testing 3. Unit testing 4. System testing Definitions",
+  "options_en": {
+   "A": "Testing on a complete integrated product",
+   "B": "A testing method that focuses on modules or smaller sections of code for testing",
+   "C": "A testing method that is used to verify that previously tested software performs the same way after changes are made",
+   "D": "A testing method used to validate how software modules work together"
+  },
+  "book_answer": "",
+  "book_explanation_en": "The code testing methods match to their definitions as follows: 1. Regression testing: C. A testing method that is used to verify that previously tested software performs the same way after changes are made 2. Integration testing: D. A testing method used to validate how software modules work together 3. Unit testing: B. A testing method that focuses on modules or smaller sections of code for testing 4. System testing: A. Testing on a complete integrated product",
+  "q_zh_existing": "將編號的程式碼測試方法與其字母定義配對：程式碼測試方法 1. 回歸測試 2. 整合測試 3. 單元測試 4. 系統測試 定義",
+  "exp_zh_existing": "程式碼測試方法與其定義的配對如下："
+ },
+ {
+  "id": 800,
+  "reason": "matching_or_no_single_answer",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 8, Q100",
+  "q_en": "Match the following numbered terms to their lettered definitions: 1. Session hijacking 2. Cross-site scripting 3. Cross-site request forgery 4. SQL injection",
+  "options_en": {
+   "A": "An attack that injects a malicious script into otherwise trusted websites",
+   "B": "An attack that is designed to execute commands against a database via an insecure web application",
+   "C": "An exploitation method that often involves cookies or keys to gain unauthorized access to a computer or service",
+   "D": "An attack that forces a user to execute unwanted actions in a website or application they are currently logged into"
+  },
+  "book_answer": "",
+  "book_explanation_en": "The terms match to their definitions as follows: 1. Session hijacking: C. An exploitation method that often involves cookies or keys to gain unauthorized access to a computer or service 2. Cross-site scripting: A. An attack that injects a malicious script into otherwise trusted websites 3. Cross-site request forgery: D. An attack that forces a user to execute unwanted actions in a website or application they are currently logged in to 4. SQL injection: B. An attack that is designed to execute commands against a database via an insecure web application",
+  "q_zh_existing": "將以下編號的術語與其字母定義配對：1. 會話劫持 2. 跨站腳本 3. 跨站請求偽造 4. SQL 注入",
+  "exp_zh_existing": "這些術語與其定義的配對如下："
+ },
+ {
+  "id": 801,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 9, Q1",
+  "q_en": "Lisa is attempting to prevent her network from being targeted by IP spoofing attacks as well as preventing her network from being the source of those attacks. Which of the following rules are best practices that Lisa should configure at her network border? (Select all that apply.)",
+  "options_en": {
+   "A": "Block packets with internal source addresses from entering the network.",
+   "B": "Block packets with external source addresses from leaving the network.",
+   "C": "Block packets with public IP addresses from entering the network.",
+   "D": "Block packets with private IP addresses from exiting the network."
+  },
+  "book_answer": "A,B,D",
+  "book_explanation_en": "Packets with public IP addresses will routinely be allowed to enter the network, so you should not create a rule to block them, making this the correct answer. Packets with internal source addresses should never originate from outside the network, so they should be blocked from entering the network. Packets with external source addresses should never be found on the internal network, so they should be blocked from leaving the network. Finally, private IP addresses should never be used on the internet, so packets containing private IP addresses should be blocked from leaving the network.",
+  "q_zh_existing": "Lisa 正試圖防止她的網路受到 IP 偽裝攻擊的目標，同時也防止她的網路成為這些攻擊的來源。以下哪些規則是 Lisa 應該在她的網路邊界配置的最佳實踐？（選擇所有適用的選項。）",
+  "exp_zh_existing": "正確選項是 C。阻擋公共 IP 地址的封包進入網路可以有效防止來自外部的攻擊。選項 A 和 B 雖然有助於保護網路，但不完全針對 IP 偽裝攻擊。選項 D 則不會對防止攻擊有幫助，因為私有 IP 地址通常不會在公共網路上使用。"
+ },
+ {
+  "id": 803,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 9, Q3",
+  "q_en": "Fran is building a forensic analysis workstation and is selecting a forensic disk controller to include in the setup. Which of the following are functions of a forensic disk controller? (Select all that apply.)",
+  "options_en": {
+   "A": "Preventing the modification of data on a storage device",
+   "B": "Returning data requested from the device",
+   "C": "Reporting errors sent by the device to the forensic host",
+   "D": "Blocking read commands sent to the device"
+  },
+  "book_answer": "A,B,C",
+  "book_explanation_en": "A forensic disk controller performs four functions. One of those, write blocking, intercepts write commands sent to the device and prevents them from modifying data on the device. The other three functions include returning data requested by a read operation, returning access-significant information from the device, and reporting errors from the device back to the forensic host. The controller should not prevent read commands from being sent to the device because those commands may return crucial information.",
+  "q_zh_existing": "Fran 正在建立一個取證分析工作站，並選擇一個取證磁碟控制器來包含在設置中。以下哪些是取證磁碟控制器的功能？（選擇所有適用的選項。）",
+  "exp_zh_existing": "正確選項是 A、B、C。取證磁碟控制器執行四個功能。其中一個是寫入阻擋，攔截發送到設備的寫入命令，防止其修改設備上的數據。其他三個功能包括返回讀取操作請求的數據、返回設備的訪問重要信息，以及將設備的錯誤報告回取證主機。控制器不應該阻止發送到設備的讀取命令，因為這些命令可能返回關鍵信息。"
+ },
+ {
+  "id": 820,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 9, Q20",
+  "q_en": "Barb is reviewing the compliance obligations facing her organization and the types of liability that each one might incur. Which of the following laws and regulations may involve criminal penalties if violated? (Select all that apply.)",
+  "options_en": {
+   "A": "FERPA",
+   "B": "HIPAA",
+   "C": "SOX",
+   "D": "PCI DSS"
+  },
+  "book_answer": "B,C",
+  "book_explanation_en": "The Health Insurance Portability and Accountability Act (HIPAA) is a U.S. law governing the healthcare sector that does provide for criminal penalties. The Sarbanes–Oxley (SOX) Act governs publicly traded corporations and also provides for criminal penalties. The Family Educational Rights and Privacy Act (FERPA) is a U.S. law governing educational records, but it does not provide for criminal penalties. PCI DSS, the Payment Card Industry Data Security Standard, is an industry standard for credit card operations and handling. Because it is not a law, PCI DSS violations cannot incur criminal sanctions.",
+  "q_zh_existing": "巴布正在審查她的組織面臨的合規義務以及每一項可能產生的責任類型。以下哪一項法律和法規如果違反可能涉及刑事處罰？（選擇所有適用的選項。）",
+  "exp_zh_existing": "健康保險可攜性與責任法案（HIPAA）是美國法律，規範醫療保健行業，確實提供刑事處罰。薩班斯-奧克斯利法案（SOX）規範上市公司，也提供刑事處罰。家庭教育權利與隱私法（FERPA）是美國法律，規範教育記錄，但不提供刑事處罰。支付卡產業資料安全標準（PCI DSS）是信用卡操作和處理的行業標準，因為它不是法律，因此違反 PCI DSS 不能產生刑事制裁。"
+ },
+ {
+  "id": 822,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 9, Q22",
+  "q_en": "Daniel is selecting a new mobile device management (MDM) solution for his organization and is writing the RFP. He is trying to decide what features he should include as requirements after aligning his organization’s security needs with an MDM platform’s capabilities. Which of the following are typical capabilities of MDM solutions? (Select all that apply.)",
+  "options_en": {
+   "A": "Remotely wiping the contents of a mobile device",
+   "B": "Assuming control of a nonregistered BYOD mobile device",
+   "C": "Enforcing the use of device encryption",
+   "D": "Managing device backups"
+  },
+  "book_answer": "A,C,D",
+  "book_explanation_en": "MDM products do not have the capability of assuming control of a device not currently managed by the organization. This would be equivalent to hacking into a device owned by someone else and might constitute a crime. They do normally provide the ability to manage device backups, enforce the use of encryption, and remotely wipe the contents of mobile devices.",
+  "q_zh_existing": "Daniel 正在為他的組織選擇一個新的行動裝置管理（MDM）解決方案，並正在撰寫 RFP。他試圖決定在將組織的安全需求與 MDM 平台的能力對齊後，應該包含哪些功能作為要求。以下哪些是 MDM 解決方案的典型功能？（選擇所有適用的選項。）",
+  "exp_zh_existing": "MDM 產品無法控制目前未由組織管理的裝置。這相當於駭入他人擁有的裝置，可能構成犯罪。它們通常提供管理裝置備份、強制使用加密以及遠端清除行動裝置內容的能力。"
+ },
+ {
+  "id": 832,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 9, Q32",
+  "q_en": "Which of the following data assets may be safely and effectively disposed of using shredding? (Select all that apply.)",
+  "options_en": {
+   "A": "Paper records",
+   "B": "Credit cards",
+   "C": "Removable media",
+   "D": "SSD hard drives"
+  },
+  "book_answer": "A,B,C,D",
+  "book_explanation_en": "Traditional office shredding machines may be used for the disposal of paper records and, depending upon their grade, may also be able to shred credit cards. Industrial shredders are capable of destroying larger pieces of equipment, including removable media and hard drives.",
+  "q_zh_existing": "以下哪些資料資產可以安全且有效地使用粉碎機處理？（選擇所有適用的選項）",
+  "exp_zh_existing": "傳統的辦公室粉碎機可用於處理紙本紀錄，並且根據其等級，可能也能粉碎信用卡。工業粉碎機能夠摧毀更大的設備，包括可移除媒體和硬碟。"
+ },
+ {
+  "id": 854,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 9, Q54",
+  "q_en": "John is developing a tangible asset inventory for his organization. Which of the following items would most likely be included in this inventory? (Select all that apply.)",
+  "options_en": {
+   "A": "Intellectual property",
+   "B": "Server hardware",
+   "C": "Files stored on servers",
+   "D": "Mobile devices"
+  },
+  "book_answer": "B,D",
+  "book_explanation_en": "Tangible asset inventories include physical items owned by the organization. This would include server hardware and mobile devices. Intellectual property and files stored on a server are not tangible property and would instead be included in an intangible asset inventory.",
+  "q_zh_existing": "John 正在為他的組織開發有形資產清單。以下哪項最有可能被包含在此清單中？（選擇所有適用的項目。）",
+  "exp_zh_existing": "有形資產清單包括組織擁有的實體項目。這將包括伺服器硬體和行動裝置。智慧財產和儲存在伺服器上的檔案則不是有形財產，而應包含在無形資產清單中。"
+ },
+ {
+  "id": 865,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 9, Q65",
+  "q_en": "Matt is designing a set of information handling requirements for his organization and would like to draw upon common industry practices. Which of the following practices should Matt implement? (Select all that apply.)",
+  "options_en": {
+   "A": "Labeling both paper and electronic documents with their classification level",
+   "B": "Automatically granting senior executives full access to all classified information",
+   "C": "Automatically granting visitors access to information classified at the lowest level of sensitivity",
+   "D": "Encrypting sensitive information in storage and at rest"
+  },
+  "book_answer": "A,D",
+  "book_explanation_en": "Organizations should always label classified information in whatever form, paper or electronic, that it appears. This allows employees to apply proper handling procedures. It is also a common practice to encrypt sensitive information both at rest and in transit. Organizations should grant access to classified information on a need-to-know basis. Automatically granting access to information, whether it is to a visitor or a senior executive, should not occur.",
+  "q_zh_existing": "馬特正在為他的組織設計一套資訊處理要求，並希望借鑒常見的行業實踐。以下哪項實踐應該由馬特實施？（選擇所有適用的選項。）",
+  "exp_zh_existing": "組織應始終對以任何形式出現的機密資訊（無論是紙本還是電子）進行標註。這使員工能夠應用適當的處理程序。對敏感資訊進行靜態和傳輸加密也是一種常見做法。組織應根據知其所需原則授予對機密資訊的存取權。無論是對訪客還是高層主管，自動授予資訊存取權是不應該發生的。"
+ },
+ {
+  "id": 871,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 9, Q71",
+  "q_en": "Which of the following statements about SSAE-18 are correct? (Select all that apply.)",
+  "options_en": {
+   "A": "It mandates a specific control set.",
+   "B": "It is an attestation standard.",
+   "C": "It is used for external audits.",
+   "D": "It uses a framework, including SOC 1, SOC 2, and SOC 3 reports."
+  },
+  "book_answer": "B,C,D",
+  "book_explanation_en": "SSAE-18 does not assert specific controls. Instead, it reviews the use and application of controls in an audited organization. It is an attestation standard, used for external audits, and forms part of the underlying framework for SOC 1, 2, and 3 reports.",
+  "q_zh_existing": "關於 SS AE-18，以下哪項敘述是正確的？（選擇所有適用的選項。）",
+  "exp_zh_existing": "SS AE-18 並不聲明特定的控制措施。相反，它審查被審計組織中控制措施的使用和應用。它是一個驗證標準，用於外部審計，並且是 SOC 1、2 和 3 報告的基礎框架的一部分。"
+ },
+ {
+  "id": 877,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 9, Q77",
+  "q_en": "Seth is designing the physical security controls for a new facility being constructed by his organization. He would like to deter attacks to the extent possible. Which of the following controls serve as deterrents? (Select all that apply.)",
+  "options_en": {
+   "A": "Motion detectors",
+   "B": "Guard dogs",
+   "C": "Mantraps",
+   "D": "Lighting"
+  },
+  "book_answer": "B,D",
+  "book_explanation_en": "Deterrent controls seek to prevent an intruder from attempting an attack in the first place. Guard dogs have an intimidating presence that serves this purpose well. They do also serve to deny, detect, and delay intrusions depending upon their training. Lighting also deters attacks by making potential intrusions more visible, reducing the likelihood that an intruder will enter a well-lit area. Mantraps are intended to deny intruders access, rather than deter attempts. Motion detectors are intended to detect intruders rather than deter them.",
+  "q_zh_existing": "Seth 正在為他所在組織正在建設的新設施設計物理安全控制。他希望儘可能地威懾攻擊。以下哪些控制措施可以作為威懾？（選擇所有適用的選項。）",
+  "exp_zh_existing": "威懾性控制旨在防止入侵者首先嘗試攻擊。警犬具有威懾的存在感，能很好地達到這個目的。根據訓練，它們也能否認、偵測和延遲入侵。照明也能通過使潛在的入侵更明顯來威懾攻擊，降低入侵者進入明亮區域的可能性。人陷阱旨在拒絕入侵者的進入，而不是威懾嘗試。運動偵測器旨在偵測入侵者，而不是威懾他們。"
+ },
+ {
+  "id": 879,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 9, Q79",
+  "q_en": "An attacker has intercepted a large amount of data that was all encrypted with the same algorithm and encryption key. With no further information, which of the following cryptanalytic attacks are possible? (Select all that apply.)",
+  "options_en": {
+   "A": "Known plaintext",
+   "B": "Chosen ciphertext",
+   "C": "Frequency analysis",
+   "D": "Brute-force"
+  },
+  "book_answer": "C,D",
+  "book_explanation_en": "The attacker may attempt to perform frequency analysis or a brute-force attack against the large volume of encrypted ciphertext. As the attacker does not have access to the plaintext information, a known plaintext attack is not possible. The attacker also does not have the ability to encrypt information, so they cannot use a chosen ciphertext attack.",
+  "q_zh_existing": "攻擊者攔截了一大筆使用相同算法和加密金鑰加密的數據。在沒有進一步信息的情況下，以下哪些密碼分析攻擊是可能的？（選擇所有適用的選項。）",
+  "exp_zh_existing": "攻擊者可能會嘗試對大量加密密文進行頻率分析或暴力破解攻擊。由於攻擊者無法訪問明文信息，因此無法進行已知明文攻擊。攻擊者也無法加密信息，因此無法使用選擇密文攻擊。"
+ },
+ {
+  "id": 899,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 9, Q99",
+  "q_en": "Peter is reviewing the remote access technologies used by his organization and would like to eliminate the use of any techniques that do not include built-in encryption. Which of the following approaches should he retain? (Select all that apply.)",
+  "options_en": {
+   "A": "RDP",
+   "B": "Telnet",
+   "C": "SSH",
+   "D": "Dial-up"
+  },
+  "book_answer": "A,C",
+  "book_explanation_en": "The Remote Desktop Protocol (RDP) and Secure Shell (SSH) are modern approaches to remote access that include encryption features. Telnet and dial-up are outdated approaches that do not provide encryption and should not be relied upon for secure access.",
+  "q_zh_existing": "彼得正在檢視他組織使用的遠端存取技術，並希望消除任何不包含內建加密的技術。以下哪一種方法應該保留？（選擇所有適用的選項。）",
+  "exp_zh_existing": "遠端桌面協定 (RDP) 和安全外殼 (SSH) 是包含加密功能的現代遠端存取方法。Telnet 和撥號連線是過時的方法，不提供加密，應該不被依賴於安全存取。"
+ },
+ {
+  "id": 901,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 9, Q101",
+  "q_en": "Gavin is an internal auditor working to assess his organization’s cybersecurity posture. Which of the following would be appropriate recipients of the reports he generates from his work? (Select all that apply.)",
+  "options_en": {
+   "A": "Managers",
+   "B": "Individual contributors",
+   "C": "Suppliers",
+   "D": "Board members"
+  },
+  "book_answer": "A,B,D",
+  "book_explanation_en": "It is entirely appropriate to distribute internal audit reports to anyone in the organization who has a valid need to know. This may include both management and individual contributors responsible for remediating issues as well as board members charged with oversight. It would not normally be appropriate to distribute internal audit reports to external entities, such as suppliers and customers.",
+  "q_zh_existing": "Gavin 是一名內部稽核員，正在評估他所屬組織的資安狀況。他所產生的報告適合發送給哪些人？（選擇所有適用的選項）",
+  "exp_zh_existing": "將內部稽核報告分發給組織內有正當知情需求的任何人是完全合適的。這可能包括負責解決問題的管理層和個別貢獻者，以及負責監督的董事會成員。通常不會將內部稽核報告分發給外部實體，如供應商和客戶。"
+ },
+ {
+  "id": 912,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 9, Q112",
+  "q_en": "Ed is developing a set of key performance and risk indicators for his organization’s information security program. Which of the following are commonly used indicators? (Select all that apply.)",
+  "options_en": {
+   "A": "Number of scheduled audits",
+   "B": "Time to resolve vulnerabilities",
+   "C": "Number of malicious site visit attempts",
+   "D": "Number of account compromises"
+  },
+  "book_answer": "B,C,D",
+  "book_explanation_en": "Organizations typically use the time to resolve vulnerabilities, the number of account compromises, and the number of attempts by users to visit malicious sites as indicators. The number of scheduled audits is not normally a measure of the performance of an information security team. A more appropriate indicator in this area is the number of repeat audit findings.",
+  "q_zh_existing": "Ed 正在為他組織的資訊安全計畫開發一套關鍵績效指標和風險指標。以下哪些是常用的指標？（選擇所有適用的選項。）",
+  "exp_zh_existing": "組織通常使用解決弱點的時間、帳號被攻擊的次數以及用戶訪問惡意網站的嘗試次數作為指標。預定審計的次數通常不是資訊安全團隊績效的衡量標準。在這方面，更合適的指標是重複審計發現的次數。"
+ },
+ {
+  "id": 924,
+  "reason": "matching_or_no_single_answer",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 9, Q124",
+  "q_en": "Match the following numbered types of testing methodologies with the lettered correct level of knowledge: Testing methodologies 1. Black box 2. White box 3. Gray box Level of knowledge",
+  "options_en": {
+   "A": "Full knowledge of the system",
+   "B": "Partial or incomplete knowledge",
+   "C": "No prior knowledge of the system"
+  },
+  "book_answer": "",
+  "book_explanation_en": "The testing methodologies match with the level of knowledge as follows: 1. Black box: C. No prior knowledge of the system 2. White box: A. Full knowledge of the system 3. Gray box: B. Partial or incomplete knowledge",
+  "q_zh_existing": "將以下編號的測試方法與字母標示的正確知識水平匹配：測試方法 1. 黑箱 2. 白箱 3. 灰箱 知識水平 A. 對系統的完全了解 B. 部分或不完整的了解 C. 對系統沒有先前的了解",
+  "exp_zh_existing": "測試方法與知識水平的匹配如下："
+ },
+ {
+  "id": 925,
+  "reason": "matching_or_no_single_answer",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 9, Q125",
+  "q_en": "Match the following lettered factors to their numbered type: Factors",
+  "options_en": {
+   "A": "A PIN",
+   "B": "A token",
+   "C": "A fingerprint",
+   "D": "A password",
+   "E": "A smart card",
+   "F": "A retinal scan",
+   "G": "A security question/answer Types 1. Something you know 2. Something you have 3. Something you are"
+  },
+  "book_answer": "",
+  "book_explanation_en": "The factors match to the types as follows: A. A PIN: Something you know B. A token: Something you have C. A fingerprint: Something you are D. A password: Something you know E. A smartcard: Something you have F. A retinal scan: Something you are G. A security question/answer: Something you know",
+  "q_zh_existing": "將以下字母標示的因素與其編號類型匹配：因素",
+  "exp_zh_existing": "這些因素與類型的匹配如下： A. 一個 PIN：你知道的東西 B. 一個令牌：你擁有的東西 C. 一個指紋：你是的東西 D. 一個密碼：你知道的東西 E. 一張智慧卡：你擁有的東西 F. 一個視網膜掃描：你是的東西 G. 一個安全問題/答案：你知道的東西"
+ },
+ {
+  "id": 1093,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 11, Q43",
+  "q_en": "Paul is reviewing the contents of an audit report and discovers a finding that a manager in the accounting department has full access to perform every function in the financial system. What security principles have most likely been violated? (Select all that apply.)",
+  "options_en": {
+   "A": "Separation of duties",
+   "B": "Job rotation",
+   "C": "Management review",
+   "D": "Least privilege"
+  },
+  "book_answer": "A,D",
+  "book_explanation_en": "Accounting departments are normally required to separate sensitive duties, such as the ability to add a new vendor and issue a check. Allowing the manager to perform both of these actions would, therefore, violate the principle of separation of duties. Also, it is quite likely that the manager does not need all of these privileges to carry out their work, violating the principle of least privilege. There is no indication that the situation does not follow job rotation assignments or that the access was not properly granted and subject to a management review.",
+  "q_zh_existing": "保羅正在審查一份審計報告的內容，發現會計部門的一位經理擁有執行財務系統中每個功能的完全存取權限。最有可能違反了哪些安全原則？（選擇所有適用的選項。）",
+  "exp_zh_existing": "會計部門通常要求分離敏感職責，例如新增供應商和發放支票的能力。因此，允許經理執行這兩項操作將違反職責分離原則。此外，經理可能並不需要所有這些權限來執行其工作，這違反了最小權限原則。沒有跡象表明該情況不遵循職務輪調分配或存取權限未經適當授予並接受管理審查。"
+ },
+ {
+  "id": 1107,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 11, Q57",
+  "q_en": "Ben is building his organization’s security awareness and training program and would like to include interactive activities that better engage users. What techniques would best help him meet this goal?",
+  "options_en": {
+   "A": "Policy reviews",
+   "B": "Gamification",
+   "C": "Classroom training",
+   "D": "Phishing simulations"
+  },
+  "book_answer": "B,D",
+  "book_explanation_en": "All of these techniques are valid components of a security awareness and training program. However, users generally find policy reviews and classroom training boring. Gamification and phishing simulations are designed to bring interactivity to the effort and make it more interesting and engaging for users.",
+  "q_zh_existing": "Ben 正在建立他組織的資安意識與訓練計畫，並希望包含互動活動以更好地吸引使用者。哪些技術最能幫助他達成這個目標？",
+  "exp_zh_existing": "這些技術都是資安意識與訓練計畫的有效組成部分。然而，使用者通常會覺得政策審查和課堂訓練很無聊。遊戲化和釣魚模擬旨在為這項工作帶來互動性，使其對使用者更有趣和吸引人。"
+ },
+ {
+  "id": 1110,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 11, Q60",
+  "q_en": "Ron is working to classify information used by his organization and would like to include all information that might trigger a U.S. state data breach notification law in his classification scheme. Which of the following categories of information should he include, assuming that they are connected to a specific individual? (Select all that apply.)",
+  "options_en": {
+   "A": "Bank account number and PIN",
+   "B": "Driver’s license number",
+   "C": "Marital status",
+   "D": "Social Security number"
+  },
+  "book_answer": "A,B,D",
+  "book_explanation_en": "The specific data elements covered by state data breach notification laws vary from state to state, but most include Social Security numbers, drivers’ license numbers, and bank account numbers when paired with a PIN. No state data breach notification laws include marital status as a covered element.",
+  "q_zh_existing": "Ron 正在努力對其組織使用的資訊進行分類，並希望在其分類方案中包含所有可能觸發美國州數據洩露通知法的資訊。假設這些資訊與特定個人有關，他應該包含以下哪一類資訊？（選擇所有適用的選項。）",
+  "exp_zh_existing": "各州數據洩露通知法所涵蓋的具體數據元素因州而異，但大多數州在與密碼配對時會包括社會安全號碼、駕駛執照號碼和銀行帳戶號碼。沒有任何州的數據洩露通知法將婚姻狀況視為受保護的元素。"
+ },
+ {
+  "id": 1125,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 11, Q75",
+  "q_en": "Kevin’s organization recently suffered a ransomware attack, and he is considering paying the ransom. Which of the following statements are true about paying the ransom? (Select all that apply.)",
+  "options_en": {
+   "A": "There is no guarantee that he will receive the decryption key.",
+   "B": "The attackers have encrypted his data but do not have access to the data itself.",
+   "C": "Restoring from backup will not recover information.",
+   "D": "Paying ransoms may be illegal."
+  },
+  "book_answer": "A,D",
+  "book_explanation_en": "Kevin may choose to pay the ransom, and he may regain access to his data by doing so, but there is no guarantee that the attackers will deliver the decryption key after he makes payment. Additionally, the payment of the ransom may be illegal depending upon the circumstances. He cannot be sure that the attackers do not have access to his information, as the ransomware may have copied data for the attackers’ use. Restoring from backup is a good method to regain access to information encrypted by ransomware.",
+  "q_zh_existing": "Kevin 的組織最近遭受了勒索病毒攻擊，他正在考慮支付贖金。關於支付贖金，以下哪些陳述是正確的？（選擇所有適用的選項。）",
+  "exp_zh_existing": "Kevin 可以選擇支付贖金，並且他可能會因此重新獲得對數據的訪問，但沒有保證攻擊者會在他付款後提供解密金鑰。此外，根據情況，支付贖金可能是非法的。他無法確定攻擊者是否無法訪問他的資訊，因為勒索病毒可能已經複製了數據供攻擊者使用。從備份恢復是一種良好的方法，可以重新獲得被勒索病毒加密的信息。"
+ },
+ {
+  "id": 1127,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 11, Q77",
+  "q_en": "Gary is concerned that the environmental controls in his organization’s data center may not be effectively controlling humidity. Which of the following circumstances may result from humidity issues? (Select all that apply.)",
+  "options_en": {
+   "A": "Static electricity damaging equipment",
+   "B": "Fires in power supplies",
+   "C": "Corrosion of equipment",
+   "D": "Physical access control failures"
+  },
+  "book_answer": "A,C",
+  "book_explanation_en": "Situations where humidity is too high may result in the buildup of moisture and corrosion of equipment. If humidity falls too low, it may result in static electricity issues. Humidity issues generally do not contribute to fires or physical access control failures.",
+  "q_zh_existing": "Gary 擔心他組織的數據中心的環境控制可能無法有效控制濕度。以下哪些情況可能是由於濕度問題造成的？（選擇所有適用的選項。）",
+  "exp_zh_existing": "濕度過高的情況可能導致水分積聚和設備腐蝕。如果濕度過低，則可能導致靜電問題。濕度問題通常不會導致火災或物理存取控制失效。"
+ },
+ {
+  "id": 1175,
+  "reason": "matching_or_no_single_answer",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 11, Q125",
+  "q_en": "Match the following numbered Service Organization Control (SOC) levels to their matching lettered SOC report descriptions: SOC levels 1. SOC 1, Type 1 2. SOC 1, Type 2 3. SOC 2 4. SOC 3 SOC report descriptions",
+  "options_en": {
+   "A": "A general use report that reports on controls related to compliance and/or operations",
+   "B": "A report that provides predefined, standard benchmarks for controls involving confidentiality, availability, integrity, and privacy of a system and the information it contains, generally for restricted use",
+   "C": "A report that provides an assessment of the risk of material misstatement of financial statement assertions affected by the service organization’s processing and that includes a description of the service auditor’s tests of the controls and the results of the tests and their effectiveness",
+   "D": "A report that provides the auditor’s opinions of financial statements about controls at the service organization and that includes a report on the opinion on the presentation of the service organization’s system as well as suitability of the controls"
+  },
+  "book_answer": "",
+  "book_explanation_en": "The SOC levels match the report descriptions as follows: 1. SOC 1, Type 1: D. A report that provides the auditor’s opinions of financial statements about controls at the service organization and that includes a report on the opinion on the presentation of the service organization’s system as well as suitability of the controls 2. SOC 1, Type 2: C. A report that provides an assessment of the risk of material misstatement of financial statement assertions affected by the service organization’s processing and that includes a description of the service auditor’s tests of the controls and the results of the tests and their effectiveness 3. SOC 2: B. A report that provides predefined, standard benchmarks for controls involving confidentiality, availability, integrity, and privacy of a system and the information it contains, generally for restricted use 4. SOC 3: A. A general use report that reports on the effectiveness of controls related to compliance and/or operations",
+  "q_zh_existing": "將以下編號的服務組織控制 (SOC) 級別與其對應的字母 SOC 報告描述匹配：SOC 級別 1. SOC 1，類型 1 2. SOC 1，類型 2 3. SOC 2 4. SOC 3 SOC 報告描述",
+  "exp_zh_existing": "SOC 級別與報告描述的匹配如下："
+ },
+ {
+  "id": 1244,
+  "reason": "multi_select",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 12, Q69",
+  "q_en": "Rick’s risk assessment for his company’s web application noted that it could suffer from SQL injection attacks. Which of the following mitigation techniques would you recommend Rick apply to help reduce this risk? (Select all that apply.)",
+  "options_en": {
+   "A": "Stored procedures",
+   "B": "Escaping all user-supplied input",
+   "C": "Parameterized queries",
+   "D": "Input validation"
+  },
+  "book_answer": "A,B,C,D",
+  "book_explanation_en": "All of these options are useful to help prevent SQL injection. Stored procedures limit what can be done via the database server, and escaping user input makes dangerous characters less likely to be a problem. Parameterized queries limit what can be sent in a query, and input validation adds another layer of protection by limiting what can be successfully input by a user.",
+  "q_zh_existing": "Rick 對他公司網路應用程式的風險評估指出，它可能遭受 SQL 注入攻擊。你會建議 Rick 應用以下哪種緩解技術來幫助降低這個風險？（選擇所有適用的選項。）",
+  "exp_zh_existing": "所有這些選項都有助於防止 SQL 注入。儲存過程限制了通過資料庫伺服器可以執行的操作，而轉義用戶輸入使得危險字符不太可能成為問題。參數化查詢限制了可以在查詢中發送的內容，而輸入驗證則通過限制用戶可以成功輸入的內容來增加另一層保護。"
+ },
+ {
+  "id": 1300,
+  "reason": "matching_or_no_single_answer",
+  "source_reference": "CISSP Official (ISC)2 Practice Tests (3rd ed) - Chapter 12, Q125",
+  "q_en": "Match each one of the numbered protocols with the most accurate lettered description. Use each answer exactly once. Protocol 1. TCP 2. UDP 3. DNS 4. ARP Description",
+  "options_en": {
+   "A": "Performs translations between MAC addresses and IP addresses",
+   "B": "Performs translations between FQDNs and IP addresses",
+   "C": "Transports data over a network in a connection-oriented fashion",
+   "D": "Transports data over a network in a connectionless fashion"
+  },
+  "book_answer": "",
+  "book_explanation_en": "The protocols match with the descriptions as follows: 1. TCP: C. Transports data over a network in a connection-oriented fashion. 2. UDP: D. Transports data over a network in a connectionless fashion. 3. DNS: B. Performs translations between FQDNs and IP addresses. 4. ARP: A. Performs translations between MAC addresses and IP addresses. The Domain Name System (DNS) translates human-friendly fully qualified domain names (FQDNs) into IP addresses, making it possible to easily remember websites and hostnames. ARP is used to resolve IP addresses into MAC addresses. TCP and UDP are used to control the network traffic that travels between systems. TCP does so in a connection-oriented fashion using the three-way handshake, while UDP uses connectionless “best-effort” delivery.",
+  "q_zh_existing": "將每個編號的協定與最準確的字母描述匹配。每個答案僅使用一次。 協定 1. TCP 2. UDP 3. DNS 4. ARP 描述",
+  "exp_zh_existing": "這些協定與描述的匹配如下："
+ }
+]

@@ -1,0 +1,1201 @@
+{
+  "_readme": "Overrides applied on top of official_practice_tests_3rd_clean_en.json by scripts/update_all_stores.py. domains: real CISSP domain for Practice Test questions (801-1300). scenarios: shared scenario text restored to every question in a set. figure_missing: questions that need a book figure the site does not show. en_fixes/zh_fixes: corrections to book errata or broken translations.",
+  "domains": {
+    "801": 4,
+    "802": 4,
+    "803": 7,
+    "804": 7,
+    "805": 5,
+    "806": 1,
+    "807": 3,
+    "808": 4,
+    "809": 4,
+    "810": 4,
+    "811": 4,
+    "812": 1,
+    "813": 6,
+    "814": 5,
+    "815": 8,
+    "816": 3,
+    "817": 7,
+    "818": 8,
+    "819": 7,
+    "820": 1,
+    "821": 4,
+    "822": 7,
+    "823": 5,
+    "824": 1,
+    "825": 1,
+    "826": 7,
+    "827": 7,
+    "828": 8,
+    "829": 2,
+    "830": 4,
+    "831": 3,
+    "832": 2,
+    "833": 1,
+    "834": 6,
+    "835": 1,
+    "836": 7,
+    "837": 6,
+    "838": 1,
+    "839": 1,
+    "840": 2,
+    "841": 5,
+    "842": 5,
+    "843": 5,
+    "844": 5,
+    "845": 7,
+    "846": 5,
+    "847": 7,
+    "848": 8,
+    "849": 5,
+    "850": 2,
+    "851": 1,
+    "852": 2,
+    "853": 2,
+    "854": 2,
+    "855": 4,
+    "856": 3,
+    "857": 6,
+    "858": 2,
+    "859": 5,
+    "860": 7,
+    "861": 8,
+    "862": 5,
+    "863": 1,
+    "864": 3,
+    "865": 2,
+    "866": 5,
+    "867": 5,
+    "868": 7,
+    "869": 1,
+    "870": 4,
+    "871": 6,
+    "872": 3,
+    "873": 7,
+    "874": 7,
+    "875": 3,
+    "876": 1,
+    "877": 3,
+    "878": 3,
+    "879": 3,
+    "880": 5,
+    "881": 5,
+    "882": 5,
+    "883": 3,
+    "884": 5,
+    "885": 7,
+    "886": 3,
+    "887": 5,
+    "888": 4,
+    "889": 3,
+    "890": 5,
+    "891": 1,
+    "892": 5,
+    "893": 3,
+    "894": 4,
+    "895": 4,
+    "896": 4,
+    "897": 4,
+    "898": 7,
+    "899": 4,
+    "900": 4,
+    "901": 6,
+    "902": 6,
+    "903": 5,
+    "904": 1,
+    "905": 1,
+    "906": 6,
+    "907": 6,
+    "908": 3,
+    "909": 8,
+    "910": 4,
+    "911": 5,
+    "912": 6,
+    "913": 6,
+    "914": 6,
+    "915": 6,
+    "916": 6,
+    "917": 1,
+    "918": 2,
+    "919": 3,
+    "920": 3,
+    "921": 1,
+    "922": 4,
+    "923": 8,
+    "924": 6,
+    "925": 5,
+    "926": 7,
+    "927": 1,
+    "928": 6,
+    "929": 6,
+    "930": 7,
+    "931": 7,
+    "932": 2,
+    "933": 7,
+    "934": 5,
+    "935": 4,
+    "936": 2,
+    "937": 7,
+    "938": 4,
+    "939": 6,
+    "940": 7,
+    "941": 3,
+    "942": 4,
+    "943": 5,
+    "944": 4,
+    "945": 7,
+    "946": 1,
+    "947": 1,
+    "948": 1,
+    "949": 6,
+    "950": 3,
+    "951": 5,
+    "952": 3,
+    "953": 6,
+    "954": 7,
+    "955": 1,
+    "956": 7,
+    "957": 2,
+    "958": 1,
+    "959": 8,
+    "960": 7,
+    "961": 3,
+    "962": 1,
+    "963": 6,
+    "964": 6,
+    "965": 6,
+    "966": 6,
+    "967": 5,
+    "968": 1,
+    "969": 1,
+    "970": 3,
+    "971": 7,
+    "972": 7,
+    "973": 2,
+    "974": 1,
+    "975": 1,
+    "976": 5,
+    "977": 1,
+    "978": 1,
+    "979": 3,
+    "980": 2,
+    "981": 7,
+    "982": 2,
+    "983": 1,
+    "984": 5,
+    "985": 6,
+    "986": 8,
+    "987": 5,
+    "988": 8,
+    "989": 3,
+    "990": 1,
+    "991": 1,
+    "992": 3,
+    "993": 5,
+    "994": 1,
+    "995": 2,
+    "996": 7,
+    "997": 7,
+    "998": 3,
+    "999": 4,
+    "1000": 7,
+    "1001": 7,
+    "1002": 5,
+    "1003": 4,
+    "1004": 1,
+    "1005": 2,
+    "1006": 2,
+    "1007": 7,
+    "1008": 5,
+    "1009": 4,
+    "1010": 1,
+    "1011": 7,
+    "1012": 5,
+    "1013": 1,
+    "1014": 6,
+    "1015": 6,
+    "1016": 8,
+    "1017": 3,
+    "1018": 5,
+    "1019": 7,
+    "1020": 7,
+    "1021": 4,
+    "1022": 4,
+    "1023": 3,
+    "1024": 3,
+    "1025": 3,
+    "1026": 3,
+    "1027": 5,
+    "1028": 3,
+    "1029": 1,
+    "1030": 3,
+    "1031": 1,
+    "1032": 7,
+    "1033": 4,
+    "1034": 5,
+    "1035": 5,
+    "1036": 2,
+    "1037": 3,
+    "1038": 6,
+    "1039": 3,
+    "1040": 3,
+    "1041": 1,
+    "1042": 1,
+    "1043": 3,
+    "1044": 5,
+    "1045": 1,
+    "1046": 4,
+    "1047": 8,
+    "1048": 4,
+    "1049": 4,
+    "1050": 6,
+    "1051": 2,
+    "1052": 4,
+    "1053": 8,
+    "1054": 1,
+    "1055": 4,
+    "1056": 6,
+    "1057": 5,
+    "1058": 5,
+    "1059": 7,
+    "1060": 6,
+    "1061": 5,
+    "1062": 4,
+    "1063": 5,
+    "1064": 7,
+    "1065": 7,
+    "1066": 2,
+    "1067": 5,
+    "1068": 3,
+    "1069": 3,
+    "1070": 7,
+    "1071": 6,
+    "1072": 4,
+    "1073": 3,
+    "1074": 1,
+    "1075": 1,
+    "1076": 1,
+    "1077": 6,
+    "1078": 8,
+    "1079": 8,
+    "1080": 3,
+    "1081": 5,
+    "1082": 4,
+    "1083": 5,
+    "1084": 7,
+    "1085": 1,
+    "1086": 1,
+    "1087": 3,
+    "1088": 3,
+    "1089": 3,
+    "1090": 7,
+    "1091": 5,
+    "1092": 1,
+    "1093": 1,
+    "1094": 5,
+    "1095": 2,
+    "1096": 3,
+    "1097": 3,
+    "1098": 3,
+    "1099": 3,
+    "1100": 4,
+    "1101": 1,
+    "1102": 3,
+    "1103": 1,
+    "1104": 4,
+    "1105": 3,
+    "1106": 5,
+    "1107": 1,
+    "1108": 3,
+    "1109": 7,
+    "1110": 2,
+    "1111": 1,
+    "1112": 1,
+    "1113": 5,
+    "1114": 2,
+    "1115": 2,
+    "1116": 7,
+    "1117": 5,
+    "1118": 1,
+    "1119": 3,
+    "1120": 8,
+    "1121": 1,
+    "1122": 1,
+    "1123": 5,
+    "1124": 8,
+    "1125": 7,
+    "1126": 3,
+    "1127": 3,
+    "1128": 7,
+    "1129": 4,
+    "1130": 4,
+    "1131": 8,
+    "1132": 7,
+    "1133": 7,
+    "1134": 7,
+    "1135": 7,
+    "1136": 7,
+    "1137": 3,
+    "1138": 6,
+    "1139": 7,
+    "1140": 1,
+    "1141": 7,
+    "1142": 1,
+    "1143": 6,
+    "1144": 5,
+    "1145": 4,
+    "1146": 4,
+    "1147": 1,
+    "1148": 4,
+    "1149": 1,
+    "1150": 5,
+    "1151": 5,
+    "1152": 5,
+    "1153": 5,
+    "1154": 3,
+    "1155": 4,
+    "1156": 4,
+    "1157": 8,
+    "1158": 5,
+    "1159": 1,
+    "1160": 7,
+    "1161": 4,
+    "1162": 8,
+    "1163": 8,
+    "1164": 8,
+    "1165": 8,
+    "1166": 8,
+    "1167": 2,
+    "1168": 6,
+    "1169": 1,
+    "1170": 7,
+    "1171": 1,
+    "1172": 7,
+    "1173": 3,
+    "1174": 7,
+    "1175": 6,
+    "1176": 1,
+    "1177": 7,
+    "1178": 5,
+    "1179": 5,
+    "1180": 5,
+    "1181": 2,
+    "1182": 8,
+    "1183": 4,
+    "1184": 5,
+    "1185": 7,
+    "1186": 1,
+    "1187": 2,
+    "1188": 6,
+    "1189": 8,
+    "1190": 7,
+    "1191": 2,
+    "1192": 8,
+    "1193": 1,
+    "1194": 2,
+    "1195": 2,
+    "1196": 3,
+    "1197": 1,
+    "1198": 1,
+    "1199": 7,
+    "1200": 7,
+    "1201": 3,
+    "1202": 2,
+    "1203": 4,
+    "1204": 3,
+    "1205": 7,
+    "1206": 7,
+    "1207": 7,
+    "1208": 7,
+    "1209": 7,
+    "1210": 4,
+    "1211": 2,
+    "1212": 4,
+    "1213": 7,
+    "1214": 7,
+    "1215": 7,
+    "1216": 7,
+    "1217": 3,
+    "1218": 7,
+    "1219": 3,
+    "1220": 5,
+    "1221": 2,
+    "1222": 4,
+    "1223": 7,
+    "1224": 8,
+    "1225": 2,
+    "1226": 5,
+    "1227": 5,
+    "1228": 4,
+    "1229": 5,
+    "1230": 4,
+    "1231": 5,
+    "1232": 5,
+    "1233": 5,
+    "1234": 5,
+    "1235": 5,
+    "1236": 1,
+    "1237": 4,
+    "1238": 3,
+    "1239": 2,
+    "1240": 6,
+    "1241": 5,
+    "1242": 2,
+    "1243": 6,
+    "1244": 8,
+    "1245": 6,
+    "1246": 6,
+    "1247": 2,
+    "1248": 3,
+    "1249": 4,
+    "1250": 2,
+    "1251": 3,
+    "1252": 1,
+    "1253": 1,
+    "1254": 4,
+    "1255": 5,
+    "1256": 1,
+    "1257": 6,
+    "1258": 6,
+    "1259": 4,
+    "1260": 8,
+    "1261": 8,
+    "1262": 8,
+    "1263": 8,
+    "1264": 8,
+    "1265": 1,
+    "1266": 3,
+    "1267": 3,
+    "1268": 4,
+    "1269": 1,
+    "1270": 1,
+    "1271": 4,
+    "1272": 1,
+    "1273": 8,
+    "1274": 3,
+    "1275": 4,
+    "1276": 2,
+    "1277": 4,
+    "1278": 4,
+    "1279": 4,
+    "1280": 7,
+    "1281": 1,
+    "1282": 6,
+    "1283": 7,
+    "1284": 3,
+    "1285": 7,
+    "1286": 8,
+    "1287": 1,
+    "1288": 1,
+    "1289": 7,
+    "1290": 4,
+    "1291": 3,
+    "1292": 4,
+    "1293": 1,
+    "1294": 7,
+    "1295": 4,
+    "1296": 3,
+    "1297": 8,
+    "1298": 6,
+    "1299": 5,
+    "1300": 4
+  },
+  "scenarios": [
+    {
+      "question_ids": [
+        47,
+        48,
+        49
+      ],
+      "en": "Juniper Content is a web content development company with 40 employees located in two offices: one in New York and a smaller office in the San Francisco Bay Area. Each office has a local area network protected by a perimeter firewall. The local area network (LAN) contains modern switch equipment connected to both wired and wireless networks. Each office has its own file server, and the information technology (IT) team runs software every hour to synchronize files between the two servers, distributing content between the offices. These servers are primarily used to store images and other files related to web content developed by the company. The team also uses a SaaS-based email and document collaboration solution for much of their work. You are the newly appointed IT manager for Juniper Content, and you are working to augment existing security controls to improve the organization’s security.",
+      "zh": "Juniper Content 是一家網頁內容開發公司，共有 40 名員工，分布在兩個辦公室：一個在紐約，另一個規模較小的位於舊金山灣區。每個辦公室都有一個以邊界防火牆保護的區域網路（LAN），區域網路中有連接有線與無線網路的新式交換器。每個辦公室各有一台檔案伺服器，IT 團隊每小時執行一次軟體同步兩台伺服器的檔案，以便在兩地之間分發內容。這些伺服器主要用來存放公司所開發網頁內容的圖片與其他檔案。團隊的大部分工作也使用 SaaS 型的電子郵件與文件協作服務。你是 Juniper Content 新上任的 IT 經理，正著手強化既有的安全控制，以提升組織的安全性。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        91,
+        92,
+        93
+      ],
+      "en": "Henry is the risk manager for Atwood Landing, a resort community in the midwestern United States. The resort’s main data center is located in northern Indiana in an area that is prone to tornados. Henry recently undertook a replacement cost analysis and determined that rebuilding and reconfiguring the data center would cost $10 million. Henry consulted with tornado experts, data center specialists, and structural engineers. Together, they determined that a typical tornado would cause approximately $5 million of damage to the facility. The meteorologists determined that Atwood’s facility lies in an area where they are likely to experience a tornado once every 200 years.",
+      "zh": "Henry 是美國中西部度假社區 Atwood Landing 的風險經理。度假村的主要資料中心位於印第安納州北部，是龍捲風好發地區。Henry 最近完成重置成本分析，確定重建並重新配置資料中心需花費 1,000 萬美元。他諮詢了龍捲風專家、資料中心專家與結構工程師，共同評估一次典型的龍捲風約會對設施造成 500 萬美元的損失。氣象專家判定，Atwood 設施所在地區預計每 200 年會遭遇一次龍捲風。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        114,
+        115,
+        116
+      ],
+      "en": "Your organization regularly handles three types of data: information that it shares with customers, information that it uses internally to conduct business, and trade secret information that offers the organization significant competitive advantages. Information shared with customers is used and stored on web servers, while both the internal business data and the trade secret information are stored on internal file servers and employee workstations.",
+      "zh": "你的組織經常處理三種資料：與客戶共享的資訊、內部營運使用的資訊，以及能為組織帶來顯著競爭優勢的營業秘密。與客戶共享的資訊在網頁伺服器上使用與儲存；內部營運資料與營業秘密則都儲存在內部檔案伺服器及員工工作站上。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        123,
+        124,
+        125
+      ],
+      "en": "The Center for Internet Security (CIS) works with subject matter experts from a variety of industries to create lists of security controls for operating systems, mobile devices, server software, and network devices. Your organization has decided to use the CIS benchmarks for your systems. Answer the following questions based on this decision.",
+      "zh": "網際網路安全中心（CIS）與各產業的領域專家合作，針對作業系統、行動裝置、伺服器軟體與網路設備制定安全控制清單。你的組織已決定對自家系統採用 CIS 基準（CIS benchmarks）。請依此決定回答下列問題。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        136,
+        137,
+        138
+      ],
+      "en": "The healthcare company that Amanda works for handles HIPAA data as well as internal business data, protected health information, and day-to-day business communications. Its internal policy uses the following requirements for securing HIPAA data at rest and in transit:\n• Confidential (HIPAA): Encrypt at rest and in transit. Full disk encryption is required for all workstations. Files can only be sent in encrypted form, and passwords must be transferred under separate cover. Printed documents must be labeled with “HIPAA handling required.”\n• Private (PHI): Encrypt at rest and in transit. PHI must be stored on secure servers, and copies should not be kept on local workstations. Printed documents must be labeled with “Private.”\n• Sensitive (business confidential): Encryption is recommended but not required.\n• Public: Information can be sent unencrypted.",
+      "zh": "Amanda 任職的醫療公司處理 HIPAA 資料、內部營運資料、受保護健康資訊（PHI）以及日常業務通訊。公司內部政策對 HIPAA 資料在靜態與傳輸中的保護規定如下：\n• 機密（HIPAA）：靜態與傳輸中皆須加密；所有工作站都必須使用全磁碟加密；檔案只能以加密形式傳送，密碼須另以其他管道傳遞；列印文件須標示「需依 HIPAA 處理」。\n• 私密（PHI）：靜態與傳輸中皆須加密；PHI 必須存放在安全伺服器上，不應在本機工作站保留副本；列印文件須標示「私密」。\n• 敏感（業務機密）：建議加密，但非強制。\n• 公開：資訊可不加密傳送。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        156,
+        157,
+        158
+      ],
+      "en": "Chris has recently been hired into a new organization. The organization that Chris belongs to uses the following classification process:\n1. Criteria are set for classifying data.\n2. Data owners are established for each type of data.\n3. Data is classified.\n4. Required controls are selected for each classification.\n5. Baseline security standards are selected for the organization.\n6. Controls are scoped and tailored.\n7. Controls are applied and enforced.\n8. Access is granted and managed.",
+      "zh": "Chris 最近加入一個新組織，該組織採用下列資料分類流程：\n1. 訂定資料分類準則。\n2. 為每一類資料指定資料擁有者。\n3. 進行資料分類。\n4. 為每個分類等級選定所需控制措施。\n5. 為組織選定基準安全標準。\n6. 對控制措施進行範圍界定（scoping）與調整（tailoring）。\n7. 套用並落實控制措施。\n8. 授予並管理存取權限。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        159,
+        160,
+        161,
+        162
+      ],
+      "en": "Chris has been put in charge of his organization’s IT service management effort, and part of that effort includes creating an inventory of both tangible and intangible assets. As a security professional, you have been asked to provide Chris with security-related guidance on each of the following topics. Your goal is to provide Chris with the best answer from each of the options, knowing that in some cases more than one of the answers could be acceptable.",
+      "zh": "Chris 負責組織的 IT 服務管理工作，其中包括建立有形與無形資產的清冊。身為資安專業人員，你被要求就下列各主題提供 Chris 安全相關建議。你的目標是從各選項中選出最佳答案；有些情況下可能不只一個答案可以接受。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        174,
+        175,
+        176
+      ],
+      "en": "In the diagram, user workstation A connects to the Internet (C) over link B, server E connects to the Internet over link D, and A and E are also directly connected by link F.",
+      "zh": "如圖所示，使用者工作站 A 經由鏈路 B 連到網際網路（C），伺服器 E 經由鏈路 D 連到網際網路，A 與 E 之間另有直接鏈路 F。",
+      "needs_figure": true
+    },
+    {
+      "question_ids": [
+        185,
+        186,
+        187
+      ],
+      "en": "NIST uses a five-step security lifecycle process for risk management (loosely based on the NIST reference architecture): Step 1 Categorize systems and data → Step 2 Select security controls → Step 3 Implement security controls → Step 4 Assess security controls → Step 5 Monitor security. Using your knowledge of data roles and practices, answer the following questions based on this process.",
+      "zh": "NIST 以五個步驟的安全生命週期進行風險管理（大致依據 NIST 參考架構）：步驟 1 對系統與資料分類 → 步驟 2 選擇安全控制 → 步驟 3 實作安全控制 → 步驟 4 評估安全控制 → 步驟 5 監控安全。請運用你對資料角色與實務的了解，依此流程回答下列問題。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        216,
+        217,
+        218,
+        219
+      ],
+      "en": "Alice and Bob would like to use an asymmetric cryptosystem to communicate with each other. They are located in different parts of the country but have exchanged encryption keys by using digital certificates signed by a mutually trusted certificate authority.",
+      "zh": "Alice 與 Bob 想使用非對稱密碼系統互相通訊。兩人位於國內不同地區，但已透過由雙方共同信任的憑證授權機構（CA）簽署的數位憑證交換了加密金鑰。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        313,
+        314,
+        315
+      ],
+      "en": "Chris is designing layered network security for his organization.",
+      "zh": "Chris 正在為組織設計分層式網路安全。",
+      "needs_figure": true
+    },
+    {
+      "question_ids": [
+        329,
+        330,
+        331
+      ],
+      "en": "Selah’s organization has used a popular messaging service for a number of years. Recently, concerns have been raised about the use of messaging.",
+      "zh": "Selah 的組織多年來一直使用一套熱門的即時通訊服務，最近有人對使用通訊軟體提出疑慮。",
+      "needs_figure": true
+    },
+    {
+      "question_ids": [
+        362,
+        363,
+        364,
+        365
+      ],
+      "en": "Susan is designing her organization’s new network infrastructure for a branch office.",
+      "zh": "Susan 正在為組織的分公司設計新的網路基礎架構。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        373,
+        374,
+        375
+      ],
+      "en": "Ben is an information security professional at an organization that is replacing its physical servers with cloud-hosted virtual machines. As the organization builds its virtual environment, it is moving toward a hybrid cloud operational model with some systems and services remaining in its local data center and others hosted in the cloud. The local data center network is 10.0.0.0/24, and the cloud VPC network is also 10.0.0.0/24.",
+      "zh": "Ben 是某組織的資安人員，該組織正以雲端代管的虛擬機取代實體伺服器。在建置虛擬環境的同時，組織正轉向混合雲營運模式：部分系統與服務留在本地資料中心，其餘則代管於雲端。本地資料中心網路為 10.0.0.0/24，雲端 VPC 網路同樣是 10.0.0.0/24。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        417,
+        418,
+        419
+      ],
+      "en": "Use your knowledge of the Kerberos logon process.",
+      "zh": "請運用你對 Kerberos 登入流程的了解作答。",
+      "needs_figure": true
+    },
+    {
+      "question_ids": [
+        443,
+        444,
+        445
+      ],
+      "en": "Alex is in charge of SAML integration with a major third-party partner that provides a variety of business productivity services for his organization. The SAML flow is: 1. The user attempts to access the third-party application. 2. The browser is redirected to the SSO URL. 3. The browser accesses the SSO URL. 4. The home organization authenticates the user. 5. The SAML response is sent to the browser. 6. The browser sends the SAML response to the third party. 7. The SAML response is verified, and the user is logged into the third-party application.",
+      "zh": "Alex 負責與一家重要的第三方合作夥伴進行 SAML 整合，該夥伴為其組織提供多種商務生產力服務。SAML 流程如下：1. 使用者嘗試存取第三方應用程式；2. 瀏覽器被重新導向至 SSO URL；3. 瀏覽器存取 SSO URL；4. 本組織驗證使用者身分；5. SAML 回應送至瀏覽器；6. 瀏覽器將 SAML 回應送給第三方；7. 第三方驗證 SAML 回應，使用者登入第三方應用程式。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        465,
+        466,
+        467
+      ],
+      "en": "Chris is the identity architect for a growing e-commerce website that wants to leverage social identity. To do this, he and his team intend to allow users to use their existing Google accounts as their primary accounts when using the e-commerce site. This means that when a new user initially connects to the e-commerce platform, they are given the choice between using their Google account using OAuth 2.0 or creating a new account on the platform using their own email address and a password of their choice. The flow is: 1. Anti-forgery token created. 2. User login and consent to data release. 3. Token confirmed and authorization code sent. 4. Exchange code for access and ID token. 5. Token response. 6. Call Google API using token.",
+      "zh": "Chris 是一個成長中電商網站的身分架構師，該網站希望導入社群身分。他與團隊打算讓使用者以既有的 Google 帳號作為電商網站的主要帳號：新使用者首次連線時，可選擇透過 OAuth 2.0 使用 Google 帳號，或以自己的電子郵件與自訂密碼在平台上建立新帳號。流程為：1. 建立防偽造權杖；2. 使用者登入並同意釋出資料；3. 確認權杖並送出授權碼；4. 以授權碼換取存取權杖與 ID 權杖；5. 權杖回應；6. 使用權杖呼叫 Google API。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        518,
+        519,
+        520
+      ],
+      "en": "The company that Jennifer works for has implemented a central logging infrastructure. Use this design and your knowledge of logging systems to answer the following questions.",
+      "zh": "Jennifer 任職的公司已建置集中式日誌架構。請依此架構及你對日誌系統的了解回答下列問題。",
+      "needs_figure": true
+    },
+    {
+      "question_ids": [
+        540,
+        541,
+        542
+      ],
+      "en": "Chris uses a standard penetration testing methodology: Planning → Information gathering and discovery → Vulnerability scanning → Exploitation → Reporting. Use this methodology and your knowledge of penetration testing to answer questions about tool usage during a penetration test.",
+      "zh": "Chris 採用標準的滲透測試方法：規劃 → 資訊蒐集與探索 → 弱點掃描 → 漏洞利用 → 報告。請依此方法及你對滲透測試的了解，回答滲透測試期間工具使用的問題。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        562,
+        563,
+        564
+      ],
+      "en": "Susan is the lead of a quality assurance team at her company. The team has been tasked with the testing for a major release of their company’s core software product.",
+      "zh": "Susan 是公司品質保證（QA）團隊的負責人，團隊負責公司核心軟體產品一次重大版本發布的測試工作。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        578,
+        579,
+        580
+      ],
+      "en": "Ben’s organization has begun to use STRIDE to assess its software and has identified threat agents and the business impacts that these threats could have. Now they are working to identify appropriate controls for the issues they have identified.",
+      "zh": "Ben 的組織已開始使用 STRIDE 評估其軟體，並已辨識出威脅代理者及這些威脅可能造成的業務衝擊，目前正為已辨識的問題找出適當的控制措施。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        584,
+        585,
+        586
+      ],
+      "en": "During a port scan, Ben uses nmap’s default settings and sees the results shown below.",
+      "zh": "Ben 以 nmap 預設設定進行連接埠掃描，得到如下圖所示的結果。",
+      "needs_figure": true
+    },
+    {
+      "question_ids": [
+        597,
+        598,
+        599
+      ],
+      "en": "NIST Special Publication 800-115, the Technical Guide to Information Security Testing and Assessment, provides NIST’s process for penetration testing: Planning → Discovery → Attack (with Additional discovery looping back from Attack to Discovery) → Reporting. Use this process and your knowledge of penetration testing to answer the questions.",
+      "zh": "NIST SP 800-115《資訊安全測試與評估技術指南》提供 NIST 的滲透測試流程：規劃 → 探索 → 攻擊（攻擊階段可透過「額外探索」回到探索階段）→ 報告。請依此流程及你對滲透測試的了解回答問題。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        611,
+        612,
+        613,
+        614,
+        615
+      ],
+      "en": "Gary was recently hired as the first chief information security officer (CISO) for a local government agency. The agency recently suffered a security breach and is attempting to build a new information security program. Gary would like to apply some best practices for security operations as he is designing this program.",
+      "zh": "Gary 最近受聘為某地方政府機關的首任資安長（CISO）。該機關不久前發生資安事件，正嘗試建立新的資訊安全計畫。Gary 在設計計畫時，希望導入一些安全維運的最佳實務。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        663,
+        664,
+        665,
+        666
+      ],
+      "en": "Ann is a security professional for a midsize business and typically handles log analysis and security monitoring tasks for her organization. One of her roles is to monitor alerts originating from the organization’s intrusion detection system. The system typically generates several dozen alerts each day, and many of those alerts turn out to be false alarms after her investigation. This morning, the intrusion detection system alerted because the network began to receive an unusually high volume of inbound traffic. Ann received this alert and began looking into the origin of the traffic.",
+      "zh": "Ann 是一家中型企業的資安人員，平時負責日誌分析與安全監控。她的職責之一是監看組織入侵偵測系統（IDS）發出的告警。該系統每天通常產生數十筆告警，其中許多經她調查後證實為誤報。今天早上，IDS 因網路開始收到異常大量的入站流量而發出告警，Ann 收到告警後開始追查流量來源。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        717,
+        718,
+        719,
+        720
+      ],
+      "en": "Robert is a consultant who helps organizations create and develop mature software development practices. He prefers to use the Software Capability Maturity Model (SW-CMM) to evaluate the current and future status of organizations using both independent review and self-assessments. He is currently working with two different clients. Acme Widgets is not very well organized with its software development practices. It does have a dedicated team of developers who do “whatever it takes” to get software out the door, but it does not have any formal processes. Beta Particles is a company with years of experience developing software using formal, documented software development processes. It uses a standard model for software development but does not have quantitative management of those processes.",
+      "zh": "Robert 是協助組織建立成熟軟體開發實務的顧問。他偏好使用軟體能力成熟度模型（SW-CMM），透過獨立審查與自我評估來評量組織的現況與未來狀態。他目前同時服務兩家客戶：Acme Widgets 的軟體開發實務相當缺乏組織，雖然有一群「不擇手段」也要把軟體交出去的專職開發人員，但沒有任何正式流程；Beta Particles 則已有多年使用正式、文件化開發流程的經驗，採用標準的軟體開發模型，但尚未對這些流程進行量化管理。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        737,
+        738,
+        739,
+        740
+      ],
+      "en": "Linda is reviewing posts to a user forum on her company’s website, and when she browses a certain post, a message pops up in a dialog box on her screen reading “Alert.” She reviews the source code for the post and finds the following code snippet: <script>alert('Alert');</script>",
+      "zh": "Linda 正在審查公司網站使用者論壇的貼文。當她瀏覽某篇貼文時，畫面跳出一個顯示「Alert」的對話框。她檢視該貼文的原始碼，發現以下程式片段：<script>alert('Alert');</script>",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        809,
+        810,
+        811
+      ],
+      "en": "Ben owns a coffeehouse and wants to provide wireless internet service for his customers. Ben’s network is simple and uses a single consumer-grade wireless router and a cable modem connected via a commercial cable data contract.",
+      "zh": "Ben 經營一家咖啡店，想為顧客提供無線上網服務。他的網路很簡單：一台家用等級的無線路由器，加上一台透過商用有線電視數據合約連線的 Cable 數據機。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        841,
+        842,
+        843
+      ],
+      "en": "The organization that Ben works for has a traditional on-site Active Directory environment that uses a manual provisioning process for each addition to their 350-employee company. As the company adopts new technologies, they are increasingly using software as a service applications to replace their internally developed software stack. Ben has been tasked with designing an identity management implementation that will allow his company to use cloud services while supporting their existing systems.",
+      "zh": "Ben 任職的組織有 350 名員工，使用傳統的地端 Active Directory 環境，每新增一名人員都以人工方式開通帳號。隨著公司導入新技術，越來越多內部自行開發的系統被 SaaS 應用程式取代。Ben 被指派設計一套身分管理方案，讓公司能使用雲端服務，同時支援既有系統。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        880,
+        881,
+        882
+      ],
+      "en": "Alex has been with the university he works at for more than 10 years. During that time, he has been a system administrator and a database administrator, and he has worked in the university’s help desk. He is now a manager for the team that runs the university’s web applications.",
+      "zh": "Alex 已在任職的大學工作超過 10 年，期間擔任過系統管理員、資料庫管理員，也在學校服務台工作過；他目前是負責學校網頁應用程式團隊的主管。",
+      "needs_figure": true
+    },
+    {
+      "question_ids": [
+        914,
+        915,
+        916
+      ],
+      "en": "During a web application vulnerability scanning test, Steve runs Nikto against a web server he believes may be vulnerable to attacks. Use the Nikto output shown here to answer the following questions.",
+      "zh": "在一次網頁應用程式弱點掃描測試中，Steve 對一台他認為可能有弱點的網頁伺服器執行 Nikto。請依下圖所示的 Nikto 輸出結果回答下列問題。",
+      "needs_figure": true
+    },
+    {
+      "question_ids": [
+        946,
+        947,
+        948
+      ],
+      "en": "Hunter is the facilities manager for DataTech, a large data center management firm. He is evaluating the installation of a flood prevention system at one of DataTech’s facilities. The facility and contents are valued at $100 million. Installing the new flood prevention system would cost $10 million. Hunter consulted with flood experts and determined that the facility lies within a 200-year flood plain and that, if a flood occurred, it would likely cause $20 million in damage to the facility.",
+      "zh": "Hunter 是大型資料中心管理公司 DataTech 的設施經理，正在評估是否在 DataTech 的某座設施安裝防洪系統。該設施及其內容物價值 1 億美元，安裝新的防洪系統需花費 1,000 萬美元。Hunter 諮詢洪水專家後確認，該設施位於 200 年一遇的洪泛區內，一旦發生洪水，可能對設施造成 2,000 萬美元的損失。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        963,
+        964,
+        965
+      ],
+      "en": "Use the following table and your knowledge of the auditing process:",
+      "zh": "請依下表及你對稽核流程的了解作答：",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        1000,
+        1001,
+        1002
+      ],
+      "en": "The large business that Jack works for has been using noncentralized logging for years. They have recently started to implement centralized logging, however, and as they reviewed logs, they discovered a breach that appeared to have involved a malicious insider.",
+      "zh": "Jack 任職的大型企業多年來一直採用非集中式日誌，最近才開始導入集中式日誌。在檢視日誌時，他們發現一起疑似由惡意內部人員造成的資安事件。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        1023,
+        1024,
+        1025,
+        1026
+      ],
+      "en": "Matthew and Richard are friends located in different physical locations who would like to begin communicating with each other using cryptography to protect the confidentiality of their communications. They exchange digital certificates to begin this process and plan to use an asymmetric encryption algorithm for the secure exchange of email messages.",
+      "zh": "Matthew 與 Richard 是身處不同地點的朋友，希望開始使用密碼學保護彼此通訊的機密性。他們先交換數位憑證，並計畫使用非對稱加密演算法安全地交換電子郵件。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        1074,
+        1075,
+        1076
+      ],
+      "en": "Darcy is an information security risk analyst for Roscommon Agricultural Products. She is currently trying to decide whether the company should purchase an upgraded fire suppression system for their primary data center. The data center facility has a replacement cost of $2 million. After consulting with actuaries, data center managers, and fire subject-matter experts, Darcy determined that a typical fire would likely require the replacement of all equipment inside the building but not cause significant structural damage. Together, they estimated that recovering from the fire would cost $750,000. They also determined that the company can expect a fire of this magnitude once every 50 years.",
+      "zh": "Darcy 是 Roscommon Agricultural Products 的資安風險分析師，正在評估公司是否應為主要資料中心購買升級版滅火系統。資料中心設施的重置成本為 200 萬美元。在諮詢精算師、資料中心經理與消防專家後，Darcy 判斷一場典型火災可能需要更換建築內所有設備，但不會造成重大結構損壞；他們共同估計火災復原成本為 75 萬美元，並判定公司預計每 50 年會發生一次這種規模的火災。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        1096,
+        1097,
+        1098,
+        1099
+      ],
+      "en": "Mike and Renee would like to use an asymmetric cryptosystem to communicate with each other. They are located in different parts of the country but have exchanged encryption keys by using digital certificates signed by a mutually trusted certificate authority.",
+      "zh": "Mike 與 Renee 想使用非對稱密碼系統互相通訊。兩人位於國內不同地區，但已透過由雙方共同信任的憑證授權機構（CA）簽署的數位憑證交換了加密金鑰。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        1134,
+        1135,
+        1136
+      ],
+      "en": "Alejandro is an incident response analyst for a large corporation. He is on the midnight shift when an intrusion detection system alerts him to a potential brute-force password attack against one of the company’s critical information systems. He performs an initial triage of the event before taking any additional action.",
+      "zh": "Alejandro 是一家大型企業的事件應變分析師。他值大夜班時，入侵偵測系統發出告警，指出公司某個關鍵資訊系統可能正遭受暴力破解密碼攻擊。在採取任何進一步行動前，他先對事件進行初步分級（triage）。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        1162,
+        1163,
+        1164
+      ],
+      "en": "Kim is the database security administrator for Aircraft Systems, Inc. (ASI). ASI is a military contractor engaged in the design and analysis of aircraft avionics systems and regularly handles classified information on behalf of the government and other government contractors. Kim is concerned about ensuring the security of information stored in ASI databases. Kim’s database is a multilevel security database, and different ASI employees have different security clearances. The database contains information on the location of military aircraft containing ASI systems to allow ASI staff to monitor those systems.",
+      "zh": "Kim 是 Aircraft Systems, Inc.（ASI）的資料庫安全管理員。ASI 是從事飛機航電系統設計與分析的軍事承包商，經常代表政府及其他政府承包商處理機密資訊。Kim 關注 ASI 資料庫中資訊的安全。她的資料庫是多層級安全（MLS）資料庫，不同員工擁有不同的安全許可等級。資料庫中存有搭載 ASI 系統之軍機的位置資訊，以便 ASI 人員監控這些系統。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        1178,
+        1179,
+        1180
+      ],
+      "en": "Ben’s organization is adopting biometric authentication for their high-security building’s access control system.",
+      "zh": "Ben 的組織正為高安全等級大樓的門禁系統導入生物辨識驗證。",
+      "needs_figure": true
+    },
+    {
+      "question_ids": [
+        1205,
+        1206,
+        1207,
+        1208,
+        1209
+      ],
+      "en": "Concho Controls is a midsize business focusing on building automation systems. It hosts a set of local file servers in its on-premises data center that store customer proposals, building plans, product information, and other data that is critical to their business operations. Tara works in the Concho Controls IT department and is responsible for designing and implementing the organization’s backup strategy, among other tasks. She currently conducts full backups every Sunday evening at 8 p.m. and differential backups on Monday through Friday at noon. Concho experiences a server failure at 3 p.m. on Wednesday. Tara rebuilds the server and wants to restore data from the backups.",
+      "zh": "Concho Controls 是一家專注於樓宇自動化系統的中型企業，在地端資料中心託管一組檔案伺服器，存放客戶提案、建築圖、產品資訊及其他對營運至關重要的資料。Tara 在 IT 部門負責設計與實施組織的備份策略等工作。她目前每週日晚上 8 點執行完整備份，週一至週五中午 12 點執行差異備份。週三下午 3 點伺服器發生故障，Tara 重建伺服器後要從備份還原資料。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        1232,
+        1233,
+        1234
+      ],
+      "en": "Use your knowledge of Kerberos authentication and authorization.",
+      "zh": "請運用你對 Kerberos 驗證與授權的了解作答。",
+      "needs_figure": true
+    },
+    {
+      "question_ids": [
+        1260,
+        1261,
+        1262,
+        1263
+      ],
+      "en": "Jasper Diamonds is a jewelry manufacturer that markets and sells custom jewelry through its website. Bethany is the manager of Jasper’s software development organization, and she is working to bring the company into line with industry-standard practices. She is developing a new change management process for the organization and wants to follow commonly accepted approaches.",
+      "zh": "Jasper Diamonds 是透過網站行銷與販售客製珠寶的製造商。Bethany 是 Jasper 軟體開發部門的經理，正努力讓公司符合業界標準實務；她正在制定新的變更管理流程，並希望遵循普遍接受的做法。",
+      "needs_figure": false
+    },
+    {
+      "question_ids": [
+        1278,
+        1279,
+        1280
+      ],
+      "en": "The company that Fred works for is reviewing the security of their company-issued cell phones. They issue 4G-capable smartphones running Android and iOS and use a mobile device management solution to deploy company software to the phones. The mobile device management software also allows the company to remotely wipe the phones if they are lost.",
+      "zh": "Fred 任職的公司正在檢視公司配發手機的安全性。公司配發支援 4G、執行 Android 與 iOS 的智慧型手機，並使用行動裝置管理（MDM）方案部署公司軟體；MDM 軟體也能在手機遺失時遠端抹除資料。",
+      "needs_figure": false
+    }
+  ],
+  "figure_missing": [
+    62,
+    81,
+    87,
+    88,
+    152,
+    166,
+    173,
+    232,
+    256,
+    389,
+    414,
+    474,
+    490,
+    544,
+    551,
+    631,
+    652,
+    704,
+    708,
+    732,
+    756,
+    767,
+    773,
+    782,
+    836,
+    922,
+    953,
+    1018,
+    1019,
+    1043,
+    1059,
+    1082,
+    1132
+  ],
+  "en_fixes": {
+    "1128": {
+      "key": "A",
+      "exp": "Evan has built a hot site. Hot sites contain all of the hardware and data needed to restore operations and can be activated in a matter of minutes or even seconds. Warm sites contain the hardware but not a current copy of the data, so activation takes hours to days. Cold sites provide only basic facilities such as space, power, and environmental controls and take weeks or longer to activate. Mobile sites are self-contained, transportable units. (Corrected: the printed answer key for this question repeats another question's answer.)"
+    },
+    "1253": {
+      "key": "C"
+    },
+    "1252": {
+      "stem": "Place the following stages of the MITRE cyber attack lifecycle in their proper order. Note that Recon is the start of the process and Maintain is the end."
+    },
+    "1161": {
+      "a": "This is a digitally signed (S/MIME) email message.",
+      "exp": "An attachment named smime.p7s is the detached digital signature that S/MIME adds to a signed email message. If the recipient's mail client does not support S/MIME, the signature appears as an attachment named smime.p7s. By itself it is not a sign of phishing, malware, or spoofing. (Corrected: the book describes P7S as an encrypted message; smime.p7s carries the signature, while encrypted S/MIME messages typically use smime.p7m.)"
+    },
+    "173": {
+      "d": "Categorizing and sanitizing"
+    },
+    "400": {
+      "d": "Both the session initialization and voice data connection are unencrypted and could be captured and analyzed."
+    },
+    "1299": {
+      "exp": "The permissions granted on files in Linux designate what authorized users can do with those files—read, write, or execute. In the image, the owner can read and write example.txt while group and others can only read it; the owner can read, write, and execute index.html while group and others can only execute it."
+    },
+    "586": {
+      "exp": "Nmap only scans the 1,000 most common TCP ports (UDP is not scanned unless -sU is used) by default, including ports outside the 0–1024 range of “well-known” ports. By using the defaults for nmap, Ben missed 64,535 ports. OS fingerprinting won’t cover more ports but would have provided a best guess of the OS running on the scanned system."
+    }
+  },
+  "zh_fixes": {
+    "1128": {
+      "exp_zh": "Evan 建立的是熱備援站點（hot site）。熱站具備恢復運作所需的全部硬體與資料，可在數分鐘甚至數秒內啟用。溫站（warm site）有硬體但沒有最新資料，啟用需數小時到數天；冷站（cold site）只提供空間、電力與環境控制等基本設施，啟用需數週以上；行動站點（mobile site）則是可移動的自給式設施。（註：原書答案頁此題誤植為另一題的答案，已更正。）"
+    },
+    "1051": {
+      "exp_zh": "NIST SP 800-18 說明系統擁有者（system owner）的職責，包括協助制定與維護系統安全計畫、確保使用者與支援人員接受訓練，以及辨識、實作與評估安全控制。資料擁有者通常會把這些工作委派給系統擁有者；保管者（custodian）可能被要求執行這些控制，而使用者則是直接受這些控制影響的人。"
+    },
+    "1176": {
+      "exp_zh": "偵測性（detective）存取控制在事後運作，用來偵測或發現不當的存取或活動。預防性控制用來阻止活動發生；矯正性控制在問題發生後把環境恢復到原始狀態；指示性（directive）控制則限制或引導主體的行為，以確保遵循政策。"
+    },
+    "1252": {
+      "q_zh": "請將下列 MITRE 網路攻擊生命週期（cyber attack lifecycle）的階段依正確順序排列。偵察（Recon）為起點，維持（Maintain）為終點。"
+    },
+    "1161": {
+      "a_zh": "這是一封以 S/MIME 數位簽章的電子郵件。",
+      "exp_zh": "名為 smime.p7s 的附件是 S/MIME 為已簽章郵件附加的分離式數位簽章。如果收件人的郵件軟體不支援 S/MIME，簽章就會以 smime.p7s 附件的形式出現；它本身並不代表網路釣魚、惡意程式或偽冒攻擊。（註：原書說 P7S 是加密郵件格式；實際上 smime.p7s 承載的是簽章，加密的 S/MIME 郵件通常使用 smime.p7m。）"
+    },
+    "317": {
+      "q_zh": "Ben 已將網路設定為不廣播 SSID。Ben 為什麼可能停用 SSID 廣播？他的 SSID 又可能如何被發現？",
+      "a_zh": "停用 SSID 廣播可防止攻擊者發現加密金鑰；SSID 可從解密後的封包中取得。",
+      "b_zh": "停用 SSID 廣播可讓未授權人員看不到網路；SSID 仍可用無線網路監聽工具（sniffer）發現。",
+      "c_zh": "停用 SSID 廣播可避免信標框架（beacon frame）問題；SSID 可透過重建 BSSID 取得。",
+      "d_zh": "停用 SSID 廣播有助於避免 SSID 衝突；SSID 可透過嘗試連線該網路發現。"
+    },
+    "330": {
+      "a_zh": "防火牆沒有保護系統 B。",
+      "b_zh": "系統 C 可以看到從系統 A 到 B 的廣播流量。",
+      "c_zh": "流量透過未加密的協定傳輸。",
+      "d_zh": "即時通訊無法提供不可否認性。"
+    },
+    "386": {
+      "q_zh": "以下哪一項正確列出 OSI 模型由第 1 層到第 7 層的順序？",
+      "a_zh": "第 1 層＝資料鏈結層；第 2 層＝實體層；第 3 層＝網路層；第 4 層＝傳輸層；第 5 層＝會談層；第 6 層＝表現層；第 7 層＝應用層",
+      "b_zh": "第 1 層＝實體層；第 2 層＝資料鏈結層；第 3 層＝網路層；第 4 層＝傳輸層；第 5 層＝會談層；第 6 層＝表現層；第 7 層＝應用層",
+      "c_zh": "第 1 層＝實體層；第 2 層＝資料鏈結層；第 3 層＝網路層；第 4 層＝傳輸層；第 5 層＝會談層；第 6 層＝應用層；第 7 層＝表現層",
+      "d_zh": "第 1 層＝實體層；第 2 層＝資料鏈結層；第 3 層＝網路層；第 4 層＝會談層；第 5 層＝傳輸層；第 6 層＝表現層；第 7 層＝應用層"
+    },
+    "810": {
+      "a_zh": "在同一個 SSID 上啟用 WPA3。",
+      "b_zh": "另外建立一個使用 WPA3 的 SSID。",
+      "c_zh": "以企業模式（Enterprise mode）執行開放網路。",
+      "d_zh": "另外建立一個使用 WEP 的無線網路。"
+    },
+    "963": {
+      "a_zh": "SOC 1。",
+      "b_zh": "SOC 2。",
+      "c_zh": "SOC 3。",
+      "d_zh": "沒有任何 SOC 報告適合此需求，應要求其他形式的報告。"
+    },
+    "631": {
+      "q_zh": "Sam 負責備份他公司主要的檔案伺服器。他設定了一個備份排程，每週一晚上 9 點進行完整備份，並在其他日子同一時間進行差異備份。根據下圖顯示的資訊，檔案的變更情況如下。星期三的備份將複製多少個檔案？",
+      "exp_zh": "週一晚上 9 點的完整備份會備份當時所有檔案（檔案 1–4）。差異備份會複製自上次『完整備份』以來變更過的所有檔案，因此週三晚上的備份包含：週二修改的檔案 1、2，週二新增的檔案 5，週三修改的檔案 3，以及週三新增的檔案 6，共 5 個檔案。（若改採增量方式，週三只會複製檔案 3 與 6。）"
+    },
+    "234": {
+      "exp_zh": "Biba 的 *-完整性屬性（*-Integrity Property）規定『不可向上寫入』（no write up）：主體不得修改完整性等級高於自己的客體。圖中 Sally（Secret）對 Top Secret 檔案的寫入請求被擋下，正是此規則。簡單完整性屬性是『不可向下讀取』；簡單安全性屬性與 *-安全性屬性屬於 Bell-LaPadula 機密性模型。註：題目沿用機密等級名稱代表 Biba 的完整性等級。"
+    },
+    "1299": {
+      "exp_zh": "Linux 檔案權限中的 r（讀取）、w（寫入）、x（執行）規定使用者被允許對檔案做什麼，屬於授權（Authorization）。以圖為例：example.txt 為 -rw-r--r--，擁有者可讀寫，群組與其他人只能讀取；index.html 為 -rwx--x--x，擁有者可讀、寫、執行，群組與其他人只能執行。識別是宣告身分、身分驗證是證明身分、可歸責性是追溯行為，都不是 rwx 所表示的內容。",
+      "d_zh": "可歸責性"
+    },
+    "586": {
+      "exp_zh": "Nmap 在未指定參數時，預設只掃描最常見的 1,000 個 TCP 連接埠（不含 UDP，UDP 需另加 -sU）。圖中「Not shown: 977 closed ports」加上 23 個開放連接埠正好是 1,000 個，代表其餘約 64,535 個 TCP 連接埠完全沒有測試，所以經理擔心的是只掃描了有限數量的連接埠（D）。未測試 UDP（A）雖然也是事實，但原書答案著眼於整體連接埠覆蓋率；作業系統指紋辨識（C）不會增加掃描的連接埠數量；預設掃描本來就包含 1024 以上的連接埠（如圖中的 3306、5432、8180），因此 B 不成立。",
+      "b_zh": "Ben 沒有發現“知名連接埠”以外的連接埠。",
+      "d_zh": "Ben 只測試了有限數量的連接埠。"
+    },
+    "247": {
+      "exp_zh": "核心位於最內圈的環 0。概念上，環 1 存放其他作業系統元件，環 2 用於驅動程式與協定，使用者層級的程式與應用程式則在環 3 執行。環 0 至環 2 以特權模式執行，環 3 以使用者模式執行。要注意的是，許多現代作業系統並未完整實作此模型。",
+      "a_zh": "環 0",
+      "b_zh": "環 1",
+      "c_zh": "環 2",
+      "d_zh": "環 3"
+    },
+    "749": {
+      "exp_zh": "這是緩衝區溢位的一種，稱為差一錯誤（off-by-one error）。第一行宣告了 10 個元素的陣列，索引為 0 到 9；第二行卻把值寫入 myarray[10]，也就是第 11 個元素（陣列索引從 0 開始），超出陣列邊界而造成溢位。"
+    },
+    "313": {
+      "exp_zh": "圖中只有一台防火牆，但它有三個介面：A 接網際網路，B 接網頁伺服器所在的區段（等同 DMZ），另一個介面經路由器接內部網路。單一防火牆在其後方隔出兩個受保護區域（DMZ 與內部網路），在本書（Sybex）的分類中稱為雙層（two-tier）防火牆設計；單層只保護一個內部網路，三層則以多台防火牆串接形成多個區域。"
+    },
+    "152": {
+      "exp_zh": "依圖中 NIST SP 800-88 流程：安全分類為『中』→『是否重複使用媒體？』是（出售後仍會被他人使用）→『是否離開組織控制？』是（作為剩餘物出售）→ 清除（Purge）→ 驗證（Validate）→ 文件記錄（Document）。若媒體不離開組織則只需 Clear；不再使用才需 Destroy。"
+    },
+    "275": {
+      "exp_zh": "圖為零知識證明經典的『魔法門（洞穴）』範例：證明者從路徑 1 或 2 進入環形洞穴，驗證者在入口隨機要求她從某一側出來；只有知道開門密語的人每次都能照指示出現。重複多次後，驗證者確信對方知道秘密，卻從未得知秘密本身。分割知識（split knowledge）則是把秘密拆給多人保管，與此無關。"
+    },
+    "909": {
+      "exp_zh": "圖中文件以 SDLC 各階段為骨架列出詳細的專案任務，加上彙整關鍵活動與里程碑的執行摘要，以及 SDLC 階段以外需另外追蹤的項目——這就是把專案工作逐層拆解成較小、可管理工作項目的工作分解結構（WBS）。圖中的甘特條只是標示各工作項目的先後順序與里程碑；本書所說的「專案計畫」是更大的文件，還需涵蓋資源、預算、人員與管理方式等內容，因此答案是 WBS 而非專案計畫。功能需求描述系統應具備的功能，不是任務清單；測試分析報告則是在開發後期用來報告測試結果。"
+    },
+    "965": {
+      "exp_zh": "依表格，SOC 1 報告的內容是『與財務報導相關的內部控制』，而 Susan 需要的 SOC 2 涵蓋機密性、完整性、可用性、安全性與隱私等控制。因此她應指出：SOC 1 只涵蓋財務相關控制，無法回答她對資安控制的疑問（B）。SOC 1 並非公開資訊（公開的是 SOC 3）；『某一時間點』是 Type 1 與 Type 2 的差別，與 SOC 1/2 無關；三個月測試期間也不是 SOC 1 的限制。"
+    },
+    "434": {
+      "exp_zh": "表格的列是機敏分級（Highly Sensitive、Confidential、Internal Use、Public），欄是不同的隔間／類別（Red、Blue、Green），每個「分級＋類別」組合都有對應標籤。這就是強制存取控制（MAC）使用的格狀（lattice）標籤模型：由系統比對主體的安全許可與物件的標籤來強制決定能否存取，而不是由擁有者決定。DAC 由物件擁有者自行授權；RBAC（角色型或規則型）依角色或全系統規則授權；TBAC 依任務授權，表格中都看不到這些元素。"
+    },
+    "953": {
+      "exp_zh": "Nikto 輸出顯示：伺服器透過 ETag 洩漏 inode 資訊、缺少 X-Frame-Options（點擊劫持防護）與 X-XSS-Protection 標頭，而 Server 標頭顯示 Apache（Ubuntu），可知是 Linux 主機。ETag 洩漏 inode 只是低風險的資訊洩漏，並不能讓攻擊者直接存取檔案系統，因此選項 C 把它說成「關鍵弱點」既誇大又不正確，是報告中最不重要的陳述。點擊劫持與 XSS 防護缺失都是應修正的問題，知道伺服器作業系統也有助於後續測試。"
+    },
+    "166": {
+      "q_zh": "NIST SP 800-88 媒體清除證明書範本（如圖所示）中的「驗證（Validation）」欄位，主要是為了協助防止什麼問題？",
+      "exp_zh": "表單最下方的「驗證」欄位由第二人簽核，確認清除程序確實完成且結果正確，以避免資料殘留（data remanence）。這類表單能確保每個儲存媒體都經過檢查，並已確實清除（clear）、清洗（purge）或銷毀。它反而讓媒體可以安全地重複使用，也無法防止銷毀；歸屬（attribution）則是加密領域中用來證明檔案由誰建立或傳送的概念。",
+      "d_zh": "歸屬（Attribution）"
+    },
+    "212": {
+      "exp_zh": "圖中 Sally 的讀取請求（帶 X 的箭頭）被拒絕。Biba 簡單完整性屬性（Simple Integrity Property）規定「不可向下讀」（no read down）：主體不得讀取完整性等級低於自身的物件。Sally 為 Secret（極機密），檔案為 Confidential（機密），等級較低，因此讀取被阻擋。"
+    },
+    "1234": {
+      "exp_zh": "用戶端連線到服務時會送出兩樣東西：(1) 以服務密鑰加密的『用戶端對伺服器票證』（服務票證）；(2) 以用戶端/伺服器工作階段金鑰加密、含用戶端 ID 與時間戳記的新驗證碼（authenticator）。服務以自己的密鑰解開票證即可取得驗證所需的全部資料，不必再回頭詢問 KDC，因此答案為 C。"
+    },
+    "417": {
+      "exp_zh": "本書的標準答案為 AES。實際上 Kerberos 不會在網路上傳送明文密碼：用戶端以 AES 等對稱加密保護登入請求，並以使用者密碼衍生的金鑰（密碼雜湊）處理認證資料。3DES 已淘汰；TLS/SSL 並非 Kerberos 認證流程使用的機制。"
+    },
+    "1285": {
+      "exp_zh": "CISSP CBK 的事件回應流程依序為：偵測→回應→緩解→報告→復原→補救。圖中 X 位於『報告』之後、『補救』之前，因此缺少的是『復原（Recovery）』。其他標準可能使用不同名稱或略有差異的流程。"
+    },
+    "708": {
+      "q_zh": "Jaime 是技術支援分析師，被派去查看一位使用者的電腦，該電腦顯示如圖的錯誤訊息。這台電腦進入了什麼狀態？"
+    },
+    "612": {
+      "q_zh": "Gary 在設計這項計畫時使用了此處所示的矩陣。這個矩陣最直接有助於落實哪一項資訊安全原則？"
+    },
+    "914": {
+      "d_zh": "它表示系統可能已遭入侵。",
+      "exp_zh": "測試目錄通常包括可能具有較差保護或可能包含其他可被濫用資料的腳本。沒有預設的測試目錄允許對 PHP 的管理存取。測試目錄通常不會用於存儲敏感資料，測試目錄的存在也不是常見的入侵指標（IoC）。"
+    },
+    "915": {
+      "d_zh": "目錄索引預設為關閉，因此可能表示系統已遭入侵。"
+    },
+    "256": {
+      "b_zh": "感應卡（近接卡）"
+    },
+    "1018": {
+      "c_zh": "感應卡（近接卡）"
+    },
+    "1043": {
+      "a_zh": "雙門互鎖通道（Mantrap）"
+    },
+    "710": {
+      "a_zh": "Account（帳戶）",
+      "b_zh": "Owner（擁有者）",
+      "d_zh": "Balance（餘額）",
+      "exp_zh": "在圖中，Account（帳戶）是類別的名稱。Owner（擁有者）和Balance（餘額）是該類別的屬性。AddFunds 和 RemoveFunds 是該類別的方法。"
+    },
+    "773": {
+      "c_zh": "Fagan 檢查"
+    },
+    "389": {
+      "b_zh": "在線互動式（Line interactive）"
+    },
+    "770": {
+      "c_zh": "計畫評核術（PERT）圖表",
+      "exp_zh": "圖中顯示的圖表是甘特圖，顯示不同活動的預定開始和結束日期。它是根據工作分解結構 (WBS) 開發的，而 WBS 是根據功能需求開發的。計畫評核術（PERT） 圖表則將專案進度顯示為一系列編號的節點。"
+    },
+    "445": {
+      "exp_zh": "雖然許多解決方案是技術性的，但如果可信的第三方重新導向到意外的身份驗證網站，意識提升通常是最好的防禦。使用 TLS 可以保持交易的機密性，但不會防止重新導向。在本地處理重新導向僅適用於本地託管的網站，而使用第三方服務則需要重新導向至外部網站。IPS 可能會檢測到攻擊者的重新導向，但追蹤許多大型供應商使用的負載平衡伺服器可能是具有挑戰性的，甚至是不可能的。此外，IPS 依賴於對流量的可見性，而 SAML 整合應該進行加密以確保安全，這需要配置中間人類型的 IPS。"
+    },
+    "174": {
+      "exp_zh": "A 和 E 都可以預期有靜態資料。C，即網際網路，是未知的，無法保證資料是靜態的。B、D 和 F 都是透過網路鏈路傳輸的資料。"
+    },
+    "329": {
+      "exp_zh": "使用 TCP 80 連接埠表示該訊息服務使用 HTTP 協定。Slack 是一個運行於 HTTPS 的訊息服務，使用 443 連接埠。SMTP 是一種使用 25 連接埠的電子郵件協定。"
+    },
+    "584": {
+      "c_zh": "識別有趣的連接埠以進行進一步掃描。",
+      "exp_zh": "在使用像 nmap 這樣的連接埠掃描工具掃描開放連接埠後，滲透測試者將識別有趣的連接埠，然後進行漏洞掃描以確定哪些服務可能有漏洞。這將執行許多與透過網頁伺服器連接相同的活動，並且通常比嘗試透過 Telnet 手動測試易受攻擊的帳號更有用。sqlmap 通常在漏洞掃描器識別有關服務的其他資訊後使用，而漏洞掃描器通常會提供更廣泛的有用資訊。"
+    },
+    "1059": {
+      "b_zh": "連接埠掃描",
+      "exp_zh": "日誌條目顯示了連接埠掃描的特徵模式。攻擊系統向目標系統發送對一系列常用連接埠的連接嘗試。"
+    },
+    "1182": {
+      "exp_zh": "該圖顯示的是瀑布模型，由 Winston Royce 開發。這個模型的一個重要特徵是包括一系列的順序步驟，並包含一個回饋迴路，允許在必要時將過程返回到當前步驟之前的一步。"
+    },
+    "175": {
+      "exp_zh": "B、D 和 F 都顯示了網路鏈路。在提供的答案中，傳輸層安全性 (TLS) 為傳輸中的資料提供了最佳安全性。AES-256 和 3DES 都是對稱密碼，更可能用於靜態資料。SSL 已被 TLS 取代，應該不再作為首選解決方案。"
+    },
+    "585": {
+      "exp_zh": "該系統很可能是 Linux 系統。該系統顯示 X11，以及登入、shell 和 nfs 連接埠，這些在 Linux 系統上比在 Windows 系統或網路設備上更常見。該系統的安全性也非常差；許多運行的服務在現代安全網路中不應該暴露。"
+    }
+  }
+}

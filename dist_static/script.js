@@ -4,15 +4,51 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  const Core = window.QuizCore;
+  let quizFinished = true;
+  let bankReady = false;
+  let bankManifest = {aliases: {}, version: null};
+  function readSaved(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+  }
+  function savedIds(key) {
+    const value = readSaved(key, []);
+    return Array.isArray(value) ? [...new Set(value.filter(id => Number.isSafeInteger(id) && id > 0))] : [];
+  }
+  function availableIds(ids) {
+    if (!bankReady) return ids;
+    const available = new Set(allQuestions.map(q => q.id));
+    return ids.filter(id => available.has(id));
+  }
 
   /* ==========================================
      1. LOCALSTORAGE PERSISTENCE ENGINE
      ========================================== */
+  const bankConfig = Core.bankConfig(new URLSearchParams(location.search).get('bank') || localStorage.getItem('cissp_bank_source'));
+  const currentBank = bankConfig.id;
+  const reviewBankLink = document.getElementById('reviewBankLink');
+  if (reviewBankLink && bankConfig.editorial) {
+    reviewBankLink.href = `review.html?bank=${currentBank}`;
+    reviewBankLink.textContent = `${currentBank === 'reddit-2026' ? 'Reddit 啟發原創' : '原創'} ${bankConfig.count} 題審查與來源（每頁 10 題，會顯示答案）`;
+  }
+  const setupBank = document.getElementById('setupBank');
+  if (setupBank) {
+    setupBank.value = currentBank;
+    setupBank.addEventListener('change', () => {
+      localStorage.setItem('cissp_bank_source', setupBank.value);
+      const url = new URL(location.href);
+      url.searchParams.set('bank', setupBank.value);
+      location.href = url.href;
+    });
+  }
+
   const Storage = {
-    KEY_MISTAKES: 'cissp_mistakes',
-    KEY_MISTAKE_RECORDS: 'cissp_mistake_records',
-    KEY_BOOKMARKS: 'cissp_bookmarks',
-    KEY_STATS: 'cissp_stats',
+    get KEY_MISTAKES() { return `${bankConfig.prefix}_mistakes`; },
+    get KEY_MISTAKE_RECORDS() { return `${bankConfig.prefix}_mistake_records`; },
+    get KEY_BOOKMARKS() { return `${bankConfig.prefix}_bookmarks`; },
+    get KEY_STATS() { return `${bankConfig.prefix}_stats`; },
+    get KEY_BANK_VERSION() { return `${bankConfig.prefix}_bank_version`; },
+    get KEY_COVERAGE() { return `${bankConfig.prefix}_coverage`; },
 
     getTodayDateStr() {
       const d = new Date();
@@ -23,12 +59,15 @@ document.addEventListener('DOMContentLoaded', () => {
     },
 
     getMistakes() {
-      return JSON.parse(localStorage.getItem(this.KEY_MISTAKES)) || [];
+      return availableIds(savedIds(this.KEY_MISTAKES));
     },
     getMistakeRecords() {
-      return JSON.parse(localStorage.getItem(this.KEY_MISTAKE_RECORDS)) || [];
+      const rows = readSaved(this.KEY_MISTAKE_RECORDS, []);
+      return Array.isArray(rows) ? rows.filter(r => r && Number.isSafeInteger(r.id) && typeof r.date === 'string') : [];
     },
     saveMistakes(list, records = null) {
+      const active = new Set(allQuestions.map(q => q.id));
+      list = [...new Set([...savedIds(this.KEY_MISTAKES).filter(id => !active.has(id)), ...list])];
       localStorage.setItem(this.KEY_MISTAKES, JSON.stringify(list));
       if (records) {
         localStorage.setItem(this.KEY_MISTAKE_RECORDS, JSON.stringify(records));
@@ -69,9 +108,11 @@ document.addEventListener('DOMContentLoaded', () => {
     },
 
     getBookmarks() {
-      return JSON.parse(localStorage.getItem(this.KEY_BOOKMARKS)) || [];
+      return availableIds(savedIds(this.KEY_BOOKMARKS));
     },
     saveBookmarks(list) {
+      const active = new Set(allQuestions.map(q => q.id));
+      list = [...new Set([...savedIds(this.KEY_BOOKMARKS).filter(id => !active.has(id)), ...list])];
       localStorage.setItem(this.KEY_BOOKMARKS, JSON.stringify(list));
       updateBadges();
     },
@@ -96,12 +137,12 @@ document.addEventListener('DOMContentLoaded', () => {
         todayAnswered: 0,
         todayCorrect: 0,
         todayDate: today,
-        streak: 1,
+        streak: 0,
         lastDate: today,
         domainStats: {},
         dailyHistory: {}
       };
-      const saved = JSON.parse(localStorage.getItem(this.KEY_STATS));
+      const saved = Core.normalizeStats(readSaved(this.KEY_STATS, null), today);
       if (!saved) return def;
 
       if (saved.todayDate !== today) {
@@ -125,7 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
         todayAnswered: 0,
         todayCorrect: 0,
         todayDate: today,
-        streak: 1,
+        streak: 0,
         lastDate: today,
         domainStats: {},
         dailyHistory: {}
@@ -133,6 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
       this.saveStats(resetData);
     },
     recordAnswer(domain, isCorrect) {
+      domain = Core.domainKey(domain);
       const stats = this.getStats();
       const today = this.getTodayDateStr();
 
@@ -148,10 +190,15 @@ document.addEventListener('DOMContentLoaded', () => {
       if (isCorrect) stats.todayCorrect += 1;
 
       if (stats.lastDate !== today) {
-        stats.streak = (stats.streak || 0) + 1;
+        const consecutive = (Date.parse(today) - Date.parse(stats.lastDate)) / 86400000 === 1;
+        stats.streak = consecutive ? (stats.streak || 0) + 1 : 1;
         stats.lastDate = today;
       }
 
+      if (!stats.streak) stats.streak = 1;
+      const modeStats = stats.modes[quizMode] ||= { answered: 0, correct: 0 };
+      modeStats.answered++;
+      if (isCorrect) modeStats.correct++;
       if (!stats.domainStats[domain]) {
         stats.domainStats[domain] = { answered: 0, correct: 0 };
       }
@@ -180,6 +227,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let secondsElapsed = 0;
   let isEnVisible = false;
   let currentMistakesTimeFilter = 'all'; // 'all' or 'today'
+  let lastSessionWrongQuestions = [];
 
   /* ==========================================
      3. DOM ELEMENTS
@@ -191,6 +239,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const setupDomain = document.getElementById('setupDomain');
   const setupQuality = document.getElementById('setupQuality');
+  
+  if (setupQuality) {
+    if (bankConfig.editorial) {
+      setupQuality.innerHTML = '<option value="approved">原創題：已完成 AI 編輯複審，非獨立正確率驗證</option>';
+    } else if (currentBank === 'classic') {
+      setupQuality.innerHTML = '<option value="approved">嚴格模式：僅使用 QA 通過題目</option><option value="all">完整練習：包含尚待人工複核題目</option>';
+    } else {
+      setupQuality.innerHTML = '<option value="approved">標準練習：排除需要原書附圖的題目</option><option value="all">完整練習：包含需要原書附圖的題目</option>';
+    }
+  }
+  
+  if (setupDomain && currentBank !== 'official') {
+    const optgroups = setupDomain.querySelectorAll('optgroup');
+    optgroups.forEach(group => {
+      if (group.label.includes('Practice Tests') || group.label.includes('全真模擬測驗')) {
+        group.remove();
+      }
+    });
+  }
   const qualityPoolSummary = document.getElementById('qualityPoolSummary');
   const questionBankCount = document.getElementById('questionBankCount');
   const answerModeCards = document.querySelectorAll('.mode-card');
@@ -214,6 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const expBodyText = document.getElementById('expBodyText');
   const toggleEnBtn = document.getElementById('toggleEnBtn');
   const bookmarkToggleBtn = document.getElementById('bookmarkToggleBtn');
+  const copyQuestionBtn = document.getElementById('copyQuestionBtn');
   const quizTimerText = document.getElementById('quizTimerText');
 
   const prevQuestionBtn = document.getElementById('prevQuestionBtn');
@@ -236,6 +304,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const resultDomainBreakdown = document.getElementById('resultDomainBreakdown');
   const restartQuizBtn = document.getElementById('restartQuizBtn');
   const reviewExamQuestionsBtn = document.getElementById('reviewExamQuestionsBtn');
+  const examReviewFilterGroup = document.getElementById('examReviewFilterGroup');
+  const retrySessionWrongBtn = document.getElementById('retrySessionWrongBtn');
+  const examReviewEmpty = document.getElementById('examReviewEmpty');
 
   // Mistakes Tab Elements
   const tabAllMistakes = document.getElementById('tabAllMistakes');
@@ -254,25 +325,67 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ==========================================
      4. LOAD QUESTIONS & INITIALIZE
      ========================================== */
-  fetch('questions.json')
-    .then(res => res.json())
-    .then(data => {
+  const filesToLoad = bankConfig.files;
+
+  Promise.all(filesToLoad.map(url => fetch(url, {cache: 'no-cache'})
+    .then(res => { if (!res.ok) throw Error('Question bank unavailable'); return res.json(); })))
+    .then(([data, manifest]) => {
+      Core.validateBank(data, manifest);
+      bankManifest = manifest;
+      if (!Array.isArray(data) || !data.length || data.some(q => !Number.isSafeInteger(q.id) || !['A','B','C','D'].includes(q.ans) || ['q','a','b','c','d'].some(k => typeof q[k] !== 'string' || !q[k]))) throw Error('Invalid question bank');
       allQuestions = data.map(question => ({
         ...question,
         content_status: question.content_status || 'provisional',
         quality_flags: Array.isArray(question.quality_flags) ? question.quality_flags : []
       }));
+      const migrated = Core.migrateProgress({mistakes: savedIds(Storage.KEY_MISTAKES), bookmarks: savedIds(Storage.KEY_BOOKMARKS), mistakeRecords: Storage.getMistakeRecords()}, bankManifest.aliases, allQuestions.map(q => q.id));
+      try {
+        Core.writeStorage(localStorage, [[Storage.KEY_MISTAKES, migrated.mistakes], [Storage.KEY_BOOKMARKS, migrated.bookmarks], [Storage.KEY_MISTAKE_RECORDS, migrated.mistakeRecords], [Storage.KEY_BANK_VERSION, bankManifest.version]]);
+      } catch { showToast('無法儲存題號遷移，請檢查瀏覽器儲存空間並匯出備份。'); }
+      bankReady = true;
+      if (startQuizBtn) startQuizBtn.disabled = false;
       const approvedCount = allQuestions.filter(question => question.content_status === 'approved').length;
       if (questionBankCount) questionBankCount.textContent = allQuestions.length.toLocaleString('zh-TW');
       if (qualityPoolSummary) {
-        qualityPoolSummary.textContent = `QA 通過 ${approvedCount.toLocaleString('zh-TW')} 題；完整練習 ${allQuestions.length.toLocaleString('zh-TW')} 題。可疑、來源矛盾及重複題已在發布前排除。`;
+        if (bankConfig.editorial) {
+          const origin = currentBank === 'reddit-2026' ? 'Reddit 學習討論啟發，不是貼文題目轉載；' : '';
+          qualityPoolSummary.textContent = `${origin}原創 ${allQuestions.length} 題；D1～D8：${Object.values(manifest.domain_counts).join('／')} 題。依官方權重採最大餘數法分配整數題數，非精確百分比。適用 ${manifest.outline.version} 考綱，${manifest.outline.next_effective_date} 新考綱需另行檢視。AI 複審不是正確率保證。`;
+        } else if (currentBank === 'classic') {
+          qualityPoolSummary.textContent = `QA 通過 ${approvedCount.toLocaleString('zh-TW')} 題；完整練習 ${allQuestions.length.toLocaleString('zh-TW')} 題`;
+        } else {
+          const officialCount = allQuestions.filter(q => q.source_bank === 'official-practice-tests-3rd').length;
+          const missingCount = allQuestions.filter(q => Array.isArray(q.quality_flags) && q.quality_flags.includes('figure_missing')).length;
+          const supp2024Count = allQuestions.filter(q => q.source_bank === 'supplemental-2024-outline').length;
+          const aiPracticeCount = allQuestions.filter(q => q.source_bank === 'supplemental-ai-practice').length;
+          
+          let parts = [];
+          if (officialCount > 0) {
+            let offText = `官方題本 ${officialCount.toLocaleString('zh-TW')} 題`;
+            if (missingCount > 0) {
+              offText += `（其中 ${missingCount.toLocaleString('zh-TW')} 題需原書附圖）`;
+            }
+            parts.push(offText);
+          }
+          if (supp2024Count > 0) {
+            parts.push(`2024 補充題 ${supp2024Count.toLocaleString('zh-TW')} 題`);
+          }
+          if (aiPracticeCount > 0) {
+            parts.push(`AI 模擬題 ${aiPracticeCount.toLocaleString('zh-TW')} 題`);
+          }
+          qualityPoolSummary.textContent = parts.join(' ＋ ');
+        }
       }
+      const inactive = savedIds(Storage.KEY_MISTAKES).filter(id => !allQuestions.some(q => q.id === id)).length + savedIds(Storage.KEY_BOOKMARKS).filter(id => !allQuestions.some(q => q.id === id)).length;
+      if (inactive && qualityPoolSummary) qualityPoolSummary.textContent += ` 有 ${inactive} 筆舊收藏／錯題已停用，仍保留於備份。`;
       updateBadges();
       renderStatsOverview();
       showToast(`✨ 成功載入 ${allQuestions.length} 題 CISSP 精選題庫！`);
     })
     .catch(err => {
       console.error('Failed to load questions.json', err);
+      bankReady = false;
+      if (startQuizBtn) startQuizBtn.disabled = true;
+      if (qualityPoolSummary) qualityPoolSummary.textContent = '題庫載入失敗或版本不一致，請重新整理；本機請重新執行靜態建置。';
       showToast('⚠️ 載入題庫失敗，請確認網頁環境');
     });
 
@@ -298,6 +411,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function renderStatsOverview() {
+    renderCoverage();
     const stats = Storage.getStats();
     const mistakes = Storage.getMistakes();
     const todayMistakes = Storage.getTodayMistakes();
@@ -326,7 +440,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const statTotalAnswered = document.getElementById('statTotalAnswered');
     const statMistakeCount = document.getElementById('statMistakeCount');
 
-    if (statStreak) statStreak.textContent = `${stats.streak || 1} 天`;
+    if (statStreak) statStreak.textContent = `${stats.streak || 0} 天`;
     if (statTotalAnswered) statTotalAnswered.textContent = `總計 ${stats.totalAnswered || 0} 題`;
     if (statMistakeCount) statMistakeCount.textContent = `${mistakes.length} 題`;
 
@@ -340,6 +454,7 @@ document.addEventListener('DOMContentLoaded', () => {
      5. VIEW SWITCHING LOGIC
      ========================================== */
   function switchView(viewId) {
+    if (viewId !== 'quiz-room' && quizTimer) { clearInterval(quizTimer); quizTimer = null; }
     viewPanels.forEach(p => p.classList.remove('active'));
     navBtns.forEach(b => b.classList.remove('active'));
 
@@ -370,7 +485,14 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ==========================================
      6. QUIZ SETUP & ENGINE
      ========================================== */
-  let selectedCount = 10;
+  let selectedCount = bankConfig.count || 10;
+  if (bankConfig.editorial) {
+    countBtns.forEach(btn => {
+      const count = Number(btn.dataset.count);
+      btn.classList.toggle('active', count === selectedCount);
+      btn.disabled = count > bankConfig.count;
+    });
+  }
   answerModeCards.forEach(card => {
     const input = card.querySelector('input[name="answerMode"]');
     if (!input) return;
@@ -434,16 +556,51 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  function startQuiz(domainFilter, count, mode) {
+  let sessionCoverage = new Map();
+  function readCoverage() {
+    return Core.validateCoverage(readSaved(Storage.KEY_COVERAGE, {}));
+  }
+  function filteredPool(domainFilter) {
     let pool = allQuestions;
     const qualityFilter = setupQuality ? setupQuality.value : 'approved';
     if (qualityFilter === 'approved') {
       pool = pool.filter(q => q.content_status === 'approved');
     }
     if (domainFilter !== 'ALL') {
-      pool = pool.filter(q => q.domain && q.domain.includes(domainFilter));
+      pool = domainFilter.startsWith('Practice Test')
+        ? pool.filter(q => q.practice_test === domainFilter)
+        : pool.filter(q => q.domain && q.domain.includes(domainFilter));
     }
 
+    return pool;
+  }
+  function renderCoverage() {
+    const el = document.getElementById('coverageStatus');
+    if (!el || !bankReady) return;
+    try {
+      const state = Core.coveragePool(filteredPool(setupDomain.value), readCoverage());
+      el.textContent = `目前篩選共 ${state.total} 題｜第 ${state.round} 輪剩餘 ${state.eligible.length} 題｜從追蹤開始尚未作答 ${state.unseen} 題`;
+    } catch { el.textContent = '無法讀取逐題紀錄，請檢查瀏覽器儲存空間。'; }
+  }
+  setupDomain.addEventListener('change', renderCoverage);
+  setupQuality?.addEventListener('change', renderCoverage);
+  window.addEventListener('storage', renderCoverage);
+  function markCompleted(q) {
+    if (!sessionCoverage.has(q.id)) return;
+    try {
+      const next = Core.recordCompletion(readCoverage(), q, sessionCoverage.get(q.id));
+      localStorage.setItem(Storage.KEY_COVERAGE, JSON.stringify(next));
+      sessionCoverage.delete(q.id);
+      renderCoverage();
+    } catch { showToast('逐題進度儲存失敗；下次可能重複出題，請檢查瀏覽器儲存空間。'); }
+  }
+  function startQuiz(domainFilter, count, mode) {
+    let coverage;
+    try {
+      coverage = readCoverage();
+      localStorage.setItem(Storage.KEY_COVERAGE, JSON.stringify(coverage));
+    } catch { showToast('無法儲存逐題進度，暫不開始一般練習。'); return; }
+    const pool = Core.coveragePool(filteredPool(domainFilter), coverage).eligible;
     if (pool.length === 0) {
       showToast('⚠️ 該領域目前無對應題目');
       return;
@@ -453,10 +610,13 @@ document.addEventListener('DOMContentLoaded', () => {
       ? selectWeightedExamQuestions(pool, count)
       : fisherYatesShuffle(pool).slice(0, count);
 
-    if (selectedList.length < count) {
-      showToast(`此條件目前只有 ${selectedList.length} 題，已全部加入測驗。`);
+    const expandedList = Core.expandScenarioSets(selectedList, fisherYatesShuffle(pool), Math.min(count, pool.length), true);
+
+    if (expandedList.length < count) {
+      showToast(`本輪剩餘題目優先，本次出 ${expandedList.length} 題，不以已做題補滿。`);
     }
-    startQuizCustomList(selectedList, mode, domainFilter === 'ALL' ? '全領域測驗' : domainFilter);
+    startQuizCustomList(expandedList, mode, domainFilter === 'ALL' ? '全領域測驗' : domainFilter);
+    sessionCoverage = new Map(expandedList.map(q => [q.id, Core.completionCount(q, coverage)]));
   }
 
   function fisherYatesShuffle(items) {
@@ -508,25 +668,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function randomizeQuestionOptions(question) {
-    const letters = ['A', 'B', 'C', 'D'];
-    const keys = ['a', 'b', 'c', 'd'];
-    const options = keys.map((key, index) => ({
-      text: question[key] || '',
-      explanation: question[`opt_${key}_exp`] || '',
-      isCorrect: question.ans === letters[index]
-    }));
-    const shuffledOptions = fisherYatesShuffle(options);
-    const randomized = { ...question };
-    shuffledOptions.forEach((option, index) => {
-      const key = keys[index];
-      randomized[key] = option.text;
-      randomized[`opt_${key}_exp`] = option.explanation;
-      if (option.isCorrect) randomized.ans = letters[index];
-    });
-    return randomized;
+    return Core.prepareQuestion(question);
   }
 
   function startQuizCustomList(list, mode, titleLabel) {
+    sessionCoverage = new Map();
+    if (!list.length) { showToast('此條件沒有可用題目。'); return; }
+    quizFinished = false;
     currentQuizList = list.map(randomizeQuestionOptions);
     currentIdx = 0;
     currentAnswers = {};
@@ -591,7 +739,25 @@ document.addEventListener('DOMContentLoaded', () => {
     // Prev / Next button state
     if (dockPrevBtn) dockPrevBtn.disabled = (currentIdx === 0);
     const isLast = (currentIdx === total - 1);
-    if (dockNextText) dockNextText.textContent = isLast ? '提交試卷' : '下一題';
+    if (dockNextText) dockNextText.textContent = isLast ? (quizMode === 'instant' ? '結束練習' : '提交試卷') : '下一題';
+  }
+
+  function qualityTagFor(q) {
+    if (q.source_bank === 'reddit-2026') return 'Reddit 討論啟發・原創題・非官方試題';
+    if (q.source_bank === 'original-2026') return '原創情境題・AI 複審・非官方試題';
+    if (q.precision_review) return `精確性修訂 ${q.precision_review.reviewed_at}・非獨立驗證`;
+    const isApproved = q.content_status === 'approved';
+    const flags = Array.isArray(q.quality_flags) ? q.quality_flags : [];
+    if (currentBank === 'classic') {
+      return isApproved ? '鴻鵠題庫・QA 通過' : '鴻鵠題庫・待複核';
+    } else {
+      return flags.includes('figure_missing') ? '原書附圖題・本站未附圖'
+        : flags.includes('figure_attached') ? '官方題本・附原書圖'
+        : q.source_bank === 'official-practice-tests-3rd' ? (q.practice_test ? `官方題本・${q.practice_test}` : '官方題本')
+        : q.source_bank === 'supplemental-2024-outline' ? '補充題・2024 新考點（AI 撰寫）'
+        : q.source_bank === 'supplemental-ai-practice' ? '補充題・AI 模擬題'
+        : (isApproved ? 'AI 編修・非獨立驗證' : '補充題・待查證');
+    }
   }
 
   function loadQuestion(idx) {
@@ -606,18 +772,95 @@ document.addEventListener('DOMContentLoaded', () => {
     if (currentDomainTag) currentDomainTag.textContent = q.domain || 'CISSP 知識領域';
     if (currentQualityTag) {
       const isApproved = q.content_status === 'approved';
-      currentQualityTag.textContent = isApproved ? 'QA 通過' : '待人工複核';
+      currentQualityTag.textContent = qualityTagFor(q);
       currentQualityTag.classList.toggle('is-provisional', !isApproved);
+    }
+    const currentScenarioTag = document.getElementById('currentScenarioTag');
+    if (currentScenarioTag) {
+      if (q.scenario_group) {
+        currentScenarioTag.textContent = `題組 ${q.scenario_index}/${q.scenario_size}`;
+        currentScenarioTag.style.display = 'inline-block';
+      } else {
+        currentScenarioTag.style.display = 'none';
+      }
     }
 
     const pct = ((idx + 1) / currentQuizList.length) * 100;
     if (quizProgressFill) quizProgressFill.style.width = `${pct}%`;
 
+    function formatScenario(text, q, isEn) {
+      if (!text) return '';
+      let html = Core.escape(text);
+      if (q.scenario_group) {
+        const sTag = isEn ? '[Scenario]' : '【情境】';
+        const qTag = isEn ? '[Question]' : '【題目】';
+        const summaryText = isEn ? '▶ Expand Scenario (same as previous)' : '▶ 展開情境（同上一題）';
+        
+        const sIdx = html.indexOf(sTag);
+        const qIdx = html.indexOf(qTag);
+        if (sIdx !== -1 && qIdx !== -1 && sIdx < qIdx) {
+          const scenarioText = html.substring(sIdx, qIdx);
+          const rest = html.substring(qIdx);
+          if (q.scenario_index > 1) {
+            html = html.substring(0, sIdx) + `<details class="scenario-details"><summary>${summaryText}</summary><div class="scenario-text">${scenarioText}</div></details>` + rest;
+          } else {
+            html = html.substring(0, sIdx) + `<div class="scenario-text">${scenarioText}</div>` + rest;
+          }
+        }
+      }
+      return html;
+    }
+
     // Prompt
-    if (questionPrompt) questionPrompt.textContent = `${q.id}. ${q.q}`;
+    if (questionPrompt) questionPrompt.innerHTML = `${q.id}. ` + formatScenario(q.q, q, false);
     if (questionEnPrompt) {
-      questionEnPrompt.textContent = q.q_en || '';
+      questionEnPrompt.innerHTML = formatScenario(q.q_en, q, true);
       questionEnPrompt.style.display = isEnVisible && q.q_en ? 'block' : 'none';
+    }
+
+    // Clear previous figure if any
+    const oldFig = document.querySelector('.question-figure');
+    if (oldFig) oldFig.remove();
+
+    // Render figure if present
+    if (q.image) {
+      const img = document.createElement('img');
+      img.className = 'question-figure';
+      img.setAttribute('alt', '原書附圖');
+      img.setAttribute('loading', 'lazy');
+      img.setAttribute('src', q.image);
+      
+      // Image zoom functionality
+      img.addEventListener('click', () => {
+        const mask = document.createElement('div');
+        mask.className = 'image-zoom-mask';
+        mask.style.position = 'fixed';
+        mask.style.top = '0';
+        mask.style.left = '0';
+        mask.style.width = '100vw';
+        mask.style.height = '100vh';
+        mask.style.backgroundColor = 'rgba(0,0,0,0.9)';
+        mask.style.zIndex = '99999';
+        mask.style.display = 'flex';
+        mask.style.alignItems = 'center';
+        mask.style.justifyContent = 'center';
+        mask.style.cursor = 'zoom-out';
+        
+        const zoomImg = document.createElement('img');
+        zoomImg.setAttribute('src', q.image);
+        zoomImg.style.maxWidth = '95%';
+        zoomImg.style.maxHeight = '95%';
+        zoomImg.style.objectFit = 'contain';
+        
+        mask.appendChild(zoomImg);
+        mask.addEventListener('click', () => mask.remove());
+        document.body.appendChild(mask);
+      });
+      
+      // Insert after English prompt
+      if (questionEnPrompt && questionEnPrompt.parentNode) {
+        questionEnPrompt.parentNode.insertBefore(img, questionEnPrompt.nextSibling);
+      }
     }
 
     // Bookmark state
@@ -646,16 +889,22 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       return `
-        <div class="option-item ${extraClass}" data-letter="${letter}">
-          <div class="opt-letter">${letter}</div>
-          <div class="opt-text">${sanitizeHtml(optText)}</div>
-        </div>
+        <button type="button" class="option-item ${extraClass}" data-letter="${letter}" aria-pressed="${isSelected}" ${quizMode === 'instant' && savedAns ? 'disabled' : ''}>
+          <span class="opt-letter">${letter}</span>
+          <span class="opt-text">${sanitizeHtml(optText)}${isEnVisible && q[`${k}_en`] && !sameText(optText, q[`${k}_en`]) ? `<small class="option-en">${sanitizeHtml(q[`${k}_en`])}</small>` : ''}</span>
+        </button>
       `;
     }).join('');
 
     // Bind option click
     optionsContainer.querySelectorAll('.option-item').forEach(el => {
       el.addEventListener('click', () => {
+        const selObj = window.getSelection();
+        if (selObj && selObj.toString().trim() !== '') {
+          if (el.contains(selObj.anchorNode) || el.contains(selObj.focusNode)) {
+            return;
+          }
+        }
         const letter = el.getAttribute('data-letter');
         handleOptionSelect(q, letter);
       });
@@ -673,13 +922,20 @@ document.addEventListener('DOMContentLoaded', () => {
     if (prevQuestionBtn) prevQuestionBtn.disabled = (idx === 0);
     const isLast = (idx === currentQuizList.length - 1);
     if (nextQuestionBtn) nextQuestionBtn.style.display = isLast ? 'none' : 'inline-flex';
-    if (submitExamBtn) submitExamBtn.style.display = isLast ? 'inline-flex' : 'none';
+    if (submitExamBtn) {
+      submitExamBtn.style.display = !quizFinished ? 'inline-flex' : 'none';
+      const submitLabel = quizMode === 'instant'
+        ? '結束練習'
+        : (isLast ? '提交試卷' : '提前交卷');
+      submitExamBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> ${submitLabel}`;
+    }
 
     // Update Dock
     updateFloatingDock(q);
   }
 
   function handleOptionSelect(q, letter) {
+    if (quizFinished || !['A','B','C','D'].includes(letter)) return;
     if (quizMode === 'instant' && currentAnswers[q.id]) {
       return; // Locked in instant mode once answered
     }
@@ -688,9 +944,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const isCorrect = (letter === q.ans);
 
     // Record stats
-    Storage.recordAnswer(q.domain || 'Domain 1', isCorrect);
+    if (quizMode === 'instant') {
+      markCompleted(q);
+      Storage.recordAnswer(q.domain || 'Domain 1', isCorrect);
+    }
 
-    if (!isCorrect) {
+    if (quizMode === 'instant' && !isCorrect) {
       Storage.addMistake(q.id);
     }
 
@@ -700,6 +959,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Exam mode: update option UI and Dock
       optionsContainer.querySelectorAll('.option-item').forEach(el => {
         el.classList.toggle('selected', el.getAttribute('data-letter') === letter);
+        el.setAttribute('aria-pressed', String(el.getAttribute('data-letter') === letter));
       });
       updateFloatingDock(q);
     }
@@ -726,7 +986,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (currentIdx < currentQuizList.length - 1) {
         loadQuestion(currentIdx + 1);
       } else {
-        finishQuiz();
+        requestFinishQuiz();
       }
     });
   }
@@ -759,18 +1019,21 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="opt-exp-item ${isAns ? 'is-correct' : (isUserChoice ? 'is-wrong' : '')}">
           <div class="opt-exp-tag ${isAns ? 'opt-exp-correct' : 'opt-exp-wrong'}">
             <span class="opt-exp-icon">${isAns ? '✅' : '❌'}</span>
-            <span class="opt-exp-text"><strong>${letter} ${isAns ? '正確理由' : '錯誤原因'}：</strong>${sanitizeHtml(optExp)}</span>
+            <span class="opt-exp-text"><strong>${letter} ${isAns ? '正確理由' : '錯誤原因'}：</strong>${Core.format(optExp)}</span>
           </div>
         </div>
       `;
     }).join('');
 
     const detailedExplanation = q.detailed_exp || q.exp || '';
-    const hasSeparateCitation = (q.exp && q.exp !== q.detailed_exp && !q.detailed_exp.includes(q.exp));
+    const hasSeparateCitation = (q.exp && q.exp !== q.detailed_exp && !(q.detailed_exp || '').includes(q.exp));
 
     if (expBodyText) {
       expBodyText.innerHTML = `
         <div class="exp-content">
+          ${Core.editorialNote(q)}
+          ${q.precision_review ? `<p class="source-note">精確性修訂 ${Core.escape(q.precision_review.reviewed_at)}：${Core.escape(q.precision_review.reason)}<br>${q.precision_review.references.map(url=>Core.escape(url)).join('<br>')}<br>AI 編修，非獨立盲測。</p>` : ''}
+          <p class="source-note">${q.task_id ? `考綱 ${Core.escape(q.task_id)} · ` : ''}${Core.escape(q.source_reference || '來源待補')} ${Core.escape(q.source_page ? `頁 ${q.source_page}` : '')} · ${q.shuffle_safe ? '選項順序已隨機化' : '為避免位置引用失真，保留選項順序'}</p>
           ${optExpsHtml ? `
             <div class="options-exp-group">
               <h4 style="margin-bottom:8px; color:var(--text-main); font-size:0.9rem;"><i class="fa-solid fa-list-check"></i> 各選項詳細剖析：</h4>
@@ -784,11 +1047,12 @@ document.addEventListener('DOMContentLoaded', () => {
               <span>破題關鍵與深入觀念剖析</span>
             </div>
             <div class="detailed-box-body">
-              ${sanitizeHtml(detailedExplanation)}
+              ${Core.format(detailedExplanation)}
+              ${q.editorial_review ? `<details><summary>英文解析</summary><p>${Core.escape(q.exp_en)}</p></details>` : ''}
             </div>
             ${hasSeparateCitation ? `
               <div class="detailed-box-ref" style="margin-top:10px;">
-                <strong>📚 權威參考說明：</strong>${sanitizeHtml(q.exp)}
+                <strong>📚 補充解析：</strong>${Core.format(q.exp)}
               </div>
             ` : ''}
           </div>
@@ -814,6 +1078,7 @@ document.addEventListener('DOMContentLoaded', () => {
     toggleEnBtn.addEventListener('click', () => {
       isEnVisible = !isEnVisible;
       toggleEnBtn.classList.toggle('active', isEnVisible);
+      if (currentQuizList[currentIdx]) loadQuestion(currentIdx);
       if (questionEnPrompt) {
         questionEnPrompt.style.display = isEnVisible ? 'block' : 'none';
       }
@@ -830,9 +1095,78 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+
+  if (copyQuestionBtn) {
+    copyQuestionBtn.addEventListener('click', () => {
+      const q = currentQuizList[currentIdx];
+      if (!q) return;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const keys = ['a', 'b', 'c', 'd'];
+      
+      const stripHtml = (html) => {
+        if (!html) return '';
+        return html.replace(/<br\s*[\/]*>/gi, '\n').replace(/<[^>]*>/g, '').trim();
+      };
+
+      let source = q.source_bank === 'official-practice-tests-3rd' ? (q.practice_test ? '官方題本・' + q.practice_test : '官方題本') : '鴻鵠題庫';
+      if (Core.bankConfig(q.source_bank).editorial) source = q.source_bank === 'reddit-2026' ? 'Reddit 討論啟發・原創題・非官方試題' : '原創情境題・非官方試題';
+      if (q.source_bank === 'supplemental-2024-outline' || q.source_bank === 'supplemental-ai-practice') source = '補充題';
+      let domainStr = (q.domain || 'Domain 1').replace(/:\s*/, '：');
+      
+      let qZh = stripHtml(q.q);
+      let qEn = stripHtml(q.q_en);
+      
+      let text = `【CISSP 題目】題號 ${q.id}（${domainStr}・${source}）\n`;
+      if (q.image) text += `（本題附原書圖片）\n`;
+      
+      text += `${qZh}\n`;
+      text += keys.map((k, i) => `(${letters[i]}) ${stripHtml(q[k])}`).join('  ') + '\n';
+      
+      if (qEn) {
+        text += `\nEnglish:\n${qEn}\n`;
+        text += keys.map((k, i) => {
+          let optText = q[`${k}_en`] ? q[`${k}_en`] : q[k];
+          return `(${letters[i]}) ${stripHtml(optText)}`;
+        }).join('  ') + '\n';
+      }
+
+      const isExamOngoing = quizMode === 'exam' && !quizFinished;
+      if (!isExamOngoing && currentAnswers[q.id]) {
+        const userAns = currentAnswers[q.id];
+        const correctAns = q.ans;
+        text += `\n你的答案：${userAns}　正確答案：${correctAns}\n`;
+        let expText = q.detailed_exp || q.exp || '';
+        text += `解析：${stripHtml(expText).trim()}\n`;
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('已複製題目');
+        }).catch(err => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('已複製題目');
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('已複製題目');
+      }
+    });
+  }
+
   if (submitExamBtn) {
     submitExamBtn.addEventListener('click', () => {
-      finishQuiz();
+      requestFinishQuiz();
     });
   }
 
@@ -846,6 +1180,7 @@ document.addEventListener('DOMContentLoaded', () => {
      8. GLOBAL KEYBOARD SHORTCUTS
      ========================================== */
   document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
     const activePanel = document.querySelector('.view-panel.active');
     if (!activePanel || activePanel.id !== 'view-quiz-room') return;
 
@@ -866,6 +1201,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     if (keyMap[key]) {
+      if (window.getSelection().toString().trim() !== '') return;
       e.preventDefault();
       handleOptionSelect(q, keyMap[key]);
       return;
@@ -877,7 +1213,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (currentIdx < currentQuizList.length - 1) {
         loadQuestion(currentIdx + 1);
       } else if (key === 'Enter') {
-        finishQuiz();
+        requestFinishQuiz();
       }
       return;
     }
@@ -895,6 +1231,12 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    if (key === 'y' || key === 'Y') {
+      e.preventDefault();
+      if (copyQuestionBtn) copyQuestionBtn.click();
+      return;
+    }
+
     // Toggle Bookmark
     if (key === 's' || key === 'S' || key === 'k' || key === 'K') {
       e.preventDefault();
@@ -906,32 +1248,88 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ==========================================
      9. QUIZ COMPLETION & RESULT SUMMARY
      ========================================== */
+  function requestFinishQuiz() {
+    if (quizFinished) return;
+    const { answered, unanswered, total } = Core.scoreSession(currentQuizList, currentAnswers);
+    if (unanswered === 0) {
+      finishQuiz();
+      return;
+    }
+    const confirmed = confirm(
+      `還有 ${unanswered} 題未作答（已答 ${answered} / 共 ${total} 題）。\n未作答的題目不計分、不列入錯題本。\n確定要交卷嗎？`
+    );
+    if (confirmed) {
+      finishQuiz();
+    }
+  }
+
+  function applyExamReviewFilter(filter) {
+    const reviewList = document.getElementById('examReviewList');
+    if (examReviewFilterGroup) {
+      examReviewFilterGroup.querySelectorAll('.review-seg-btn').forEach(btn => {
+        const active = btn.getAttribute('data-review-filter') === filter;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    let visibleCount = 0;
+    if (reviewList) {
+      reviewList.querySelectorAll('.mistake-card[data-status]').forEach(card => {
+        const st = card.getAttribute('data-status');
+        const show = filter === 'all' || st === filter;
+        card.style.display = show ? '' : 'none';
+        if (show) visibleCount++;
+      });
+    }
+
+    if (examReviewEmpty) {
+      if (visibleCount === 0) {
+        if (filter === 'wrong') examReviewEmpty.textContent = '🎉 這次沒有答錯的題目';
+        else if (filter === 'unanswered') examReviewEmpty.textContent = '✅ 這次每題都有作答';
+        else examReviewEmpty.textContent = '本次測驗沒有題目';
+        examReviewEmpty.style.display = 'block';
+      } else {
+        examReviewEmpty.style.display = 'none';
+      }
+    }
+  }
+
   function finishQuiz() {
+    if (quizFinished) return;
+    quizFinished = true;
     if (quizTimer) clearInterval(quizTimer);
 
-    let correctCount = 0;
-    const domainSummary = {};
+    const validLetters = ['A', 'B', 'C', 'D'];
+    const summary = Core.scoreSession(currentQuizList, currentAnswers);
 
-    currentQuizList.forEach(q => {
-      const userAns = currentAnswers[q.id];
-      const isCorrect = (userAns === q.ans);
-      if (isCorrect) correctCount++;
+    if (quizMode === 'exam') {
+      currentQuizList.forEach(q => {
+        const userAns = currentAnswers[q.id];
+        if (!validLetters.includes(userAns)) return;
+        const isCorrect = (userAns === q.ans);
+        markCompleted(q);
+        Storage.recordAnswer(q.domain || 'Domain 1', isCorrect);
+        if (!isCorrect) Storage.addMistake(q.id);
+      });
+    }
 
-      const dom = q.domain || 'Domain 1';
-      if (!domainSummary[dom]) domainSummary[dom] = { total: 0, correct: 0 };
-      domainSummary[dom].total++;
-      if (isCorrect) domainSummary[dom].correct++;
-    });
-
-    const total = currentQuizList.length;
-    const scorePct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
-
-    if (resultScoreVal) resultScoreVal.textContent = `${scorePct} 分`;
+    if (resultScoreVal) {
+      resultScoreVal.textContent = summary.answered === 0 ? '—' : `${summary.pct} 分`;
+    }
     if (resultSubText) {
       const stats = Storage.getStats();
       const todayPct = stats.todayAnswered > 0 ? Math.round((stats.todayCorrect / stats.todayAnswered) * 100) : 0;
+      const firstLine = summary.answered === 0
+        ? '本次沒有作答任何題目'
+        : `答對 <strong>${summary.correct}</strong> 題 / 已作答 <strong>${summary.answered}</strong> 題（答對率 ${summary.pct}%）`;
+      const secondLine = summary.unanswered === 0
+        ? `本卷共 <strong>${summary.total}</strong> 題，全部作答`
+        : `本卷共 <strong>${summary.total}</strong> 題，未作答 <strong>${summary.unanswered}</strong> 題（不計分、不列入錯題本）`;
       resultSubText.innerHTML = `
-        答對 <strong>${correctCount}</strong> 題 / 共 <strong>${total}</strong> 題 (本次得分 ${scorePct}%)<br>
+        ${firstLine}<br>
+        ${secondLine}<br>
+        <span>此為練習答對率，不是 ISC2 正式考試的量尺分數或通過機率。</span><br>
         <span style="display:inline-block; margin-top:6px; color:#34d399; font-weight:600;">
           🌟 今日累積答對率：${todayPct}% (今日共答對 ${stats.todayCorrect}/${stats.todayAnswered} 題)
         </span>
@@ -939,26 +1337,68 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (resultDomainBreakdown) {
-      resultDomainBreakdown.innerHTML = Object.entries(domainSummary).map(([d, stat]) => {
-        const dPct = Math.round((stat.correct / stat.total) * 100);
+      const domainLabels = {};
+      currentQuizList.forEach(q => {
+        const dk = Core.domainKey(q.domain || 'Domain 1');
+        if (!domainLabels[dk]) domainLabels[dk] = q.domain || `Domain ${dk}`;
+      });
+      resultDomainBreakdown.innerHTML = Object.entries(summary.byDomain).map(([dk, stat]) => {
+        const label = domainLabels[dk] || `Domain ${dk}`;
+        const scoreText = stat.answered > 0
+          ? `${stat.correct}/${stat.answered} (${Math.round((stat.correct / stat.answered) * 100)}%)`
+          : '未作答';
         return `
           <div class="result-breakdown-item">
-            <span><strong>${d}</strong></span>
-            <span>${stat.correct}/${stat.total} (${dPct}%)</span>
+            <span><strong>${Core.escape(label)}</strong></span>
+            <span>${scoreText}</span>
           </div>
         `;
       }).join('');
     }
 
+    if (reviewExamQuestionsBtn) {
+      reviewExamQuestionsBtn.innerHTML = summary.wrong > 0
+        ? `<i class="fa-solid fa-list-check"></i> 檢視錯題與解析 (${summary.wrong})`
+        : `<i class="fa-solid fa-list-check"></i> 逐題檢視解析`;
+    }
+
+    const allById = new Map(allQuestions.map(q => [q.id, q]));
+    const currentById = new Map(currentQuizList.map(q => [q.id, q]));
+    lastSessionWrongQuestions = summary.wrongIds
+      .map(id => allById.get(id) || currentById.get(id))
+      .filter(Boolean);
+
+    if (retrySessionWrongBtn) {
+      retrySessionWrongBtn.style.display = summary.wrong > 0 ? 'inline-flex' : 'none';
+    }
+
+    if (examReviewFilterGroup) {
+      const wrongBtn = examReviewFilterGroup.querySelector('[data-review-filter="wrong"]');
+      const unansweredBtn = examReviewFilterGroup.querySelector('[data-review-filter="unanswered"]');
+      const allBtn = examReviewFilterGroup.querySelector('[data-review-filter="all"]');
+      if (wrongBtn) wrongBtn.textContent = `錯題 (${summary.wrong})`;
+      if (unansweredBtn) unansweredBtn.textContent = `未作答 (${summary.unanswered})`;
+      if (allBtn) allBtn.textContent = `全部 (${summary.total})`;
+    }
+
     // Build Exam Review List
     const reviewList = document.getElementById('examReviewList');
     if (reviewList) {
-      reviewList.innerHTML = currentQuizList.map(q => createQuestionReviewCardHtml(q, {
-        userAns: currentAnswers[q.id],
-        showBookmarkBtn: true
-      })).join('');
+      reviewList.innerHTML = currentQuizList.map(q => {
+        const userAns = currentAnswers[q.id];
+        const status = !validLetters.includes(userAns)
+          ? 'unanswered'
+          : (userAns === q.ans ? 'correct' : 'wrong');
+        return createQuestionReviewCardHtml(q, {
+          userAns: validLetters.includes(userAns) ? userAns : null,
+          showBookmarkBtn: true,
+          status
+        });
+      }).join('');
       bindCardActions(reviewList);
     }
+
+    applyExamReviewFilter(summary.wrong > 0 ? 'wrong' : 'all');
 
     const reviewContainer = document.getElementById('examReviewContainer');
     if (reviewContainer) reviewContainer.style.display = 'none';
@@ -975,9 +1415,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  if (examReviewFilterGroup) {
+    examReviewFilterGroup.querySelectorAll('.review-seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyExamReviewFilter(btn.getAttribute('data-review-filter'));
+      });
+    });
+  }
+
+  if (retrySessionWrongBtn) {
+    retrySessionWrongBtn.addEventListener('click', () => {
+      if (!lastSessionWrongQuestions.length) return;
+      startQuizCustomList(lastSessionWrongQuestions, 'instant', '本次錯題重刷');
+    });
+  }
+
   /* Helper to create card HTML */
   function createQuestionReviewCardHtml(q, options = {}) {
-    const { userAns = null, isMistakeView = false, showBookmarkBtn = true } = options;
+    if (!q.option_ids) q = Core.prepareQuestion({ ...q, shuffle_safe: false });
+    const { userAns = null, isMistakeView = false, showBookmarkBtn = true, status = null } = options;
     const isBookmarked = Storage.getBookmarks().includes(q.id);
     const todayMistakes = Storage.getTodayMistakes();
     const isTodayMistake = todayMistakes.includes(q.id);
@@ -1011,7 +1467,7 @@ document.addEventListener('DOMContentLoaded', () => {
           ${optExp ? `
             <div class="opt-exp-tag ${isCorrect ? 'opt-exp-correct' : 'opt-exp-wrong'}">
               <span class="opt-exp-icon">${isCorrect ? '✅' : '❌'}</span>
-              <span class="opt-exp-text"><strong>${letter} ${isCorrect ? '正確理由' : '錯誤原因'}：</strong>${sanitizeHtml(optExp)}</span>
+              <span class="opt-exp-text"><strong>${letter} ${isCorrect ? '正確理由' : '錯誤原因'}：</strong>${Core.format(optExp)}</span>
             </div>
           ` : ''}
         </div>
@@ -1019,15 +1475,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }).join('');
 
     const detailedExplanation = q.detailed_exp || q.exp || '';
-    const hasSeparateCitation = (q.exp && q.exp !== q.detailed_exp && !q.detailed_exp.includes(q.exp));
+    const hasSeparateCitation = (q.exp && q.exp !== q.detailed_exp && !(q.detailed_exp || '').includes(q.exp));
 
     return `
-      <div class="mistake-card card" id="card-q-${q.id}" data-id="${q.id}">
+      <div class="mistake-card card" id="card-q-${q.id}" data-id="${q.id}"${status ? ` data-status="${status}"` : ''}>
         <div class="mistake-header">
           <div class="mistake-meta">
             <span class="q-badge">#${q.id}</span>
             <span class="domain-pill">${sanitizeHtml(q.domain)}</span>
-            <span class="quality-pill ${q.content_status === 'approved' ? '' : 'is-provisional'}">${q.content_status === 'approved' ? 'QA 通過' : '待人工複核'}</span>
+            <span class="quality-pill ${q.content_status === 'approved' ? '' : 'is-provisional'}">${Core.escape(qualityTagFor(q))}</span>
             ${isMistakeView && isTodayMistake ? `<span class="today-chip"><i class="fa-solid fa-bolt"></i> 今日新增</span>` : ''}
           </div>
           <div class="mistake-actions">
@@ -1050,6 +1506,8 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
 
         <div class="mistake-prompt">
+          ${Core.editorialNote(q)}
+          <p class="source-note">${Core.escape(q.reviewer_type === 'agent_editorial' ? 'AI 編修，尚非獨立驗證' : '歷史題目，語意待查證')} · ${q.task_id ? `考綱 ${Core.escape(q.task_id)} · ` : ''}${Core.escape(q.source_reference || '來源待補')} ${Core.escape(q.source_page ? `頁 ${q.source_page}` : '')}</p>
           <div class="prompt-zh">${q.id}. ${sanitizeHtml(q.q)}</div>
           ${q.q_en ? `<div class="prompt-en" id="en-prompt-card-${q.id}" style="display:none;">${sanitizeHtml(q.q_en)}</div>` : ''}
         </div>
@@ -1069,11 +1527,11 @@ document.addEventListener('DOMContentLoaded', () => {
             <span class="ans-text">${sanitizeHtml(correctText)}</span>
           </div>
           <div class="detailed-box-body">
-            ${sanitizeHtml(detailedExplanation)}
+            ${Core.format(detailedExplanation)}
           </div>
           ${hasSeparateCitation ? `
             <div class="detailed-box-ref">
-              <strong>📚 權威參考說明：</strong>${sanitizeHtml(q.exp)}
+              <strong>📚 補充解析：</strong>${Core.format(q.exp)}
             </div>
           ` : ''}
         </div>
@@ -1096,6 +1554,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     });
+
+
 
     // Toggle Bookmark
     container.querySelectorAll('.btn-card-bookmark').forEach(btn => {
@@ -1273,6 +1733,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!grid) return;
 
     const stats = Storage.getStats();
+    let modeSummary = document.getElementById('modeStatsSummary');
+    if (!modeSummary) {
+      modeSummary = document.createElement('p');
+      modeSummary.id = 'modeStatsSummary';
+      modeSummary.className = 'source-note';
+      grid.before(modeSummary);
+    }
+    modeSummary.textContent = `新版分模式紀錄：即時練習 ${stats.modes.instant.correct}/${stats.modes.instant.answered}；考試交卷 ${stats.modes.exam.correct}/${stats.modes.exam.answered}（答對／計分題數）。歷史紀錄無模式資訊，不強行回填。`;
     const domains = [
       'Domain 1: 安全與風險管理',
       'Domain 2: 資產安全',
@@ -1285,7 +1753,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
     grid.innerHTML = domains.map(d => {
-      const dStat = stats.domainStats[d] || { answered: 0, correct: 0 };
+      const dStat = stats.domainStats[Core.domainKey(d)] || { answered: 0, correct: 0 };
       const pct = dStat.answered > 0 ? Math.round((dStat.correct / dStat.answered) * 100) : 0;
 
       return `
@@ -1326,18 +1794,23 @@ document.addEventListener('DOMContentLoaded', () => {
   if (exportProgressBtn) {
     exportProgressBtn.addEventListener('click', () => {
       const data = {
-        mistakes: Storage.getMistakes(),
+        version: 2,
+        bankId: currentBank,
+        bankVersion: bankManifest.version,
+        mistakes: savedIds(Storage.KEY_MISTAKES),
         mistakeRecords: Storage.getMistakeRecords(),
-        bookmarks: Storage.getBookmarks(),
-        stats: Storage.getStats()
+        bookmarks: savedIds(Storage.KEY_BOOKMARKS),
+        stats: Storage.getStats(),
+        coverage: readCoverage()
       };
 
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `cissp_study_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `cissp_${currentBank}_backup_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast('🎉 成功匯出學習進度 JSON 備份檔！');
     });
   }
@@ -1346,21 +1819,26 @@ document.addEventListener('DOMContentLoaded', () => {
     importFileInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
+      if (file.size > 5 * 1024 * 1024) { showToast('備份檔不可超過 5 MB。'); return; }
 
       const reader = new FileReader();
       reader.onload = (event) => {
         try {
-          const data = JSON.parse(event.target.result);
-          if (data.mistakes) Storage.saveMistakes(data.mistakes, data.mistakeRecords || null);
-          if (data.bookmarks) Storage.saveBookmarks(data.bookmarks);
-          if (data.stats) Storage.saveStats(data.stats);
+          if (!bankReady) throw Error('Wait for question bank');
+          const raw = JSON.parse(event.target.result);
+          Core.assertBackupBank(raw, currentBank);
+          const data = Core.migrateProgress(Core.parseBackup(raw), bankManifest.aliases, allQuestions.map(q => q.id));
+          const entries = [[Storage.KEY_MISTAKES, data.mistakes], [Storage.KEY_MISTAKE_RECORDS, data.mistakeRecords], [Storage.KEY_BOOKMARKS, data.bookmarks], [Storage.KEY_STATS, data.stats]];
+          entries.push([Storage.KEY_BANK_VERSION, bankManifest.version]);
+          if (data.coverage !== undefined) entries.push([Storage.KEY_COVERAGE, data.coverage]);
+          Core.writeStorage(localStorage, entries);
 
           updateBadges();
           renderStatsOverview();
           backupModal.classList.remove('active');
           showToast('✨ 成功匯入學習進度！');
         } catch (err) {
-          showToast('⚠️ 無法解析備份檔，格式不符');
+          showToast('無法匯入：請確認備份格式與目前題庫相同；原創題庫不接受未標示題庫的舊備份。');
         }
       };
       reader.readAsText(file);
@@ -1370,6 +1848,11 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ==========================================
      12. SANITIZE & TOAST
      ========================================== */
+  function sameText(a, b) {
+    const norm = s => String(s || '').trim().replace(/\s+/g, ' ').toLowerCase();
+    return norm(a) === norm(b);
+  }
+
   function sanitizeHtml(str) {
     if (typeof str !== 'string') return '';
     return str
