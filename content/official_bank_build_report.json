@@ -1,5 +1,5 @@
 {
-  "manifest_version": "bff3f4858007d0c1",
+  "manifest_version": "1884a60c582f5b8a",
   "published": 1750,
   "status_counts": {
     "approved": 1750,
@@ -17,6 +17,7 @@
   },
   "flag_counts": {
     "official_book_answer_key": 1300,
+    "translation_reviewed_2026": 1049,
     "currency_note_2024": 26,
     "rewritten_single_answer": 62,
     "figure_attached": 108,

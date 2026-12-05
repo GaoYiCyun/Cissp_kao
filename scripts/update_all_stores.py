@@ -26,6 +26,7 @@ FIGURES_FILE = CONTENT / "official_bank_figures.json"
 FIGURE_INV_FILE = CONTENT / "official_bank_figure_inventory.json"
 FIGURE_TEXT_FIXES_FILE = CONTENT / "official_bank_figure_text_fixes.json"
 CURRENCY_FILE = CONTENT / "currency_audit.json"
+TRANSLATION_FIXES_FILE = CONTENT / "translation_fixes.json"
 STATIC_OUTPUT_FILE = ROOT / "questions.json"
 MANIFEST_FILE = ROOT / "bank-manifest.json"
 DB_PATH = ROOT / "data" / "cissp.db"
@@ -223,7 +224,44 @@ def build(apply_precision=True):
     apply_currency_notes(questions)
     if apply_precision:
         apply_reviews(questions, CONTENT / 'precision_reviews.json', digest)
+    apply_translation_fixes(questions, strict=apply_precision)
     return questions, excluded
+
+def apply_translation_fixes(questions, *, strict=True):
+    """Apply the ordered translation review after all other editorial layers."""
+    if not TRANSLATION_FIXES_FILE.exists():
+        return
+
+    by_id = {q["id"]: q for q in questions}
+    changed_ids = set()
+    errors = []
+    for fix in load(TRANSLATION_FIXES_FILE):
+        qid, field = fix["id"], fix["field"]
+        current, replacement = fix["current"], fix["replacement"]
+        q = by_id.get(qid)
+        text = q.get(field) if q is not None else None
+        hits = text.count(current) if isinstance(text, str) else 0
+        if hits != 1:
+            if strict:
+                errors.append(f"id={qid} field={field} source={fix['source']} hits={hits}")
+            continue
+
+        q[field] = text.replace(current, replacement, 1)
+        if field == "exp":
+            detail = q["detailed_exp"]
+            if detail == text:
+                q["detailed_exp"] = q[field]
+            elif detail.count(current) == 1:
+                q["detailed_exp"] = detail.replace(current, replacement, 1)
+        changed_ids.add(qid)
+
+    if errors:
+        raise SystemExit("Translation fixes failed:\n" + "\n".join(errors))
+
+    for qid in changed_ids:
+        q = by_id[qid]
+        q["quality_flags"] = sorted(set(q["quality_flags"]) | {"translation_reviewed_2026"})
+        q["content_hash"] = digest(q)
 
 def apply_currency_notes(questions):
     """Append the 2024 currency notes (handoff 06) to official and supplemental explanations."""
