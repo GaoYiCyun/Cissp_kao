@@ -172,3 +172,64 @@ test('scoreSession scores answered questions only and tracks order and domains',
     '7': { answered: 1, correct: 0, unanswered: 0 }
   });
 });
+
+test('simulation time limit scales at 72 seconds per question', () => {
+  assert.equal(Core.examTimeLimitSec(150), 10800);
+  assert.equal(Core.examTimeLimitSec(125), 9000);
+});
+
+test('pass tendency checks sample size before accuracy thresholds', () => {
+  for (const [answered, pct, level, label] of [
+    [24, 100, 'insufficient', '作答題數不足，無法推估'],
+    [25, 64, 'unlikely', '推估：未達通過傾向'],
+    [25, 65, 'borderline', '推估：臨界，需加強'],
+    [25, 74, 'borderline', '推估：臨界，需加強'],
+    [25, 75, 'likely', '推估：通過傾向']
+  ]) assert.deepEqual(Core.passTendency({answered, pct}), {level, label});
+});
+
+test('timing excludes unanswered items, ranks slow responses and keeps fast mistakes in quiz order', () => {
+  const list = [9, 2, 8, 5, 1, 3, 7, 6, 4, 10].map(id => ({id, ans: 'A'}));
+  const times = {9: 19999, 2: 120000, 8: 20000, 5: 180000, 1: 5000, 3: 2000,
+    7: 3000, 6: 9000, 4: 119999, 10: 3600000};
+  const answers = {9: 'D', 2: 'A', 8: 'B', 5: 'C', 1: 'B', 3: 'A', 7: 'A', 6: 'A', 4: 'A'};
+  assert.deepEqual(Core.timeInsights(list, answers, times),
+    {avgSec: 53, totalSec: 479, slowIds: [5, 2], rushedWrongIds: [9, 1]});
+  assert.deepEqual(Core.timeInsights(list, {}, times), {avgSec: 0, totalSec: 0, slowIds: [], rushedWrongIds: []});
+  assert.deepEqual(Core.timeInsights(list, {2: 'A', 5: 'C'}, times).slowIds, []);
+});
+
+test('session records contain only aggregate results and timing', () => {
+  const list = [{id: 1, domain: 'Domain 2', ans: 'A', q: 'prompt'}, {id: 2, domain: 'Domain 2', ans: 'C'}];
+  const metadata = {mode: 'sim', durationSec: 144, timeLimitSec: 144, timedOut: true, endedAt: 123456};
+  const record = Core.sessionRecord({...metadata, list, answers: {1: 'A'}, timesMs: {1: 8000, 2: 2000}});
+  assert.deepEqual(record, {...metadata, total: 2, answered: 1, correct: 1, pct: 100,
+    avgSec: 8, byDomain: {'2': {answered: 1, correct: 1}}});
+});
+
+test('weak domains use official weights and rank small samples last', () => {
+  const rows = Core.weakDomains({1: {answered: 10, correct: 5}, 2: {answered: 10, correct: 3},
+    3: {answered: 9, correct: 0}}, {1: 16, 2: 10, 3: 13, 4: 13});
+  assert.deepEqual(rows.map(r => r.domainKey), ['1', '2', '3', '4']);
+  assert.deepEqual(rows[0], {domainKey: '1', weight: 16, answered: 10, correct: 5,
+    accuracy: .5, priority: 8, insufficient: false});
+  assert.equal(rows[1].priority, 7);
+  assert.ok(rows[2].insufficient && rows[3].insufficient);
+});
+
+test('history prepends the new record and keeps 50 without mutating input', () => {
+  const history = Object.freeze(Array.from({length: 50}, (_, endedAt) => ({endedAt})));
+  const record = {endedAt: 100};
+  assert.deepEqual(Core.addSessionToHistory(history, record), [record, ...history.slice(0, 49)]);
+  assert.deepEqual(Core.addSessionToHistory(history, record, 2), [record, history[0]]);
+});
+
+test('backup supports optional session history and rejects invalid records', () => {
+  const backup = {mistakes: [], bookmarks: [], stats: Core.normalizeStats({}, '2026-12-05')};
+  const row = {total: 10, answered: 3, correct: 2, endedAt: 10};
+  assert.deepEqual(Core.parseBackup({...backup, sessions: [row]}).sessions, [row]);
+  assert.ok(!Object.hasOwn(Core.parseBackup(backup), 'sessions'));
+  for (const sessions of [null, {}, [null], [[]], [{...row, endedAt: Infinity}], [{...row, endedAt: '10'}],
+    [{...row, total: -1}], [{...row, answered: 11}], [{...row, correct: 4}], [{...row, correct: -1}],
+    [{...row, answered: 3.5}]]) assert.throws(() => Core.parseBackup({...backup, sessions}));
+});

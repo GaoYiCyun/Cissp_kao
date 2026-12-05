@@ -49,6 +49,11 @@ document.addEventListener('DOMContentLoaded', () => {
     get KEY_STATS() { return `${bankConfig.prefix}_stats`; },
     get KEY_BANK_VERSION() { return `${bankConfig.prefix}_bank_version`; },
     get KEY_COVERAGE() { return `${bankConfig.prefix}_coverage`; },
+    get KEY_SESSIONS() { return `${bankConfig.prefix}_sessions`; },
+    getSessions() {
+      const rows = readSaved(this.KEY_SESSIONS, []);
+      return Array.isArray(rows) ? rows : [];
+    },
 
     getTodayDateStr() {
       const d = new Date();
@@ -222,9 +227,16 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentQuizList = [];
   let currentIdx = 0;
   let currentAnswers = {};
-  let quizMode = 'instant'; // 'instant' or 'exam'
+  const domainWeights = {1: 16, 2: 10, 3: 13, 4: 13, 5: 13, 6: 12, 7: 13, 8: 10};
+  let quizMode = 'instant';
   let quizTimer = null;
   let secondsElapsed = 0;
+  let startedAt = 0;
+  let timeLimitSec = 0;
+  let timedOut = false;
+  let timesMs = {};
+  let questionStartedAt = null;
+  let englishOnly = false;
   let isEnVisible = false;
   let currentMistakesTimeFilter = 'all'; // 'all' or 'today'
   let lastSessionWrongQuestions = [];
@@ -454,7 +466,11 @@ document.addEventListener('DOMContentLoaded', () => {
      5. VIEW SWITCHING LOGIC
      ========================================== */
   function switchView(viewId) {
-    if (viewId !== 'quiz-room' && quizTimer) { clearInterval(quizTimer); quizTimer = null; }
+    if (viewId !== 'quiz-room' && quizTimer) {
+      pauseQuestionTime();
+      clearInterval(quizTimer);
+      quizTimer = null;
+    }
     viewPanels.forEach(p => p.classList.remove('active'));
     navBtns.forEach(b => b.classList.remove('active'));
 
@@ -478,6 +494,11 @@ document.addEventListener('DOMContentLoaded', () => {
   navBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const viewId = btn.getAttribute('data-view');
+      if (quizTimer && quizMode === 'sim') {
+        if (checkTimeout()) return;
+        const leave = confirm('離開仿真模考將放棄本次作答，確定離開？');
+        if (checkTimeout() || !leave) return;
+      }
       switchView(viewId);
     });
   });
@@ -499,6 +520,7 @@ document.addEventListener('DOMContentLoaded', () => {
     input.addEventListener('change', () => {
       answerModeCards.forEach(item => item.classList.remove('active'));
       card.classList.add('active');
+      document.getElementById('simOptions').hidden = input.value !== 'sim';
     });
   });
 
@@ -513,8 +535,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (startQuizBtn) {
     startQuizBtn.addEventListener('click', () => {
       const domainVal = setupDomain.value;
-      quizMode = document.querySelector('input[name="answerMode"]:checked').value;
-      startQuiz(domainVal, selectedCount, quizMode);
+      startQuiz(domainVal, selectedCount, document.querySelector('input[name="answerMode"]:checked').value);
     });
   }
 
@@ -598,7 +619,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let coverage;
     try {
       coverage = readCoverage();
-      localStorage.setItem(Storage.KEY_COVERAGE, JSON.stringify(coverage));
+      if (mode !== 'sim') localStorage.setItem(Storage.KEY_COVERAGE, JSON.stringify(coverage));
     } catch { showToast('無法儲存逐題進度，暫不開始一般練習。'); return; }
     const pool = Core.coveragePool(filteredPool(domainFilter), coverage).eligible;
     if (pool.length === 0) {
@@ -606,11 +627,15 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    const selectedList = mode === 'exam' && domainFilter === 'ALL'
+    const selectedList = mode !== 'instant' && domainFilter === 'ALL'
       ? selectWeightedExamQuestions(pool, count)
       : fisherYatesShuffle(pool).slice(0, count);
 
     const expandedList = Core.expandScenarioSets(selectedList, fisherYatesShuffle(pool), Math.min(count, pool.length), true);
+    if (mode === 'sim') {
+      const minutes = Core.examTimeLimitSec(expandedList.length) / 60;
+      if (!confirm(`仿真模考：${expandedList.length} 題、限時 ${minutes} 分鐘，開始後不能回上一題、不能跳題，時間到自動交卷。確定開始？`)) return;
+    }
 
     if (expandedList.length < count) {
       showToast(`本輪剩餘題目優先，本次出 ${expandedList.length} 題，不以已做題補滿。`);
@@ -629,20 +654,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function selectWeightedExamQuestions(pool, count) {
-    const domainWeights = {
-      'Domain 1': 16,
-      'Domain 2': 10,
-      'Domain 3': 13,
-      'Domain 4': 13,
-      'Domain 5': 13,
-      'Domain 6': 12,
-      'Domain 7': 13,
-      'Domain 8': 10
-    };
     const targetCount = Math.min(count, pool.length);
     const allocations = Object.entries(domainWeights).map(([domain, weight]) => {
       const exact = (targetCount * weight) / 100;
-      return { domain, count: Math.floor(exact), remainder: exact % 1 };
+      return { domain: `Domain ${domain}`, count: Math.floor(exact), remainder: exact % 1 };
     });
     let remaining = targetCount - allocations.reduce((sum, item) => sum + item.count, 0);
     allocations.sort((a, b) => b.remainder - a.remainder);
@@ -671,6 +686,65 @@ document.addEventListener('DOMContentLoaded', () => {
     return Core.prepareQuestion(question);
   }
 
+  function formatTime(sec, showHours = false) {
+    const hours = showHours && sec > 3600 ? Math.floor(sec / 3600) : 0;
+    const minutes = String(Math.floor(sec / 60) - hours * 60).padStart(2, '0');
+    return `${hours ? hours + ':' : ''}${minutes}:${String(sec % 60).padStart(2, '0')}`;
+  }
+
+  function pauseQuestionTime() {
+    if (questionStartedAt === null) return;
+    const id = currentQuizList[currentIdx].id;
+    const end = timeLimitSec ? Math.min(Date.now(), startedAt + timeLimitSec * 1000) : Date.now();
+    timesMs[id] = (timesMs[id] || 0) + Math.max(0, end - questionStartedAt);
+    questionStartedAt = null;
+  }
+
+  function resumeQuestionTime() {
+    if (!quizTimer || quizFinished || document.hidden || questionStartedAt !== null) return;
+    if (quizMode !== 'instant' || !currentAnswers[currentQuizList[currentIdx].id]) questionStartedAt = Date.now();
+  }
+
+  function checkTimeout() {
+    if (!quizTimer || quizFinished || !timeLimitSec || Date.now() < startedAt + timeLimitSec * 1000) return false;
+    timedOut = true;
+    finishQuiz();
+    return true;
+  }
+
+  function updateClock(initial = false) {
+    if (!timeLimitSec) {
+      if (!initial) secondsElapsed++;
+      quizTimerText.textContent = formatTime(secondsElapsed);
+      quizTimerText.parentElement.classList.remove('time-warning');
+      return;
+    }
+    if (checkTimeout()) return;
+    const previous = initial ? timeLimitSec + 1 : timeLimitSec - secondsElapsed;
+    secondsElapsed = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
+    const remaining = timeLimitSec - secondsElapsed;
+    quizTimerText.textContent = `剩 ${formatTime(remaining, true)}`;
+    quizTimerText.parentElement.classList.toggle('time-warning', remaining <= 300);
+    for (const limit of [1800, 300]) {
+      if (previous > limit && remaining <= limit) showToast(`仿真模考剩餘 ${limit / 60} 分鐘`);
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pauseQuestionTime();
+    else if (quizTimer) {
+      if (timeLimitSec) updateClock();
+      resumeQuestionTime();
+    }
+  });
+
+  window.addEventListener('beforeunload', event => {
+    if (quizTimer && quizMode === 'sim' && !quizFinished) {
+      event.preventDefault();
+      event.returnValue = '';
+    }
+  });
+
   function startQuizCustomList(list, mode, titleLabel) {
     sessionCoverage = new Map();
     if (!list.length) { showToast('此條件沒有可用題目。'); return; }
@@ -679,16 +753,20 @@ document.addEventListener('DOMContentLoaded', () => {
     currentIdx = 0;
     currentAnswers = {};
     quizMode = mode;
+    startedAt = Date.now();
+    timeLimitSec = mode === 'sim' ? Core.examTimeLimitSec(list.length) : 0;
+    timedOut = false;
+    timesMs = {};
+    questionStartedAt = null;
     secondsElapsed = 0;
-    isEnVisible = false;
+    englishOnly = mode === 'sim' && document.getElementById('simEnglishOnly').checked;
+    isEnVisible = englishOnly;
+    toggleEnBtn.disabled = englishOnly;
+    toggleEnBtn.classList.toggle('active', isEnVisible);
 
     if (quizTimer) clearInterval(quizTimer);
-    quizTimer = setInterval(() => {
-      secondsElapsed++;
-      const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
-      const secs = String(secondsElapsed % 60).padStart(2, '0');
-      if (quizTimerText) quizTimerText.textContent = `${mins}:${secs}`;
-    }, 1000);
+    quizTimer = setInterval(updateClock, 1000);
+    updateClock(true);
 
     switchView('quiz-room');
     loadQuestion(currentIdx);
@@ -737,7 +815,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Prev / Next button state
-    if (dockPrevBtn) dockPrevBtn.disabled = (currentIdx === 0);
+    if (dockPrevBtn) dockPrevBtn.disabled = quizMode === 'sim' || currentIdx === 0;
     const isLast = (currentIdx === total - 1);
     if (dockNextText) dockNextText.textContent = isLast ? (quizMode === 'instant' ? '結束練習' : '提交試卷') : '下一題';
   }
@@ -761,10 +839,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function loadQuestion(idx) {
-    if (idx < 0 || idx >= currentQuizList.length) return;
+    if (idx < 0 || idx >= currentQuizList.length || checkTimeout()) return;
+    if (quizMode === 'sim' && idx < currentIdx) return;
+    pauseQuestionTime();
     currentIdx = idx;
     const q = currentQuizList[currentIdx];
     if (!q) return;
+    resumeQuestionTime();
 
     // Progress updates
     if (currentQuestionNum) currentQuestionNum.textContent = idx + 1;
@@ -812,10 +893,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Prompt
-    if (questionPrompt) questionPrompt.innerHTML = `${q.id}. ` + formatScenario(q.q, q, false);
+    const useEnglish = englishOnly && !!q.q_en;
+    if (questionPrompt) questionPrompt.innerHTML = `${q.id}. ` + formatScenario(useEnglish ? q.q_en : q.q, q, useEnglish);
     if (questionEnPrompt) {
       questionEnPrompt.innerHTML = formatScenario(q.q_en, q, true);
-      questionEnPrompt.style.display = isEnVisible && q.q_en ? 'block' : 'none';
+      questionEnPrompt.style.display = !englishOnly && isEnVisible && q.q_en ? 'block' : 'none';
     }
 
     // Clear previous figure if any
@@ -877,7 +959,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     optionsContainer.innerHTML = keys.map((k, i) => {
       const letter = letters[i];
-      const optText = q[k] || '';
+      const optText = (useEnglish && q[`${k}_en`]) || q[k] || '';
       const isSelected = (savedAns === letter);
 
       let extraClass = '';
@@ -891,7 +973,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return `
         <button type="button" class="option-item ${extraClass}" data-letter="${letter}" aria-pressed="${isSelected}" ${quizMode === 'instant' && savedAns ? 'disabled' : ''}>
           <span class="opt-letter">${letter}</span>
-          <span class="opt-text">${sanitizeHtml(optText)}${isEnVisible && q[`${k}_en`] && !sameText(optText, q[`${k}_en`]) ? `<small class="option-en">${sanitizeHtml(q[`${k}_en`])}</small>` : ''}</span>
+          <span class="opt-text">${sanitizeHtml(optText)}${!englishOnly && isEnVisible && q[`${k}_en`] && !sameText(optText, q[`${k}_en`]) ? `<small class="option-en">${sanitizeHtml(q[`${k}_en`])}</small>` : ''}</span>
         </button>
       `;
     }).join('');
@@ -919,7 +1001,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Navigation buttons state
-    if (prevQuestionBtn) prevQuestionBtn.disabled = (idx === 0);
+    if (prevQuestionBtn) prevQuestionBtn.disabled = quizMode === 'sim' || idx === 0;
     const isLast = (idx === currentQuizList.length - 1);
     if (nextQuestionBtn) nextQuestionBtn.style.display = isLast ? 'none' : 'inline-flex';
     if (submitExamBtn) {
@@ -935,7 +1017,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function handleOptionSelect(q, letter) {
-    if (quizFinished || !['A','B','C','D'].includes(letter)) return;
+    if (quizFinished || checkTimeout() || q !== currentQuizList[currentIdx] || !['A','B','C','D'].includes(letter)) return;
     if (quizMode === 'instant' && currentAnswers[q.id]) {
       return; // Locked in instant mode once answered
     }
@@ -945,6 +1027,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Record stats
     if (quizMode === 'instant') {
+      pauseQuestionTime();
       markCompleted(q);
       Storage.recordAnswer(q.domain || 'Domain 1', isCorrect);
     }
@@ -981,15 +1064,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  if (dockNextBtn) {
-    dockNextBtn.addEventListener('click', () => {
-      if (currentIdx < currentQuizList.length - 1) {
-        loadQuestion(currentIdx + 1);
-      } else {
-        requestFinishQuiz();
-      }
-    });
+  function advanceQuestion(finishAtEnd) {
+    if (quizFinished || checkTimeout()) return;
+    if (quizMode === 'sim' && !currentAnswers[currentQuizList[currentIdx].id]) {
+      showToast('請先作答再前往下一題');
+      return;
+    }
+    if (currentIdx < currentQuizList.length - 1) loadQuestion(currentIdx + 1);
+    else if (finishAtEnd) requestFinishQuiz();
   }
+  dockNextBtn?.addEventListener('click', () => advanceQuestion(true));
 
   function renderInstantExplanation(q, userAns) {
     if (!explanationBox) return;
@@ -1070,7 +1154,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (nextQuestionBtn) {
     nextQuestionBtn.addEventListener('click', () => {
-      if (currentIdx < currentQuizList.length - 1) loadQuestion(currentIdx + 1);
+      advanceQuestion(false);
     });
   }
 
@@ -1131,7 +1215,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }).join('  ') + '\n';
       }
 
-      const isExamOngoing = quizMode === 'exam' && !quizFinished;
+      const isExamOngoing = quizMode !== 'instant' && !quizFinished;
       if (!isExamOngoing && currentAnswers[q.id]) {
         const userAns = currentAnswers[q.id];
         const correctAns = q.ans;
@@ -1210,11 +1294,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Navigation shortcuts
     if (key === 'n' || key === 'N' || key === 'ArrowRight' || key === 'Enter') {
       e.preventDefault();
-      if (currentIdx < currentQuizList.length - 1) {
-        loadQuestion(currentIdx + 1);
-      } else if (key === 'Enter') {
-        requestFinishQuiz();
-      }
+      advanceQuestion(key === 'Enter');
       return;
     }
 
@@ -1249,7 +1329,7 @@ document.addEventListener('DOMContentLoaded', () => {
      9. QUIZ COMPLETION & RESULT SUMMARY
      ========================================== */
   function requestFinishQuiz() {
-    if (quizFinished) return;
+    if (quizFinished || checkTimeout()) return;
     const { answered, unanswered, total } = Core.scoreSession(currentQuizList, currentAnswers);
     if (unanswered === 0) {
       finishQuiz();
@@ -1258,7 +1338,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const confirmed = confirm(
       `還有 ${unanswered} 題未作答（已答 ${answered} / 共 ${total} 題）。\n未作答的題目不計分、不列入錯題本。\n確定要交卷嗎？`
     );
-    if (confirmed) {
+    if (!checkTimeout() && confirmed) {
       finishQuiz();
     }
   }
@@ -1297,13 +1377,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function finishQuiz() {
     if (quizFinished) return;
+    const endedAt = Date.now();
+    pauseQuestionTime();
+    secondsElapsed = Math.max(0, Math.floor((endedAt - startedAt) / 1000));
+    if (timeLimitSec && secondsElapsed >= timeLimitSec) {
+      timedOut = true;
+      secondsElapsed = timeLimitSec;
+    }
     quizFinished = true;
     if (quizTimer) clearInterval(quizTimer);
 
     const validLetters = ['A', 'B', 'C', 'D'];
     const summary = Core.scoreSession(currentQuizList, currentAnswers);
 
-    if (quizMode === 'exam') {
+    if (quizMode !== 'instant') {
       currentQuizList.forEach(q => {
         const userAns = currentAnswers[q.id];
         if (!validLetters.includes(userAns)) return;
@@ -1314,8 +1401,25 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
+    if (summary.answered) {
+      const record = Core.sessionRecord({mode: quizMode, list: currentQuizList, answers: currentAnswers,
+        timesMs, durationSec: secondsElapsed, timeLimitSec, timedOut, endedAt});
+      try {
+        localStorage.setItem(Storage.KEY_SESSIONS, JSON.stringify(Core.addSessionToHistory(Storage.getSessions(), record)));
+      } catch { showToast('無法儲存本次測驗紀錄，請檢查瀏覽器儲存空間。'); }
+    }
+    const sim = quizMode === 'sim';
+    document.getElementById('simResult').hidden = !sim;
+    document.getElementById('resultDetails').hidden = sim;
+    if (sim) {
+      document.getElementById('showSimDetails').hidden = false;
+      document.getElementById('simTendency').textContent = Core.passTendency(summary).label;
+      document.getElementById('simSummary').textContent =
+        `答對率 ${summary.pct}%｜已作答 ${summary.answered} / ${summary.total} 題｜用時 ${formatTime(secondsElapsed)}${timedOut ? '（時間到自動交卷）' : ''}`;
+    }
+    renderTimeInsights();
     if (resultScoreVal) {
-      resultScoreVal.textContent = summary.answered === 0 ? '—' : `${summary.pct} 分`;
+      resultScoreVal.textContent = summary.answered === 0 ? '—' : sim ? `練習答對率 ${summary.pct}%` : `${summary.pct} 分`;
     }
     if (resultSubText) {
       const stats = Storage.getStats();
@@ -1406,6 +1510,30 @@ document.addEventListener('DOMContentLoaded', () => {
     switchView('quiz-result');
   }
 
+  function renderTimeInsights() {
+    const {avgSec, slowIds, rushedWrongIds} = Core.timeInsights(currentQuizList, currentAnswers, timesMs);
+    const links = (title, ids, showSeconds) => ids.length ? `<div><strong>${title}</strong>
+      ${ids.map(id => `<button type="button" class="time-link" data-id="${id}">#${id}${showSeconds ? `（${Math.round(timesMs[id] / 1000)} 秒）` : ''}</button>`).join(' ')}
+      </div>` : '';
+    document.getElementById('timeInsights').innerHTML = `<h3>作答時間</h3><p>平均每題 ${avgSec} 秒</p>
+      ${links('耗時題目', slowIds.slice(0, 5), true)}${links('秒答但答錯', rushedWrongIds, false)}`;
+  }
+
+  document.getElementById('timeInsights').addEventListener('click', event => {
+    const button = event.target.closest('button[data-id]');
+    if (!button) return;
+    document.getElementById('examReviewContainer').style.display = 'block';
+    applyExamReviewFilter('all');
+    document.querySelector(`#examReviewList [data-id="${button.dataset.id}"]`)?.scrollIntoView({block: 'start'});
+  });
+
+  document.getElementById('showSimDetails').addEventListener('click', event => {
+    document.getElementById('resultDetails').hidden = false;
+    document.getElementById('examReviewContainer').style.display = 'block';
+    event.currentTarget.hidden = true;
+    document.getElementById('resultDetails').scrollIntoView({block: 'start'});
+  });
+
   if (reviewExamQuestionsBtn) {
     reviewExamQuestionsBtn.addEventListener('click', () => {
       const reviewContainer = document.getElementById('examReviewContainer');
@@ -1487,6 +1615,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ${isMistakeView && isTodayMistake ? `<span class="today-chip"><i class="fa-solid fa-bolt"></i> 今日新增</span>` : ''}
           </div>
           <div class="mistake-actions">
+            ${status ? `<span class="question-time">用時 ${Math.round((timesMs[q.id] || 0) / 1000)}s</span>` : ''}
             ${q.q_en ? `
               <button class="icon-btn btn-toggle-en-card" data-id="${q.id}">
                 <i class="fa-solid fa-language"></i> 英文題幹
@@ -1728,6 +1857,57 @@ document.addEventListener('DOMContentLoaded', () => {
     bookmarksSearchInput.addEventListener('input', renderBookmarksView);
   }
 
+  const modeLabels = {instant: '即時', exam: '考試', sim: '仿真'};
+
+  function renderSessionTrend(history) {
+    const rows = history.slice(0, 20).map(row => ({
+      date: new Date(row.endedAt).toLocaleDateString('zh-TW'),
+      mode: typeof row.mode === 'string' && Object.hasOwn(modeLabels, row.mode) ? row.mode : 'unknown',
+      correct: row.correct, answered: row.answered,
+      pct: row.answered ? Math.round(100 * row.correct / row.answered) : 0,
+      duration: Number.isSafeInteger(row.durationSec) && row.durationSec >= 0 ? formatTime(row.durationSec) : '—'
+    }));
+    let chart = '<p>完成至少 2 場測驗後會顯示趨勢</p>';
+    if (rows.length >= 2) {
+      const points = rows.slice().reverse().map((row, i) => ({...row,
+        x: 44 + 440 * i / (rows.length - 1), y: 132 - 1.2 * row.pct}));
+      chart = `<svg class="trend-chart" width="100%" viewBox="0 0 500 164" role="img" aria-label="最近測驗答對率，由舊到新">
+        <path class="trend-axis" d="M44 12 V132 H484"/>
+        <text x="0" y="17">100%</text><text x="12" y="132">0%</text>
+        <path class="trend-reference" d="M44 48 H484"/><text x="48" y="43">參考 70%</text>
+        <text x="44" y="155">第 1 場</text><text x="484" y="155" text-anchor="end">第 ${rows.length} 場</text>
+        <polyline points="${points.map(p => `${p.x},${p.y}`).join(' ')}"/>
+        ${points.map(p => `<circle class="trend-${p.mode}" cx="${p.x}" cy="${p.y}" r="5">
+          <title>${p.date} · ${modeLabels[p.mode] || '—'} · 答對率 ${p.pct}%</title></circle>`).join('')}
+        </svg><div class="trend-legend">${Object.entries(modeLabels).map(([mode, label]) =>
+          `<span><i class="trend-${mode}"></i>${label}</span>`).join('')}</div>`;
+    }
+    const table = rows.length ? `<table class="session-table"><caption>最近 ${Math.min(rows.length, 5)} 場</caption>
+      <thead><tr><th>日期</th><th>模式</th><th>答對／已作答</th><th>答對率</th><th>用時</th></tr></thead>
+      <tbody>${rows.slice(0, 5).map(r => `<tr><td>${r.date}</td><td>${modeLabels[r.mode] || '—'}</td>
+        <td>${r.correct}/${r.answered}</td><td>${r.pct}%</td><td>${r.duration}</td></tr>`).join('')}</tbody></table>` : '';
+    document.getElementById('sessionTrend').innerHTML = chart + table;
+  }
+
+  function renderWeakDomains(stats, domains) {
+    const rows = Core.weakDomains(stats, domainWeights);
+    const highest = rows[0].priority || 1;
+    document.getElementById('weakDomains').innerHTML = rows.map((row, i) => {
+      const {domainKey, weight, accuracy, answered, insufficient, priority} = row;
+      return `<div class="weak-domain"><strong>${domains[Number(domainKey) - 1]}</strong>
+        <p>權重 ${weight}% · 答對率 ${answered ? Math.round(accuracy * 100) + '%' : '—'} · 樣本 ${answered} 題</p>
+        <div class="priority-track"><span style="width:${100 * priority / highest}%"></span></div>
+        ${insufficient ? '<small>樣本不足（&lt;10 題）</small>' : i < 3 ?
+          `<button type="button" class="btn btn-outline" data-domain="Domain ${domainKey}">針對此領域練 25 題</button>` : ''}
+      </div>`;
+    }).join('');
+  }
+
+  document.getElementById('weakDomains').addEventListener('click', event => {
+    const button = event.target.closest('button[data-domain]');
+    if (button) startQuiz(button.dataset.domain, 25, 'instant');
+  });
+
   function renderAnalyticsView() {
     const grid = document.getElementById('domainsAnalyticsGrid');
     if (!grid) return;
@@ -1740,7 +1920,7 @@ document.addEventListener('DOMContentLoaded', () => {
       modeSummary.className = 'source-note';
       grid.before(modeSummary);
     }
-    modeSummary.textContent = `新版分模式紀錄：即時練習 ${stats.modes.instant.correct}/${stats.modes.instant.answered}；考試交卷 ${stats.modes.exam.correct}/${stats.modes.exam.answered}（答對／計分題數）。歷史紀錄無模式資訊，不強行回填。`;
+    modeSummary.textContent = `新版分模式紀錄：即時練習 ${stats.modes.instant.correct}/${stats.modes.instant.answered}；考試交卷 ${stats.modes.exam.correct}/${stats.modes.exam.answered}；仿真模考 ${stats.modes.sim.correct}/${stats.modes.sim.answered}（答對／計分題數）。歷史紀錄無模式資訊，不強行回填。`;
     const domains = [
       'Domain 1: 安全與風險管理',
       'Domain 2: 資產安全',
@@ -1752,6 +1932,8 @@ document.addEventListener('DOMContentLoaded', () => {
       'Domain 8: 軟體開發安全'
     ];
 
+    renderSessionTrend(Storage.getSessions());
+    renderWeakDomains(stats.domainStats, domains);
     grid.innerHTML = domains.map(d => {
       const dStat = stats.domainStats[Core.domainKey(d)] || { answered: 0, correct: 0 };
       const pct = dStat.answered > 0 ? Math.round((dStat.correct / dStat.answered) * 100) : 0;
@@ -1762,7 +1944,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <span><strong>${d}</strong></span>
             <span>答對率：<strong style="color:${pct >= 70 ? 'var(--color-success)' : 'var(--color-danger)'}">${pct}%</strong> (${dStat.correct}/${dStat.answered})</span>
           </div>
-          <div style="height:8px; background:#111; border-radius:99px; overflow:hidden;">
+          <div style="height:8px; background:var(--bg-elevated); border-radius:99px; overflow:hidden;">
             <div style="height:100%; width:${pct}%; background:${pct >= 70 ? 'var(--color-success)' : 'var(--color-gold)'}; border-radius:99px;"></div>
           </div>
         </div>
@@ -1801,7 +1983,8 @@ document.addEventListener('DOMContentLoaded', () => {
         mistakeRecords: Storage.getMistakeRecords(),
         bookmarks: savedIds(Storage.KEY_BOOKMARKS),
         stats: Storage.getStats(),
-        coverage: readCoverage()
+        coverage: readCoverage(),
+        sessions: Storage.getSessions()
       };
 
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -1831,10 +2014,12 @@ document.addEventListener('DOMContentLoaded', () => {
           const entries = [[Storage.KEY_MISTAKES, data.mistakes], [Storage.KEY_MISTAKE_RECORDS, data.mistakeRecords], [Storage.KEY_BOOKMARKS, data.bookmarks], [Storage.KEY_STATS, data.stats]];
           entries.push([Storage.KEY_BANK_VERSION, bankManifest.version]);
           if (data.coverage !== undefined) entries.push([Storage.KEY_COVERAGE, data.coverage]);
+          if (data.sessions !== undefined) entries.push([Storage.KEY_SESSIONS, data.sessions.slice(0, 50)]);
           Core.writeStorage(localStorage, entries);
 
           updateBadges();
           renderStatsOverview();
+          if (document.getElementById('view-analytics').classList.contains('active')) renderAnalyticsView();
           backupModal.classList.remove('active');
           showToast('✨ 成功匯入學習進度！');
         } catch (err) {

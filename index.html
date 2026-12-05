@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <!-- Styles -->
-  <link rel="stylesheet" href="styles.css?v=dff9c54c43">
+  <link rel="stylesheet" href="styles.css?v=dd587d351a">
 </head>
 <body>
 
@@ -107,6 +107,7 @@
                 <button type="button" class="pill-btn" data-count="50">50 題</button>
                 <button type="button" class="pill-btn" data-count="100">100 題</button>
                 <button type="button" class="pill-btn" data-count="125">125 題 (全卷模考)</button>
+                <button type="button" class="pill-btn" data-count="150">150 題（正式上限）</button>
               </div>
             </div>
 
@@ -128,6 +129,16 @@
                     <p>盡量依八大領域權重抽題；不足時以其他領域補足。非官方 CAT 模擬。</p>
                   </div>
                 </label>
+                <label class="mode-card">
+                  <input type="radio" name="answerMode" value="sim">
+                  <div>
+                    <strong>仿真模考（限時・不可回頭）</strong>
+                    <p>依官方權重抽題、每題 72 秒倒數、不能跳題也不能回上一題，時間到自動交卷。結果為推估，非 ISC2 量尺分數。</p>
+                  </div>
+                </label>
+              </div>
+              <div id="simOptions" hidden>
+                <label><input type="checkbox" id="simEnglishOnly"> 只顯示英文（同正式考試）</label>
               </div>
             </div>
 
@@ -287,7 +298,14 @@
 
     <!-- View 3: Exam Results Summary -->
     <section class="view-panel" id="view-quiz-result">
-      <div class="card result-card text-center">
+      <section class="card result-card text-center" id="simResult" hidden>
+        <h2>推估結果</h2>
+        <h3 id="simTendency"></h3>
+        <p id="simSummary"></p>
+        <p class="source-note">推估依答對率判斷，僅供參考，不代表 ISC2 量尺分數或通過機率。</p>
+        <button type="button" class="btn btn-primary" id="showSimDetails" aria-controls="resultDetails">查看各領域與詳解</button>
+      </section>
+      <div class="card result-card text-center" id="resultDetails">
         <div class="result-badge-icon" id="resultScoreBadge">🏆</div>
         <h2 id="resultTitleText">測驗完成！</h2>
         <div class="score-display">
@@ -298,6 +316,8 @@
         <div class="result-breakdown-box" id="resultDomainBreakdown">
           <!-- Injected via JS -->
         </div>
+
+        <section class="result-breakdown-box" id="timeInsights"></section>
 
         <div class="result-actions">
           <button class="btn btn-outline" id="reviewExamQuestionsBtn"><i class="fa-solid fa-list-check"></i> 逐題檢視解析</button>
@@ -409,6 +429,14 @@
           </button>
         </div>
 
+        <section class="analytics-section">
+          <h3>成績趨勢</h3>
+          <div id="sessionTrend"></div>
+        </section>
+        <section class="analytics-section">
+          <h3>弱項優先順序</h3>
+          <div id="weakDomains"></div>
+        </section>
         <div class="domains-analytics-grid" id="domainsAnalyticsGrid">
           <!-- Injected via JS -->
         </div>
@@ -443,7 +471,7 @@
   <div class="toast-container" id="toastContainer"></div>
 
   <!-- Scripts -->
-  <script src="quiz-core.js?v=d687af2034"></script>
-  <script src="script.js?v=c14f3ca14f"></script>
+  <script src="quiz-core.js?v=4beed97ad2"></script>
+  <script src="script.js?v=eec9493d0a"></script>
 </body>
 </html>

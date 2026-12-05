@@ -71,7 +71,7 @@
       if (/^\d{4}-\d{2}-\d{2}$/.test(key)) stats.dailyHistory[key] = {
         answered: number(row?.answered), correct: Math.min(number(row?.correct), number(row?.answered)) };
     }
-    for (const mode of ['instant', 'exam']) {
+    for (const mode of ['instant', 'exam', 'sim']) {
       const row = saved.modes?.[mode];
       stats.modes[mode] = { answered: number(row?.answered), correct: Math.min(number(row?.correct), number(row?.answered)) };
     }
@@ -121,7 +121,12 @@
         if (!row || !Number.isSafeInteger(row.answered) || !Number.isSafeInteger(row.correct) || row.correct < 0 || row.answered < row.correct) throw Error('Invalid breakdown count');
       }
     }
+    if (data.sessions !== undefined && (!Array.isArray(data.sessions) || data.sessions.some(row =>
+      !row || typeof row !== 'object' || Array.isArray(row) || !Number.isFinite(row.endedAt) ||
+      ![row.total, row.answered, row.correct].every(n => Number.isSafeInteger(n) && n >= 0) ||
+      row.correct > row.answered || row.answered > row.total))) throw Error('Invalid sessions');
     return { mistakes: [...new Set(data.mistakes)], bookmarks: [...new Set(data.bookmarks)], mistakeRecords: data.mistakeRecords || [], stats,
+      ...(data.sessions !== undefined ? {sessions: data.sessions} : {}),
       ...(data.coverage !== undefined ? {coverage: validateCoverage(data.coverage)} : {}) };
   }
   function validateBank(questions, manifest) {
@@ -317,7 +322,50 @@
     return { total, answered, unanswered, correct, wrong, pct, byDomain, wrongIds, unansweredIds };
   }
 
-  const api = { validateCoverage, completionCount, coveragePool, recordCompletion, bankConfig, assertBackupBank, editorialNote, shuffle, prepareQuestion, domainKey, normalizeStats, parseBackup, validateBank, migrateProgress, writeStorage, escape, format, expandScenarioSets, scoreSession };
+  function examTimeLimitSec(count) { return Math.round(count * 72); }
+
+  function passTendency({answered, pct}) {
+    if (answered < 25) return {level: 'insufficient', label: '作答題數不足，無法推估'};
+    if (pct >= 75) return {level: 'likely', label: '推估：通過傾向'};
+    if (pct >= 65) return {level: 'borderline', label: '推估：臨界，需加強'};
+    return {level: 'unlikely', label: '推估：未達通過傾向'};
+  }
+
+  function timeInsights(list, answers, timesMs) {
+    const answered = list.filter(q => letters.includes(answers[q.id]));
+    const seconds = q => (timesMs[q.id] || 0) / 1000;
+    const total = answered.reduce((sum, q) => sum + seconds(q), 0);
+    const avgSec = answered.length ? Math.round(total / answered.length) : 0;
+    return {avgSec, totalSec: Math.round(total),
+      slowIds: answered.filter(q => seconds(q) >= 120 && seconds(q) >= 2 * avgSec)
+        .sort((a, b) => seconds(b) - seconds(a)).map(q => q.id),
+      rushedWrongIds: answered.filter(q => answers[q.id] !== q.ans && seconds(q) < 20).map(q => q.id)};
+  }
+
+  function sessionRecord({mode, list, answers, timesMs, durationSec, timeLimitSec, timedOut, endedAt}) {
+    const {total, answered, correct, pct, byDomain} = scoreSession(list, answers);
+    const {avgSec} = timeInsights(list, answers, timesMs);
+    return {endedAt, mode, total, answered, correct, pct, durationSec, timeLimitSec, timedOut, avgSec,
+      byDomain: Object.fromEntries(Object.entries(byDomain).map(([key, row]) =>
+        [key, {answered: row.answered, correct: row.correct}]))};
+  }
+
+  function weakDomains(domainStats, weights) {
+    return Object.entries(weights).map(([domainKey, weight]) => {
+      const {answered, correct} = domainStats[domainKey] || {answered: 0, correct: 0};
+      const accuracy = answered ? correct / answered : 0;
+      const insufficient = answered < 10;
+      return {domainKey, weight, answered, correct, accuracy, insufficient,
+        priority: insufficient ? 0 : weight * (1 - accuracy)};
+    }).sort((a, b) => Number(a.insufficient) - Number(b.insufficient) || b.priority - a.priority);
+  }
+
+  function addSessionToHistory(history, record, max = 50) {
+    return [record, ...history].slice(0, max);
+  }
+
+  const api = { validateCoverage, completionCount, coveragePool, recordCompletion, bankConfig, assertBackupBank, editorialNote, shuffle, prepareQuestion, domainKey, normalizeStats, parseBackup, validateBank, migrateProgress, writeStorage, escape, format, expandScenarioSets, scoreSession,
+    examTimeLimitSec, passTendency, timeInsights, sessionRecord, weakDomains, addSessionToHistory };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.QuizCore = api;
 })(globalThis);
