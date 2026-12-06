@@ -20,15 +20,15 @@ class RedditBankTests(unittest.TestCase):
         additions = questions[20:]
         types = Counter(q['item_type'] for q in additions)
         self.assertGreaterEqual(len(types), 10)
-        self.assertLessEqual(max(types.values()), 6)
-        self.assertEqual(sum(report['item_type_counts'].values()), 50)
+        self.assertLessEqual(max(types.values()), 26)
+        self.assertEqual(sum(report['item_type_counts'].values()), 150)
         self.assertEqual(report['item_type_counts']['legacy_unclassified'], 20)
 
     def test_monoculture_is_rejected_even_with_refreshed_hashes(self):
         source = self.source_copy()
         registry = original.load(source / 'sources.json')
         reviews = original.load(source / 'batch_reviews.json')
-        for number in range(3, 6):
+        for number in range(3, 16):
             path = source / f'batch_{number:02}.json'
             items = original.load(path)
             for item in items:
@@ -50,15 +50,15 @@ class RedditBankTests(unittest.TestCase):
 
     def test_count_quota_bilingual_and_provenance(self):
         questions, manifest, report = reddit.build()
-        self.assertEqual(len(questions), 50)
+        self.assertEqual(len(questions), 150)
         self.assertEqual(Counter(str(q['domain_id']) for q in questions), reddit.ALLOCATION)
-        floors = {d: 50 * w // 100 for d, w in original.WEIGHTS.items()}
-        rank = sorted(floors, key=lambda d: (-(50 * original.WEIGHTS[d] % 100), int(d)))
-        for d in rank[:50 - sum(floors.values())]:
+        floors = {d: 150 * w // 100 for d, w in original.WEIGHTS.items()}
+        rank = sorted(floors, key=lambda d: (-(150 * original.WEIGHTS[d] % 100), int(d)))
+        for d in rank[:150 - sum(floors.values())]:
             floors[d] += 1
         self.assertEqual(floors, reddit.ALLOCATION)
         self.assertEqual(manifest['bank_id'], 'reddit-2026')
-        self.assertEqual(len(report['batches']), 5)
+        self.assertEqual(len(report['batches']), 15)
         for q in questions:
             self.assertTrue(q['q_en'] and q['exp_en'])
             self.assertTrue(q['discussion_sources'])

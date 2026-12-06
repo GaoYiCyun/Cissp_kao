@@ -1,65 +1,445 @@
 {
-  "schema_version":1,
-  "method":"Author self-review followed by a separate AI editorial review of each ten-question batch, primary-reference checks, and parent integration review. Reddit discussions are inspiration only, not answer authorities.",
-  "independent_validation":false,
-  "measured_accuracy":null,
-  "registry_extension_note":"2026-11-04 新增第三至第五批及其來源。第一、二批僅重新綁定擴充後來源登錄的指紋；原題、引用來源、複審日期與發布內容保持不變，以完整前20題雜湊回歸測試確認。未將舊題複審日期假更新為新日期。",
-  "limitations":"尚無人工專家驗證、獨立盲測或學員難度與鑑別度測量。基本概念可能與既有題目重疊，但未發現完全相同題幹。不是近期真題或商業題庫轉載。",
-  "batches":[
+  "schema_version": 1,
+  "method": "Author self-review followed by a separate AI editorial review of each ten-question batch, primary-reference checks, and parent integration review. Reddit discussions are inspiration only, not answer authorities.",
+  "independent_validation": false,
+  "measured_accuracy": null,
+  "registry_extension_note": "2026-11-04 新增第三至第五批及其來源。第一、二批僅重新綁定擴充後來源登錄的指紋；原題、引用來源、複審日期與發布內容保持不變，以完整前20題雜湊回歸測試確認。未將舊題複審日期假更新為新日期。 2026-12-06 新增第六至第十五批（共 100 題）與 33 筆 r/cissp 討論及多項一手官方來源；第一至第五批僅重新計算綁定擴充後 sources.json 的 content_sha256，原題目、引用來源、複審日期與評註均保持不變，並以前 20 題完整雜湊回歸測試確認未改動舊題發布內容。 2026-12-06（fix1）針對第六至第十五批完成 Claude 複核修正，全面提升干擾項誘答力、移除絕對語氣與平衡中英選項長度，並於 sources.json 新增 9 筆經開啟原文查證之正式來源（SP 800-39、SP 800-60 Vol.1 Rev.1、RFC 4033／6066／7633／7858／8484、Microsoft AD krbtgt、AICPA SOC）；第一至第五批僅重新計算綁定擴充後 sources.json 之 content_sha256，原題與其餘欄位維持不變。",
+  "limitations": "尚無人工專家驗證、獨立盲測或學員難度與鑑別度測量。基本概念可能與既有題目重疊，但未發現完全相同題幹。不是近期真題或商業題庫轉載。",
+  "batches": [
     {
-      "batch":1,
-      "question_ids":[2026101,2026102,2026103,2026104,2026105,2026106,2026107,2026108,2026109,2026110],
-      "reviewed_at":"2026-10-24",
-      "reviewer_type":"separate_ai_editorial",
-      "status":"editorial_pass",
-      "content_sha256":"330b6302c607f631dfad22dca8b1ce27ac03bea9ce3377cf12bb561029f0999e",
-      "checks":["single_best_answer","bilingual_equivalence","distractor_plausibility","outline_alignment","primary_source_scope","discussion_provenance"],
-      "notes":"已逐題檢查 2026101 至 2026110。改善與情境相關的干擾選項；區分雙人控制與多帳號、數位簽章與防降版；備援線路增加 CP-8(2) 依據。逃生要求改用 OSHA 1910.36(d)(1)-(2)，說明僅為美國規範例證，未推廣成全球法規。所有答案字母維持不變，未發現尚未解決的競爭答案或中英矛盾。",
-      "unresolved":[]
+      "batch": 1,
+      "question_ids": [
+        2026101,
+        2026102,
+        2026103,
+        2026104,
+        2026105,
+        2026106,
+        2026107,
+        2026108,
+        2026109,
+        2026110
+      ],
+      "reviewed_at": "2026-10-24",
+      "reviewer_type": "separate_ai_editorial",
+      "status": "editorial_pass",
+      "content_sha256": "7f19c58a36b20f365565d2aade866273ce5a6c898ff74c0e94aca807b5080431",
+      "checks": [
+        "single_best_answer",
+        "bilingual_equivalence",
+        "distractor_plausibility",
+        "outline_alignment",
+        "primary_source_scope",
+        "discussion_provenance"
+      ],
+      "notes": "已逐題檢查 2026101 至 2026110。改善與情境相關的干擾選項；區分雙人控制與多帳號、數位簽章與防降版；備援線路增加 CP-8(2) 依據。逃生要求改用 OSHA 1910.36(d)(1)-(2)，說明僅為美國規範例證，未推廣成全球法規。所有答案字母維持不變，未發現尚未解決的競爭答案或中英矛盾。",
+      "unresolved": []
     },
     {
-      "batch":2,
-      "question_ids":[2026111,2026112,2026113,2026114,2026115,2026116,2026117,2026118,2026119,2026120],
-      "reviewed_at":"2026-10-24",
-      "reviewer_type":"separate_ai_editorial",
-      "status":"editorial_pass",
-      "content_sha256":"f97e3dbd67ed063a5e9a2db58df4dbd6e303fe4f85a9114b106a0699247982b5",
-      "checks":["single_best_answer","bilingual_equivalence","distractor_plausibility","outline_alignment","primary_source_scope","discussion_provenance"],
-      "notes":"已逐題檢查 2026111 至 2026120。補清緊急存取在故障期間的驗證與日誌能力；抽查母體改為指定期間的正式部署。偵測題設定 TP=80、FN=20、FP=40，使 recall 80% 與 precision 約 66.7% 不同，且不誤稱 NIST 控制是公式來源。保管鏈改引 NIST 800-86 第 3.1.2 節。架構變更改為事件匯流排情境以減少題幹重複。答案字母不變，未發現未解決的競爭答案；難度仍未實測。",
-      "unresolved":[]
+      "batch": 2,
+      "question_ids": [
+        2026111,
+        2026112,
+        2026113,
+        2026114,
+        2026115,
+        2026116,
+        2026117,
+        2026118,
+        2026119,
+        2026120
+      ],
+      "reviewed_at": "2026-10-24",
+      "reviewer_type": "separate_ai_editorial",
+      "status": "editorial_pass",
+      "content_sha256": "0dec24bfce9e4c5b6791c710538ac7ee45fbfa1d366cf444c82a3985410b1d2b",
+      "checks": [
+        "single_best_answer",
+        "bilingual_equivalence",
+        "distractor_plausibility",
+        "outline_alignment",
+        "primary_source_scope",
+        "discussion_provenance"
+      ],
+      "notes": "已逐題檢查 2026111 至 2026120。補清緊急存取在故障期間的驗證與日誌能力；抽查母體改為指定期間的正式部署。偵測題設定 TP=80、FN=20、FP=40，使 recall 80% 與 precision 約 66.7% 不同，且不誤稱 NIST 控制是公式來源。保管鏈改引 NIST 800-86 第 3.1.2 節。架構變更改為事件匯流排情境以減少題幹重複。答案字母不變，未發現未解決的競爭答案；難度仍未實測。",
+      "unresolved": []
     },
     {
-      "batch":3,
-      "question_ids":[2026121,2026122,2026123,2026124,2026125,2026126,2026127,2026128,2026129,2026130],
-      "reviewed_at":"2026-11-04",
-      "reviewer_type":"separate_ai_editorial",
-      "status":"editorial_pass",
-      "content_sha256":"b30d1fcfec7b4fd6493f24fe05b251c082f2c72ba07c786c175e69b76649cb84",
-      "checks":["single_best_answer","bilingual_equivalence","distractor_plausibility","outline_alignment","primary_source_scope","cross_bank_objective_comparison"],
-      "notes":"逐題檢查2026121至2026130，保留預期損失計算結果，改善其他九題的干擾選項。明定復原與核對為串行時間；清除驗收與密碼學清除前提分開。完整性模型以FreeBSD mac_biba明確規則為例，排除豁免及重新標記。修正資料生命週期與去識別考點編號。主代理再檢查全部中英內容及來源適用範圍，未發現未解決的競爭答案；不是獨立正確率或難度測量。",
-      "unresolved":[]
+      "batch": 3,
+      "question_ids": [
+        2026121,
+        2026122,
+        2026123,
+        2026124,
+        2026125,
+        2026126,
+        2026127,
+        2026128,
+        2026129,
+        2026130
+      ],
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "status": "editorial_pass",
+      "content_sha256": "bcba69c8ee7acbecd5003d7288d2b43a44ee14576696c130cdc5b3e79f84980c",
+      "checks": [
+        "single_best_answer",
+        "bilingual_equivalence",
+        "distractor_plausibility",
+        "outline_alignment",
+        "primary_source_scope",
+        "cross_bank_objective_comparison"
+      ],
+      "notes": "逐題檢查2026121至2026130，保留預期損失計算結果，改善其他九題的干擾選項。明定復原與核對為串行時間；清除驗收與密碼學清除前提分開。完整性模型以FreeBSD mac_biba明確規則為例，排除豁免及重新標記。修正資料生命週期與去識別考點編號。主代理再檢查全部中英內容及來源適用範圍，未發現未解決的競爭答案；不是獨立正確率或難度測量。",
+      "unresolved": []
     },
     {
-      "batch":4,
-      "question_ids":[2026131,2026132,2026133,2026134,2026135,2026136,2026137,2026138,2026139,2026140],
-      "reviewed_at":"2026-11-04",
-      "reviewer_type":"separate_ai_editorial",
-      "status":"editorial_pass",
-      "content_sha256":"ac58c1f716df46adec2cf7c2647718ef706b7519451ad652d2ac5b15ab907441",
-      "checks":["single_best_answer","bilingual_equivalence","distractor_plausibility","outline_alignment","primary_source_scope","cross_bank_objective_comparison"],
-      "notes":"逐題檢查2026131至2026140。將重複的分段與橫向移動題改為VPN長期私鑰外洩後的信任重建；將近似的物件授權測試改為需求到測試的可追溯性。密碼敏捷性引用2026-06-29更新的CSWP39upd1；聯邦工作階段依NIST800-63C第四版5.9節。OAuth授權同意改列5.4。改善干擾選項並保留明確情境限制。主代理再次檢查中英內容及來源，無未解決競爭答案；未經人工專家盲測。",
-      "unresolved":[]
+      "batch": 4,
+      "question_ids": [
+        2026131,
+        2026132,
+        2026133,
+        2026134,
+        2026135,
+        2026136,
+        2026137,
+        2026138,
+        2026139,
+        2026140
+      ],
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "status": "editorial_pass",
+      "content_sha256": "c15c0ab0d97328be72cb2b3e3f75c58896b6a9bbe8fe79a2cada15b0a7439c52",
+      "checks": [
+        "single_best_answer",
+        "bilingual_equivalence",
+        "distractor_plausibility",
+        "outline_alignment",
+        "primary_source_scope",
+        "cross_bank_objective_comparison"
+      ],
+      "notes": "逐題檢查2026131至2026140。將重複的分段與橫向移動題改為VPN長期私鑰外洩後的信任重建；將近似的物件授權測試改為需求到測試的可追溯性。密碼敏捷性引用2026-06-29更新的CSWP39upd1；聯邦工作階段依NIST800-63C第四版5.9節。OAuth授權同意改列5.4。改善干擾選項並保留明確情境限制。主代理再次檢查中英內容及來源，無未解決競爭答案；未經人工專家盲測。",
+      "unresolved": []
     },
     {
-      "batch":5,
-      "question_ids":[2026141,2026142,2026143,2026144,2026145,2026146,2026147,2026148,2026149,2026150],
-      "reviewed_at":"2026-11-04",
-      "reviewer_type":"separate_ai_editorial",
-      "status":"editorial_pass",
-      "content_sha256":"22d01e87aa9da253008557a20f4e04d16bdd52ba6b5c417e54db1d1c0a9ea4e8",
-      "checks":["single_best_answer","bilingual_equivalence","distractor_plausibility","outline_alignment","primary_source_scope","cross_bank_objective_comparison"],
-      "notes":"逐題檢查2026141至2026150。將共同災害題改為共享備援機房容量競爭；將修補例外到期題改為不可逆資料結構變更的回復準備。明定修復率採同月發現母體；事件改善改列7.6。XSS題改為一般div的innerHTML並要求保留字元顯示純文字，區分文字API、富文字清理與CSP。保留各題答案位置，主代理檢查全部中英敘述及來源，未發現未解決競爭答案；難度與鑑別度尚未實測。",
-      "unresolved":[]
+      "batch": 5,
+      "question_ids": [
+        2026141,
+        2026142,
+        2026143,
+        2026144,
+        2026145,
+        2026146,
+        2026147,
+        2026148,
+        2026149,
+        2026150
+      ],
+      "reviewed_at": "2026-11-04",
+      "reviewer_type": "separate_ai_editorial",
+      "status": "editorial_pass",
+      "content_sha256": "762e5e12de60b1d0470f6e3b9e34b3913c2793adbd6a594d8226c5cf8523124a",
+      "checks": [
+        "single_best_answer",
+        "bilingual_equivalence",
+        "distractor_plausibility",
+        "outline_alignment",
+        "primary_source_scope",
+        "cross_bank_objective_comparison"
+      ],
+      "notes": "逐題檢查2026141至2026150。將共同災害題改為共享備援機房容量競爭；將修補例外到期題改為不可逆資料結構變更的回復準備。明定修復率採同月發現母體；事件改善改列7.6。XSS題改為一般div的innerHTML並要求保留字元顯示純文字，區分文字API、富文字清理與CSP。保留各題答案位置，主代理檢查全部中英敘述及來源，未發現未解決競爭答案；難度與鑑別度尚未實測。",
+      "unresolved": []
+    },
+    {
+      "batch": 6,
+      "question_ids": [
+        2026151,
+        2026152,
+        2026153,
+        2026154,
+        2026155,
+        2026156,
+        2026157,
+        2026158,
+        2026159,
+        2026160
+      ],
+      "reviewed_at": "2026-12-06",
+      "reviewer_type": "separate_ai_editorial",
+      "status": "editorial_pass",
+      "content_sha256": "6c6601fa2e7e588799f731875e9c4381ad6e98a5d37e9eadaf52b2cca847352b",
+      "checks": [
+        "single_best_answer",
+        "bilingual_equivalence",
+        "distractor_plausibility",
+        "outline_alignment",
+        "primary_source_scope",
+        "discussion_provenance"
+      ],
+      "notes": "fix1 逐題重修 2026151 至 2026160：全面重寫稻草人干擾選項、移除絕對語氣並平衡中英選項長度（全批落於 0.75–1.25 倍）。修正 2026151 題幹問法、刪除弱點譯法與 exp_en 補齊上級指示；2026155 exp_en 補齊第 34 條高風險告知；2026156 依原文查證改引 NIST SP 800-86 §2.3／§3.1 與 SP 800-53 IR-4／AU-9；2026157 調整 PL-1／SC-1 描述；2026158 修正未檢視資源需求譯法、中英補齊 MTD 與相依性並更正 SP 800-34 §3.6；2026159 改善選項語序；2026160 對齊契約條款譯法。所有答案字母不變。",
+      "unresolved": []
+    },
+    {
+      "batch": 7,
+      "question_ids": [
+        2026161,
+        2026162,
+        2026163,
+        2026164,
+        2026165,
+        2026166,
+        2026167,
+        2026168,
+        2026169,
+        2026170
+      ],
+      "reviewed_at": "2026-12-06",
+      "reviewer_type": "separate_ai_editorial",
+      "status": "editorial_pass",
+      "content_sha256": "9a756f35583677a8b9d67c5b4b73c7c2943cb6e248e05b11530135a60c6991d8",
+      "checks": [
+        "single_best_answer",
+        "bilingual_equivalence",
+        "distractor_plausibility",
+        "outline_alignment",
+        "primary_source_scope",
+        "discussion_provenance"
+      ],
+      "notes": "fix1 逐題重修 2026161 至 2026170：全面重寫稻草人干擾選項、移除絕對語氣並平衡中英選項長度與減少題幹關鍵字重疊。修正 2026161 題幹語氣；2026162 統一剩餘風險用語並新增引用 NIST SP 800-39 §3.3；2026163 改引 SP 800-30 Rev.1 §2.3.2 並註明 SLE／ALE 屬業界簡化模型；2026164 改引 SP 800-39 §3.3 與 SP 800-30 §2.1；2026166／2026167 更正第四方供應商、外國財團、應盡調查用語及 SP 800-161 Appendix A（SR-3／SR-6）；2026168 補齊 exp_en 成效指標；2026169 修正誤引高水位原則、移除不相關的 SP 800-122 改引 SP 800-60 Vol.1 Rev.1 §4.4.2.1 彙總章節；2026170 改寫為 4.9 年。所有答案字母不變。",
+      "unresolved": []
+    },
+    {
+      "batch": 8,
+      "question_ids": [
+        2026171,
+        2026172,
+        2026173,
+        2026174,
+        2026175,
+        2026176,
+        2026177,
+        2026178,
+        2026179,
+        2026180
+      ],
+      "reviewed_at": "2026-12-06",
+      "reviewer_type": "separate_ai_editorial",
+      "status": "editorial_pass",
+      "content_sha256": "e914b60d6d579b4c408707f62462de4e1e43838bbb1982ec279b3670059f6e63",
+      "checks": [
+        "single_best_answer",
+        "bilingual_equivalence",
+        "distractor_plausibility",
+        "outline_alignment",
+        "primary_source_scope",
+        "discussion_provenance"
+      ],
+      "notes": "fix1 逐題重修 2026171 至 2026180：全面重寫稻草人干擾選項、移除絕對語氣並平衡中英選項長度。依 SP 800-88 Rev.2 原文更正 2026171（§3.1／§4.5 與 IEEE 2883，並對齊 exp_en）與 2026172（§3.2.2 Applicability of CE 與 ISO/IEC 27040，並新增淨化證明書干擾項）；2026173 對齊題幹限制條件、精簡正解並新增 TLS 解密代理干擾項；2026174 刪除題幹洩題敘述、改為所有者與保管者真實職責干擾項並改引 PM-23；2026175 改善題幹語順並修正 SP 800-122 §4.3 描述；2026176 修正外包人員譯法並新增 IAM 權限未撤銷干擾項；2026177 補齊 q_en 並於 2026177–2026179 移除不適用之 SP 800-160 Appendix F 引用；2026180 補齊 offline、修正僅限 root 讀取並改寫為離線全磁碟加密與秘密分享干擾項。所有答案字母不變。",
+      "unresolved": []
+    },
+    {
+      "batch": 9,
+      "question_ids": [
+        2026181,
+        2026182,
+        2026183,
+        2026184,
+        2026185,
+        2026186,
+        2026187,
+        2026188,
+        2026189,
+        2026190
+      ],
+      "reviewed_at": "2026-12-06",
+      "reviewer_type": "separate_ai_editorial",
+      "status": "editorial_pass",
+      "content_sha256": "bcaa520ba14ad48aaa4eeaac8b953707d2ceea7eea6542a3519d88df97e6a9d5",
+      "checks": [
+        "single_best_answer",
+        "bilingual_equivalence",
+        "distractor_plausibility",
+        "outline_alignment",
+        "primary_source_scope",
+        "discussion_provenance"
+      ],
+      "notes": "fix1 逐題重修 2026181 至 2026190：全面重寫稻草人干擾選項、移除絕對語氣並平衡中英選項長度。修正 2026181 正解補入 Must-Staple（RFC 7633）、新增硬失效直連 OCSP 干擾項並依原文改引 RFC 6066 §8、RFC 7633 與 RFC 9325 §7.5；2026182 修正 RFC 9325 對靜態 RSA 為 SHOULD NOT；2026183 新增 Subject／SAN 比對干擾項；2026184 修正 HMAC-SHA512 譯法並移除不相關的 SP 800-57 引用；2026185 新增夜間掃描與核准重開機干擾項；2026186 修正連接埠與機密性術語並新增安全群組歸責干擾項；2026187 統一主機／主機核心用語；2026188 重寫正解移除雙重偵測歧義與反向長度提示、以乾管式取代 CO2 並移除不相關的 OSHA egress 引用；2026189 新增金庫 UPS 干擾項；2026190 修正網際網路用語並新增 AH 傳輸模式干擾項。所有答案字母不變。",
+      "unresolved": []
+    },
+    {
+      "batch": 10,
+      "question_ids": [
+        2026191,
+        2026192,
+        2026193,
+        2026194,
+        2026195,
+        2026196,
+        2026197,
+        2026198,
+        2026199,
+        2026200
+      ],
+      "reviewed_at": "2026-12-06",
+      "reviewer_type": "separate_ai_editorial",
+      "status": "editorial_pass",
+      "content_sha256": "99984f7e0f22fee2d0521b877cdaec47958b1a4a35b9cb2bd24a33c19e094cad",
+      "checks": [
+        "single_best_answer",
+        "bilingual_equivalence",
+        "distractor_plausibility",
+        "outline_alignment",
+        "primary_source_scope",
+        "discussion_provenance"
+      ],
+      "notes": "fix1 逐題重修 2026191 至 2026200：全面重寫稻草人干擾選項、移除絕對語氣並平衡中英選項長度。修正 2026191 網際網路用語並改寫中英不一致的干擾項；2026192 移除 RFC 9364 捏造引文，改引 RFC 9364 §1 並新增 RFC 4033 §4、RFC 7858（DoT）與 RFC 8484（DoH）；2026193 修正中繼連接埠原生 VLAN 譯法並對齊中英解析；2026196 修正 12／24 字元誤譯與口語「搭」字；2026197 依原文改引 SP 800-207 §2.1 與 §3；2026198 修正主機型防火牆用語、對齊 exp_en 並改引 SC-7(21)；2026199 修正雙向驗證加密用語並對齊中英解析；2026200 補齊 exp_en 短效憑證並改引 RFC 8446 §4.3.2／§4.4.2。所有答案字母不變。",
+      "unresolved": []
+    },
+    {
+      "batch": 11,
+      "question_ids": [
+        2026201,
+        2026202,
+        2026203,
+        2026204,
+        2026205,
+        2026206,
+        2026207,
+        2026208,
+        2026209,
+        2026210
+      ],
+      "reviewed_at": "2026-12-06",
+      "reviewer_type": "separate_ai_editorial",
+      "status": "editorial_pass",
+      "content_sha256": "f45c26beed75ae34ef0aa416234bf9cfa63608af0963fc6c6b6efd5044194c33",
+      "checks": [
+        "single_best_answer",
+        "bilingual_equivalence",
+        "distractor_plausibility",
+        "outline_alignment",
+        "primary_source_scope",
+        "discussion_provenance"
+      ],
+      "notes": "fix1 逐題重修 2026201 至 2026210：全面重寫稻草人干擾選項、移除絕對語氣並平衡中英選項長度。修正 2026201 新增 HA 備援失效開放未報管理層等真實干擾項並將冗餘改為備援；2026202 修正安全存取服務邊緣（SASE）譯名並平衡正解英文長度；2026203 對齊 MAC 標籤譯法與移除題幹外「跨院」字樣；2026204 對齊合法擁有者（legitimate owners）；2026205 補齊 q_en 單頁應用（SPA）並修正權杖替換用語；2026206 調整題幹避免單一時間線索、新增 TGT 效期過短干擾項並修正 IPv4／IPv6 說明；2026207 新增並引用 Microsoft AD 樹系復原 krbtgt 兩次重設指引；2026208 依原文改引 SP 800-63B-4 §3.2.5（3.2.5.2）；2026210 新增 AC-2(6) 動態特權管理引用、修正不具常駐高權限措辭並補齊 exp_en JEA。所有答案字母不變。",
+      "unresolved": []
+    },
+    {
+      "batch": 12,
+      "question_ids": [
+        2026211,
+        2026212,
+        2026213,
+        2026214,
+        2026215,
+        2026216,
+        2026217,
+        2026218,
+        2026219,
+        2026220
+      ],
+      "reviewed_at": "2026-12-06",
+      "reviewer_type": "separate_ai_editorial",
+      "status": "editorial_pass",
+      "content_sha256": "14ce8cf20bc0d5f9c62694aa87861bbe83d97c3922881c2e914834483c1443b6",
+      "checks": [
+        "single_best_answer",
+        "bilingual_equivalence",
+        "distractor_plausibility",
+        "outline_alignment",
+        "primary_source_scope",
+        "discussion_provenance"
+      ],
+      "notes": "fix1 逐題重修 2026211 至 2026220：全面汰換稻草人與絕對語氣干擾項（如人資離職停用帳號、MFA 下 FAR 可接受、自建單一 IdP、每季存取複核、警示標語與即時日誌、SOC 2 橋接信函、非破壞掃描先行、工具對比人員、第二套非認證掃描器與例行週會匯報），並平衡中英選項長度。修正 2026211 正解主詞與中英解析對等；2026212 修正「數名」錯字並依原文改引 SP 800-63B-4 §3.2.3（3.2.3.1）；2026213 對齊 q_en 機房緊急維護系統、改引 CP-2／AC-2(2) 與 SP 800-63C-4 §3.2／§3.8.3；2026214 移除 AC-2(7) 改引 AC-5／AC-2(1)；2026215 對齊尾隨／捎帶並消除題幹「組合」線索；2026216 統一信任服務準則並新增引用 AICPA SOC 來源；2026217 修正 Do not start 並改引 SP 800-115 §6.5／§6.6／Appendix B；2026218 改引 §4.3／§5.2；2026219 修正連接埠術語；2026220 依原文改引 SP 800-115 §6.5／§7.1／Appendix B。所有答案字母不變。",
+      "unresolved": []
+    },
+    {
+      "batch": 13,
+      "question_ids": [
+        2026221,
+        2026222,
+        2026223,
+        2026224,
+        2026225,
+        2026226,
+        2026227,
+        2026228,
+        2026229,
+        2026230
+      ],
+      "reviewed_at": "2026-12-06",
+      "reviewer_type": "separate_ai_editorial",
+      "status": "editorial_pass",
+      "content_sha256": "d8425e3cc372083a259f2cf161a50fb2b62d54454b843ea5eb7a54815b1de346",
+      "checks": [
+        "single_best_answer",
+        "bilingual_equivalence",
+        "distractor_plausibility",
+        "outline_alignment",
+        "primary_source_scope",
+        "discussion_provenance"
+      ],
+      "notes": "fix1 逐題重修 2026221 至 2026230：全面汰換稻草人與絕對語氣干擾項（如 100% 陳述句覆蓋、UTC 時區加本機稽核、未認證自動化 DAST 與 SAST、前端首頁／憑證探測、離線自動降 CVSS 基礎分、訪談申請人佐證、每季點狀稽核、正常關機做映像、維持連網防毒自動清除與還原一週前備份），並平衡中英選項長度。修正 2026222 改引 SP 800-92 §3.2／§4.2／§5.1.3；2026223 修正 exp_en 黑箱偵察耗時誤譯、補齊白箱括號並改引 SP 800-115 §2.4；2026225 補齊「未納入曝露面」漏字與網際網路用語；2026226 精簡正解長度並修正 NIST SP 800-53A 歸屬說明；2026227 依原文改引 SP 800-53A §2.1；2026228 修正 RFC 3227 路由表與 ARP 快取用語；2026229 對齊 q_en 每秒數百筆嘗試速率；2026230 補齊 q_en 事發兩小時後背景。所有答案字母不變。",
+      "unresolved": []
+    },
+    {
+      "batch": 14,
+      "question_ids": [
+        2026231,
+        2026232,
+        2026233,
+        2026234,
+        2026235,
+        2026236,
+        2026237,
+        2026238,
+        2026239,
+        2026240
+      ],
+      "reviewed_at": "2026-12-06",
+      "reviewer_type": "separate_ai_editorial",
+      "status": "editorial_pass",
+      "content_sha256": "87efb085cb23b4d3152344fc416df0cf260ed4b76e0eb4dd1a72d5bfa62692c9",
+      "checks": [
+        "single_best_answer",
+        "bilingual_equivalence",
+        "distractor_plausibility",
+        "outline_alignment",
+        "primary_source_scope",
+        "discussion_provenance"
+      ],
+      "notes": "fix1 逐題重修 2026231 至 2026240：全面重寫稻草人干擾選項、移除絕對語氣並平衡中英選項長度。修正 2026231 連接埠術語與 CSF 2.0 RS.MI-01 遏止分類；2026232 依 SP 800-92 原文目錄改引 §3.4（SIEM）與 §5.2（5.2.2 分析排序）；2026233 修正搭配與合格代理人譯法並移除不相關的 PS-2／PL-4；2026234 修正連接埠術語；2026235 補齊長期修復譯文、區分組態基準與 CMDB 並改引 SP 800-128 §3.3（3.3.2）與 CCB／CAB；2026236 修正 ITIL 一般變更（Normal Change）矛盾、補齊安全衝擊分析並改引 SP 800-128 §3.3；2026237 補齊整棟毀損條件、刪「技術」贅字、去除正解數字複述並改引 SP 800-34 §3.4.2／§3.4.3；2026238 移除 always、於干擾項同步納入中間檔損毀影響並改引 §3.4.2；2026239 移除「同步」與空氣隔離直譯、補齊抗釣魚 MFA 並改引 CP-9(1)／CP-9(3)／CP-6 與 §3.4.2；2026240 依原文改引 SP 800-34 §4.4（Reconstitution）與 §3.5。所有答案字母不變。",
+      "unresolved": []
+    },
+    {
+      "batch": 15,
+      "question_ids": [
+        2026241,
+        2026242,
+        2026243,
+        2026244,
+        2026245,
+        2026246,
+        2026247,
+        2026248,
+        2026249,
+        2026250
+      ],
+      "reviewed_at": "2026-12-06",
+      "reviewer_type": "separate_ai_editorial",
+      "status": "editorial_pass",
+      "content_sha256": "75015a5f3c9d4405ce5531604ee4628a143524f6248f1d802d645458bac38f23",
+      "checks": [
+        "single_best_answer",
+        "bilingual_equivalence",
+        "distractor_plausibility",
+        "outline_alignment",
+        "primary_source_scope",
+        "discussion_provenance"
+      ],
+      "notes": "fix1 逐題重修 2026241 至 2026250：全面重寫稻草人干擾選項、移除絕對語氣並平衡中英選項長度。修正 2026243 新增引用 SP 800-53 SA-3(2) 正式資料用於測試環境控制；2026244 大幅精簡正解長度以消除長度提示並重寫 DevSecOps 半套干擾項；2026245 去除正解複述題幹關鍵詞、改為 SOC 2／掃描清冊／靜態架構圖真實干擾項並依原文改引 SSDF PS.3.2／PW.4.1；2026246 精簡參數化查詢正解長度；2026247 修正瀏覽器預設行為破綻改為 SameSite=None 並改善同步器權杖模式譯法；2026248 補齊正解中文最小權限角色；2026249 修正透明資料加密（TDE）譯名並改寫真實資料庫安全干擾項；2026250 移除多餘「英文」字樣並改以關鍵字黑名單干擾項取代不切實際選項。所有答案字母不變。",
+      "unresolved": []
     }
   ]
 }

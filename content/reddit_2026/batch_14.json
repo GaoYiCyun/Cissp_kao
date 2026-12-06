@@ -1,0 +1,202 @@
+[
+  {
+    "id": 2026231,
+    "domain_id": 7,
+    "task_id": "7.6",
+    "topic": "事件分診驗證與相稱遏止範圍判斷",
+    "item_type": "failure_diagnosis",
+    "inspiration": ["ir_mitigate"],
+    "q": "深夜 SOC 收到單一告警，指出隔離測試網段內一台非關鍵實驗虛擬機出現異常連接埠掃描行為，目前尚無任何證據顯示生產網路受波及。剛入職的分析師未經初步核實便立刻提議切斷整座主要資料中心的對外網際網路專線。事件指揮官最應如何糾正這項判斷？",
+    "q_en": "Late at night, the SOC receives a single alert of unusual port scanning from a non-critical lab VM in an isolated test subnet, with no evidence of production impact. A new analyst immediately recommends disconnecting the entire primary data center from the internet. How should the incident commander correct this?",
+    "options": [
+      {"zh": "先執行初步分診驗證告警真偽與影響範圍，再依實際衝擊與授權採取相稱的局部遏止措施", "en": "Perform initial triage to verify the alert and scope first, then apply proportionate localized containment", "why": "NIST SP 800-61 Rev.3 強調先完成事件偵測分析、研判範圍與衝擊，遏止規模應與風險相稱，避免反應過度造成重大業務自損。"},
+      {"zh": "依最保守原則先切斷主要資料中心對外專線以防萬一，再由分析師查證該測試機是否遭駭", "en": "Disconnect the primary data center's internet circuit first as a precaution, then verify whether the lab VM is breached", "why": "未經確認便全面停擺核心生產業務會引發遠超原始事件的重大業務衝擊，違反相稱遏止原則。"},
+      {"zh": "因該主機位於隔離測試網段且無生產異常佐證，直接關閉工單並排入隔日白班例行檢視", "en": "Close the alert ticket for daytime review since the VM sits in an isolated test subnet without production alerts", "why": "不經初步查核便直接關閉工單延至隔日，可能錯失確認測試機是否遭入侵或隔離是否失效的時機。"},
+      {"zh": "立即依重大資安事件流程啟動高層危機會議並向外部監管窗口通報，同時等待分析師複查", "en": "Convene an executive crisis bridge and notify external regulators immediately while analysts check for false positives", "why": "尚未驗證是否為誤報或授權測試即啟動最高層級危機應變與對外監管通報，會造成誤導與不必要恐慌。"}
+    ],
+    "ans": "A",
+    "exp": "事件分診（Triage）與分析的目的是先確認告警真實性（排除授權掃描或誤報）、界定受影響資產範圍與業務衝擊，再選擇與風險相稱的遏止策略。若未經核實即全面切斷核心資料中心連線，反而可能製造出比原始異常更嚴重的業務中斷。",
+    "exp_en": "Incident triage validates whether an alert is genuine, scopes affected assets, and gauges business impact before selecting proportionate containment. Pulling the plug on an entire production data center for an unverified isolated-lab alert risks inflicting far greater business harm than the event itself.",
+    "references": [{"source": "incident3", "section": "DE.AE-02 to DE.AE-08, RS.AN-03/RS.AN-08 (analysis and scoping), and RS.MI-01 (containment)"}]
+  },
+  {
+    "id": 2026232,
+    "domain_id": 7,
+    "task_id": "7.2",
+    "topic": "SIEM 告警疲勞與跨來源關聯調校",
+    "item_type": "control_selection",
+    "inspiration": ["ir_mitigate"],
+    "q": "安全營運中心（SOC）的 SIEM 平台每日產生超過三萬筆低價值單一告警（多為無害外部掃描與重複資訊事件），導致分析師陷入嚴重告警疲勞，上週更因此漏看了一起跨多台主機的帳號橫向移動告警。在不喪失事後調查所需原始紀錄的前提下，哪項改善最直接提升偵測信噪比？",
+    "q_en": "A SOC's SIEM generates over 30,000 low-value single-event alerts daily—mostly routine internet scans and noisy informational events—causing severe alert fatigue that hid a multi-host lateral movement alert last week. Without losing raw records needed for investigations, which improvement most directly raises detection signal-to-noise?",
+    "options": [
+      {"zh": "為降低每日告警量，停用防火牆與端點的非高嚴重度原始日誌收集，讓 SIEM 僅收重大紀錄", "en": "Stop collecting lower-severity raw firewall and endpoint logs so SIEM intake focuses on critical records", "why": "停收必要原始日誌會破壞事後鑑識重建時間軸所需的佐證，違背保留調查紀錄的前提。"},
+      {"zh": "刪除一般伺服器與端點的偵測告警規則，將 SOC 分析人力集中監看高階主管與網域管理員", "en": "Remove detection rules for general servers and endpoints so SOC analysts focus on executives and domain admins", "why": "刪除一般伺服器與端點偵測規則會讓攻擊者透過普通主機橫向移動完全脫離偵測視線。"},
+      {"zh": "維持必要原始日誌集中歸檔，並依資產關鍵性與跨來源行為調校關聯告警規則以過濾雜訊", "en": "Archive raw logs centrally while tuning correlation rules by asset criticality and filtering noise", "why": "將原始日誌收集留存與高可信度多來源關聯告警分離管理，能顯著降低誤報疲勞同時維持調查追溯能力。"},
+      {"zh": "保留既有三萬筆單一事件規則不變，透過擴編夜班分析師與自動分派工單輪流人工關閉告警", "en": "Keep all 30,000 single-event rules unchanged while adding shift analysts and ticket auto-routing to close alerts", "why": "未調校規則品質與關聯邏輯而單純靠增派人力關閉雜訊，無法真正提升偵測信噪比且難以避免再度漏看高風險攻擊鏈。"}
+    ],
+    "ans": "C",
+    "exp": "解決 SIEM 告警疲勞的關鍵在於區分「日誌留存」與「即時告警」：必要原始日誌仍應正規化並安全保存以利事後鑑識與稽核，但觸發人工處理的即時告警必須經過持續調校——結合資產重要性、多來源事件關聯、基線行為與威脅情資，減少單一無害雜訊並凸顯高風險攻擊鏈。",
+    "exp_en": "Combating SIEM alert fatigue separates raw log retention from analyst alerting. Keep normalized raw logs safely archived for forensics and audits, while continuously tuning alert rules with asset criticality, cross-source event correlation, baselining, and threat context so analysts focus on high-fidelity attack chains.",
+    "references": [{"source": "logmgmt", "section": "Section 3.4 (Security Information and Event Management Software) and Section 5.2 (5.2.2: Analyze Log Data and Prioritizing Log Entries)"}, {"source": "controls", "section": "AU-6: Audit Record Review, Analysis, and Reporting; SI-4: System Monitoring"}]
+  },
+  {
+    "id": 2026233,
+    "domain_id": 7,
+    "task_id": "7.4",
+    "topic": "強制休假與職務輪調的內部舞弊偵測效果",
+    "item_type": "control_selection",
+    "inspiration": ["governance_gap"],
+    "q": "一家金融服務公司負責清算批次對帳與結算腳本的資深維運人員，已連續六年主動拒絕休年假，且總是以「流程太複雜怕別人出錯」為由，婉拒讓任何同事代理其每日操作。管理層擔憂這既形成關鍵人員單點依賴，也可能掩蓋長期未經授權的內部舞弊操作。哪項行政營運控制組合最直接同時解決這兩項疑慮？",
+    "q_en": "A senior operator handling daily settlement reconciliation scripts has declined vacation for six consecutive years, arguing the process is too complex for anyone else to cover. Leadership is concerned about single-person dependency and potential concealed insider fraud. Which operational control combination most directly addresses both concerns?",
+    "options": [
+      {"zh": "請該維運人員每季撰寫清算流程自我檢核報告並留存紀錄，同時維持由其獨立執行每日批次", "en": "Have the operator file quarterly process self-assessments while continuing sole execution of daily settlement batches", "why": "自我檢核無法揭露當事人蓄意掩蓋的舞弊行為，亦未消除單點人力依賴。"},
+      {"zh": "實施強制連續休假並搭配職務輪調，休假期間暫停其系統存取並由合格代理人接手對帳作業", "en": "Enforce mandatory consecutive vacation with job rotation, suspending access while a qualified backup covers operations", "why": "強制休假與職務輪調使持續性的手工掩蓋手法因合格代理人接手而曝光，同時驗證作業文件完整性並消除單點依賴。"},
+      {"zh": "要求該維運人員補齊標準作業手冊並交由主管書面審閱，免除強制休假以免影響清算正確性", "en": "Have the operator document standard operating procedures for manager review without requiring leave that risks errors", "why": "由當事人撰寫的文件可能刻意隱匿未授權步驟，且若未透過實際職務交接與休假代理運作，無法驗證程序真實性。"},
+      {"zh": "針對清算腳本系統全面啟用雙因素驗證並延長稽核日誌保存，同時維持單人全年負責對帳", "en": "Enforce MFA on the settlement system and extend log retention while keeping one operator running daily batches year-round", "why": "強化驗證與保存日誌仍無法阻止合法帳號持有者透過日常操作長期掩蓋舞弊，也未解決關鍵人員單點依賴問題。"}
+    ],
+    "ans": "B",
+    "exp": "強制休假（Mandatory Vacation，通常要求連續一段期間且休假期間停用遠端與系統存取）與職務輪調（Job Rotation）是經典的偵測性行政安全控制：除了降低單點人員離職或生病的營運風險、檢驗標準作業文件是否完備外，更重要的是能中斷需要當事人每日手動介入遮掩的內部舞弊循環。",
+    "exp_en": "Mandatory consecutive vacation (with system and remote access suspended during leave) combined with job rotation is a classic detective administrative control. Having a qualified backup operate and inspect the process disrupts insider fraud schemes requiring continuous concealment while also validating documentation and eliminating single-person operational risk.",
+    "references": [{"source": "controls", "section": "AC-5: Separation of Duties (administrative controls reducing insider abuse and single-person dependency)"}]
+  },
+  {
+    "id": 2026234,
+    "domain_id": 7,
+    "task_id": "7.8",
+    "topic": "無法即時套用原廠修補時的補償控制決策",
+    "item_type": "risk_tradeoff",
+    "inspiration": ["change_steps"],
+    "q": "一家醫院的核心核磁共振（MRI）影像工作站運作於受法規認證的專屬作業系統版本，日前爆出一個已知遭積極利用的網路服務遠端漏洞。原廠表示，符合醫療器材法規認證的正式安全修補程式須等三個月後才能釋出，且醫院無法在未來三個月內停用 MRI 病患診斷服務。安全經理當下最適當的處置方案是什麼？",
+    "q_en": "A hospital's regulated MRI imaging workstation runs a vendor-certified OS affected by an actively exploited network-service flaw. The manufacturer needs three months for regulatory certification of an official patch, and the hospital cannot halt patient MRI diagnostics during that period. What is the best course of action now?",
+    "options": [
+      {"zh": "考量漏洞已遭積極利用，暫先跳過醫療器材認證並於今晚套用非官方社群修補檔即時封堵", "en": "Given active exploitation, bypass device certification tonight and apply an unofficial community patch immediately", "why": "擅自套用未經認證修補可能導致醫療器材異常、危及病患安全並喪失原廠支援與法規合規資格。"},
+      {"zh": "既有原廠承諾三個月內提供認證修補，先登記弱點追蹤清冊並維持現行網路連線等待更新", "en": "Log the flaw in the vulnerability tracker and keep existing network access unchanged until the certified patch ships", "why": "面對積極利用的遠端漏洞放任三個月不做額外隔離或防護，會使醫院承擔極高的勒索與病患安全風險。"},
+      {"zh": "立即停止院內所有 MRI 工作站臨床運作三個月，將急診與住院影像診斷全數轉介他院處理", "en": "Suspend all hospital MRI clinical operations for three months and refer urgent patient diagnostics to other hospitals", "why": "直接停止關鍵醫療診斷會危及急重症病患生命安全，在可採補償控制縮小曝露下並非相稱處置。"},
+      {"zh": "部署網路隔離與加強監測等補償控制、辦理限期核准風險例外，並持續追蹤原廠認證修補", "en": "Deploy compensating controls such as isolation and monitoring, log a time-bound exception, and track the vendor patch", "why": "NIST SP 800-40 Rev.4 強調當系統因業務或法規限制無法立即修補時，應採補償與緩解控制縮小曝露並設期限追蹤正式修復。"}
+    ],
+    "ans": "D",
+    "exp": "實務弱點與修補管理常遇到無法即時修補的受管制或關鍵設備（如醫療器材、工控系統）。依 NIST SP 800-40 Rev.4，正確做法不是放任曝露或貿然破壞認證停擺關鍵服務，而是透過風險評估立即套用補償控制（網路微隔離、關閉受影響的非必要連接埠、限制來源白名單、嚴密入侵監測），辦理具到期日的核准風險例外，並追蹤原廠認證修補如期落地。",
+    "exp_en": "When regulated or safety-critical devices cannot be patched immediately, NIST SP 800-40 Rev.4 recommends deploying risk-assessed compensating controls—such as strict network isolation, disabling exposed non-essential services, allowlisting traffic, and enhanced monitoring—alongside a documented time-bounded exception tracked until the certified patch is applied.",
+    "references": [{"source": "patch_mgmt", "section": "Section 2.2 and Section 3.3: handling unpatchable systems with compensating controls and risk exceptions"}, {"source": "kev", "section": "Known Exploited Vulnerabilities mitigation guidance when vendor updates are unavailable"}]
+  },
+  {
+    "id": 2026235,
+    "domain_id": 7,
+    "task_id": "7.9",
+    "topic": "緊急變更完成後的事後補登與審查",
+    "item_type": "process_sequence",
+    "inspiration": ["change_steps"],
+    "q": "凌晨兩點公司遭遇大規模針對性零日攻擊，事件指揮官依核准的緊急變更程序，取得緊急變更委員會授權口頭核准後，立即在邊界防火牆與 WAF 推送臨時阻斷規則並成功遏止攻擊。隔日上班後系統運作穩定，團隊下一步在變更管理流程中必須完成哪項工作？",
+    "q_en": "At 2 a.m. during a targeted zero-day attack, the incident commander obtains authorized emergency-CAB verbal approval and deploys temporary firewall and WAF blocking rules that halt the attack. Operations are stable the next morning. What must the team complete next under change management?",
+    "options": [
+      {"zh": "既已於事發當時取得緊急變更口頭核准並成功遏止攻擊，無須另行補填變更單與更新基準", "en": "Because verbal approval already contained the attack, skip retroactive tickets and baseline updates", "why": "省略事後紀錄會造成組態漂移與未文件化臨時規則長期殘留，破壞變更稽核軌跡。"},
+      {"zh": "先行移除凌晨推送的所有臨時阻斷規則以恢復原始組態，改送下週例行變更委員會重新審查", "en": "Remove the blocking rules immediately to restore baseline, then submit to next week's routine CAB", "why": "在零日漏洞尚未根治前貿然移除有效防禦規則會使系統再度暴露於攻擊之中。"},
+      {"zh": "補登變更紀錄、檢核副作用、更新組態基準，並送變更委員會事後審查與規劃長期修復方案", "en": "File retroactive records, review side effects, update baselines, and seek CAB review plus a long-term fix", "why": "NIST SP 800-128 要求緊急變更雖可加速核准執行，但事後仍須補登紀錄、驗證衝擊、更新基準並經組態控制委員會（CCB／CAB）複核是否轉為正式控制或規劃長期退場修復。"},
+      {"zh": "直接將凌晨新增的臨時阻斷規則保留為正式永久設定結案，待下年度防火牆清查時再一併檢視", "en": "Keep the temporary blocking rules permanently without CAB review until the next annual firewall audit", "why": "未經事後正式審查即轉為永久規則並延至明年清查，會遺漏副作用檢核與根本修補規劃。"}
+    ],
+    "ans": "C",
+    "exp": "變更管理必須兼顧風險控制與緊急應變速度：緊急變更（Emergency Change）允許依預先核准之快速授權路徑即時止血，但絕不等於免除管控。事後必須盡速補齊正式變更單與核准紀錄、評估是否產生未預期副作用、更新系統組態基準與組態管理資料庫（CMDB），並交由變更諮詢委員會／組態控制委員會（CAB／CCB）審查其持續必要性與正式修補退場條件。",
+    "exp_en": "Emergency changes follow an expedited approval path to stop active harm, but they are never exempt from governance. Afterward, teams must file full retroactive change documentation, evaluate side effects, update configuration baselines and the CMDB, and present the change to the CAB/CCB for post-implementation review and transition to a permanent fix.",
+    "references": [{"source": "cm_guide", "section": "Section 3.3 (3.3.2): Controlling Configuration Change, including emergency changes and post-implementation review"}, {"source": "controls", "section": "CM-3: Configuration Change Control"}]
+  },
+  {
+    "id": 2026236,
+    "domain_id": 7,
+    "task_id": "7.9",
+    "topic": "變更諮詢委員會核准前的衝擊與回退檢核",
+    "item_type": "change_readiness",
+    "inspiration": ["change_steps"],
+    "q": "基礎設施團隊向變更諮詢委員會（CAB）提交一項預計週五夜間執行的「核心內部憑證中繼服務升級」一般變更（Normal Change）申請。申請單內只貼上了升級執行腳本與預定操作人員姓名，完全未附相依下游系統清單、非生產環境測試結果、安全影響分析與失敗回退（Backout）計畫。CAB 最應採取哪項裁決？",
+    "q_en": "Infrastructure submits a normal Friday-night change request to upgrade the core internal certificate-authority relay. The ticket contains only the upgrade script and operator name—omitting downstream dependencies, non-production test evidence, security-impact analysis, and a backout plan. What should the CAB decide?",
+    "options": [
+      {"zh": "退回申請要求補件，須補足相依清單、安全衝擊分析、非生產測試證據與失敗回退計畫再審", "en": "Return the ticket until dependencies, security-impact analysis, test proof, and rollback steps are provided", "why": "核心憑證服務牽動全公司驗證與加密通道，缺乏安全衝擊評估、測試佐證與回退方案便放行極易引發大範圍中斷或安全降級。"},
+      {"zh": "考量已排定週五夜間低載時段，先有條件核准升級並請團隊於下週一補齊安全衝擊與回退計畫", "en": "Conditionally approve Friday's low-traffic window and ask engineers to file security-impact and backout plans Monday", "why": "回退計畫與安全衝擊分析若在變更失敗後才補寫便已失去防範事故的價值。"},
+      {"zh": "因提案人屬資深基礎設施團隊且已檢附完整升級執行腳本，由主席簽核免除額外審查直接放行", "en": "Approve via chair sign-off without full review since senior infrastructure engineers attached the upgrade script", "why": "人員資歷與操作腳本不能替代獨立的安全衝擊分析、非生產測試結果與回退就緒檢查。"},
+      {"zh": "將此憑證升級改列為預先核准的標準變更快速放行，以加速排程並免除安全衝擊分析", "en": "Reclassify the relay upgrade as a pre-approved standard change to speed approval without impact analysis", "why": "標準變更僅適用於低風險、高重複性且已有成熟既定程序的例行作業；核心憑證服務升級屬高影響一般變更，不可降級繞過 CAB 檢核。"}
+    ],
+    "ans": "A",
+    "exp": "變更諮詢委員會（CAB）的核心職責是在非緊急一般變更進入生產環境前把關風險。依 NIST SP 800-53 CM-3／CM-4 與 NIST SP 800-128，一般變更核准前須具備明確變更範圍、受影響之相依系統、安全與營運衝擊分析、非生產環境驗證結果，以及失敗時可執行的回復／回退（Backout）計畫。",
+    "exp_en": "Before authorizing a normal production change, the Change Advisory Board (CAB) must verify defined scope, impacted dependencies, security and operational impact analysis (NIST SP 800-53 CM-4), non-production test evidence, and an executable backout plan. Returning an incomplete request prevents avoidable outages and security regressions.",
+    "references": [{"source": "cm_guide", "section": "Section 3.3 (3.3.2-3.3.3): Controlling configuration changes, security impact analysis, testing, and backout planning"}, {"source": "controls", "section": "CM-3: Configuration Change Control; CM-4: Impact Analyses"}]
+  },
+  {
+    "id": 2026237,
+    "domain_id": 7,
+    "task_id": "7.10",
+    "topic": "依復原時間目標與資料復原點選擇備援站點",
+    "item_type": "constraint_analysis",
+    "inspiration": ["mtd_rto"],
+    "q": "經核准的業務衝擊分析（BIA）明定，企業核心理賠系統的復原時間目標（RTO）不得超過 4 小時，資料復原點目標（RPO）不得超過 15 分鐘，且必須在主要機房整棟毀損（如火災或區域性災害）時仍能達成。目前四個候選災難復原方案中，哪一個架構設計能同時滿足上述要求？",
+    "q_en": "An approved BIA specifies an RTO of at most 4 hours and an RPO of at most 15 minutes for a core claims system, and both must be met even if the entire primary building is lost. Among four candidate disaster-recovery options, which architecture satisfies all of these requirements?",
+    "options": [
+      {"zh": "異地冷站（Cold Site）：具電力與空調空機房，災後裝機約需 10 天並配每週磁帶運送", "en": "Off-site cold site with power and cooling shell taking 10 days to install hardware plus weekly tape shipments", "why": "冷站 10 天建置遠超 4 小時 RTO，每週磁帶運送也遠超 15 分鐘 RPO。"},
+      {"zh": "傳統異地溫站（Warm Site）：備有基礎硬體，需 18 小時重建組態並從每日夜間備份還原", "en": "Traditional warm site with staged hardware requiring 18 hours to configure and restore from nightly backups", "why": "18 小時還原超過 4 小時 RTO，每日一次備份亦違反 15 分鐘 RPO 上限。"},
+      {"zh": "同機房高可用叢集：兩台主機位於同棟建築並即時同步複製資料，不另建置異地備援環境", "en": "Same-building high-availability cluster with real-time synchronous replication and no off-site recovery facility", "why": "同棟建築的高可用叢集在主要機房整棟毀損時將一併失效，無法達成場址災害下的復原目標。"},
+      {"zh": "異地熱站或預先佈建的雲端待機環境，搭配近即時異地資料複製並定期演練容錯切換", "en": "Off-site hot site or pre-provisioned cloud standby with near-real-time replication and regularly tested failover", "why": "具地理獨立性的熱站或雲端待機環境可於主要機房毀損時在 4 小時內切換（RTO），近即時異地複製則滿足 15 分鐘內 RPO。"}
+    ],
+    "ans": "D",
+    "exp": "選擇備援站點與資料複製技術必須以 BIA 核定的 RTO（可容許的最長系統復原時間）與 RPO（可容許的最大資料損失時間窗）為硬性約束，並須滿足場址地理獨立性以因應主機房整棟毀損。冷站與每日備份溫站均無法滿足小時級 RTO 與分鐘級 RPO，同棟 HA 叢集則無法承受單一場址災難；唯有具地理獨立性、預備運算資源且搭配近即時複製並定期演練切換的熱站／雲端待機架構才符合全部條件。",
+    "exp_en": "Recovery site and replication choices must satisfy approved BIA constraints for both RTO (maximum restoration duration) and RPO (maximum tolerable data-loss age) while ensuring geographic separation against full primary-site loss. Neither a cold site, a nightly-backup warm site, nor a single-building cluster meets a 4-hour RTO and 15-minute RPO when the primary building is lost.",
+    "references": [{"source": "continuity", "section": "Section 3.4.2 and Section 3.4.3: Backup Methods and Offsite Storage, and Alternate Sites (cold, warm, hot)"}]
+  },
+  {
+    "id": 2026238,
+    "domain_id": 7,
+    "task_id": "7.11",
+    "topic": "增量備份與差異備份在災難還原鏈的差異",
+    "item_type": "calculation",
+    "inspiration": ["mtd_rto"],
+    "q": "某檔案伺服器每週日執行一次完整備份（Full Backup），週一至週五每日執行一次備份。若週五晚間伺服器硬碟全毀，需要完整還原至週五備份狀態。比較「每日增量備份（Incremental）」與「每日差異備份（Differential）」兩種方案在週五晚間還原時分別需要讀取幾份備份組，以及中間單日備份檔損毀的影響，下列哪項分析正確？",
+    "q_en": "A file server runs a Full Backup every Sunday and daily backups Monday through Friday. If its disks fail Friday night and must be restored to Friday's state, which comparison between daily Incremental and daily Differential backups accurately states the number of backup sets needed and the impact of a corrupted mid-week backup?",
+    "options": [
+      {"zh": "增量需還原週日完整與週五共 2 份；差異須依序還原 6 份，且任一中間差異損毀即中斷還原", "en": "Incremental restores 2 sets (Sunday full and Friday); Differential needs 6 sets and breaks if any mid-week file corrupts", "why": "兩者完全說反：差異備份才只需 2 份（最新完整＋最新差異）且不受中間日損毀影響，增量備份才需 6 份且中間損毀即中斷鏈結。"},
+      {"zh": "增量須依序還原 6 份且任一中間檔損毀即中斷鏈結；差異只需完整與週五共 2 份且不受中間日影響", "en": "Incremental needs 6 sets and breaks on mid-week loss; Differential needs 2 sets and tolerates mid-week loss", "why": "增量備份每次只存「自前一次備份以來的異動」，還原鏈長且依賴每環；差異備份存「自上次完整備份以來的累積異動」，還原只需週日完整與週五差異共 2 份。"},
+      {"zh": "兩種備份皆記錄截至週五的完整異動，週五還原時只需週五單份檔，不受週日或中間日損毀影響", "en": "Both backup types capture cumulative weekly state, restoring Friday from Friday's file regardless of prior corruption", "why": "增量與差異備份皆只記錄異動而非完整資料副本，兩者還原時都必須以週日完整備份作為起點。"},
+      {"zh": "差異每日備份較快且總空間較省，但週五還原須讀取 6 份且任一中間差異檔損毀都會中斷還原鏈", "en": "Differential runs faster daily with less storage, yet Friday restore needs 6 sets and breaks on any mid-week corruption", "why": "剛好相反：增量備份每日寫入量最少、備份最快但還原組數最多且鏈結脆弱；差異備份每日累積變大，但還原只需兩組。"}
+    ],
+    "ans": "B",
+    "exp": "增量備份（Incremental）僅備份「上次任何類型備份後」新增或修改的檔案（會清除封存位元），優點是日常備份最快、佔用空間最小，但還原必須依序套用最近一次完整備份加上其後每一份連續增量（本題為 1+5=6 份），且任一中間增量檔毀損便無法往後還原。差異備份（Differential）則備份「上次完整備份後」累積的所有異動，日常備份隨天數變慢與變大，但還原永遠只需最近完整備份＋最新一份差異備份（共 2 份），不受週一至週四中間差異檔損毀影響，較有利於縮短還原時間（RTO）。",
+    "exp_en": "Incremental backups capture changes since the last backup of any type—minimizing daily backup time and storage, but requiring restoration of the last full backup plus every subsequent incremental in sequence (1 + 5 = 6 sets here), making the chain fragile if any intermediate set fails. Differential backups capture cumulative changes since the last full backup, growing daily but restoring in just 2 sets (full + latest differential) without depending on earlier mid-week differentials.",
+    "references": [{"source": "continuity", "section": "Section 3.4.2: Backup Methods and Offsite Storage (full, incremental, and differential strategies)"}]
+  },
+  {
+    "id": 2026239,
+    "domain_id": 7,
+    "task_id": "7.10",
+    "topic": "不可變與憑證隔離備份防範勒索同步破壞",
+    "item_type": "change_readiness",
+    "inspiration": ["mtd_rto"],
+    "q": "一家物流公司確實落實每日自動備份，將所有關鍵資料庫寫入機房內連網的網路附加儲存（NAS），但該 NAS 直接加入同一個企業 Active Directory 網域並沿用相同的網域管理員帳號。日前勒索軟體取得網域管理權限後，除了加密生產伺服器，也同步登入 NAS 清空了全部歷史備份。哪項備份架構改造最直接確保未來遭遇同類入侵時仍保有可用乾淨備份？",
+    "q_en": "A logistics firm runs nightly backups to a networked NAS joined to the same Active Directory domain and managed with the same domain-admin credentials. After ransomware compromises domain admin, it encrypts production servers and wipes every backup on the NAS. Which backup redesign most directly preserves clean recovery copies?",
+    "options": [
+      {"zh": "採不可變或離線實體隔離備份、獨立於生產網域的帳號與抗釣魚 MFA，並定期演練還原", "en": "Use immutable or offline isolated backups with independent non-domain phishing-resistant MFA and restore tests", "why": "結合不可變保護、憑證與信任邊界隔離及定期還原驗證，防止取得生產網域權限的勒索軟體刪除或加密備份。"},
+      {"zh": "將連網 NAS 的備份排程由每日一次提高至每小時一次，並維持原網域管理帳號集中維運", "en": "Increase backups on the domain-joined NAS from daily to hourly while keeping centralized domain-admin management", "why": "更頻繁備份仍存於同一遭控信任邊界內，勒索軟體同樣可一鍵清空全部每小時備份。"},
+      {"zh": "為該 NAS 啟用靜態加密並透過獨立 VLAN 限制管理來源 IP，維持加入同網域以便單一登入", "en": "Enable at-rest encryption on the NAS behind a dedicated management VLAN while keeping it domain-joined for SSO", "why": "靜態加密與 VLAN 限制仍未隔離 Active Directory 信任與管理憑證，取得網域管理權限的攻擊者依然可登入清空備份。"},
+      {"zh": "改用異地資料庫主從即時同步複製作為主要保護機制，取代定期產出的歷史時間點備份檔案", "en": "Replace scheduled point-in-time backups with off-site real-time primary-replica database synchronization", "why": "即時同步複製會將勒索加密與惡意刪除動作同步複寫到複本上，無法取代不可變歷史備份。"}
+    ],
+    "ans": "A",
+    "exp": "現代勒索軟體的標準攻擊手法即是優先鎖定並摧毀線上備份與快照。依 NIST SP 800-53 CP-9 與實務韌性原則，備份架構必須落實身分與管理平面隔離（不得加入同一生產網域或共用網域管理憑證，並使用抗網路釣魚的 MFA）、配置不可變（Immutable／WORM）或離線或實體隔離（air-gapped）副本，並定期執行實際還原測試驗證可用性與完整性。",
+    "exp_en": "Modern ransomware routinely targets and destroys online backups before detonation. Resilient backup design requires separating backup administration and identity planes from the production domain (with independent phishing-resistant MFA), storing immutable (WORM) or offline/logically air-gapped copies, and routinely testing restoration.",
+    "references": [{"source": "controls", "section": "CP-9: System Backup; CP-9(1): Testing for Reliability and Integrity; CP-9(3): Separate Storage for Critical Information; CP-6: Alternate Storage Site"}, {"source": "continuity", "section": "Section 3.4.2: Backup Methods and Offsite Storage"}]
+  },
+  {
+    "id": 2026240,
+    "domain_id": 7,
+    "task_id": "7.12",
+    "topic": "災難復原演練涵蓋回切與資料同步驗證",
+    "item_type": "change_readiness",
+    "inspiration": ["mtd_rto"],
+    "q": "某券商每年均成功演練將交易系統從主資料中心切換（Failover）至異地備援中心，且切換時間均達標。然而今年主資料中心因區域停電實際啟動異地營運三天後，團隊準備將服務搬回修復後的主中心時，卻因從未規劃或演練過「備援期間新增交易如何反向同步並切換回主站」，導致資料衝突並額外停機十小時。這起事件最直接凸顯哪項災難復原計畫缺口？",
+    "q_en": "A brokerage successfully tests failover from its primary data center to its disaster-recovery site every year. After a real power outage forces three days of DR operation, returning service to the repaired primary site fails with data conflicts and ten hours of downtime because teams never planned or tested reverse-syncing DR transactions back. Which DRP gap is most directly highlighted?",
+    "options": [
+      {"zh": "年度災難復原演練應聚焦驗證單向容錯切換達標，回切細節可待主站修復後依現場狀況調整", "en": "Annual DR exercises should focus on verifying one-way failover timing, adjusting failback steps after repairs", "why": "在災後高壓現場臨時拼湊反向資料同步極易造成資料覆蓋遺失、交易衝突與延長停機。"},
+      {"zh": "既已於異地備援中心穩定營運三天，企業應將異地站直接升格為主中心而不必規劃回切程序", "en": "Once stable on the alternate site for three days, promote the DR facility permanently rather than planning failback", "why": "備援站未必具備長期營運成本、容量或人員配置條件；多數情境仍須事前規劃並演練受控重返主站或正規重建程序。"},
+      {"zh": "災難復原計畫與演練須同時涵蓋安全回切、反向資料同步驗證與原主站就緒檢核程序", "en": "DR plans and exercises must also document and test safe failback, reverse data sync, and primary-site readiness", "why": "NIST SP 800-34 第 4.4 節將恢復原營運環境（Reconstitution／Failback）列為災難復原核心階段，必須像切換一樣預先文件化並演練。"},
+      {"zh": "回切前先將主站還原至停電前最後備份並立刻切換流量，備援期間交易待後續以人工補登處理", "en": "Restore the primary site to its pre-outage backup and cut over first, reconciling DR transactions manually later", "why": "直接以停電前舊備份切回上線再事後人工補登三天交易，極易導致帳務不一致、交易遺失與法規違規。"}
+    ],
+    "ans": "C",
+    "exp": "完整的災難復原生命週期包含啟動切換（Failover）、備援營運，以及原場址修復與安全驗證後的重返／回切（Reconstitution / Failback）。依 NIST SP 800-34 Rev.1 第 4.4 節，回切往往比切換更具資料一致性風險，必須事先訂定反向資料同步、驗證主站安全性與完整性的程序，並納入定期 DR 測試範圍。",
+    "exp_en": "A complete DR lifecycle includes failover, alternate-site operations, and reconstitution/failback once the primary site is repaired and verified secure. Under NIST SP 800-34 Rev.1 Section 4.4, failback carries substantial data-reconciliation risk and must be documented and tested alongside failover.",
+    "references": [{"source": "continuity", "section": "Section 4.4 (Reconstitution Phase) and Section 3.5 (Plan Testing, Training, and Exercises)"}, {"source": "controls", "section": "CP-4: Contingency Plan Testing; CP-10: System Recovery and Reconstitution"}]
+  }
+]

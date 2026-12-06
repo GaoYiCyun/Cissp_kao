@@ -1,0 +1,202 @@
+[
+  {
+    "id": 2026221,
+    "domain_id": 6,
+    "task_id": "6.2",
+    "topic": "陳述句覆蓋率與安全條件分支測試的差異",
+    "item_type": "test_design",
+    "inspiration": ["second_attempt"],
+    "q": "某核心授權函式庫的自動化測試報表顯示「陳述句覆蓋率（Statement Coverage）達 92%」，開發主管因此認定授權邏輯已充分驗證可免除額外測試。然而安全檢視發現，所有測試案例皆只用合法已授權帳號執行，處理權限不足、過期權杖與異常角色拒絕邏輯的條件分支從未被執行過。這項缺口最直接說明哪項測試原則？",
+    "q_en": "Automated tests for a core authorization library report 92% statement coverage, leading the dev manager to deem authorization thoroughly validated. Security review finds every test used valid authorized accounts, leaving branches for denied permissions, expired tokens, and malformed roles untested. Which testing principle does this most directly illustrate?",
+    "options": [
+      {"zh": "若陳述句覆蓋率已逾 90%，授權邏輯的拒絕分支多屬低風險邊界，可交由上線後監控補足", "en": "Once statement coverage exceeds 90%, untested denial branches represent minor edge cases suitable for post-launch monitoring", "why": "授權拒絕與例外處理分支正是權限繞過漏洞的高發區，不能以高陳述句覆蓋率推論其屬低風險而留待上線後補救。"},
+      {"zh": "將自動化建置閘門的陳述句覆蓋率門檻提高至 100%，即可確保所有授權拒絕分支皆受驗證", "en": "Raise the build gate's statement-coverage threshold to 100% to ensure every authorization-denial branch is verified", "why": "即便達到 100% 陳述句覆蓋率，仍不保證每個條件判斷的真、假兩條分支都被測過，也不代表包含完整的負向安全案例。"},
+      {"zh": "改為增加更多合法帳號角色的整合測試案例，以擴大功能覆蓋範圍並取代條件分支覆蓋檢核", "en": "Add more integration test cases using valid user roles to broaden functional coverage instead of checking branch coverage", "why": "僅擴充合法正向角色測試仍無法驗證權限不足、過期權杖與異常輸入時的拒絕邏輯行為。"},
+      {"zh": "陳述句覆蓋不等於驗證全部條件決策路徑，須補齊分支覆蓋率與負向安全拒絕測試案例", "en": "Statement coverage does not verify all decision paths; add branch coverage and negative security-denial test cases", "why": "安全缺陷極常藏身於失敗預設、權限拒絕與邊界錯誤路徑，必須刻意設計負向案例驗證每一分支。"}
+    ],
+    "ans": "D",
+    "exp": "程式碼測試覆蓋率有不同層級：陳述句覆蓋率（Statement Coverage）僅量測程式碼行是否曾被執行；分支覆蓋率（Branch/Decision Coverage）則要求每個條件判斷的真、假兩條路徑皆被測試。安全控制往往在「拒絕存取、驗證失敗、例外輸入」等負向分支中出現失效開放錯誤，因此必須納入分支覆蓋與負向安全測試案例。",
+    "exp_en": "Statement coverage measures only whether lines executed, whereas branch (decision) coverage verifies both true and false outcomes of conditional checks. Because security failures frequently hide in failure, denial, and exception paths, testing must include branch coverage and explicit negative security test cases.",
+    "references": [{"source": "ssdf", "section": "PW.8.1 and PW.8.2: designing security tests covering negative cases, error handling, and decision branches"}, {"source": "controls", "section": "SA-11: Developer Testing and Evaluation"}]
+  },
+  {
+    "id": 2026222,
+    "domain_id": 6,
+    "task_id": "6.3",
+    "topic": "跨系統稽核日誌的時間同步與防竄改保存",
+    "item_type": "evidence_evaluation",
+    "inspiration": ["second_attempt"],
+    "q": "外部稽核人員審查一宗疑似內部特權濫用事件的跨系統軌跡時，發現兩個嚴重問題：應用程式、防火牆與資料庫伺服器的系統時鐘彼此落差高達六分鐘，難以重建先後順序；此外，被懷疑涉及異常的系統管理員對本機日誌檔擁有修改與刪除權限。哪項改善組合最直接恢復日誌的稽核可信度？",
+    "q_en": "While auditing a suspected insider privilege-abuse incident across systems, external auditors find two severe flaws: clocks on application, firewall, and database servers drift by up to six minutes, and the suspected system administrators have rights to edit or delete local log files. Which combination most directly restores audit-log trustworthiness?",
+    "options": [
+      {"zh": "將所有伺服器作業系統時區統一設為 UTC，並啟用本機作業系統對日誌檔的存取稽核紀錄", "en": "Standardize all servers on UTC time zones and enable local OS file-access auditing on log directories", "why": "統一時區不等於消除實體系統時鐘漂移，且對本機日誌開啟的本機稽核紀錄依然可遭高權限管理員竄改或停用。"},
+      {"zh": "部署受認證 NTP 同步跨系統時鐘，並即時轉送日誌至獨立權限控管的防寫集中儲存平台", "en": "Sync clocks via authenticated NTP and stream logs in real time to segregated, write-protected storage", "why": "統一權威時間基準可正確關聯跨系統事件時序，即時集中與防寫保護（搭配職責分離）則防止本機管理員事後湮滅證據。"},
+      {"zh": "改由每日深夜批次腳本將各主機本機日誌打包壓縮並備份至檔案伺服器，搭配統一時區設定", "en": "Run nightly scripts to archive local logs onto a shared file server while standardizing system time zones", "why": "每日批次傳送留給涉案管理員長達數小時篡改本機日誌的時間窗，且統一時區同樣無法解決時鐘同步偏差。"},
+      {"zh": "保留本機日誌存放但對檔案套用每週一次雜湊簽章，並請管理員每月定期核對主機時間誤差", "en": "Keep logs locally with weekly hash signing and have system administrators manually check clock drift monthly", "why": "每週本機雜湊仍允許管理員在簽章前竄改紀錄，每月人工調時亦無法維持跨系統事件關聯所需的秒級時間同步。"}
+    ],
+    "ans": "B",
+    "exp": "依 NIST SP 800-92 與 NIST SP 800-53（AU-8、AU-9），稽核日誌若要具備跨系統關聯與證據公信力，必須滿足兩大前提：所有記錄來源透過受保護的權威時間伺服器（如認證 NTP）維持一致時間戳記；日誌即時集中轉送至獨立管理、受存取控制與防寫／完整性保護（如 WORM 或密碼學雜湊鏈）的日誌平台，使被監控系統的管理員無法修改或刪除自身軌跡。",
+    "exp_en": "Per NIST SP 800-92 and NIST SP 800-53 (AU-8, AU-9), audit logs require consistent timestamps via authenticated authoritative time synchronization (NTP) for cross-system event correlation, plus real-time forwarding to segregated, tamper-resistant centralized storage so administrators of monitored hosts cannot alter or erase their own trails.",
+    "references": [{"source": "logmgmt", "section": "Section 3.2, Section 4.2, and Section 5.1.3: centralized log storage, log integrity protection, and clock synchronization"}, {"source": "controls", "section": "AU-8: Time Stamps; AU-9: Protection of Audit Information"}]
+  },
+  {
+    "id": 2026223,
+    "domain_id": 6,
+    "task_id": "6.2",
+    "topic": "有限時程下灰箱測試相較黑箱測試的效率",
+    "item_type": "test_design",
+    "inspiration": ["second_attempt"],
+    "q": "一個包含五十多個 API 端點與多角色權限的線上交易平台即將在十天後上線，管理層要求在五天測試視窗內盡可能找出最多「跨角色物件授權繞過」與「業務流程邏輯缺陷」。目前測試預算固定，評估目標並非演練 SOC 偵測外部匿名偵察的能力。哪種測試模式最符合本次風險覆蓋目標？",
+    "q_en": "An online trading platform with over fifty API endpoints and multiple user roles launches in ten days. Management wants to uncover as many broken object-level authorization and business-logic flaws as possible within a fixed five-day window; testing SOC detection of anonymous external recon is out of scope. Which testing mode best fits?",
+    "options": [
+      {"zh": "採用純黑箱測試，不提供 API 規格與測試帳號，以外部匿名攻擊者視角在五天內測試授權缺陷", "en": "Use pure black-box testing without API specs or accounts to test authorization like an external attacker", "why": "在僅五天且目標為深度檢視多角色授權缺陷的限制下，純黑箱會將大量時間耗費於外部偵察與摸索，導致內部高風險端點覆蓋不足。"},
+      {"zh": "以自動化動態應用安全測試（DAST）掃描器對全部 API 端點執行未認證掃描以求快速覆蓋", "en": "Run an automated DAST scanner unauthenticated across all API endpoints to achieve fast breadth coverage", "why": "未認證的自動化掃描器難以驗證多角色之間的跨帳號物件授權繞過與複雜交易流程邏輯缺陷。"},
+      {"zh": "採用灰箱測試提供 API 規格與多角色測試帳號，將測試重心聚焦於物件存取與業務邏輯驗證", "en": "Use gray-box testing with API specs and role accounts to focus testing on object access and logic flaws", "why": "灰箱測試平衡效率與實務視角，讓評估人員迅速進入高風險授權與交易邏輯測試，在有限時窗最大化缺陷發現率。"},
+      {"zh": "針對原始碼執行靜態應用安全測試（SAST）工具掃描，於五天內產出程式碼潛在弱點報告", "en": "Run automated static application security testing (SAST) on the codebase to produce a flaw report within five days", "why": "自動化 SAST 擅長比對常見編碼缺陷，但對執行期跨角色物件授權繞過與多步驟交易業務邏輯的檢出能力有限。"}
+    ],
+    "ans": "C",
+    "exp": "黑箱、灰箱與白箱測試各有適用目的：黑箱適合評估外部匿名攻擊面與藍隊偵測回應，但在有限時程內效率較低；當目標是在固定時窗內最大化檢出複雜多角色授權、API 越權與業務邏輯缺陷時，提供架構資訊與各類測試帳號的灰箱（或結合程式碼審查的白箱）測試能顯著提升風險覆蓋深度。",
+    "exp_en": "Black-box testing mimics an unassisted outsider and exercises detection, but consumes much of a limited window on reconnaissance. When the goal is maximizing discovery of multi-role authorization and business-logic flaws within a short fixed window, gray-box testing (supplying API specs, architecture context, and role test accounts—or white-box with code review) delivers far stronger depth and risk coverage.",
+    "references": [{"source": "pentest", "section": "Section 2.4 (2.4.1-2.4.2): Testing viewpoints (external/internal, overt/covert); gray-box reflects standard industry taxonomy"}, {"source": "ssdf", "section": "PW.8: scoping security tests to efficiently verify authorization and business logic"}]
+  },
+  {
+    "id": 2026224,
+    "domain_id": 6,
+    "task_id": "6.3",
+    "topic": "合成交易主動驗證關鍵業務路徑與安全行為",
+    "item_type": "control_selection",
+    "inspiration": ["second_attempt"],
+    "q": "某保險公司客戶入口網站雖然監控了伺服器 CPU 使用率與首頁 ICMP 回應，但上月因後端身分驗證憑證過期導致客戶連續四小時無法完成登入與線上理賠提交，直到大量客戶打爆客服專線才被發現。為了在真實客戶受影響前主動偵測端到端登入與安全控制異常，最適當的監測設計是什麼？",
+    "q_en": "An insurer monitors server CPU usage and homepage ICMP pings, yet an expired backend authentication certificate broke customer login and claim submission for four hours before call-center complaints revealed it. Which monitoring design best detects end-to-end login and security-control failures before customers are impacted?",
+    "options": [
+      {"zh": "部署定期合成交易監測，自動演練關鍵使用者流程與後端安全驗證並於失敗時即時告警", "en": "Deploy scheduled synthetic transactions exercising key user journeys and backend security checks with alerts", "why": "合成交易主動執行可預測的端到端關鍵業務與驗證路徑，即使離峰無真實使用者流量也能即時揭露憑證或整合中斷。"},
+      {"zh": "將伺服器 CPU、記憶體與網路吞吐量監控間隔縮短至每秒取樣，並設定嚴格資源異常告警", "en": "Tighten server CPU, memory, and bandwidth polling to one-second intervals with strict resource anomaly thresholds", "why": "後端驗證憑證過期時主機 CPU 與記憶體往往維持正常，加密取樣基礎設施指標無法偵測應用層驗證失敗。"},
+      {"zh": "對每台前端網頁伺服器加上每分鐘 HTTPS 首頁、前端憑證效期與 TCP 連接埠探測並告警", "en": "Add per-minute HTTPS homepage, front-end certificate, and TCP port probes on each front-end web server", "why": "前端首頁連線、前端憑證與 TCP 連接埠正常，並不代表後端身分驗證憑證鏈與線上理賠提交流程可正常完成。"},
+      {"zh": "在客服系統儀表板即時監測理賠投訴電話進線量，超過基準門檻時立即自動派單給維運團隊", "en": "Monitor real-time call-center complaint spikes on a dashboard and auto-page operations above baseline volume", "why": "即便即時統計投訴電話，仍屬真實客戶已受中斷衝擊後的被動落後指標，無法於故障當下主動提早發現。"}
+    ],
+    "ans": "A",
+    "exp": "基礎設施指標（CPU、記憶體、Ping）甚至前端首頁連線正常，並不代表端到端業務流程與後端安全控制運作無誤。合成交易（Synthetic Transactions）透過受控自動化腳本定期執行真實關鍵操作路徑（例如登入、驗證憑證鏈、查詢與提交測試交易），可於真實使用者受影響或離峰期間即刻發現功能與安全組態異常。",
+    "exp_en": "Healthy infrastructure metrics (CPU, memory, ICMP pings) and even front-end homepage checks do not guarantee end-to-end application or backend security-control health. Synthetic transactions periodically execute scripted, predictable user journeys (including authentication and certificate verification) to proactively detect functional or security breakages before customer complaints escalate.",
+    "references": [{"source": "controls", "section": "CA-7: Continuous Monitoring; SI-4: System Monitoring"}, {"source": "ssdf", "section": "PW.8 and RV.1: ongoing verification of deployed runtime security behavior"}]
+  },
+  {
+    "id": 2026225,
+    "domain_id": 6,
+    "task_id": "6.4",
+    "topic": "弱點修補優先順序不可單靠 CVSS 基礎分數",
+    "item_type": "metric_interpretation",
+    "inspiration": ["tlam_confusion"],
+    "q": "弱點管理團隊本月同時發現兩個新漏洞：漏洞甲的 CVSS 基礎分數為 9.8，位於完全隔離、無外部連線且目前無任何已知公開利用程式的內部離線測試設備；漏洞乙的 CVSS 基礎分數為 7.5，位於直接面向網際網路的客戶入口網站，且已列入 CISA 已知遭利用漏洞清單（KEV）正被廣泛掃描攻擊。若團隊資源僅能先處理一項，為何不應只憑 CVSS 基礎分數先修漏洞甲？",
+    "q_en": "A vulnerability team faces two flaws with limited immediate capacity: Flaw A (CVSS Base 9.8) sits on an isolated, offline lab device with no known public exploit; Flaw B (CVSS Base 7.5) affects the internet-facing customer portal and is on the CISA KEV catalog under active mass exploitation. Why should remediation not prioritize Flaw A by CVSS Base score alone?",
+    "options": [
+      {"zh": "因漏洞甲所在設備處於離線隔離狀態，其 CVSS 基礎分數會自動調降，故實際分數低於漏洞乙", "en": "Because Flaw A's device is offline, its CVSS Base score is automatically adjusted below Flaw B's score", "why": "CVSS 基礎分數衡量漏洞跨環境不變的固有技術嚴重度，不會因設備離線自動調降；曝露位置屬於環境與情境風險因素。"},
+      {"zh": "CVSS 基礎分數未納入曝露面與積極利用情報，面向網際網路且正遭利用的漏洞乙風險更高", "en": "CVSS Base omits exposure and exploit activity, so the exposed KEV vulnerability poses higher risk", "why": "風險導向弱點管理須綜合威脅活躍度（如 CISA KEV）、曝露位置、補償控制與資產衝擊，而非機械排序靜態基礎分數。"},
+      {"zh": "列入 CISA 已知遭利用清單（KEV）的漏洞，代表其 CVSS 基礎技術嚴重度已升級至 9.0 以上", "en": "Inclusion in the CISA KEV catalog means a flaw's CVSS Base severity score has been upgraded above 9.0", "why": "CISA KEV 追蹤真實世界積極遭利用狀態而不會改寫 CVSS 基礎分數；許多進入 KEV 的漏洞基礎分數仍落在中高區間（如 7.x）。"},
+      {"zh": "隔離的內部測試設備因無對外網路介面，所發現弱點可歸類為低影響而免予排入後續修補追蹤", "en": "Offline lab devices have no external interface, so their vulnerabilities can be closed without remediation tracking", "why": "離線測試設備的重大弱點仍須列入風險追蹤與後續修補排程，本題核心在於比較資源有限下何者應最先處理。"}
+    ],
+    "ans": "B",
+    "exp": "CVSS 基礎分數（Base Score）衡量的是漏洞本身跨環境不變的技術嚴重度，並不代表特定組織當下的真實風險。依風險導向弱點管理與 CISA KEV 指導原則，排定修補優先順序必須結合外部曝露程度、資產業務關鍵性、既有補償控制及真實世界積極利用情報（如 KEV、EPSS）。",
+    "exp_en": "A CVSS Base score measures intrinsic technical severity across environments, not organizational risk. Risk-based prioritization—and CISA's KEV guidance—weighs active exploitation in the wild, internet exposure, asset criticality, and compensating controls, making an internet-facing KEV flaw more urgent than an unexploited isolated lab flaw.",
+    "references": [{"source": "kev", "section": "Known Exploited Vulnerabilities Catalog: prioritizing actively exploited vulnerabilities over static severity scores"}, {"source": "risk", "section": "Section 3.2: combining threat likelihood, exposure, and impact for risk prioritization"}]
+  },
+  {
+    "id": 2026226,
+    "domain_id": 6,
+    "task_id": "6.5",
+    "topic": "稽核抽樣獨立性與母體完整性查核",
+    "item_type": "evidence_evaluation",
+    "inspiration": ["audit_soc2"],
+    "q": "年度存取控制稽核要查核過去十二個月所有高權限帳號申請是否皆經直屬主管事前簽核。受查部門主管主動整理了 20 份「文件齊全且核准紀錄完整」的申請單 PDF 交給外部稽核人員，並建議直接以此作為抽樣證據以節省時間。稽核人員最應如何處理這批樣本？",
+    "q_en": "An annual audit must verify whether all privileged-account requests over the past twelve months had prior manager approval. The audited department head proactively hands the external auditor 20 'complete, cleanly approved' request PDFs to save time. How should the auditor handle this sample?",
+    "options": [
+      {"zh": "採納受查部門提交的 20 份完整申請單，因業務主管最了解內部工單系統與核准軌跡", "en": "Accept the 20 tickets supplied by the department since managers know their ticketing flow best", "why": "由受查者自行挑選樣本會產生嚴重選擇偏差，可能刻意隱匿未經核准或事後補單的異常紀錄。"},
+      {"zh": "請受查部門依相同格式再增補 30 份申請單湊滿 50 份，以提升查核樣本的代表性", "en": "Ask the department for 30 additional tickets to reach 50 and improve sample representation", "why": "樣本仍由受查者自行挑選時，即使擴充筆數也無法消除選擇偏差，反會製造虛假保證。"},
+      {"zh": "接受這 20 份申請單作為樣本，但另行訪談申請人以交叉確認是否確實經主管核准", "en": "Accept the 20 tickets as the sample and interview requesters to corroborate manager approvals", "why": "樣本依舊由受查者預先篩選，訪談申請人無法消除選擇偏差，也查不出未走工單卻直接開通的漏列母體。"},
+      {"zh": "先以權威系統紀錄驗證完整申請母體，再由稽核人員獨立抽樣進行檢核", "en": "Validate the full population from system records first, then draw an independent auditor sample", "why": "抽樣必須由稽核人員自行從經核對的完整母體選取並比對實際開通紀錄，才能維持證據獨立性並避免選擇偏差。"}
+    ],
+    "ans": "D",
+    "exp": "稽核抽樣的可靠性取決於兩項核心前提：母體完整且可信（例如核對實際身分系統中所有新增高權限帳號開通紀錄，防止漏列未走工單的後門開通），以及樣本由稽核人員獨立選取（隨機或風險導向）。接受受查者自行預挑的「模範樣本」會嚴重損害稽核客觀性。",
+    "exp_en": "Audit sampling is reliable only when the underlying population is verified complete against authoritative system records (reconciled against actual provisioning logs to catch unrecorded grants) and samples are selected independently by the auditor. Accepting pre-picked 'clean' samples from the auditee introduces selection bias and invalidates audit assurance.",
+    "references": [{"source": "assessment", "section": "Section 2.4 and Section 3.3: assessment methods, coverage/depth, and objective evidence examination"}]
+  },
+  {
+    "id": 2026227,
+    "domain_id": 6,
+    "task_id": "6.1",
+    "topic": "持續安全監測與年度點狀稽核的保證落差",
+    "item_type": "assurance_limits",
+    "inspiration": ["second_attempt"],
+    "q": "一家雲端服務商每年一月均順利通過外部合規稽核，但今年九月卻被外部研究員通報，一個存放客戶發票的物件儲存桶自二月中旬某次維運誤設以來，已整整七個月處於公開可讀狀態。管理層疑惑為何一月稽核全數合格卻仍發生長期外洩。哪項評估策略轉型最直接縮短這類組態漂移的曝露時間窗？",
+    "q_en": "A cloud provider passes its external audit every January, yet in September a researcher reports a customer-invoice bucket has been publicly readable for seven months since a February misconfiguration. Management asks how January's clean audit missed this. Which assessment-strategy shift most directly shrinks such configuration-drift exposure windows?",
+    "options": [
+      {"zh": "將年度外部合規稽核改為每季執行一次，並沿用相同的抽樣檢視程序以縮短空窗期", "en": "Increase external compliance audits from annual to quarterly using the same sampling process", "why": "每季外部稽核仍屬點狀檢查，曝露時間窗仍可能長達數週至數月，且抽樣未必涵蓋每個儲存桶。"},
+      {"zh": "由雲端維運人員每月底手動匯出儲存桶存取清單，交由安全團隊進行人工對照檢核", "en": "Have cloud operators export bucket access lists at month-end for manual baseline comparison", "why": "人工月底清查容易出錯且仍留下長達一個月的公開資料曝露視窗，不如自動化持續組態監測即時。"},
+      {"zh": "導入自動化持續安全監測與組態漂移即時告警，並搭配定期獨立稽核驗證整體有效性", "en": "Implement automated Continuous Monitoring with drift alerts, paired with periodic independent audits", "why": "年度稽核僅驗證特定點／期間，自動化持續監測能於雲端權限偏離安全基準的分鐘或小時內即時偵測與處置。"},
+      {"zh": "要求所有儲存桶權限變更須經變更委員會額外一層書面簽核，維持現行一年一次稽核", "en": "Add an extra CAB approval layer for bucket edits while keeping the annual audit cadence", "why": "增加事前變更審核有助降低刻意變更風險，但無法及時捕捉維運誤設或繞過程序造成的年中組態漂移。"}
+    ],
+    "ans": "C",
+    "exp": "在快速變動的雲端與 DevOps 環境中，一年一次的點狀稽核無法及時捕捉年中發生的組態漂移（Configuration Drift）。依 NIST SP 800-53 CA-7 與評估策略原則，組織應導入自動化持續監測（Continuous Monitoring，如 CSPM 組態檢查與即時告警），將偵測時間窗從數月縮短為分鐘級，同時以獨立定期稽核驗證整體治理有效性。",
+    "exp_en": "Annual point-in-time audits cannot catch mid-year configuration drift in dynamic cloud environments. Under NIST SP 800-53 CA-7, organizations should implement automated Continuous Monitoring with drift detection and rapid remediation alerts—shrinking exposure from months to minutes—while retaining periodic independent audits for assurance.",
+    "references": [{"source": "controls", "section": "CA-7: Continuous Monitoring; CM-3: Configuration Change Control"}, {"source": "assessment", "section": "Section 2.1: Assessments within the SDLC and ongoing control monitoring (ISCM)"}]
+  },
+  {
+    "id": 2026228,
+    "domain_id": 7,
+    "task_id": "7.1",
+    "topic": "揮發性順序與無檔案惡意程式的證據保全",
+    "item_type": "process_sequence",
+    "inspiration": ["forensics_step"],
+    "q": "監控告警顯示一台核心交易伺服器疑似遭僅駐留記憶體的無檔案（Fileless）惡意程式入侵，且該主機並未向外快速擴散勒索加密，公司決定進行正式數位鑑識保全以釐清攻擊手法與後續法律追訴。現場值班人員提議「先直接拔除電源線關機，再拆下硬碟製作位元映像」。為何鑑識主管必須立刻制止這項做法？",
+    "q_en": "Alerts indicate a core trading server is likely compromised by memory-resident fileless malware with no active worm propagation, and management orders formal forensic preservation for root-cause and legal review. On-site staff propose pulling the power cord immediately and imaging the hard drive offline. Why must the forensics lead stop this?",
+    "options": [
+      {"zh": "斷電會銷毀記憶體與連線狀態等高揮發性證據，須依揮發性順序優先擷取記憶體再做映像", "en": "Cutting power destroys volatile RAM and socket evidence; capture volatile memory first in order of volatility", "why": "RFC 3227 與 NIST SP 800-86 明定揮發性順序原則：暫存器／快取、記憶體與活動狀態須先於硬碟磁碟資料擷取。"},
+      {"zh": "應改採作業系統正常關機程序以維持檔案系統一致，再拆下硬碟製作完整的位元映像檔", "en": "Perform a graceful OS shutdown for filesystem consistency, then remove the disk for imaging", "why": "正常關機同樣會清除記憶體中的無檔案惡意程式證據，且關機腳本還可能觸發惡意程式的自我清除機制。"},
+      {"zh": "為維持完整攻擊行為紀錄，應讓遭入侵主機先維持現狀連網觀察數日，再開始擷取證據", "en": "Keep the compromised host online unchanged for days to watch attacker behavior before capture", "why": "放任遭入侵核心交易主機連網多日會擴大資料外洩與橫向移動風險，應在受控處置下儘速依揮發性順序採證。"},
+      {"zh": "應先對主機硬碟製作唯讀位元映像以確保非揮發性資料不變，完成後再擷取記憶體內容", "en": "Image the hard drive first to lock non-volatile files in place, then capture volatile RAM", "why": "順序顛倒：硬碟屬較低揮發性媒體，先耗時製作磁碟映像會干擾執行期狀態並延誤擷取最易消逝的記憶體證據。"}
+    ],
+    "ans": "A",
+    "exp": "依 IETF RFC 3227（第 2.1 節）與 NIST SP 800-86，數位證據採集應遵循揮發性順序（Order of Volatility），由最易消逝者優先擷取：CPU 暫存器與快取、記憶體（RAM）與執行中程序、網路連線、路由表與 ARP 快取，再及於本機磁碟與遠端日誌／封存媒體。對疑似無檔案惡意程式主機貿然拔電會徹底銷毀關鍵記憶體證據。",
+    "exp_en": "Per RFC 3227 Section 2.1 and NIST SP 800-86, forensic collection follows the Order of Volatility—capturing the most ephemeral data first (registers/cache, RAM, active processes, open network sockets, routing/ARP tables) before persistent disk storage and archival media. Pulling the plug on a fileless-malware host destroys the primary evidence.",
+    "references": [{"source": "rfc3227", "section": "Section 2.1: Order of Volatility"}, {"source": "forensics", "section": "Section 3.1.2: Acquiring the Data and volatile data considerations"}]
+  },
+  {
+    "id": 2026229,
+    "domain_id": 7,
+    "task_id": "7.6",
+    "topic": "勒索擴散期間網路隔離與證據保留的權衡",
+    "item_type": "risk_tradeoff",
+    "inspiration": ["forensics_step"],
+    "q": "製造企業的檔案伺服器遭勒索軟體入侵，監測顯示該主機正透過內部 SMB 協定以每秒數百筆的速度嘗試橫向感染同廠區數十台生產控制與共享檔案主機。遠端鑑識專家回報需四小時才能趕到現場執行完整記憶體採集。在授權事件回應計畫下，值班團隊當下最恰當的優先處置是什麼？",
+    "q_en": "A manufacturer's file server is hit by ransomware making hundreds of SMB infection attempts per second against dozens of plant-control and shared file servers. A forensics specialist needs four hours to arrive for full live acquisition. Under an authorized incident-response plan, what is the best immediate priority?",
+    "options": [
+      {"zh": "為完整保存即時網路連線與記憶體狀態，先維持主機連網觀察，靜待四小時後鑑識專家抵達", "en": "Keep the host connected to preserve live socket and memory state until the forensics specialist arrives in four hours", "why": "放任高速勒索擴散四小時將導致全廠系統癱瘓與重大業務災難，遏止損害蔓延應優先於無上限等待。"},
+      {"zh": "立即切斷伺服器電源並直接啟動備份還原重灌作業，藉此以最快速度阻斷廠區勒索擴散", "en": "Cut server power immediately and start backup restoration right away to halt plant ransomware spread fastest", "why": "直接斷電重灌會徹底銷毀根因調查與法規通報所需的記憶體與磁碟證據；受控網路隔離即可立刻止血而不必斷電重灌。"},
+      {"zh": "立即不斷電執行受控網路隔離以遏止 SMB 擴散，同時保留記憶體與磁碟狀態供後續採證", "en": "Isolate the host at the network layer without powering off, halting SMB spread while keeping RAM and disk intact", "why": "受控網路隔離（如 EDR 隔離或切斷交換器連接埠）能即刻阻斷 SMB 擴散，且維持開機保留揮發性記憶體供後續調查。"},
+      {"zh": "立即在該主機執行完整防毒掃描與自動清除作業，同時維持連網以持續監控攻擊者行為", "en": "Run a full antivirus scan with auto-remediation immediately while keeping the host online to monitor behavior", "why": "清除前未阻斷網路會使勒索擴散持續進行，且防毒自動清除會改動磁碟與記憶體證據。"}
+    ],
+    "ans": "C",
+    "exp": "事件回應中經常需要在「遏止損害擴散」與「保留鑑識證據」間權衡。當攻擊正在高速橫向蔓延危及整體業務時，優先遏止（Containment）至關重要；採取不斷電的受控網路隔離（如透過 EDR 主機隔離或關閉交換器連接埠並記錄操作時間與理由）既能立刻止血，又能保留揮發性記憶體與磁碟狀態供後續採證，兼顧營運與調查需求。",
+    "exp_en": "Incident response often balances rapid containment against evidence preservation. When active ransomware is spreading rapidly, immediate containment takes precedence; isolating the host at the network or EDR layer without cutting power stops lateral spread while still keeping volatile RAM and disk evidence intact for subsequent forensic capture.",
+    "references": [{"source": "incident3", "section": "RS.MI-01 and RS.AN: containing active incidents while balancing analysis and evidence preservation"}, {"source": "forensics", "section": "Section 3.1: balancing containment and volatile evidence preservation"}]
+  },
+  {
+    "id": 2026230,
+    "domain_id": 7,
+    "task_id": "7.6",
+    "topic": "未完成根除即急於恢復上線的復發風險",
+    "item_type": "process_sequence",
+    "inspiration": ["ir_first"],
+    "q": "一台對外網頁伺服器遭攻擊者利用未修補的框架漏洞植入隱藏排程後門，並竊取了應用程式存取資料庫的靜態密碼。事件發生兩小時後，業務主管施壓要求立刻恢復上線；維運團隊直接從前天晚上的磁碟備份還原主機並重新對外開放，既未修補框架漏洞也未更換資料庫密碼，結果四小時後主機再度遭同一手法入侵。這起復發事件最直接違反了哪項事件處置原則？",
+    "q_en": "Attackers exploit an unpatched web-framework flaw to plant a scheduled backdoor and steal the app's database password. Two hours after the incident, under pressure from business leadership, operations restores the server from a two-day-old backup and puts it back online without patching the flaw or rotating the database password; four hours later it is breached again. Which incident-handling principle was directly violated?",
+    "options": [
+      {"zh": "入侵後不應使用歷史磁碟備份還原，須從零重建並重寫整個網頁應用程式", "en": "Avoid restoring from historical disk backups after a breach and rebuild the entire web application from scratch", "why": "經確認乾淨的歷史備份可作為恢復基礎，問題在於還原後未修補原入侵漏洞且未輪替遭竊資料庫密碼。"},
+      {"zh": "恢復上線前須先完成根除作業：確認備份乾淨、修補初始入侵漏洞並全面輪替遭竊憑證", "en": "Complete eradication before going live: verify clean backups, patch the entry flaw, and rotate stolen credentials", "why": "僅還原舊備份卻保留同樣的漏洞與外洩密碼，等同讓攻擊者依原路徑立刻重新接管系統。"},
+      {"zh": "若主管核准縮短停機，應先恢復對外服務並於上線後一週內排程修補改密", "en": "When leadership prioritizes uptime, restore service first and schedule framework patching and password changes later", "why": "在尚未消除初始入侵點與遭竊憑證的情況下搶先上線，只會引發反覆入侵與更大業務損失。"},
+      {"zh": "改從一週前備份還原使還原點早於後門植入，確認無隱藏排程後即可上線", "en": "Restore from a week-old backup predating the backdoor and return to production once scheduled tasks look clean", "why": "即使還原點早於後門植入時間，系統仍保留未修補的框架漏洞以及已經外洩的靜態資料庫密碼，無法避免再度遭駭。"}
+    ],
+    "ans": "B",
+    "exp": "依 NIST SP 800-61 Rev.3，事件從遏止進入根除（Eradication）與恢復（Recovery）時，絕不能在尚未移除攻擊者持久化機制、未修補初始入侵弱點或未輪替遭洩露憑證的情況下，倉促把受感染或仍具相同漏洞的備份重新放回生產環境；恢復後亦須加強監測以驗證未再出現異常活動。",
+    "exp_en": "Under NIST SP 800-61 Rev.3, returning a system to production without completing eradication—verifying clean restoration images, patching the initial entry vector, removing persistence, and rotating compromised credentials—invites immediate re-compromise, followed by heightened post-recovery monitoring.",
+    "references": [{"source": "incident3", "section": "RS.MI-02 and RC.RP-01 to RC.RP-03: eradicating incidents, verifying backup integrity, and safe recovery execution"}]
+  }
+]

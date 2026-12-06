@@ -7,7 +7,7 @@ const read = name => JSON.parse(fs.readFileSync(path.join(__dirname, '..', name)
 
 test('reddit bank config and backups are isolated from all existing banks', () => {
   const config = Core.bankConfig('reddit-2026');
-  assert.equal(config.count, 50);
+  assert.equal(config.count, 150);
   assert.equal(config.editorial, true);
   assert.equal(config.prefix, 'reddit_2026_cissp');
   assert.equal(config.report, 'review-data-reddit-2026.json');
@@ -20,9 +20,9 @@ test('reddit bank config and backups are isolated from all existing banks', () =
   assert.doesNotThrow(() => Core.assertBackupBank({bankId: config.id}, config.id));
 });
 
-test('fifty questions preserve every bilingual choice and explanation through shuffling', () => {
+test('one hundred fifty questions preserve every bilingual choice and explanation through shuffling', () => {
   const qs = read('questions-reddit-2026.json');
-  assert.equal(qs.length, 50);
+  assert.equal(qs.length, 150);
   Core.validateBank(qs, read('bank-manifest-reddit-2026.json'));
   for (const q of qs) {
     for (const random of [() => 0, () => 0.5, () => 0.999]) {

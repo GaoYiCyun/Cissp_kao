@@ -1,0 +1,202 @@
+[
+  {
+    "id": 2026161,
+    "domain_id": 1,
+    "task_id": "1.8",
+    "topic": "職位調動時的權限累積治理",
+    "item_type": "process_sequence",
+    "inspiration": ["governance_gap"],
+    "q": "年度稽核發現，一名半年前由應付帳款部門調任採購部門的員工，至今仍保有舊部門的付款放行權限，同時又新增了建立供應商主檔的權限。人資系統其實在調職當日即已更新部門欄位，但存取管理流程僅針對離職觸發撤銷。哪項改善最能直接處理這類權限累積的根本原因？",
+    "q_en": "An annual audit finds that an employee who transferred from accounts payable to procurement six months ago still holds payment-release privileges while also gaining vendor-creation rights. HR updated the employee's department on the transfer date, but access workflows only trigger revocation on termination. Which improvement most directly addresses this privilege-creep root cause?",
+    "options": [
+      {"zh": "要求各部門主管每年年底透過電子郵件複核部屬權限，維持現行調職不觸發變更的流程", "en": "Ask department managers to review staff permissions manually each year-end without changing the transfer workflow", "why": "年度人工清查時間窗過長，無法在調職當下及時防止權限累積與職責衝突。"},
+      {"zh": "在員工調職時由系統自動複製新部門同職等人員權限，並將舊權限保留九十天以供交接", "en": "Automatically mirror peer permissions in the new department on transfer while keeping prior rights for 90 days", "why": "無條件保留九十天舊權限加上複製同儕權限，只會擴大過量授權與職責分離衝突。"},
+      {"zh": "將人資職位異動事件整合進帳號佈建流程，於調動當下即觸發權限審查並收回過時權限", "en": "Integrate HR transfer events into provisioning to review roles and revoke outdated rights upon transfer", "why": "NIST SP 800-53 PS-5 要求在人員調動或重新指派時及時審查並修改邏輯與實體存取授權。"},
+      {"zh": "針對同時涉及供應商建檔與付款放行的交易建立事後告警，不調整既有人員調職佈建機制", "en": "Enable alerts when a user performs both vendor creation and payment release while leaving transfer provisioning unchanged", "why": "事後偵測告警有助監督，但未修正調職未收回過時權限的根本程序缺口。"}
+    ],
+    "ans": "C",
+    "exp": "權限累積（Privilege Creep）常源於組織只重視入職佈建與離職撤銷，卻忽略內部調職與職務異動。依 NIST SP 800-53 PS-5，人員重新指派或調動時須依新職責重新審查並調整存取權限，並於必要時設有時限受控的交接例外。",
+    "exp_en": "Privilege creep commonly arises when organizations automate onboarding and termination but omit internal transfers. NIST SP 800-53 PS-5 requires reviewing and modifying logical and physical access authorizations when personnel are reassigned or transferred, with any temporary transition access explicitly approved and time-bounded.",
+    "references": [{"source": "controls", "section": "PS-5: Personnel Transfer; AC-2: Account Management; AC-6: Least Privilege"}]
+  },
+  {
+    "id": 2026162,
+    "domain_id": 1,
+    "task_id": "1.9",
+    "topic": "剩餘風險超出容忍度時的進一步處理",
+    "item_type": "risk_tradeoff",
+    "inspiration": ["residual_risk"],
+    "q": "企業為面向網際網路的舊版客戶入口網站部署了 WAF 與 MFA，但因核心套件已終止支援而無法修補遠端執行漏洞，重評後的剩餘風險仍被評為「高」，超過董事會核定的「中」風險容忍上限。風險分析師認為既然已經緩解過且風險永遠無法降為零，就直接結案接受。安全經理應如何修正此結論？",
+    "q_en": "After deploying a WAF and MFA for an internet-facing legacy portal, an unpatchable remote-code-execution flaw in an end-of-support component still leaves residual risk rated High, exceeding the board's Medium risk-tolerance ceiling. An analyst proposes closing the item as accepted because controls were applied and risk can never reach zero. How should the security manager correct this conclusion?",
+    "options": [
+      {"zh": "剩餘風險仍高於核定容忍度，須評估額外緩解、隔離或下架方案，並呈報授權高層正式裁決", "en": "Because residual risk exceeds tolerance, evaluate added mitigation or retirement options and escalate to leadership", "why": "剩餘風險無法歸零不代表任何水準皆可接受；超標風險必須再處理或經授權治理層正式決策。"},
+      {"zh": "重新調整控制權重並改用較粗略的質化風險量表評分，使該系統的剩餘風險評級落入中度區間", "en": "Reweight control effectiveness and switch to a broader qualitative scale so the portal's residual rating falls within Medium", "why": "調整評分口徑來掩飾超標風險會扭曲風險透明度，沒有實際降低曝露。"},
+      {"zh": "既然已部署 WAF 與 MFA 且風險本無法歸零，即由風險分析師在清冊中將該剩餘風險標為接受", "en": "Because WAF and MFA are deployed and zero risk is unattainable, have the analyst log the residual risk as accepted in the register", "why": "分析師無權自行核准高於組織容忍度的風險，且尚有替換、隔離或下架等選項未評估。"},
+      {"zh": "先將此風險自正式風險清冊移至觀察清單，待半年後該入口網站依排程汰換時再重新進行評估", "en": "Move the item from the risk register to a watch list and reassess when the portal is scheduled for retirement in six months", "why": "在未來六個月的曝露期間仍存在高於容忍度的重大風險，移出清冊會造成治理盲區。"}
+    ],
+    "ans": "A",
+    "exp": "實務上剩餘風險確實幾乎無法完全降為零，但風險管理的目標是將剩餘風險控制在組織核定的風險胃納與容忍度以內。當初步緩解後的剩餘風險仍超標時，不能理所當然地接受，而必須評估額外控制（如隔離、加速替換）、轉移或規避（下架服務），並由具授權的管理層作正式決策。",
+    "exp_en": "While residual risk can rarely be reduced to zero, risk management aims to bring residual risk within organizational risk appetite and tolerance. When post-mitigation residual risk still exceeds tolerance, it cannot be casually accepted; teams must evaluate additional mitigation, transfer, or avoidance (such as decommissioning) or escalate to authorized executive decision-makers.",
+    "references": [{"source": "risk", "section": "Section 2.1 and Section 3.2: risk management process and conducting risk assessments"}, {"source": "risk_mgmt", "section": "Section 3.3: Responding to Risk (risk acceptance, avoidance, mitigation, and sharing/transfer)"}, {"source": "csf2", "section": "GV.RM-02 and ID.RA-06: risk tolerance statements and prioritizing risk responses"}]
+  },
+  {
+    "id": 2026163,
+    "domain_id": 1,
+    "task_id": "1.9",
+    "topic": "互斥安全控制方案的量化效益比較",
+    "item_type": "calculation",
+    "inspiration": ["residual_risk"],
+    "q": "依本題簡化風險模型，一項關鍵系統資產價值為新臺幣 400 萬元，單次事件暴露因子（EF）為 50%，目前年發生率（ARO）為 0.5。現有兩項互斥控制方案：方案甲每年花費 30 萬元，可將 ARO 降至 0.2；方案乙每年花費 65 萬元，可將 ARO 降至 0.05。若只考量此模型之年度淨預期效益，哪項判斷正確？",
+    "q_en": "Under this simplified risk model, a critical system is valued at TWD 4 million with a 50% exposure factor (EF) and a current annual rate of occurrence (ARO) of 0.5. Two mutually exclusive controls exist: Plan Alpha costs TWD 300,000 annually and lowers ARO to 0.2; Plan Beta costs TWD 650,000 annually and lowers ARO to 0.05. Considering only annual net expected benefit under this model, which conclusion is correct?",
+    "options": [
+      {"zh": "方案乙較佳，因為其導入後的年預期損失為 10 萬元，比方案甲的 40 萬元低了 30 萬元", "en": "Plan Beta is better because its post-control ALE of TWD 100,000 is TWD 300,000 lower than Plan Alpha's TWD 400,000", "why": "僅比較導入後的 ALE 而忽略方案乙多出 35 萬元的年度控制成本，會高估其淨效益。"},
+      {"zh": "兩方案年度淨預期效益相當，因為方案甲與方案乙皆成功將原年預期損失降低超過一半", "en": "Both plans yield equivalent net expected benefit because each cuts the baseline ALE by more than half", "why": "方案甲淨效益為 30 萬元，方案乙淨效益為 25 萬元，兩者並不相等。"},
+      {"zh": "方案甲與方案乙皆不具成本效益，因為兩者的年度控制費用皆超出其所能避免的預期損失", "en": "Neither plan is cost-effective because both annual control costs exceed the expected losses they prevent", "why": "兩方案減少的 ALE 分別為 60 萬元與 90 萬元，均大於各自年度成本（30 萬與 65 萬），淨預期效益皆為正值。"},
+      {"zh": "方案甲年度淨預期效益 30 萬元高於方案乙 25 萬元，在此簡化模型中較具成本效益", "en": "Plan Alpha yields TWD 300,000 net benefit vs. TWD 250,000 for Plan Beta, making it more cost-effective", "why": "SLE=200 萬、原 ALE=100 萬；方案甲 ALE 降至 40 萬，淨效益=100−40−30=30 萬；方案乙 ALE 降至 10 萬，淨效益=100−10−65=25 萬。"}
+    ],
+    "ans": "D",
+    "exp": "本題採用業界常見的 SLE／ALE 簡化量化風險模型計算：SLE = 400 萬 × 50% = 200 萬元；原 ALE = 200 萬 × 0.5 = 100 萬元。方案甲新 ALE = 200 萬 × 0.2 = 40 萬元，年度淨效益 = (100 − 40) − 30 = 30 萬元；方案乙新 ALE = 200 萬 × 0.05 = 10 萬元，年度淨效益 = (100 − 10) − 65 = 25 萬元。因此方案甲在本模型中的淨預期效益較高。實務決策仍須考量風險容忍度與非財務影響。",
+    "exp_en": "Using the widely adopted simplified SLE/ALE quantitative risk model: SLE = TWD 4,000,000 × 50% = TWD 2,000,000; baseline ALE = 2,000,000 × 0.5 = TWD 1,000,000. Plan Alpha reduces ALE to TWD 400,000, yielding net benefit (1,000,000 − 400,000) − 300,000 = TWD 300,000. Plan Beta reduces ALE to TWD 100,000, yielding (1,000,000 − 100,000) − 650,000 = TWD 250,000. Plan Alpha has the higher net expected benefit in this model, though real-world decisions also weigh risk tolerance and non-financial impacts.",
+    "references": [{"source": "risk", "section": "Section 2.3 (2.3.2): quantitative vs. qualitative assessment approaches"}]
+  },
+  {
+    "id": 2026164,
+    "domain_id": 1,
+    "task_id": "1.9",
+    "topic": "成本過高業務線的風險規避策略",
+    "item_type": "risk_tradeoff",
+    "inspiration": ["tlam_confusion"],
+    "q": "某公司一項即將淘汰的舊型查詢服務年營收僅新臺幣 50 萬元，且現有客戶皆已可免費移轉至新版平台。最新法遵與風險評估指出，若繼續營運該舊服務，所需架構重寫與稽核成本高達每年 800 萬元，且一旦外洩將面臨巨額罰鍰。安全經理向管理階層提出建議時，哪種風險處置策略最合理？",
+    "q_en": "A company's retiring legacy lookup service earns only TWD 500,000 annually, and all existing customers can migrate at no cost to the replacement platform. A new assessment shows keeping the legacy service compliant requires TWD 8 million per year in re-engineering and audits, with heavy breach penalties if left unaddressed. Which risk-response strategy should the security manager recommend?",
+    "options": [
+      {"zh": "採取風險接受策略，因該舊服務規模較小且預計終將汰換，可維持現狀並定期追蹤即可", "en": "Select risk acceptance and keep operating unchanged with periodic tracking because the service is small and retiring", "why": "服務營收極低但潛在法遵罰鍰與外洩衝擊巨大，直接接受遠超報酬的重大風險並不合理。"},
+      {"zh": "採取風險規避策略，規劃既有使用單位受控移轉並正式下架終止該舊系統運作", "en": "Select risk avoidance by coordinating a controlled user migration and formally retiring the legacy system", "why": "當控制成本遠超業務價值且已有無痛替代服務時，終止引發風險的活動（風險規避）最符合商業與風險原則。"},
+      {"zh": "採取風險緩解策略，編列每年 800 萬元預算重寫該舊型服務，以維持舊有系統不中斷營運", "en": "Select risk mitigation by funding the TWD 8 million annual rewrite to preserve continuity of the legacy service", "why": "為年營收 50 萬元且可取代的舊服務每年投入 800 萬元，明顯違反控制成本與資產價值相稱原則。"},
+      {"zh": "採取風險轉移策略，為該舊型服務投保網路責任險並暫緩執行高成本的法遵架構重寫", "en": "Select risk transfer by buying cyber liability insurance for the legacy service while deferring the costly rewrite", "why": "保險不能解除法規責任或避免聲譽傷害，且承保商通常亦不承保明知違規而放任的風險。"}
+    ],
+    "ans": "B",
+    "exp": "風險處置包含緩解、轉移、接受與規避四種主要選項。控制成本不應超過其所保護的業務價值與潛在損失；當一項非核心或可替代活動帶來遠高於其價值的風險與合規成本時，透過受控移轉並終止該活動（風險規避）往往是最佳管理決策。",
+    "exp_en": "Risk responses include mitigation, transfer, acceptance, and avoidance. Safeguard costs should remain commensurate with business value and exposure; when a replaceable, low-value activity carries disproportionate compliance cost and breach risk, terminating the activity after controlled migration (risk avoidance) is the sound managerial recommendation.",
+    "references": [{"source": "csf2", "section": "ID.RA-06: risk responses chosen, prioritized, planned, tracked, and communicated"}, {"source": "risk_mgmt", "section": "Section 3.3: Responding to Risk (risk avoidance, acceptance, mitigation, and sharing/transfer)"}, {"source": "risk", "section": "Section 2.1: risk response as a component of the risk management process"}]
+  },
+  {
+    "id": 2026165,
+    "domain_id": 1,
+    "task_id": "1.10",
+    "topic": "威脅建模先建立系統模型與信任邊界",
+    "item_type": "process_sequence",
+    "inspiration": ["scrm_awareness"],
+    "q": "新開發的行動支付微服務準備進行第一次威脅建模工作坊。會議一開始，成員便紛紛列舉新聞報導過的勒索軟體與零日漏洞名稱，卻對系統包含哪些微服務、敏感資料流向何處以及信任邊界在哪裡毫無共識。安全架構師最應先引導團隊完成哪項工作？",
+    "q_en": "A team holds its first threat-modeling workshop for a new mobile-payment microservice. At the start, participants begin listing headline ransomware and zero-day vulnerabilities, yet there is no shared understanding of the microservices, sensitive data flows, or trust boundaries. What should the security architect guide the team to do first?",
+    "options": [
+      {"zh": "先分解系統並繪製架構、資料流與信任邊界，再有系統地依模型辨識潛在威脅", "en": "Decompose the system and map its architecture, data flows, and trust boundaries before identifying threats", "why": "先弄清楚「我們正在建構什麼」（系統模型、進入點與信任邊界），後續以 STRIDE 等方法識別威脅才不會遺漏或流於空談。"},
+      {"zh": "先針對會議提過的勒索軟體與零日威脅設計通用防禦控制清單，以利開發同步納入", "en": "Draft a generic defensive control checklist for the headline threats first so sprint development can adopt it early", "why": "尚未界定系統架構與攻擊面就開始設計控制，容易浪費資源並遺漏真正影響本系統的關鍵威脅。"},
+      {"zh": "先為團隊列舉的各項熱門威脅估算年度預期損失（ALE），再依金額決定是否繪製資料流圖", "en": "Estimate annual loss expectancy (ALE) for each headline threat first to decide whether a data-flow diagram is needed", "why": "缺少系統資產、流向與控制現況前提下，無法對特定威脅進行有意義的風險量化。"},
+      {"zh": "待程式碼部署至測試環境後，結合自動化動態掃描結果反推系統資料流與威脅清單", "en": "Defer modeling until staging deployment and use automated dynamic scans to infer data flows and threats", "why": "自動化掃描難以發現架構層級與業務邏輯設計缺陷，威脅建模應在設計早期即結合系統模型進行。"}
+    ],
+    "ans": "A",
+    "exp": "OWASP Threat Modeling Cheat Sheet 與常見威脅建模方法均從四個核心問題出發：第一步即為「我們正在建構什麼？」——透過分解應用程式、標示資產、進入點、資料流與信任邊界建立共同模型，第二步才系統化分析「可能出什麼問題」（如套用 STRIDE）。",
+    "exp_en": "The OWASP Threat Modeling Cheat Sheet organizes threat modeling around four core questions, starting with 'What are we working on?' Decomposing the system to map assets, entry points, data flows, and trust boundaries establishes the basis for systematically identifying threats (such as with STRIDE) rather than brainstorming ad hoc headlines.",
+    "references": [{"source": "threat_model", "section": "Addressing Each Question: System Modeling and Threat Identification"}, {"source": "ssdf", "section": "PW.1.1: Use forms of risk modeling such as threat modeling"}]
+  },
+  {
+    "id": 2026166,
+    "domain_id": 1,
+    "task_id": "1.11",
+    "topic": "四方供應商與次級轉包相依風險",
+    "item_type": "control_selection",
+    "inspiration": ["scrm_awareness"],
+    "q": "金融機構評估一家關鍵客戶關係管理（CRM）SaaS 供應商時，確認該供應商本身的機房與安全政策皆符合標準，卻發現該供應商將客戶資料分析與災難備援全部再轉包給兩家未曾揭露的次級雲端業者。供應鏈風險管理上，哪項控制最直接處理此第四方供應商曝露？",
+    "q_en": "While vetting a critical CRM SaaS supplier, a financial institution confirms the vendor's own policies look sound but discovers that the vendor subcontracts all customer analytics and disaster backups to two undisclosed cloud sub-processors. Which supply-chain control most directly addresses this fourth-party exposure?",
+    "options": [
+      {"zh": "要求第一層 CRM 供應商於合約承擔全責，免除其揭露下游次級業者名單與託管地點的義務", "en": "Hold the tier-one CRM vendor contractually liable overall while waiving disclosure of sub-processor names and locations", "why": "缺少下游可見性會使企業無法評估集中風險、跨境法遵與連鎖中斷衝擊。"},
+      {"zh": "將供應商安全審查限定於與企業直接簽約的第一層業者，下游轉包則交由第一層業者自行管理", "en": "Scope security assessments to directly contracted tier-one suppliers and leave downstream sub-processors to tier-one oversight", "why": "下游次級供應商遭入侵或停擺仍直接衝擊企業資料與服務，不能以契約層級當成風險免責邊界。"},
+      {"zh": "於契約要求揭露關鍵次級供應商、變更事前通知、延伸對等安全義務及中斷應變條款", "en": "Contractually require sub-processor disclosure, change notices, flow-down security duties, and contingency terms", "why": "NIST SP 800-161 強調透過需求向下延伸（flow-down）、下游透明度與持續監督管理多層供應鏈風險。"},
+      {"zh": "針對該 CRM 系統加購涵蓋第三方中斷的網路保險，同時維持第一層合約現行轉包條款不變", "en": "Add third-party business-interruption cyber insurance for the CRM while leaving existing subcontracting terms unchanged", "why": "保險無法建立轉包治理、資料主權約束或事前審查機制。"}
+    ],
+    "ans": "C",
+    "exp": "現代雲端與軟體服務常存在多層轉包（第四方或第 N 方供應商）。NIST SP 800-161 Rev.1 指出，組織應要求關鍵供應商揭露涉及敏感資料與核心營運的次級供應商、將安全與法遵要求向下延伸（flow down），並訂定變更通知、事件通報與替代應變條款。",
+    "exp_en": "Modern SaaS services frequently rely on multi-tier subcontracting (fourth-party or Nth-party dependencies). NIST SP 800-161 Rev.1 emphasizes visibility into critical downstream suppliers, flow-down of security and compliance requirements, advance notification of subcontractor changes, and contingency planning for upstream disruptions.",
+    "references": [{"source": "scrm", "section": "Section 2.2 and Appendix A (SR-3, SR-6): supply chain visibility, sub-tier suppliers, and flow-down requirements"}, {"source": "gdpr", "section": "Article 28(2) and 28(4): authorization and flow-down obligations for sub-processors"}]
+  },
+  {
+    "id": 2026167,
+    "domain_id": 1,
+    "task_id": "1.11",
+    "topic": "供應商股權與託管變更後的再評估",
+    "item_type": "evidence_evaluation",
+    "inspiration": ["audit_soc2"],
+    "q": "一家已使用兩年的關鍵人力資源雲端服務商近期被外國財團收購，新母公司宣布將於三個月內把客服團隊與資料中心遷移至新司法管轄區並整合共用身分系統。法務與安全團隊原本排定一年後才進行例行續約複核。現在最適當的行動是什麼？",
+    "q_en": "A critical HR cloud provider used for two years is acquired by a foreign conglomerate, which announces plans within three months to move support teams and data centers to a new jurisdiction and merge identity systems. Routine renewal review was not scheduled for another year. What is the most appropriate action now?",
+    "options": [
+      {"zh": "依原定續約時程等待明年例行複核，因兩年前簽約應盡調查仍在效期內", "en": "Wait for next year's scheduled renewal review since the two-year-old onboarding due diligence remains within contract term", "why": "重大併購、資料跨境遷移與身分整合已實質改變既有風險假設，不能延用過期評估結論。"},
+      {"zh": "立即啟動事件驅動再評估，審查股權變更、跨境合規、存取邊界、契約條款與退出選項", "en": "Trigger an event-driven reassessment reviewing ownership changes, cross-border compliance, access boundaries, and exit options", "why": "供應商重大變更屬於持續監測的觸發條件，必須在遷移發生前完成風險與契約合規審查。"},
+      {"zh": "請新母公司提交更名後的資安政策聲明與既有稽核摘要，確認書面承諾未變", "en": "Request an updated security policy statement under the new parent's name and prior audit summaries to confirm written commitments", "why": "僅更新公司名稱的文件與既有摘要無法驗證新架構、人員存取與新司法管轄區的實際合規影響。"},
+      {"zh": "立即中止所有 HR 連線並暫停薪資整合，待新母公司完成現場稽核後再恢復", "en": "Immediately suspend HR system connections and pause payroll integration until the new parent completes an on-site audit", "why": "未經業務衝擊評估即貿然停擺關鍵薪資營運可能造成嚴重營運傷害；應先評估風險與契約退出路徑。"}
+    ],
+    "ans": "B",
+    "exp": "供應鏈風險管理並非簽約前一次性的檢查。依 NIST CSF 2.0（GV.SC-07）與 NIST SP 800-161，當供應商發生併購、關鍵設施搬遷、司法管轄區變更或架構整合等重大變動時，應即時啟動事件驅動的風險再評估，而非被動等待年度複核。",
+    "exp_en": "Supply-chain risk management is not a one-time onboarding event. Under NIST CSF 2.0 (GV.SC-07) and NIST SP 800-161, material supplier changes such as acquisitions, data-center relocation, jurisdictional shifts, or identity-plane mergers should trigger an immediate reassessment rather than waiting for an annual cycle.",
+    "references": [{"source": "csf2", "section": "GV.SC-07: risks posed by suppliers, their products and services, and other third parties are understood, recorded, prioritized, assessed, responded to, and monitored over the course of the relationship"}, {"source": "scrm", "section": "Section 2.2 and Appendix A (SR-6): ongoing supplier assessments, monitoring, and reassessment triggers"}, {"source": "risk_mgmt", "section": "Section 3.4: Monitoring Risk (reassessing risk upon changes in third-party supplier ownership)"}]
+  },
+  {
+    "id": 2026168,
+    "domain_id": 1,
+    "task_id": "1.12",
+    "topic": "安全意識訓練成效指標的侷限",
+    "item_type": "metric_interpretation",
+    "inspiration": ["scrm_awareness"],
+    "q": "年度資安意識專案結束後，人資部門向董事會報告「全體員工 99% 已完成年度影音課程並通過線上測驗」，據此宣稱員工抵禦社交工程的能力已達成熟水準。然而同期真實釣魚通報信箱的員工回報率毫無成長，且多次發生員工誤點惡意附件。哪項評估最能點出原報告的盲點？",
+    "q_en": "After an annual awareness campaign, HR reports to the board that 99% of employees completed the video course and quiz, concluding social-engineering resilience is now mature. Over the same period, phishing-report rates did not improve and several staff opened malicious attachments. Which assessment best identifies the reporting flaw?",
+    "options": [
+      {"zh": "99% 完訓率已顯示訓練計畫達標，真實誤點屬個別員工紀律缺失，應透過人資懲處處理", "en": "The 99% completion rate shows program maturity, while real clicks reflect individual discipline gaps best handled by HR", "why": "把重複出現的行為失敗歸咎個人而不檢討訓練設計與實作衡量，無法改善真實風險。"},
+      {"zh": "應把線上測驗及格門檻由 80 分提高至 100 分，並以滿分通過率作為風險下降的主要證明", "en": "Raise the online quiz passing score from 80% to 100% and present full-score pass rates as primary proof of risk reduction", "why": "靜態選擇題高分仍只衡量短期記憶，無法直接證明高壓日常情境下的實際辨識與通報行為。"},
+      {"zh": "因員工仍誤點附件，應縮減年度意識影音課程投入，將預算轉往強化郵件閘道過濾規則", "en": "Because clicks persist, shift awareness training budget toward tightening email-gateway filtering instead of redesigning training", "why": "技術過濾與人員意識屬互補控制；正確方向是改進訓練與成效指標，而非放棄人因防線。"},
+      {"zh": "完訓率屬活動產出而非成效，須改以實際點擊率、主動通報率與回報速度等行為指標評估", "en": "Completion rates measure activity output rather than impact; evaluate effectiveness using behavioral click and reporting metrics", "why": "訓練活動量不等於風險降低效果，必須透過實務行為與回應表現衡量真正的安全意識提升。"}
+    ],
+    "ans": "D",
+    "exp": "衡量安全意識計畫時，應區分產出指標（如完訓率、測驗及格率）與成效指標（如模擬與真實釣魚點擊率下降、主動回報率提升、平均回報時間縮短及重複違規減少）。僅以完訓率向董事會宣稱風險已成熟控制，會造成虛假安全感。",
+    "exp_en": "Awareness program evaluation must distinguish output metrics (course completion, quiz pass rates) from outcome metrics (reduced simulated and real phishing click rates, higher reporting rates, shorter mean time to report, and fewer repeat behavioral failures). Presenting completion rates alone as proof of risk reduction creates false assurance.",
+    "references": [{"source": "controls", "section": "AT-2: Literacy Training and Awareness; CA-7: Continuous Monitoring and program effectiveness metrics"}]
+  },
+  {
+    "id": 2026169,
+    "domain_id": 2,
+    "task_id": "2.1",
+    "topic": "低分級資料彙總後的敏感度提升",
+    "item_type": "constraint_analysis",
+    "inspiration": ["data_roles"],
+    "q": "某商務智慧平台將四個各自標示為「內部一般」的資料表（個別門市銷量、區域促銷日期、單一原料採購單價、個別倉儲周轉天數）整併成一份全公司年度毛利結構與定價策略總表。產品團隊主張來源欄位皆為內部一般，因此整併後的總表也可比照「內部一般」開放全體外包人員檢視。哪項原則最直接反駁此主張？",
+    "q_en": "A business-intelligence platform merges four tables individually classified as Internal (store sales counts, regional promo dates, unit raw-material costs, and warehouse turnover) into a company-wide gross-margin and pricing-strategy workbook. The product team argues the workbook can remain Internal and open to all contractors because every source table is Internal. Which principle directly refutes this?",
+    "options": [
+      {"zh": "所有商務智慧報表均須強制升級為最高商業機密，不論其彙整的實際內容與商業影響為何", "en": "Every business-intelligence report must automatically be upgraded to the highest secret tier regardless of actual content", "why": "過度分級會增加不必要的管理負擔，分級應依據實際內容與彙總衝擊而非工具類型。"},
+      {"zh": "若外包人員均已簽署標準保密協議並受存取稽核，彙總報表即可維持原內部一般分級開放", "en": "When contractors sign standard NDAs and face access auditing, the aggregated report may retain its original Internal tier", "why": "保密協議與稽核是保護控制，不能改變彙總資料本身的敏感度與應有分級。"},
+      {"zh": "資料彙總可使整體敏感度高於單一來源，須依彙總後的商業衝擊重新評定分級與存取控制", "en": "Data aggregation can raise sensitivity above single sources, requiring reclassification by combined impact", "why": "多筆低敏資訊合併後若揭露關鍵商業機密或策略弱點，必須依彙總後的衝擊重新核定分級與存取控制。"},
+      {"zh": "資料分級應依高水位原則取來源最高等級即可，四表皆屬內部一般故總表維持同級屬合理", "en": "Classification should follow the high-water mark of source tables, so four Internal tables logically stay Internal together", "why": "高水位原則以各來源最高等級為下限，但多筆低敏資料彙總出核心毛利與定價策略時，整體敏感度會超出單一來源，須調高分級。"}
+    ],
+    "ans": "C",
+    "exp": "資料彙總（Aggregation）是指將多筆單獨看來敏感度較低的資料集中整合後，產生更高價值或更高外洩衝擊的新資訊。依資料分級與彙總風險評估實務（彙總可能使敏感度高於任何單一來源，即超出單純取最高等級的高水位結果），彙總資料的分類應依其整體洩露影響決定，而不能機械式繼承單一來源的較低分級。",
+    "exp_en": "Data aggregation occurs when combining individually lower-sensitivity records yields information with substantially higher confidentiality impact—exceeding a simple high-water mark of the source tables. Under sound asset classification (such as NIST SP 800-60 Vol. 1 Rev. 1 Section 4.4.2.1), aggregated outputs must be classified based on the combined impact of disclosure rather than inheriting the lower source tier.",
+    "references": [{"source": "controls", "section": "AC-16: Security and Privacy Attributes; RA-2: Security Categorization (aggregate information impact)"}, {"source": "sp800_60", "section": "Section 4.4.2.1: Aggregation (aggregate information sensitivity exceeding individual constituent types)"}]
+  },
+  {
+    "id": 2026170,
+    "domain_id": 2,
+    "task_id": "2.5",
+    "topic": "法律保留與例行資料銷毀排程的衝突",
+    "item_type": "rule_interpretation",
+    "inspiration": ["gdpr_rules"],
+    "q": "企業的資料保留政策規定，客戶合約往來信件滿五年後由系統自動永久刪除，以落實儲存限制原則。本月法務部門通知有一批已保存 4.9 年的特定專案郵件涉及未決商業訴訟，並正式發出法律保留（Legal Hold）指令。此時資安與資料保管團隊最應採取哪項措施？",
+    "q_en": "Corporate retention policy automatically purges customer contract emails after five years to enforce storage limitation. Legal issues a formal legal-hold notice covering a specific project's 4.9-year-old emails tied to pending commercial litigation. What is the most appropriate action for security and data custodians?",
+    "options": [
+      {"zh": "依既定資料保留政策讓滿五年自動銷毀如期執行，以優先遵守儲存限制與個資最小化要求", "en": "Let the five-year auto-purge run on schedule to prioritize storage limitation and data minimization", "why": "在收到法律保留通知後仍銷毀相關證據，可能構成證據滅失（spoliation）並引發嚴重法律制裁。"},
+      {"zh": "針對法律保留範圍內的專案郵件暫停自動銷毀並保全完整性，其餘無關郵件照常依政策處理", "en": "Suspend auto-deletion for the scoped emails while preserving integrity, leaving other mail on normal retention", "why": "法律保留優先於一般例行銷毀，但應精準限定範圍、維護完整性，並在訴訟解除後恢復保留生命週期。"},
+      {"zh": "暫停全公司所有部門未來一年的自動郵件銷毀排程，確保不會遺漏任何潛在相關通訊紀錄", "en": "Pause automated email deletion across every department for a year to avoid missing potential records", "why": "無差別停止全公司資料銷毀會違反資料最小化與儲存限制原則並擴大過期個資曝露。"},
+      {"zh": "將該批郵件轉寄至法務人員本機信箱備存副本，並讓郵件伺服器依原定排程自動清除原檔", "en": "Forward copies to legal counsel's local mailbox while letting the mail server auto-purge the originals", "why": "轉寄副本可能遺失原始中繼資料並破壞證據完整性與保管鏈，無法取代受控的法律保留保全。"}
+    ],
+    "ans": "B",
+    "exp": "資料保留政策雖要求避免無限期囤積過期資料，但當依法發出訴訟法律保留（Legal Hold）時，針對受保留範圍內的紀錄必須優先暫停例行銷毀並維護其原始完整性與存取控制。同時，GDPR 第 17(3)(e) 條亦承認因建立、行使或防禦法律主張而保留資料屬刪除權之法定例外。",
+    "exp_en": "Although retention policies enforce timely disposal to minimize exposure, a formal legal hold overrides routine destruction for the scoped records to prevent spoliation. Custodians must suspend deletion for the defined scope, preserve integrity and metadata, continue normal disposal for unrelated data, and note that frameworks such as GDPR Article 17(3)(e) explicitly recognize legal claims as an exception to erasure.",
+    "references": [{"source": "gdpr", "section": "Article 17(3)(e): exception to erasure for the establishment, exercise, or defence of legal claims"}, {"source": "controls", "section": "SI-12: Information Management and Retention; AU-11: Audit Record Retention"}]
+  }
+]

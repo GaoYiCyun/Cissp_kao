@@ -6,7 +6,7 @@
     const suffix = id === 'official' ? '' : `-${id}`;
     const editorial = ['original-2026', 'reddit-2026'].includes(id);
     const prefix = id === 'official' ? 'official_cissp' : editorial ? `${id.replaceAll('-', '_')}_cissp` : 'cissp';
-    const count = editorial ? 50 : null;
+    const count = id === 'reddit-2026' ? 150 : id === 'original-2026' ? 50 : null;
     return { id, prefix, editorial, count, report: `review-data${editorial ? suffix : ''}.json`,
       files: [`questions${suffix}.json`, `bank-manifest${suffix}.json`] };
   }

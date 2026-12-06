@@ -1,0 +1,202 @@
+[
+  {
+    "id": 2026211,
+    "domain_id": 5,
+    "task_id": "5.5",
+    "topic": "非人身分與離職者所建長期 API 金鑰治理",
+    "item_type": "failure_diagnosis",
+    "inspiration": ["access_models"],
+    "q": "一位自動化工程師離職當日，人資與身分團隊即依程序停用了他的個人帳號與所有互動式工作階段。三個月後安全稽核卻發現，他離職前以個人帳戶產生的數組永不過期靜態 API 金鑰，至今仍被外部自動化腳本用來讀取正式客戶資料庫，且完全沒有列在資產清冊中。哪項結構性控制缺口最需要優先補強？",
+    "q_en": "When an automation engineer resigns, HR and IAM promptly disable their personal account and interactive sessions. Three months later, an audit discovers several non-expiring static API keys the engineer created under their profile are still reading the production customer database from external scripts and are absent from inventory. Which structural control gap most needs fixing?",
+    "options": [
+      {"zh": "由人資離職流程自動觸發停用離職員工的目錄帳號與所有互動式 SSO 工作階段", "en": "Have HR offboarding automatically disable the employee's directory account and interactive SSO sessions", "why": "題幹已落實目錄帳號與互動式工作階段停用，但獨立靜態 API 金鑰不隨個人帳號自動失效，核心缺口是非人身分清冊與生命週期治理。"},
+      {"zh": "將服務憑證納入非人身分清冊並指定團隊負責人，與個人帳號脫鉤並實施短效輪替", "en": "Track service credentials in a non-human inventory with team owners, decoupled from staff profiles and rotated often", "why": "服務憑證應以受控非人身分管理並指定持續負責團隊，搭配短效權杖或自動化輪替，才能避免人員離職留下失控孤兒憑證。"},
+      {"zh": "為所有外部自動化呼叫建立企業 API 閘道速率限制與每日用量告警，保留既有憑證架構", "en": "Add API-gateway rate limits and daily usage alerts for external scripts while keeping the current key architecture", "why": "速率限制與用量告警有助偵測異常流量，但無法消除無人負責且與離職員工綁定的永不過期孤兒金鑰。"},
+      {"zh": "強制所有靜態 API 金鑰長度達 64 字元以上並加密存放於腳本主機，維持原個人帳號核發流程", "en": "Require static API keys of at least 64 characters stored encrypted on script hosts under the existing issuance process", "why": "提高金鑰長度與本機加密無法解決人員離職後無人問責、未納清冊與長期不輪替的孤兒憑證風險。"}
+    ],
+    "ans": "B",
+    "exp": "身分與存取佈建生命週期涵蓋人員與非人身分（Non-Human Identities，含服務帳號、工作負載身分與 API 金鑰）。實務上常見「人走金鑰留」的孤兒憑證風險：若自動化作業直接綁定個人憑證或發放永不過期的靜態金鑰，離職撤銷很容易遺漏，亦可能因強制停用造成服務中斷。應建立獨立非人身分清冊、指派團隊負責人、定期重新認證，並採用工作負載聯邦或短效自動輪替憑證。",
+    "exp_en": "Identity lifecycle management covers both human and non-human identities (service accounts, workload identities, and API keys). Static, non-expiring keys tied to personal accounts create dangerous orphan credentials after departure, and abrupt disablement can also break services. Maintain an authoritative service-credential inventory with assigned team owners, periodic recertification, and short-lived or automatically rotated workload credentials.",
+    "references": [{"source": "controls", "section": "IA-4: Identifier Management; IA-5: Authenticator Management; AC-2: Account Management (service/system accounts)"}]
+  },
+  {
+    "id": 2026212,
+    "domain_id": 5,
+    "task_id": "5.2",
+    "topic": "生物辨識錯誤接受率與錯誤拒絕率的門檻取捨",
+    "item_type": "metric_interpretation",
+    "inspiration": ["access_models"],
+    "q": "某高機密實體金庫採用指紋生物辨識作為多因素門禁之一。由於近期數名授權員工抱怨手指乾燥時常被誤拒而須重試，設施管理員調低了生物辨識系統的比對嚴格度（靈敏度門檻），結果誤拒抱怨明顯減少。在高機密金庫場景中，這項調整最直接帶來哪項安全指標變化與治理考量？",
+    "q_en": "A high-security vault uses fingerprint biometrics as part of MFA. Because several authorized staff complained of retries when their fingers were dry, the facility manager lowered the biometric matching threshold, reducing rejections. In a high-security vault context, what direct metric shift and governance consideration results?",
+    "options": [
+      {"zh": "放寬門檻雖降低 FRR，但因指紋屬多因素之一，FAR 略升對整體安全影響不大可維持調整", "en": "Relaxing the threshold lowers FRR, and because biometrics are one MFA factor the higher FAR is acceptable to keep", "why": "多因素架構不應合理化削弱單一因素的驗證強度；高機密金庫仍須將壓低錯誤接受率（FAR）列為首要安全考量。"},
+      {"zh": "交叉錯誤率（CER）代表安全與便利的最佳平衡點，高機密系統應將營運門檻固定校準於 CER", "en": "The Crossover Error Rate (CER) balances security and usability, so high-security systems should calibrate directly at CER", "why": "CER 用於客觀比較不同生物辨識系統的整體準確度，實際營運門檻應依風險調整，高機密場域通常須刻意偏離 CER 以壓低 FAR。"},
+      {"zh": "調低比對門檻會提高錯誤拒絕率（FRR），使合法員工遭門禁阻擋而冒充者更難通過驗證", "en": "Lowering the matching threshold increases FRR, blocking legitimate staff while making impostor access harder", "why": "方向相反：調低（放寬）比對門檻會降低 FRR、提高 FAR，反而讓冒充者更容易誤獲放行。"},
+      {"zh": "放寬門檻雖可降低 FRR 但會推升 FAR；高機密場域應優先壓低 FAR 以防未授權人員進入", "en": "Relaxing the threshold lowers FRR while raising FAR; high-security zones must prioritize minimizing FAR against impostors", "why": "錯誤接受（Type II 錯誤）會讓未授權者進入高機密區域，危害遠大於合法使用者偶爾重試（Type I 錯誤）。"}
+    ],
+    "ans": "D",
+    "exp": "生物辨識系統中，錯誤拒絕率（FRR，Type I 錯誤：拒絕合法者）與錯誤接受率（FAR，Type II 錯誤：放行冒充者）隨比對門檻呈反向權衡；兩者相等處稱為交叉錯誤率（CER／EER），用於客觀比較系統效能而非強制營運點。高機密金庫應將壓低 FAR 列為優先（NIST SP 800-63B-4 稱 FMR／FNMR 並指出門檻通常強調低 FMR），並以多因素驗證與妥善註冊品質解決乾燥指紋等可用性問題，不可為便利而任意放寬門檻。",
+    "exp_en": "Biometric matching thresholds trade False Rejection Rate (FRR, Type I error) against False Acceptance Rate (FAR, Type II error); the Crossover Error Rate (CER) benchmarks overall accuracy rather than prescribing the operational point. High-security facilities must prioritize minimizing FAR (termed FMR in NIST SP 800-63B-4) while addressing usability via quality enrollment and multifactor fallback rather than loosening thresholds.",
+    "references": [{"source": "identity4", "section": "Section 3.2.3 (3.2.3.1): Use of Biometrics and Biometric Accuracy (FMR/FNMR threshold considerations)"}]
+  },
+  {
+    "id": 2026213,
+    "domain_id": 5,
+    "task_id": "5.3",
+    "topic": "聯邦單一登入供應商中斷的可用性韌性",
+    "item_type": "risk_tradeoff",
+    "inspiration": ["d5_federation"],
+    "q": "企業將所有內部核心系統（包含資安事件回應平台與機房緊急維護系統）全數改接同一家外部雲端身分提供者（IdP）進行 SAML 聯邦單一登入，且已徹底關閉所有本機驗證與替代緊急登入路徑。某日該外部 IdP 遭遇區域性重大斷線六小時，連安全事件回應人員都無法登入任何內部防禦主控台。哪項聯邦架構設計最直接改善此單點可用性風險？",
+    "q_en": "An enterprise federates every internal system—including its incident-response platform and data-center emergency maintenance systems—exclusively to one external cloud IdP via SAML, disabling all local and fallback logins. During a six-hour IdP outage, responders cannot log into any internal defense tool. Which federation design most directly addresses this single point of failure?",
+    "options": [
+      {"zh": "規劃 IdP 高可用韌性，並為關鍵管理與事件回應系統保留受嚴格稽核的獨立緊急存取路徑", "en": "Plan IdP resilience and retain audited, independent break-glass logins for critical admin and IR tools", "why": "在保有聯邦單一登入便利與集中控管的同時，確保外部 IdP 中斷時關鍵防禦與復原團隊仍具安全受控的獨立存取途徑。"},
+      {"zh": "停止對事件回應與營運系統使用聯邦單一登入，改回由全體員工在各應用維護獨立本機密碼", "en": "Stop using federated SSO internally and return staff to separate local passwords per app", "why": "全面放棄聯邦 SSO 會大幅增加密碼重複使用與離職撤銷遺漏風險；應補強關鍵系統韌性而非退回分散密碼。"},
+      {"zh": "將 SAML 斷言與系統工作階段效期大幅延長至三十天，讓值班人員在 IdP 中斷時維持登入", "en": "Extend SAML assertions and sessions to 30 days so on-call staff stay logged in during outages", "why": "超長工作階段會破壞離職撤銷與風險重驗控制，且無法協助 IdP 中斷後才接班登入的應變人員。"},
+      {"zh": "將所有系統改接企業自建的單一內部 IdP，同樣停用全部本機驗證與替代緊急登入路徑", "en": "Migrate all apps to one self-hosted internal IdP while still disabling local and fallback logins", "why": "只是將單點相依從外部雲端 IdP 換成單一內部 IdP，缺乏不依賴該 IdP 的受控緊急存取路徑。"}
+    ],
+    "ans": "A",
+    "exp": "聯邦單一登入（SAML／OIDC）雖然大幅改善身分治理與撤銷一致性，卻會使身分提供者（IdP）成為橫跨所有依賴方（RP）的高集中度單點相依。依營運持續規劃（NIST SP 800-53 CP-2）與緊急帳號管理（AC-2(2)）原則，組織應評估 IdP 的可用性韌性，並參考 NIST SP 800-63C-4 所容許之依賴方替代直接驗證機制，針對關鍵基礎設施、安全主控台與災難復原系統設計受嚴格控管與稽核的緊急（break-glass）存取路徑。",
+    "exp_en": "Federated SSO streamlines identity governance but turns the IdP into a concentrated availability dependency across all relying parties. Under contingency planning (NIST SP 800-53 CP-2) and emergency account controls (AC-2(2)), architecture should pair IdP resilience with strictly controlled, audited independent break-glass access (consistent with alternative direct RP authentication in NIST SP 800-63C-4) for critical incident-response and infrastructure consoles.",
+    "references": [{"source": "controls", "section": "CP-2: Contingency Plan; AC-2(2): Automated Temporary and Emergency Account Management"}, {"source": "federation4", "section": "Section 3.2 (IdP/RP roles) and Section 3.8.3 (Alternative Authentication Processes at the RP)"}]
+  },
+  {
+    "id": 2026214,
+    "domain_id": 5,
+    "task_id": "5.4",
+    "topic": "角色互斥規則與職責分離衝突防範",
+    "item_type": "rule_interpretation",
+    "inspiration": ["dac_nondac"],
+    "q": "企業 ERP 系統定期權限盤點顯示，某位資深會計因曾經支援過兩個不同專案，名下同時擁有「新增供應商銀行帳戶」角色與「核准大額匯款放行」角色。兩項角色個別審查時皆為合法定義的標準角色，但合併於同一人身上便形成可自建人頭廠商並自行核准付款的舞弊路徑。哪項控制最直接預防這類權限組合再次發生？",
+    "q_en": "An ERP access review finds a senior accountant simultaneously holds two individually valid roles from past projects: 'Create Vendor Bank Account' and 'Approve Large Wire Transfers.' Together they allow creating a shell vendor and approving self-dealing payments. Which control most directly prevents this conflict from recurring?",
+    "options": [
+      {"zh": "實施每季使用者存取權限複核，由部門主管逐一確認部屬既有角色是否仍有業務需要", "en": "Run quarterly access recertification in which managers confirm whether staff still need roles", "why": "定期存取複核屬偵測性控制，事後才可能發現衝突，無法在權限申請與佈建當下預防毒性角色組合產生。"},
+      {"zh": "要求大額匯款送出前須輸入第二因素硬體金鑰驗證，同時保留該員原有的兩個標準角色", "en": "Require hardware-key MFA before releasing large wires while letting the accountant keep both roles", "why": "強化多因素驗證只能確認係由該員工本人操作，無法防範同一合法人員利用衝突角色自建廠商並自行核准舞弊。"},
+      {"zh": "於身分治理平台建立職責分離（SoD）互斥規則，於帳號佈建與權限審查階段阻擋衝突角色", "en": "Enforce Separation of Duties (SoD) rules in identity governance to block conflicting roles at provisioning", "why": "透過明確定義互斥權限組合（Toxic Combinations）並在核准佈建前自動檢查阻擋，能從源頭落實職責分離。"},
+      {"zh": "在 SIEM 針對單一帳號連續執行供應商建檔與匯款核准建立事後告警，不調整角色申請流程", "en": "Configure SIEM alerts when one account creates a vendor and approves a wire without blocking roles", "why": "SIEM 關聯告警屬於事後偵測控制，雖有助追蹤異常，但未從佈建源頭阻止衝突權限組合形成。"}
+    ],
+    "ans": "C",
+    "exp": "職責分離（Separation of Duties, SoD）的核心在於防止單一主體掌握足以完成舞弊或重大破壞並自行掩蓋的完整權限鏈。在 RBAC 實務中，單獨看來無害的角色疊加可能產生「毒性組合（Toxic Combination）」，因此須於身分治理與佈建流程實施互斥角色規則（靜態 SoD）及必要時的單筆交易互斥檢核（動態 SoD）。",
+    "exp_en": "Separation of Duties (SoD) prevents any single individual from holding enough combined privileges to execute and conceal fraud. Because individually legitimate roles can combine into toxic combinations, identity governance should define mutually exclusive role rules (static SoD) enforced automatically at provisioning time, supplemented by transaction-level checks (dynamic SoD) and periodic reviews.",
+    "references": [{"source": "controls", "section": "AC-5: Separation of Duties; AC-2(1): Automated System Account Management"}]
+  },
+  {
+    "id": 2026215,
+    "domain_id": 5,
+    "task_id": "5.1",
+    "topic": "尾隨防範的實體門禁與人員意識整合",
+    "item_type": "control_selection",
+    "inspiration": ["fire_suppress"],
+    "q": "某研發總部一樓入口已安裝員工識別證刷卡門禁與監視錄影器，但內部紅隊實體測試發現，陌生測試人員只要雙手抱著紙箱站在門外，七成以上的員工都會出於禮貌順手代為刷卡開門並讓對方直接進入高敏感研發樓層。哪項改善措施最直接降低此尾隨／捎帶（Tailgating/Piggybacking）風險？",
+    "q_en": "An R&D headquarters has badge readers and CCTV at its main entrance, yet a physical red-team test shows over 70% of staff politely hold the door open for a stranger carrying boxes, letting them enter sensitive R&D floors. Which control measure most directly reduces this tailgating/piggybacking risk?",
+    "options": [
+      {"zh": "將入口監視錄影升級為 4K 解析度並延長保存期至一年，搭配保全室每日抽查進出影像", "en": "Upgrade entrance CCTV to 4K with one-year retention and have guards review daily entry footage", "why": "提高錄影畫質與事後抽查屬偵測與取證控制，無法在當下實體阻止未授權人員尾隨進入研發樓層。"},
+      {"zh": "於門禁入口張貼禁止尾隨警示標語，並將員工刷卡紀錄即時串流至安全監控平台告警", "en": "Post no-tailgating signage at entrances and stream badge-swipe events to the monitoring platform in real time", "why": "警示標語與刷卡日誌無法於實體通道強制限制一次一人通過，亦難以偵測未刷卡跟隨進入的行為。"},
+      {"zh": "將員工門禁卡升級為雙因素感應卡加 PIN 碼驗證，維持原有單一平開門與無收發分區設計", "en": "Upgrade badge readers to card-plus-PIN MFA while keeping the single swinging door and shared lobby layout", "why": "提高首位刷卡員工的驗證強度，仍無法阻止該員工驗證通過後出於禮貌替身後陌生人扶門放行。"},
+      {"zh": "導入單人通行門禁、劃設獨立收發區、落實訪客陪同程序並持續推動反尾隨意識訓練", "en": "Deploy single-person entry controls, a separate delivery zone, visitor escorts, and anti-tailgating training", "why": "結合實體工程控制（限制單次一人通過與收發分流）及行政與人因訓練，才能同步解決技術漏洞與職場禮節誘因。"}
+    ],
+    "ans": "D",
+    "exp": "尾隨（Tailgating，未經同意跟隨）與捎帶（Piggybacking，獲內部人員善意放行）同時利用實體門禁弱點與職場禮節心理。最有效防禦為縱深整合：於高敏感區域入口採用單人通行控制（旋轉閘門或雙門互鎖 mantrap／存取緩衝室）、將物流收發移至非管制區、落實訪客配證與全程陪同，並透過持續安全意識訓練建立「每人一卡、不代開門」的組織文化。",
+    "exp_en": "Tailgating and piggybacking exploit both physical entry gaps and social politeness. Effective mitigation combines physical engineering controls (full-height turnstiles or mantraps/access vestibules), separating package delivery zones from restricted floors, enforcing visitor badging and escorts, and reinforcing an anti-tailgating culture through awareness training.",
+    "references": [{"source": "controls", "section": "PE-3: Physical Access Control; PE-7: Visitor Control; AT-2: Security Awareness Training"}]
+  },
+  {
+    "id": 2026216,
+    "domain_id": 6,
+    "task_id": "6.5",
+    "topic": "SOC 2 Type I 與 Type II 報告的保證範圍差異",
+    "item_type": "evidence_evaluation",
+    "inspiration": ["audit_soc2"],
+    "q": "企業正在審查一家關鍵雲端會計 SaaS 供應商的年度持續合規證據，需評估其存取控制與變更管理在過去一年是否持續有效運作。該供應商僅提供一份兩週前出具的 SOC 2 Type I 報告，並主張這足以證明其控制全年穩定執行。評估人員最應如何回應此證據？",
+    "q_en": "An enterprise reviewing a critical cloud-accounting SaaS supplier needs assurance that access and change controls operated effectively over the past year. The supplier submits only a SOC 2 Type I report dated two weeks ago and claims it proves year-round operational effectiveness. How should the assessor respond?",
+    "options": [
+      {"zh": "接受此 SOC 2 Type I 報告作為全年合規佐證，因 Type I 檢驗涵蓋過去十二個月的營運控制", "en": "Accept the SOC 2 Type I report for annual compliance because Type I covers twelve months of control operation", "why": "涵蓋一段連續觀察期間的運作有效性測試是 Type II 報告，而非僅檢視單一日期設計的 Type I。"},
+      {"zh": "Type I 僅驗證特定日期的控制設計，評估全年運作有效性須查閱 SOC 2 Type II 報告與例外", "en": "Type I covers point-in-time design; evaluating annual operation needs a SOC 2 Type II report and exceptions", "why": "Type I 只看「某一天設計是否適當」，Type II 才檢驗「一段期間內是否持續按設計執行」，且仍須檢視報告範圍、例外與互補客戶控制。"},
+      {"zh": "SOC 2 報告側重財務報表內部控制，評估雲端會計安全與變更管理應改索取 SOC 1 Type I 報告", "en": "SOC 2 focuses on financial-reporting controls, so cloud security and change assessment requires a SOC 1 Type I report", "why": "恰恰相反：SOC 1 聚焦與財務報表相關的內部控制（ICFR），SOC 2 才針對安全性、可用性、處理完整性、機密性與隱私等信任服務準則。"},
+      {"zh": "接受此 Type I 報告，並請供應商補交管理階層簽署的橋接信函（Bridge Letter）涵蓋其餘期間", "en": "Accept the Type I report and ask the supplier for a management bridge letter covering the rest of the year", "why": "橋接信函只是供應商管理階層聲明（通常用來銜接前次 Type II 報告截止日至年底的短空窗），不能取代獨立會計師對信任服務準則運作有效性的期間測試。"}
+    ],
+    "ans": "B",
+    "exp": "在第三方安全評估中，AICPA SOC 2 報告依據信任服務準則（安全性、可用性、處理完整性、機密性、隱私）提供獨立鑑證：Type I 僅就特定單一日期的控制設計適當性表示意見；Type II 則評估控制設計以及在一段明確審查期間（通常 6 至 12 個月）內的持續運作有效性。閱讀 Type II 時亦須核對受查系統範圍、例外項目、橋接信函及客戶端互補控制（CUEC）。",
+    "exp_en": "Under AICPA Trust Services Criteria (security, availability, processing integrity, confidentiality, privacy), a SOC 2 Type I report assesses suitability of control design at a single point in time, whereas a Type II report evaluates both design and operating effectiveness over a defined audit period. Assessors must also inspect scope boundaries, noted exceptions, bridge letters, and complementary user-entity controls (CUECs).",
+    "references": [{"source": "aicpa_soc", "section": "SOC 2 Reporting and Trust Services Criteria: Type 1 point-in-time design vs. Type 2 operating effectiveness over an audit period"}, {"source": "assessment", "section": "Section 2.2 and Section 3.3: assessing control implementation and operational effectiveness"}, {"source": "controls", "section": "CA-2: Control Assessments; SA-9: External System Services"}]
+  },
+  {
+    "id": 2026217,
+    "domain_id": 6,
+    "task_id": "6.1",
+    "topic": "滲透測試前的書面授權與交戰規則",
+    "item_type": "process_sequence",
+    "inspiration": ["vuln_scan_phase"],
+    "q": "新聘的外部滲透測試顧問已與公司簽妥一般顧問服務主合約，但尚未取得本次測試目標清單的書面範圍授權與交戰規則（Rules of Engagement）。為了製造「真實無預警攻擊」效果，顧問提議今晚直接對公有雲上的正式交易主機發動分散式阻斷服務測試與員工電話社交工程。安全經理最應採取哪項決定？",
+    "q_en": "A newly hired external penetration-testing firm has a master services agreement but no signed test-scope authorization or Rules of Engagement (RoE). To simulate a realistic unannounced attack, the consultants propose running DDoS tests against cloud production hosts and vishing staff tonight. What should the security manager decide?",
+    "options": [
+      {"zh": "暫緩啟動任何測試，直到簽妥明定測試範圍、禁止手法與緊急聯絡管道的交戰規則與書面授權", "en": "Do not start testing until signed Rules of Engagement define scope, prohibited methods, and emergency contacts", "why": "未經明確書面授權與交戰規則即對正式系統發動 DoS 與社交工程，可能造成非法越權、違反雲端商條款與嚴重營運中斷。"},
+      {"zh": "依既有一般顧問服務主合約先允許今晚啟動測試，並於隔日專案會議再補簽正式範圍與免責附件", "en": "Rely on the master services agreement to start tonight and sign the scope addendum tomorrow", "why": "一般商業主合約不構成對特定系統、時段與高衝擊攻擊手法的正式滲透測試授權，事後補簽無法消除越權與中斷風險。"},
+      {"zh": "允許顧問先執行電話社交工程以維持無預警真實感，同時暫緩針對公有雲主機的阻斷服務測試", "en": "Allow phone social engineering tonight for realism while deferring DDoS tests on cloud hosts", "why": "社交工程同樣屬於需事前明確書面授權、限定目標與建立緊急中止聯絡的敏感測試手法，未簽妥交戰規則前不得啟動。"},
+      {"zh": "先允許今晚執行非破壞性的外部弱點掃描，阻斷服務與社交工程待書面交戰規則簽署後再執行", "en": "Allow non-destructive external scans tonight while deferring DoS and vishing until RoE are signed", "why": "在取得正式書面範圍授權與交戰規則之前，任何主動技術測試（含非破壞性掃描）皆不應提前對目標主機啟動。"}
+    ],
+    "ans": "A",
+    "exp": "依 NIST SP 800-115，任何主動滲透測試開始前，皆必須完成嚴謹規劃並簽署交戰規則（Rules of Engagement, RoE）與書面授權書，明確界定測試範圍（IP／網域／系統）、允許與禁止手法（如是否排除 DoS 與社交工程）、測試時窗、雲端或代管商測試政策遵循、敏感資料處理規範，以及發現重大漏洞或意外中斷時的即時緊急聯絡機制。",
+    "exp_en": "Per NIST SP 800-115, active penetration testing must never begin without formal written authorization and signed Rules of Engagement (RoE) specifying exact in-scope targets, allowed and prohibited techniques (such as DoS or social engineering), testing windows, cloud-provider notification/policy compliance, sensitive-data handling, and emergency deconfliction contacts.",
+    "references": [{"source": "pentest", "section": "Section 6.5 (Assessment Plan Development), Section 6.6 (Legal Considerations), and Appendix B (Rules of Engagement Template)"}]
+  },
+  {
+    "id": 2026218,
+    "domain_id": 6,
+    "task_id": "6.2",
+    "topic": "弱點掃描與滲透測試的目的與深度差異",
+    "item_type": "risk_tradeoff",
+    "inspiration": ["vuln_scan_phase"],
+    "q": "某電子金融平台每月定期執行自動化弱點掃描，連續六個月的高風險弱點清單皆為零。為了節省年度預算，部門主管提議全面取消即將進行的年度人工滲透測試，主張自動化掃描已能完整證明系統不會被入侵。安全評估負責人應如何說明兩者的關鍵差異？",
+    "q_en": "A fintech platform runs monthly automated vulnerability scans with zero high-severity findings for six straight months. To save budget, a manager proposes canceling the annual manual penetration test, claiming automated scans already prove the system cannot be breached. How should the assessment lead explain the key difference?",
+    "options": [
+      {"zh": "自動化弱點掃描會實際執行提權與資料外洩驗證，深度高於側重版本比對的人工滲透測試", "en": "Automated scans actively chain privilege escalation, going deeper than version-focused pentests", "why": "兩者定位正好相反：自動化弱點掃描偏重廣泛比對已知弱點特徵，滲透測試才進一步嘗試安全受控的利用與路徑串聯。"},
+      {"zh": "兩者主要差別在於執行主體為自動化工具或顧問人員，所辨識出的弱點類別實質上大致相同", "en": "The main difference is tool versus consultant execution; both uncover essentially the same flaws", "why": "滲透測試不只是換人執行掃描，而是會驗證實際可利用性、串聯多項中低弱點並發掘自動化工具看不見的業務邏輯缺陷。"},
+      {"zh": "弱點掃描側重廣泛比對已知缺陷，滲透測試則深入驗證實際可利用性與跨步驟業務邏輯攻擊鏈", "en": "Vulnerability scans detect known flaws broadly; pentests validate exploitability and chained logic attacks", "why": "NIST SP 800-115 區分弱點掃描（廣度辨識）與滲透測試（深度模擬實際攻擊路徑與防禦驗證），各有不可替代的價值。"},
+      {"zh": "年度人工滲透測試涵蓋範圍已包含所有已知 CVE，執行完成後可暫停全年的例行自動化掃描", "en": "An annual manual pentest covers all known CVEs, allowing routine automated scans to pause yearly", "why": "滲透測試具時間點與範圍限制，無法取代持續高頻率的自動化弱點掃描與日常修補管理，兩者應互補並用。"}
+    ],
+    "ans": "C",
+    "exp": "自動化弱點掃描提供高效率、廣泛覆蓋的已知 CVE 與組態基線檢查，適合高頻率常態運作，但通常不會串聯多個中低風險缺陷或測試複雜的業務邏輯授權繞過。滲透測試則由評估人員以攻擊者視角驗證實際可利用性、多步驟橫向移動與偵測應變成效，兩者為互補而非互相取代。",
+    "exp_en": "Automated vulnerability scanning efficiently identifies known CVEs and configuration weaknesses across wide asset populations, but rarely chains multiple low/medium flaws or uncovers subtle business-logic exploits. Penetration testing validates real-world exploitability, chained attack paths, and defensive response; the two techniques complement rather than replace each other.",
+    "references": [{"source": "pentest", "section": "Section 4.3 (Vulnerability Scanning) and Section 5.2 (Penetration Testing)"}]
+  },
+  {
+    "id": 2026219,
+    "domain_id": 6,
+    "task_id": "6.2",
+    "topic": "認證式與非認證式弱點掃描的覆蓋盲區",
+    "item_type": "test_design",
+    "inspiration": ["vuln_scan_phase"],
+    "q": "某企業長期僅針對內部伺服器執行「非認證式（Unauthenticated）」網路弱點掃描，報告顯示絕大多數主機僅開放極少數連接埠且幾乎沒有高風險發現。近期一台內部主機仍遭本機提權漏洞與過期函式庫入侵。為了大幅減少這類本機套件與組態漏報，測試設計最應優先增加哪種做法？",
+    "q_en": "An enterprise relies solely on unauthenticated network vulnerability scans of internal servers, seeing few open ports and almost no high findings. Yet an internal host is still compromised via a local privilege-escalation flaw and outdated libraries. Which testing change most directly reduces these false negatives?",
+    "options": [
+      {"zh": "補充受控最小權限的認證式或代理程式掃描，直接檢視主機本機套件版本、修補與組態狀態", "en": "Add least-privilege authenticated or agent scanning to inspect local packages, patches, and settings", "why": "認證式掃描能讀取作業系統與已安裝套件清單及本機組態，大幅補足非認證掃描僅看外露連接埠與服務橫幅的盲區。"},
+      {"zh": "維持非認證式掃描架構，並將掃描深度調高至完整 TCP 與 UDP 連接埠範圍以減少漏報", "en": "Keep unauthenticated scans while probing all TCP and UDP ports to cut false negatives", "why": "即使掃描所有網路連接埠，仍無法檢視未透過網路服務對外暴露的本機函式庫版本與本機提權組態弱點。"},
+      {"zh": "暫時放寬內部主機防火牆規則讓非認證掃描器存取管理介面，以維持免發放認證帳號的架構", "en": "Temporarily relax host firewalls for unauthenticated scans to avoid managing scan credentials", "why": "放寬主機防火牆不僅增加攻擊面，未經本機驗證仍無法完整盤點作業系統修補與未開監聽連接埠的本機套件。"},
+      {"zh": "增購第二套不同廠商的非認證式網路掃描器交叉比對結果，藉此降低單一工具特徵碼漏報", "en": "Add a second vendor's unauthenticated scanner for cross-checks to cut single-tool misses", "why": "更換或增加另一家非認證式掃描器仍受限於外部網路視角，依舊看不到本機已安裝套件與系統組態弱點。"}
+    ],
+    "ans": "A",
+    "exp": "非認證式掃描模擬無帳號攻擊者的外部視角，僅能觀測網路對外開放服務與回應特徵，容易遺漏本機提權、過期用戶端／函式庫套件及內部組態缺陷（高漏報率）。認證式掃描（Credentialed Scan）或端點代理程式掃描以受嚴格保護的最小權限帳號直接檢視主機內部修補與組態基準，兩者搭配才能完整掌握內外曝露。",
+    "exp_en": "Unauthenticated scans show only what an unauthenticated network observer sees on exposed ports, frequently missing local privilege-escalation flaws, outdated installed packages, and host misconfigurations. Authenticated (credentialed) or agent-based scans using tightly protected least-privilege credentials inspect internal patch and configuration state directly, sharply reducing false negatives.",
+    "references": [{"source": "pentest", "section": "Section 4.3: Credentialed vs. non-credentialed vulnerability scanning"}, {"source": "controls", "section": "RA-5(5): Privileged Access for vulnerability monitoring components"}]
+  },
+  {
+    "id": 2026220,
+    "domain_id": 6,
+    "task_id": "6.4",
+    "topic": "滲透測試發現重大遠端執行漏洞的即時升級",
+    "item_type": "process_sequence",
+    "inspiration": ["tlam_confusion"],
+    "q": "為期兩週的授權外部滲透測試才進行到第三天，測試團隊就在對外公開的正式交易網站上驗證出一個無須登入即可遠端執行任意程式碼（RCE）並直接讀取全體客戶資料的重大漏洞，且該漏洞屬於網路上已知易被掃描利用的類型。依照良好評估治理與交戰規則，測試團隊現在最應先做什麼？",
+    "q_en": "On day three of a two-week authorized external penetration test, testers confirm an unauthenticated remote code execution (RCE) vulnerability on the live trading website allowing direct access to all customer data, using a class of flaw readily scanned on the internet. Under sound assessment governance and RoE, what should testers do immediately?",
+    "options": [
+      {"zh": "完整記錄漏洞證據後繼續既定測試排程，並在每週例行專案進度會議上向客戶窗口匯報", "en": "Document full evidence, continue the test schedule, and report the finding at the weekly status meeting", "why": "網際網路上可直接利用的無驗證 RCE 風險極高，不能等到每週例行進度會議才報告，必須立即走緊急升級管道。"},
+      {"zh": "為避免漏洞遭外部利用，由測試顧問先在正式主機套用臨時修補腳本再通知客戶補走變更單", "en": "Have the testers apply a temporary hotfix on the production host first to prevent exploitation, then notify the client", "why": "外部測試團隊不具備擅自修改客戶正式環境與繞過變更管理的授權，貿然改動可能導致服務中斷或破壞責任邊界。"},
+      {"zh": "先擴大利用該 RCE 深入內網驗證能否橫向觸及核心資料庫，待評估完整衝擊後再統一通報", "en": "Pivot further through the RCE into internal networks to measure full database impact before notifying client owners", "why": "確認重大可立即利用漏洞後延遲通報並繼續深入正式環境，既拉長真實遭駭視窗，也可能超出核准測試邊界。"},
+      {"zh": "依交戰規則立即透過緊急升級管道通報授權負責人並附上證據，由客戶啟動應變與緩解", "en": "Escalate immediately via the RoE emergency channel to authorized client owners with evidence to begin mitigation", "why": "發現危及核心資產的重大即時漏洞時須立即升級通報，由客戶依事件與緊急變更程序啟動緩解或評估是否調整測試範圍。"}
+    ],
+    "ans": "D",
+    "exp": "安全測試的根本目的是幫助組織降低風險，而非單純產出一份延遲的結案報告。當滲透測試中途發現高衝擊、可立即遭外部利用的重大漏洞（如面向網際網路的無驗證 RCE）或疑似已遭真實入侵跡象時，評估團隊應依交戰規則立即啟動緊急升級通報，讓客戶管理層與維運團隊及時評估緊急緩解措施，而非擅自修改正式主機或等到例行會議／專案結案才報告。",
+    "exp_en": "Security testing exists to help organizations manage risk rather than hold back urgent findings until a routine meeting or final report. When testers uncover an immediately exploitable critical flaw (such as internet-facing unauthenticated RCE) or signs of active compromise, they must escalate immediately via the RoE emergency channel so authorized client owners can initiate rapid containment or remediation.",
+    "references": [{"source": "pentest", "section": "Section 6.5 (Assessment Plan Development), Section 7.1 (Coordination: informing leadership of critical findings), and Appendix B (Rules of Engagement Template)"}, {"source": "incident3", "section": "RS.CO: timely incident and critical-exposure communication with designated stakeholders"}]
+  }
+]

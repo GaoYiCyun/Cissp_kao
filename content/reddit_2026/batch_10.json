@@ -1,0 +1,202 @@
+[
+  {
+    "id": 2026191,
+    "domain_id": 4,
+    "task_id": "4.1",
+    "topic": "IPsec 通道模式與傳輸模式的封裝差異",
+    "item_type": "architecture_review",
+    "inspiration": ["d4_crypto_net"],
+    "q": "總部與分公司透過網際網路在兩台邊界 VPN 閘道器間建立 IPsec ESP 連線，讓雙方內部私網網段的數百台主機互通，且政策要求不得讓網際網路觀察者看見內部主機的私有 IP 位址。工程師誤將閘道器設為傳輸模式（Transport Mode）。為何應改設為通道模式（Tunnel Mode）？",
+    "q_en": "Headquarters and a branch connect hundreds of internal private-subnet hosts through an IPsec ESP link between two perimeter VPN gateways, with policy prohibiting internet observers from seeing internal host IP addresses. An engineer mistakenly configures Transport Mode. Why should the gateways use Tunnel Mode instead?",
+    "options": [
+      {"zh": "通道模式封裝整份原始封包與內部標頭並加上新閘道標頭，適用閘道對閘道並隱藏私網位址", "en": "Tunnel Mode wraps the full original packet under a new gateway header, fitting gateway VPNs and hiding IPs", "why": "RFC 4301 與 RFC 4303 規定閘道對閘道 VPN 應採通道模式，保護原始 IP 標頭與酬載並於外部以閘道 IP 路由。"},
+      {"zh": "傳輸模式無法以 AES 加密封包酬載，改採通道模式才能啟用機密性保護", "en": "Transport Mode cannot use AES payload encryption, requiring Tunnel Mode to enable confidentiality", "why": "ESP 傳輸模式同樣支援 AES 加密酬載，其問題在於保留原始 IP 標頭未加密且非為閘道代理多個內部網段設計。"},
+      {"zh": "通道模式支援 IKEv2 動態金鑰協商，傳輸模式須由閘道手動維護靜態金鑰", "en": "Tunnel Mode supports automated IKEv2 key negotiation, while Transport Mode needs manual static keys", "why": "IKEv2 動態金鑰協商同時適用於傳輸模式與通道模式；兩者的差異在於是否封裝原始 IP 標頭及是否適用於安全閘道。"},
+      {"zh": "傳輸模式限用於 IPv4 內部區網，跨網際網路路由封包須改用通道模式封裝", "en": "Transport Mode fits internal IPv4 LANs, whereas packets crossing routers require Tunnel Mode", "why": "傳輸模式同樣支援 IPv4 與 IPv6 跨網路端對端主機通訊，只是不隱藏原始 IP 標頭且不適合作為站對站閘道封裝。"}
+    ],
+    "ans": "A",
+    "exp": "依 RFC 4301 與 RFC 4303，IPsec ESP 傳輸模式僅保護 IP 酬載並保留原始 IP 標頭，主要用於端點主機對主機的通訊；通道模式則將整份原始 IP 封包（含原始來源與目的 IP 標頭）全部加密封裝，並在外層加上兩端安全閘道器的新 IP 標頭，適合站對站閘道 VPN 並隱藏內部主機位址與拓撲。",
+    "exp_en": "Under RFCs 4301 and 4303, IPsec ESP Transport Mode protects only the IP payload while leaving the original IP header intact, suiting host-to-host links. Tunnel Mode encrypts and encapsulates the entire original IP packet—including original IP headers—inside a new outer gateway IP header, making it appropriate for site-to-site gateway VPNs and hiding internal addresses.",
+    "references": [{"source": "ipsec", "section": "Section 3.2 and Section 4.1: Transport Mode vs. Tunnel Mode applicability for security gateways"}, {"source": "rfc4303", "section": "Section 3.1.1 and Section 3.1.2: ESP Transport Mode vs. Tunnel Mode processing"}]
+  },
+  {
+    "id": 2026192,
+    "domain_id": 4,
+    "task_id": "4.1",
+    "topic": "DNSSEC 的完整性保護與機密性限制",
+    "item_type": "assurance_limits",
+    "inspiration": ["osi_layers"],
+    "q": "網路團隊在企業遞迴解析伺服器與對外網域成功啟用並驗證 DNSSEC 後，向管理階層匯報「從今以後，外部電信業者與同一公用無線網路上的監聽者，皆無法再窺探員工查詢了哪些外部網站網域名稱」。安全顧問應如何修正這項說法？",
+    "q_en": "After enabling and validating DNSSEC on enterprise resolvers and public domains, the network team reports to leadership that ISPs and public-Wi-Fi eavesdroppers can no longer see which external domain names employees look up. How should the security advisor correct this claim?",
+    "options": [
+      {"zh": "DNSSEC 會在傳輸層將 UDP 53 查詢封包升級為加密通道，但須同時啟用 IPv6 才會生效", "en": "DNSSEC upgrades UDP port 53 queries into an encrypted channel once IPv6 transport is enabled on resolvers", "why": "DNSSEC 不提供 DNS 查詢封包加密，與使用 IPv4 或 IPv6 傳輸無關。"},
+      {"zh": "DNSSEC 的簽章驗證範圍限於網際網路根伺服器與頂級域，無法協助企業防範快取下毒攻擊", "en": "DNSSEC signature validation covers root and top-level servers rather than helping enterprise resolvers stop spoofing", "why": "DNSSEC 透過從根區到目標網域的信任鏈簽章，正能讓企業驗證解析器偵測偽造與遭竄改的 DNS 回應。"},
+      {"zh": "DNSSEC 僅驗證資料來源與完整性而不加密查詢內容，保護查詢機密性須另採 DoT 或 DoH", "en": "DNSSEC authenticates origin and integrity without encrypting queries; query confidentiality requires DoT or DoH", "why": "DNSSEC 以數位簽章提供資料來源驗證與完整性，但不加密查詢內容（RFC 4033 第 4 節）；查詢機密性須另採 DoT（RFC 7858）或 DoH（RFC 8484）。"},
+      {"zh": "將遞迴查詢從 UDP 53 切換為 TCP 53 傳輸後，DNSSEC 即可同時對查詢網域提供機密保護", "en": "Switching recursive queries from UDP 53 to TCP 53 enables DNSSEC to protect query domain names confidentially", "why": "改用 TCP 53 僅改變傳輸層協定以承載較大回應或避免偽冒來源，查詢網域名稱仍以明文傳送。"}
+    ],
+    "ans": "C",
+    "exp": "DNSSEC（RFC 9364、RFC 4033）使用非對稱密碼學數位簽章為 DNS 資源紀錄建立來源驗證與資料完整性，能有效防範 DNS 快取下毒與偽造回應；但 RFC 4033 第 4 節明確指出 DNSSEC 本身並不設計用來提供機密性。若要防止沿途監聽者窺探查詢網域，須另行部署 DNS over TLS（DoT，RFC 7858）或 DNS over HTTPS（DoH，RFC 8484）。",
+    "exp_en": "DNSSEC (RFC 9364, RFC 4033) adds cryptographic signatures to DNS records for origin authentication and data integrity against spoofing and cache poisoning, but RFC 4033 Section 4 explicitly states DNSSEC does not provide confidentiality. Protecting query confidentiality from eavesdroppers requires encrypted DNS transport such as DoT (RFC 7858) or DoH (RFC 8484).",
+    "references": [{"source": "dnssec", "section": "Section 1: DNSSEC provides origin authentication and data integrity of DNS data"}, {"source": "rfc4033", "section": "Section 4: Services Not Provided by DNS Security (DNSSEC does not provide confidentiality)"}, {"source": "rfc7858", "section": "Section 1 and Section 3: DNS over TLS (DoT) for DNS query privacy and confidentiality"}, {"source": "rfc8484", "section": "Section 1 and Section 8: DNS Queries over HTTPS (DoH) for transport confidentiality and integrity"}]
+  },
+  {
+    "id": 2026193,
+    "domain_id": 4,
+    "task_id": "4.1",
+    "topic": "VLAN 邏輯分段與實體隔離的差異",
+    "item_type": "assurance_limits",
+    "inspiration": ["d4_notes"],
+    "q": "某研發中心在同一組實體核心交換器上劃分了「機密研發 VLAN」與「訪客無線 VLAN」，但未停用未使用的存取連接埠、保留預設 VLAN 1 作為中繼連接埠的原生 VLAN（Native VLAN）且允許動態中繼協商（DTP）。專案簡報宣稱兩個環境已達成「等同實體隔離（Air Gap）」的隔離效果。哪項評估最準確？",
+    "q_en": "An R&D center places a 'Confidential R&D VLAN' and a 'Guest Wi-Fi VLAN' on the same physical core switches while leaving unused ports enabled, keeping VLAN 1 as the native trunk VLAN, and leaving Dynamic Trunking Protocol (DTP) active. A project deck claims the two networks achieve isolation equivalent to a physical air gap. Which assessment is most accurate?",
+    "options": [
+      {"zh": "將研發與訪客劃入不同 VLAN 編號，第 2 層邏輯切分的隔離保證即等同於獨立硬體實體隔離", "en": "Assigning distinct VLAN IDs gives Layer 2 isolation equivalent to a physical air gap", "why": "同一硬體交換器上的邏輯分段共用控制平面與實體設備，絕不等同於實體隔離。"},
+      {"zh": "在核心交換器啟用生成樹協定（STP）並鎖定根橋後，即可阻斷跨 VLAN 跳躍與中繼設定弱點", "en": "Enabling Spanning Tree Protocol (STP) with root guard prevents VLAN hopping and trunk flaws", "why": "STP 與根橋防護用於防止第 2 層拓撲迴圈與橋接劫持，並不提供跨 VLAN 隔離或防範中繼設定弱點。"},
+      {"zh": "標準 802.1Q VLAN 標籤會於訊框傳送前加密標頭與酬載，故可防止同一交換器內的跨區竊聽", "en": "Standard 802.1Q VLAN tags encrypt frame headers and payloads against cross-switch sniffing", "why": "標準 802.1Q VLAN 僅以明文標籤區分廣播網域而非加密，且共用實體交換器硬體不等於實體隔離。"},
+      {"zh": "VLAN 屬第 2 層邏輯分段而非實體隔離，仍面臨組態錯誤、VLAN 跳躍或交換器失守風險", "en": "VLANs give Layer 2 logical segmentation rather than air-gap isolation and face misconfiguration or hopping", "why": "必須如實評估邏輯分段的邊界限制，並透過停用 DTP、關閉未使用連接埠、變更原生 VLAN 或改用實體隔離因應高風險需求。"}
+    ],
+    "ans": "D",
+    "exp": "VLAN 是實用的第 2 層邏輯分段手段，可切分廣播網域並降低一般橫向曝露，但它共用相同的實體交換器硬體與控制平面，並不等同實體隔離（Air Gap）。若未妥善加固（關閉未使用連接埠、停用動態中繼協商、避免使用預設原生 VLAN、嚴管交換器管理平面），甚至可能遭 VLAN 跳躍或人為組態錯誤突破；最高敏感度的邊界仍可能需要實體隔離。",
+    "exp_en": "VLANs offer practical Layer 2 logical segmentation by separating broadcast domains, but sharing physical switch hardware and control planes is not equivalent to a physical air gap. Without hardening (disabling DTP and unused ports, changing the native VLAN, securing switch management), VLANs can be undermined or bypassed through VLAN hopping and misconfiguration, and highest-sensitivity boundaries may still demand physical separation.",
+    "references": [{"source": "controls", "section": "SC-7: Boundary Protection; CM-7: Least Functionality"}, {"source": "zero_trust", "section": "Section 2 and Section 3: limitations of perimeter and network-location-only trust boundaries"}]
+  },
+  {
+    "id": 2026194,
+    "domain_id": 4,
+    "task_id": "4.2",
+    "topic": "同網段 ARP 偽冒與第 3 層防火牆盲區",
+    "item_type": "failure_diagnosis",
+    "inspiration": ["osi_layers"],
+    "q": "企業財務部子網段中，一台遭惡意程式感染的員工電腦透過持續發送偽造 ARP 回應封包，成功將同一子網段內同事與財務列印伺服器之間的未加密流量導向自己進行中間人竊聽。事件調查時，資安人員檢視網段出口的第 3 層狀態式防火牆日誌卻完全找不到任何異常流量。最主要原因是什麼，且哪項組合最直接補救？",
+    "q_en": "Inside a finance subnet, a compromised workstation sends forged ARP replies to intercept unencrypted traffic between a colleague and a finance print server on the same subnet. During investigation, the Layer 3 perimeter firewall logs show zero anomalies. What is the primary reason, and which combination most directly addresses this?",
+    "options": [
+      {"zh": "狀態式防火牆預設不記錄 ARP 廣播；開啟防火牆完整封包記錄即可偵測並阻斷同網段偽冒", "en": "Stateful firewalls omit ARP broadcasts by default; enabling full firewall logging detects and blocks local spoofing", "why": "同子網段封包根本未流經第 3 層出口防火牆，調整防火牆記錄選項無法看見或阻斷同網段第 2 層交換流量。"},
+      {"zh": "同網段流量走第 2 層交換未經防火牆；應啟用交換器 DAI 與 DHCP Snooping 並加密傳輸", "en": "Local traffic stays at Layer 2 bypassing the firewall; enable switch DAI, DHCP Snooping, and encryption", "why": "ARP 屬第 2／3 層位址解析且局限於同廣播網域，須在第 2 層交換器防偽冒並搭配高層傳輸加密達成縱深防禦。"},
+      {"zh": "ARP 欺騙利用應用層廣播憑證弱點，應於網段出口加裝入侵防禦系統（IPS）攔截異常回應", "en": "ARP spoofing exploits application-layer broadcasts, so adding a perimeter IPS at the gateway blocks forged replies", "why": "ARP 屬於底層位址解析協定而非應用層流量，且同子網段通訊直接經交換器轉送，不經過出口閘道 IPS。"},
+      {"zh": "財務子網使用私有 RFC 1918 位址導致繞過檢查，改配可路由公有 IP 即可強制經出口防火牆", "en": "Private RFC 1918 addresses bypass gateway inspection; assigning public IPs forces local hosts through the firewall", "why": "同子網段主機無論使用私有或公有 IP，皆依子網路遮罩判定在同一區網並直接透過第 2 層交換互通。"}
+    ],
+    "ans": "B",
+    "exp": "理解 OSI 層級邊界有助快速定位控制盲區：同一子網段（同一廣播網域）內主機互通時，係透過 ARP 解析實體 MAC 位址並直接由第 2 層交換器轉送，根本不流經第 3 層閘道或邊界防火牆。防範此類區網中間人攻擊須在交換器啟用 DHCP Snooping 與動態 ARP 檢查（DAI），並對敏感內部傳輸全面啟用 TLS 等端到端加密。",
+    "exp_en": "Understanding OSI boundaries reveals why perimeter controls miss local attacks: hosts on the same subnet resolve MAC addresses via ARP and exchange frames directly through Layer 2 switches without traversing the Layer 3 gateway firewall. Mitigation requires Layer 2 switch controls (DHCP Snooping and Dynamic ARP Inspection) combined with end-to-end transport encryption.",
+    "references": [{"source": "controls", "section": "SC-7: Boundary Protection; SC-8: Transmission Confidentiality and Integrity; SI-4: System Monitoring"}]
+  },
+  {
+    "id": 2026195,
+    "domain_id": 4,
+    "task_id": "4.3",
+    "topic": "TLS 1.3 0-RTT 早期資料的重播風險",
+    "item_type": "architecture_review",
+    "inspiration": ["d4_crypto_net"],
+    "q": "行動銀行團隊為了讓客戶再次開啟 App 時更快完成轉帳，決定在面向網際網路的付款 API 閘道上，對會執行帳戶扣款的非冪等（non-idempotent）POST 端點全面允許 TLS 1.3 的 0-RTT 早期資料（Early Data），且未實作額外應用層一次性防重播機制。安全架構審查最應指出哪項協定風險？",
+    "q_en": "To speed up mobile banking transfers on resumed connections, an engineering team enables TLS 1.3 0-RTT early data on internet-facing, non-idempotent POST payment endpoints without application-layer anti-replay protection. Which protocol risk should architecture reviewers highlight?",
+    "options": [
+      {"zh": "TLS 1.3 的 0-RTT 早期資料以未加密明文夾帶於首次交握中，導致扣款帳號與金額外洩", "en": "TLS 1.3 0-RTT early data is transmitted unencrypted in the first flight, exposing account details in transit", "why": "0-RTT 早期資料仍以預先共用工作階段金鑰加密，主要風險在於缺乏跨連線防重播保證與非前向保密，而非明文傳輸。"},
+      {"zh": "0-RTT 早期資料缺乏跨連線防重播保證，攻擊者可截取密文重播並觸發重複扣款交易", "en": "0-RTT early data lacks cross-connection replay protection, allowing attackers to replay duplicate charges", "why": "RFC 8446 與 RFC 9325 明定 0-RTT 資料可被重播，不應用於會改變狀態的非冪等交易請求。"},
+      {"zh": "啟用 0-RTT 會略過伺服器憑證鏈驗證流程，使行動銀行用戶端容易遭受中間人偽造憑證攻擊", "en": "Enabling 0-RTT skips server certificate-chain validation, exposing mobile banking clients to rogue server spoofing", "why": "0-RTT 係基於先前已驗證並建立的預先共用金鑰恢復連線，並非降級或取消既有信任關係，核心風險為重播攻擊。"},
+      {"zh": "0-RTT 僅支援 HTTP GET 靜態頁面快取，套用於 POST 付款端點時會遭中間路由器直接丟棄", "en": "0-RTT supports HTTP GET static caching rather than POST payloads, causing internet routers to drop payment requests", "why": "路由器不會依 HTTP 方法丟棄 TLS 加密的 0-RTT 封包；正因 POST 早期資料可順利抵達伺服器，才引發重複扣款風險。"}
+    ],
+    "ans": "B",
+    "exp": "依 IETF RFC 8446 第 2.3 節與 RFC 9325 第 3.10 節，TLS 1.3 允許用戶端在工作階段恢復時於第一趟訊息夾帶 0-RTT 早期資料以降低延遲，但該早期資料不具跨連線防重播保證，也不具備完整前向保密。對於轉帳、扣款或密碼重設等非冪等（狀態變更）端點，應停用 0-RTT 早期資料或強制拒絕於早期資料中執行非安全操作。",
+    "exp_en": "Per RFC 8446 Section 2.3 and RFC 9325 Section 3.10, TLS 1.3 0-RTT early data improves latency on resumed sessions but provides neither cross-connection replay protection nor full forward secrecy. Non-idempotent state-changing endpoints such as payment transfers must not accept 0-RTT early data without explicit replay-safe design.",
+    "references": [{"source": "tls13", "section": "Section 2.3: 0-RTT Data replay and non-forward-secret properties"}, {"source": "tls_bcp", "section": "Section 3.10: Zero Round-Trip Time (0-RTT) Data in TLS 1.3"}]
+  },
+  {
+    "id": 2026196,
+    "domain_id": 4,
+    "task_id": "4.2",
+    "topic": "企業無線網路從共用密碼升級至憑證驗證",
+    "item_type": "control_selection",
+    "inspiration": ["d4_notes"],
+    "q": "某企業總部擁有 600 名員工，內部辦公室無線網路目前採用單一預先共用金鑰（WPA2-Personal／PSK）。近期多位員工離職後，管理員發現若不逐一重設全部 600 台裝置的無線密碼，離職人員仍可在停車場連入企業無線網段，且單一共用金鑰無法將無線連線歸屬至個人。哪項架構升級最直接解決這些問題？",
+    "q_en": "A 600-employee headquarters secures its internal office Wi-Fi with a single shared passphrase (WPA2-Personal/PSK). When staff leave, administrators realize former employees can still connect from the parking lot unless all 600 devices are reconfigured, and shared keys prevent individual attribution. Which upgrade most directly resolves these issues?",
+    "options": [
+      {"zh": "隱藏企業無線網路 SSID 廣播並啟用基地台 MAC 位址允許清單，維持既有預先共用金鑰運作", "en": "Hide the corporate SSID broadcast and enable AP MAC allow-listing while keeping the existing shared passphrase", "why": "隱藏 SSID 與 MAC 位址過濾皆易於監聽與偽冒，且離職員工原本就知悉 SSID 與共用密碼。"},
+      {"zh": "將無線共用密碼從 12 個字元加長至 24 個字元並每季統一輪換更新，維持 WPA2-Personal 架構", "en": "Extend the shared Wi-Fi passphrase from 12 to 24 characters and rotate it quarterly under WPA2-Personal", "why": "較長共用密碼在定期輪換期間仍無法即時撤銷單一離職人員，且單一金鑰依舊缺乏個人可歸責性。"},
+      {"zh": "調降各無線基地台發射功率並改採定向天線，藉由縮小訊號涵蓋範圍阻止離職員工由室外連線", "en": "Lower AP transmit power with directional antennas to shrink radio coverage and keep departed staff offline", "why": "調整功率有助輔助邊界控管，但高增益定向天線仍可能接收訊號，且未解決共用金鑰與個人撤銷及稽核歸屬問題。"},
+      {"zh": "升級至 WPA3-Enterprise 並搭配 802.1X／EAP-TLS 憑證驗證，支援個別撤銷與稽核", "en": "Upgrade to WPA3-Enterprise with 802.1X/EAP-TLS certificate authentication for per-user revocation and auditing", "why": "Enterprise 模式結合 EAP-TLS 為每台裝置／使用者簽發獨立憑證並產生個別工作階段金鑰，離職時僅須撤銷個人憑證即可失效。"}
+    ],
+    "ans": "D",
+    "exp": "預先共用金鑰（PSK）不適合中大型企業內部無線網路，因為任一使用者離職即導致金鑰曝露且缺乏個人可歸責性。改採 WPA3-Enterprise 結合 IEEE 802.1X 與 EAP-TLS（RFC 9190），能以雙向憑證同時驗證伺服器與用戶端（抵禦偽冒基地台），並為每次連線建立獨立金鑰且支援單一憑證即時撤銷。",
+    "exp_en": "Shared PSK authentication does not scale for enterprise Wi-Fi because any departure compromises the shared secret and prevents individual accountability. Adopting WPA3-Enterprise with IEEE 802.1X and EAP-TLS (RFC 9190) provides mutual certificate authentication against rogue APs, unique per-session keys, and immediate revocation of individual departed credentials.",
+    "references": [{"source": "eap_tls", "section": "Section 1 and Section 2: EAP-TLS 1.3 mutual certificate-based authentication"}, {"source": "controls", "section": "AC-18: Wireless Access; IA-2: Identification and Authentication"}]
+  },
+  {
+    "id": 2026197,
+    "domain_id": 4,
+    "task_id": "4.1",
+    "topic": "零信任架構的策略決定點與執行點分工",
+    "item_type": "architecture_review",
+    "inspiration": ["d4_notes"],
+    "q": "企業導入零信任架構（ZTA）保護內部核心 API。檢視實作後發現，API 閘道器（策略執行點，PEP）為了減少網路呼叫，將使用者第一次登入時的放行結果在本機快取七天，期間不再向策略引擎（策略決定點，PDP）查詢裝置健康狀態、憑證撤銷或風險評分變動。此設計最直接違反 NIST SP 800-207 的哪項核心原則？",
+    "q_en": "An enterprise implements a Zero Trust Architecture (ZTA) for core APIs. Review finds that the API gateway (Policy Enforcement Point, PEP) caches an initial allow decision locally for seven days to cut latency, skipping checks with the Policy Decision Point (PDP) for device posture, revocation, or risk-score changes. Which core NIST SP 800-207 principle is most directly violated?",
+    "options": [
+      {"zh": "零信任要求所有 API 流量回傳總部中央防火牆集中檢視，不適合採用分散式 API 閘道器架構", "en": "Zero Trust requires backhauling all API traffic through a central headquarters firewall rather than distributed gateways", "why": "零信任反而鼓勵將策略執行點貼近資源端點部署，問題在於過長靜態快取使決策與即時狀態脫節。"},
+      {"zh": "零信任架構允許在完成首次強驗證後授予數日工作階段快取，但要求改由靜態來源 IP 白名單控管", "en": "Zero Trust allows multi-day session caching after strong initial login if paired with static source-IP allow-listing", "why": "零信任明確反對僅依網路位置／IP 或多日靜態快取授予隱含信任，而須按工作階段動態評估身分與裝置態勢。"},
+      {"zh": "存取授權須由 PDP 按工作階段動態評估，PEP 不應以多日靜態快取授予常駐隱含信任", "en": "Access must be dynamically evaluated per session by the PDP rather than granting standing trust via multi-day PEP caches", "why": "七天靜態快取等同讓遭入侵裝置或已停權帳號在數日內持續通行，違背零信任「按工作階段／請求動態評估」之核心精神。"},
+      {"zh": "應將策略決定點邏輯內嵌於各 API 閘道器並以靜態規則評估，以消除對中央策略引擎的效能依賴", "en": "Embed static policy rules inside each API gateway to replace the central PDP and avoid network latency dependencies", "why": "將靜態規則寫死在執行點無法整合即時威脅情資、裝置態勢與集中撤銷決策，破壞控制與資料平面分工。"}
+    ],
+    "ans": "C",
+    "exp": "依 NIST SP 800-207，零信任架構將控制平面（策略決定點 PDP，包含策略引擎 PE 與策略管理員 PA）與資料平面（策略執行點 PEP）分離，確保存取授權係依每次工作階段或請求動態結合身分、裝置健康狀態、威脅情資與政策即時裁決。若 PEP 長期快取過期放行結果，便重新引入了隱含常駐信任。",
+    "exp_en": "NIST SP 800-207 separates the control plane (PDP: Policy Engine and Policy Administrator) from the data plane (PEP) so access is dynamically authorized per session or request using current identity, asset posture, and threat signals. Caching allow decisions at the PEP for seven days reintroduces implicit standing trust.",
+    "references": [{"source": "zero_trust", "section": "Section 2.1 (Tenets 3, 4, and 5) and Section 3: Logical Components of Zero Trust Architecture (PE/PA/PEP)"}]
+  },
+  {
+    "id": 2026198,
+    "domain_id": 4,
+    "task_id": "4.1",
+    "topic": "東西向微分段限制資料中心橫向移動",
+    "item_type": "architecture_review",
+    "inspiration": ["d4_notes"],
+    "q": "企業資料中心部署了高規格的南北向邊界防火牆與入侵防禦系統，但內部同一個大型平面伺服器網段中同時放置了對外網頁伺服器、帳務處理節點與檔案伺服器，彼此之間預設完全互通。紅隊演練攻陷單一台對外網頁伺服器後，於十分鐘內無阻礙掃描並橫向入侵了帳務節點。哪項網路架構調整最直接抑制此橫向移動風險？",
+    "q_en": "A data center runs hardened north-south perimeter firewalls and IPS, but places web servers, billing nodes, and file servers on one flat internal subnet with unrestricted east-west connectivity. After compromising one web server, a red team scans and pivots to billing nodes in ten minutes. Which network architecture change most directly limits this lateral movement?",
+    "options": [
+      {"zh": "實施工作負載微分段，採東西向預設拒絕政策並僅放行經授權的必要服務通訊路徑", "en": "Implement workload microsegmentation enforcing default-deny east-west policy for required service paths", "why": "微分段將安全邊界縮小至個別工作負載與應用層級，阻斷遭入侵節點對無關內部伺服器的掃描與橫向移動。"},
+      {"zh": "將南北向邊界防火牆與入侵防禦系統升級為雙機備援並加嚴外連規則，維持既有內網架構", "en": "Upgrade north-south perimeter firewalls and IPS to high availability with stricter egress rules on the flat subnet", "why": "強化南北向邊界備援與外連規則無法管制資料中心內部主機之間的東西向橫向流量。"},
+      {"zh": "在平面伺服器網段部署被動式網路監聽探針將東西向流量送往 SIEM，維持主機預設互通", "en": "Deploy a passive network tap forwarding east-west traffic to the SIEM while keeping internal hosts open to each other", "why": "被動監測屬偵測性控制，有助事後告警與調查，但無法於網頁主機失守時即時阻斷十分鐘內的橫向移動。"},
+      {"zh": "針對對外網頁伺服器強化網頁應用防火牆（WAF）規則與錯誤頁面隱藏，不調整內網分區", "en": "Tighten web application firewall (WAF) rules and suppress verbose error pages while keeping the internal flat subnet", "why": "強化入口防護有助降低初期攻陷機率，但一旦主機失守仍缺乏內部網路隔離與爆炸半徑控制。"}
+    ],
+    "ans": "A",
+    "exp": "傳統「外硬內軟」的南北向邊界架構無法防範單點突破後的東西向橫向移動。透過微分段（Microsegmentation，結合主機型防火牆、軟體定義網路政策或服務網格授權）落實東西向預設拒絕與最小權限通訊，能顯著縮小單一工作負載遭入侵時的爆炸半徑。",
+    "exp_en": "Perimeter-only north-south defenses leave flat internal subnets vulnerable to rapid east-west lateral movement after an initial foothold. Workload-level microsegmentation (via host-based firewalls, SDN policy, or service-mesh authorization) enforces default-deny east-west communication, permitting only verified necessary paths and sharply containing blast radius.",
+    "references": [{"source": "zero_trust", "section": "Section 3.1.2: Zero Trust using micro-segmentation"}, {"source": "controls", "section": "SC-7(5): Deny by Default; SC-7(21): Isolation of System Components"}]
+  },
+  {
+    "id": 2026199,
+    "domain_id": 4,
+    "task_id": "4.2",
+    "topic": "軟體定義網路控制平面的集中曝露風險",
+    "item_type": "failure_diagnosis",
+    "inspiration": ["osi_layers"],
+    "q": "大型企業導入軟體定義網路（SDN），將全公司數百台實體與虛擬交換器的流表（Flow Table）與隔離規則全數交由集中式 SDN 控制器統一派發。然而安全檢查發現，該 SDN 控制器的管理 API 與網頁主控台直接掛在一般員工可連線的維運網段上，且僅以單一靜態密碼保護。為何架構師將此列為最高等級的網路單點風險？",
+    "q_en": "An enterprise adopts Software-Defined Networking (SDN), centralizing flow tables and isolation policies for hundreds of switches in one SDN controller. A review discovers the controller's management API and web console sit on a general operations subnet reachable from employee workstations and use only a static password. Why do architects classify this as a critical single-point network risk?",
+    "options": [
+      {"zh": "SDN 控制器負責單一機櫃交換器介面，遭入侵時影響局限於該維運網段主機", "en": "The SDN controller manages single-rack interfaces, limiting compromise to that subnet", "why": "集中式 SDN 控制器掌管全公司數百台交換器的邏輯拓撲與流表策略，影響範圍遠非單一機櫃或單一網段。"},
+      {"zh": "若資料平面實體交換器鎖在機房內，控制平面遭入侵無法改寫既有的流表規則", "en": "When switches sit in locked racks, compromising the control plane cannot rewrite flow tables", "why": "SDN 的核心設計即由控制平面統一編程資料平面流表，控制平面失守將直接全面改寫資料平面行為。"},
+      {"zh": "SDN 控制器須對員工網段開放以便探索裝置，改採高強度長密碼即可緩解風險", "en": "The SDN controller stays reachable from staff subnets for discovery, so a stronger passphrase suffices", "why": "控制平面管理介面不應對一般員工網段開放，且單靠密碼無法取代帶外管理隔離、MFA 與最小權限。"},
+      {"zh": "控制平面集中編程全網交換器流表與隔離規則，一旦失守即可一次繞過全公司分段或癱瘓網路", "en": "The control plane programs all switch flow tables, so compromise can bypass segmentation or disrupt service", "why": "控制平面集中化大幅放大單點失守的爆炸半徑，必須以帶外管理網段隔離、強驗證、雙向驗證加密與嚴格稽核保護。"}
+    ],
+    "ans": "D",
+    "exp": "軟體定義網路（SDN）將控制平面（Control Plane）與資料轉送平面（Data Plane）分離並集中化，雖然提升了自動化與彈性，卻也創造了高價值單點目標。SDN 控制器及其南向／北向介面必須置於隔離的帶外管理網段，實施強驗證、最小權限、控制通道雙向驗證加密（如 mTLS）及高可用備援。",
+    "exp_en": "SDN decouples and centralizes the control plane from data-plane forwarding, turning the SDN controller into a high-impact single point of compromise. Control-plane APIs and consoles must be isolated on dedicated out-of-band management networks with strong authentication, least privilege, mutually authenticated encrypted control channels, and redundancy.",
+    "references": [{"source": "controls", "section": "SC-7: Boundary Protection; AC-3: Access Enforcement; IA-2(1): MFA for privileged network access"}]
+  },
+  {
+    "id": 2026200,
+    "domain_id": 4,
+    "task_id": "4.3",
+    "topic": "雙向 TLS 用於微服務工作負載身分驗證",
+    "item_type": "control_selection",
+    "inspiration": ["d4_crypto_net"],
+    "q": "雲端微服務架構中，「計費服務」呼叫「帳務入帳服務」時目前僅使用標準單向 TLS：計費服務會驗證入帳服務的伺服器憑證，但入帳服務不驗證呼叫端身分，僅假設來自內部叢集 IP 的連線皆可信。安全審查指出，同一叢集內任何遭入侵的無關微服務（如圖片縮圖服務）都能直接呼叫入帳端點偽造扣款。哪項通道安全機制最直接補齊雙方驗證缺口？",
+    "q_en": "In a cloud microservices cluster, the Billing Service calls the Ledger Service using standard one-way TLS: Billing verifies Ledger's server certificate, but Ledger trusts any caller from an internal cluster IP. Reviewers note that any compromised unrelated service (such as an image-thumbnailer) can invoke Ledger endpoints to forge entries. Which channel mechanism most directly closes this authentication gap?",
+    "options": [
+      {"zh": "將單向 TLS 升級為 TLS 1.3 與 AES-256 加密套件，維持依內部叢集 IP 識別合法呼叫端", "en": "Upgrade one-way TLS to TLS 1.3 with AES-256 while continuing to identify trusted callers by internal cluster IP", "why": "提高加密套件強度不會驗證呼叫端工作負載身分，遭入侵的縮圖服務仍可透過更強加密通道偽造請求。"},
+      {"zh": "啟用雙向 TLS（mTLS）以短效工作負載憑證完成雙方身分確認，並搭配服務層級細粒度授權", "en": "Enable mutual TLS (mTLS) with short-lived workload certificates and explicit service-level authorization", "why": "mTLS 同時驗證伺服器與用戶端工作負載身分，並結合明確服務授權（僅允許計費服務呼叫）阻斷無關服務冒充。"},
+      {"zh": "將帳務入帳服務改為監聽非標準高位連接埠（如 TCP 48888），減少其他無關微服務誤連風險", "en": "Move the Ledger Service to a non-standard port such as TCP 48888 to keep unrelated microservices from connecting", "why": "隱匿連接埠屬於透過隱蔽求安全，無法抵禦叢集內部掃描或服務探索紀錄查詢。"},
+      {"zh": "維持單向 TLS 通道並由呼叫端於 HTTP 標頭自填 `X-Service-Name: billing` 供入帳服務驗證", "en": "Keep one-way TLS and have callers send a self-asserted `X-Service-Name: billing` HTTP header for Ledger verification", "why": "未經密碼學驗證的自填 HTTP 標頭可被叢集內任何遭入侵的微服務任意偽造，無法證明呼叫端身分。"}
+    ],
+    "ans": "B",
+    "exp": "單向 TLS 僅讓用戶端確認伺服器身分並保護通道，並未向伺服器證明呼叫端是誰。在微服務與零信任內部通訊中，雙向 TLS（mTLS）要求雙方出示由內部信任 CA 簽發的短效工作負載憑證以完成雙向身分驗證，再依驗證後的工作負載身分執行細粒度授權。",
+    "exp_en": "One-way TLS authenticates only the server and does not prove the caller's identity. Mutual TLS (mTLS) requires both workloads to present trusted short-lived workload certificates during the TLS handshake, enabling the receiving service to authenticate the caller cryptographically and enforce explicit service-to-service authorization rather than trusting internal IPs.",
+    "references": [{"source": "tls13", "section": "Section 4.3.2 (CertificateRequest) and Section 4.4.2: client certificate authentication"}, {"source": "zero_trust", "section": "Section 2.1 and Section 3.1: explicit authentication and authorization of every workload connection"}]
+  }
+]

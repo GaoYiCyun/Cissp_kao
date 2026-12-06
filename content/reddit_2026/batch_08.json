@@ -1,0 +1,202 @@
+[
+  {
+    "id": 2026171,
+    "domain_id": 2,
+    "task_id": "2.5",
+    "topic": "固態硬碟離開組織控制時的媒體淨化選擇",
+    "item_type": "control_selection",
+    "inspiration": ["pseudo_anon"],
+    "q": "公司淘汰一批曾存放客戶機密金融紀錄的企業級固態硬碟（SSD），計畫交由外部租賃商回收再販售。維運人員提議使用傳統磁碟覆寫工具對邏輯區塊覆寫三次後即交付。依 NIST SP 800-88 Rev.2，對此媒體與處置情境最適當的淨化策略是什麼？",
+    "q_en": "An organization retires enterprise solid-state drives (SSDs) that stored confidential financial records and plans to return them to a lessor for external resale. Operations proposes running a standard three-pass logical block overwrite tool before handoff. Under NIST SP 800-88 Rev.2, what is the most appropriate sanitization strategy?",
+    "options": [
+      {"zh": "對該批 SSD 執行高強度消磁（Degaussing）並留存作業紀錄，再交付租賃商回收再利用", "en": "Degauss the SSDs with a high-coercivity degausser, log completion, and return them to the lessor for reuse", "why": "SSD 採用快閃記憶體而非磁性儲存介質，消磁對其無效，無法移除資料殘留。"},
+      {"zh": "將邏輯區塊覆寫次數由三次提高至七次隨機樣式覆寫，以涵蓋 SSD 的損耗平衡保留區段", "en": "Expand logical block overwriting from three passes to seven random passes to cover SSD wear-leveling reserve areas", "why": "SSD 因損耗平衡與預留空間（overprovisioning）機制，增加邏輯層覆寫次數仍未必能觸及所有實體快閃與重映射區塊。"},
+      {"zh": "執行作業系統完整格式化並覆寫檔案系統中繼資料，同時與外部租賃商簽署資料保密協議", "en": "Run a full OS format overwriting filesystem metadata and obtain a signed data-confidentiality agreement from the lessor", "why": "作業系統格式化無法確保清除所有實體快閃預留區段的殘留資料，且契約承諾不能取代適當的清洗淨化。"},
+      {"zh": "採用適用固態硬碟且可驗證的清洗（Purge）技術，若無法驗證則直接執行實體銷毀", "en": "Apply a verified SSD-appropriate Purge technique, or physically Destroy the drives if Purge cannot be verified", "why": "NIST SP 800-88 Rev.2 針對離場機密媒體要求以適用媒體特性的清洗並驗證，無法驗證時則以實體銷毀消除資料殘留。"}
+    ],
+    "ans": "D",
+    "exp": "依 NIST SP 800-88 Rev.2，清除（Clear）與清洗（Purge）方法必須對應儲存媒體的實體技術特性。固態硬碟（SSD）因損耗平衡、過度配置區與重映射壞塊，單純邏輯覆寫通常無法達到清洗水準，且消磁對快閃記憶體無效；當機密媒體離開組織控制時，應採用經支援且可驗證的清洗方法（例如媒體原生安全抹除或符合前提的密碼學抹除）或直接實體銷毀。",
+    "exp_en": "Under NIST SP 800-88 Rev.2, sanitization methods must match media technology and disposition. Because SSDs use wear leveling, over-provisioning, and remapped blocks, logical overwriting generally cannot guarantee removal of remanent data, and degaussing is ineffective on flash memory. Confidential SSDs leaving organizational control require a verified media-appropriate Purge technique (e.g., media-native secure erase or Cryptographic Erase where its preconditions are met) or physical Destroy.",
+    "references": [{"source": "sanitization2", "section": "Section 3.1 (3.1.1-3.1.3 Clear/Purge/Destroy methods; overprovisioning limits on SSD overwrite; IEEE 2883 referenced for media-specific techniques) and Section 4.5 (Sanitization Assurance)"}]
+  },
+  {
+    "id": 2026172,
+    "domain_id": 2,
+    "task_id": "2.5",
+    "topic": "密碼學抹除的安全前提條件",
+    "item_type": "assurance_limits",
+    "inspiration": ["pseudo_anon"],
+    "q": "某批伺服器硬碟在前兩年以未加密明文存放人事敏感檔案，第三年才啟用軟體層磁碟加密，且未針對舊資料執行完整淨化再重新寫入。如今設備退役擬對外捐贈，工程師銷毀加密金鑰後宣稱已完成密碼學抹除（Cryptographic Erase）清洗。審查者最應指出哪項根本缺陷？",
+    "q_en": "Server drives stored sensitive HR files in plaintext for two years before software disk encryption was enabled in year three, without first sanitizing prior contents. At retirement for external donation, an engineer destroys the encryption key and certifies Cryptographic Erase (Purge) complete. Which fundamental flaw should the reviewer flag?",
+    "options": [
+      {"zh": "密碼學抹除專為固態硬碟（SSD）設計，對傳統機械硬碟無法達到清洗等級的保護效果", "en": "Cryptographic Erase is designed for solid-state drives and does not provide Purge-level assurance on spinning hard disks", "why": "密碼學抹除是否適用取決於核准加密實作、金鑰安全銷毀與全程加密前提，並不限於固態硬碟。"},
+      {"zh": "先前明文資料可能殘留於未加密或重映射磁區，事後銷毀金鑰無法確保完成清洗", "en": "Earlier plaintext may remain in unencrypted or remapped sectors, so destroying the later key cannot assure Purge", "why": "NIST SP 800-88 Rev.2 第 3.2.2 節明確要求密碼學抹除須確保自上次淨化後從未有敏感資料以明文存放。"},
+      {"zh": "工程師未保留金鑰銷毀的稽核紀錄與淨化證明書，因此無法證實密碼學抹除確實已執行", "en": "The engineer kept no audit record or certificate of sanitization for key destruction, leaving execution unproven", "why": "留存淨化證明與稽核紀錄確實重要，但即使補齊文件，歷史明文殘留仍使密碼學抹除前提不成立，這才是根本技術缺陷。"},
+      {"zh": "密碼學抹除屬於清除（Clear）而非清洗（Purge）方法，故不適合用於對外捐贈退役硬碟", "en": "Cryptographic Erase qualifies as a Clear method rather than Purge, making it unsuitable for external drive donation", "why": "符合嚴格加密強度、金鑰銷毀與無歷史明文前提的密碼學抹除可屬清洗（Purge）方法，本題問題在於前提已被破壞。"}
+    ],
+    "ans": "B",
+    "exp": "依 NIST SP 800-88 Rev.2，密碼學抹除（Cryptographic Erase）要達成有效清洗（Purge），必須滿足多項前提：使用經核准之強演算法與足夠強度金鑰、安全保護金鑰，且機密資料從未以未加密明文殘留於媒體任何可存取或重映射區域。既然該硬碟曾以明文存放敏感資料，便不能單靠銷毀後來啟用的金鑰宣告清洗完成。",
+    "exp_en": "NIST SP 800-88 Rev.2 specifies strict prerequisites for Cryptographic Erase to achieve Purge: approved strong cryptography, protected key strength, and assurance that sensitive data was never left in plaintext on accessible or remapped media areas. Prior plaintext storage invalidates relying solely on destroying a key introduced later.",
+    "references": [{"source": "sanitization2", "section": "Section 3.2.2: Applicability of CE (referencing ISO/IEC 27040: no sensitive data previously stored in plaintext since last sanitization)"}]
+  },
+  {
+    "id": 2026173,
+    "domain_id": 2,
+    "task_id": "2.2",
+    "topic": "端點與網路資料外洩防護的互補邊界",
+    "item_type": "control_selection",
+    "inspiration": ["controller_proc"],
+    "q": "公司已在網際網路出口部署網路型資料外洩防護（Network DLP），能檢查未加密外連郵件與 HTTP 上傳。然而稽核測試發現，受管理筆電上的員工將機密設計圖壓縮並設密碼加密後，透過 HTTPS 上傳至個人雲端儲存空間時完全未被攔截。在不削弱合理隱私與營運下，哪項控制最直接補足此缺口？",
+    "q_en": "An enterprise deploys Network DLP at its internet egress to inspect unencrypted email and HTTP uploads. Audit testing shows that an employee on a managed laptop can zip confidential blueprints with a password and upload them over HTTPS to personal cloud storage without detection. Which control most directly closes this gap without unreasonably undermining privacy or operations?",
+    "options": [
+      {"zh": "提高出口網路型 DLP 的特徵規則更新頻率，不額外增加端點檢查或出口存取管制", "en": "Increase rule-update frequency on the egress Network DLP without adding endpoint inspection or egress controls", "why": "用戶端密碼加密壓縮檔即使流經網路出口仍為未知密碼密文，單純更新網路型規則無法解析內容。"},
+      {"zh": "在網際網路出口部署 TLS 解密檢查代理，讓網路型 DLP 能檢視 HTTPS 上傳的封包內容", "en": "Deploy a TLS-inspection proxy at internet egress so Network DLP can inspect HTTPS upload traffic contents", "why": "TLS 解密只能剝除傳輸層加密，員工在本機以密碼加密的壓縮檔解密後仍是密文，網路型 DLP 依舊無法檢視設計圖內容。"},
+      {"zh": "在受管理端點部署端點型 DLP，於本機壓縮或加密前即偵測並阻擋敏感資料外流", "en": "Deploy Endpoint DLP on managed devices to inspect and block sensitive data before local archiving or encryption", "why": "端點型 DLP 能在檔案被使用者密碼壓縮加密前於本機檢視明文與分類標籤並即時阻擋未授權外流。"},
+      {"zh": "在出口網路型 DLP 針對所有外連加密壓縮檔改採抽樣人工覆核，並每週產出異常報表", "en": "Configure Network DLP to sample outbound encrypted archives for manual review and generate weekly anomaly reports", "why": "事後抽樣與週報不僅無法即時阻止外洩，且面對未知密碼加密壓縮檔同樣無法檢視內部機密內容。"}
+    ],
+    "ans": "C",
+    "exp": "網路型 DLP 雖適合集中監測流經邊界的資料，但面對使用者在本機自行加密的壓縮檔或離網端點傳輸時存在先天盲區（即使加上 TLS 解密代理亦無法解開使用者自設密碼的壓縮檔）。端點型 DLP 能在敏感資料於本機複製、壓縮加密或寫入外接媒體前即檢視明文與安全標籤，與網路型 DLP 及雲端存取安全代理（CASB）形成互補。",
+    "exp_en": "Network DLP monitors egress traffic centrally but cannot inspect locally password-encrypted archives or off-network transfers—even a TLS-inspection proxy strips only transport encryption, leaving password-protected archives opaque. Endpoint DLP inspects files and classification markings on managed devices before local encryption, archiving, or transfer, complementing Network DLP and cloud egress controls such as CASB.",
+    "references": [{"source": "controls", "section": "AC-4: Information Flow Enforcement; SC-7: Boundary Protection; MP-7: Media Use"}, {"source": "pii", "section": "Section 4.3: Technical safeguards for restricting unauthorized PII disclosure"}]
+  },
+  {
+    "id": 2026174,
+    "domain_id": 2,
+    "task_id": "2.3",
+    "topic": "資料管理員與資料所有者的權責區分",
+    "item_type": "role_assignment",
+    "inspiration": ["controller_proc"],
+    "q": "跨國零售集團已指派行銷副總裁擔任客戶資料的資料所有者（Data Owner），負責核准資料分級與業務存取政策。組織同時在營運層指派一名資料管理員（Data Steward）協助客戶資料治理。下列哪項工作最屬於資料管理員的核心職責？",
+    "q_en": "A global retailer assigns its VP of Marketing as Data Owner for customer data to approve classifications and access policy. The organization also designates an operational Data Steward to support customer-data governance. Which task best fits the Data Steward role?",
+    "options": [
+      {"zh": "日常維護資料定義、品質標準與標籤一致性，並向資料所有者回報政策落實異常", "en": "Maintain data definitions, quality rules, and tagging consistency while reporting exceptions to the Data Owner", "why": "資料管理員專注於日常資料字典、品質標準、標記一致性與跨團隊政策落實，並向資料所有者回報例外。"},
+      {"zh": "核准各業務部門對客戶資料的存取申請，並最終裁定該資料集的分級等級與風險胃納", "en": "Approve departmental business access requests to customer data and decide its final classification level and risk appetite", "why": "核准業務存取申請與最終決定資料分級及風險胃納屬於資料所有者的問責，而非資料管理員。"},
+      {"zh": "管理底層儲存陣列的 RAID 組態、磁帶輪替排程與資料庫伺服器的作業系統核心修補", "en": "Administer storage-array RAID configurations, tape rotation schedules, and database server OS kernel patching", "why": "底層基礎設施維運、備份執行與系統修補屬於資料保管者（Data Custodian）的技術操作職責。"},
+      {"zh": "設定客戶資料庫的每日加密備份作業、靜態金鑰輪替與技術存取控制清單的日常變更", "en": "Configure daily encrypted database backups, at-rest key rotation, and routine technical access control list updates", "why": "執行備份排程、加密金鑰維運與技術 ACL 設定屬於資料保管者的日常技術維護職責。"}
+    ],
+    "ans": "A",
+    "exp": "資產與資料治理中各角色職責互補：資料所有者（Data Owner）多為高階業務負責人，對資料分類、存取核准與風險承擔最終問責；資料管理員（Data Steward）負責日常資料品質、中繼資料、分類落實與合規協調；資料保管者（Data Custodian）則執行儲存、備份、加密與存取技術控制。",
+    "exp_en": "Data governance roles are complementary: the Data Owner (typically senior business leadership) holds accountability for classification, access approval, and risk; the Data Steward manages day-to-day data quality, metadata definitions, tagging consistency, and policy alignment; and the Data Custodian executes technical storage, backup, and access controls.",
+    "references": [{"source": "controls", "section": "PM-23: Data Governance Body; AC-2: Account Management (operational access administration roles)"}, {"source": "gdpr", "section": "Article 5(1)-(2): data accuracy, integrity, and accountability principles"}]
+  },
+  {
+    "id": 2026175,
+    "domain_id": 2,
+    "task_id": "2.6",
+    "topic": "權杖化縮小敏感資料合規範圍的前提",
+    "item_type": "architecture_review",
+    "inspiration": ["pseudo_anon"],
+    "q": "電商平台希望大幅縮小須納入支付卡安全稽核範圍的系統，因此決定將訂單與客服系統中的真實信用卡號全面替換為隨機產生的替代權杖（Token），僅在獨立隔離的權杖金庫（Token Vault）中維護權杖與真實卡號的對應關係。若該架構要真正達成縮小合規範圍的目標，下列哪項設計前提最關鍵？",
+    "q_en": "An e-commerce platform wants to reduce its payment-card audit scope by replacing real card numbers in order and support systems with randomly generated tokens, keeping mappings only inside an isolated token vault. Which design condition is most critical for this architecture to genuinely reduce compliance scope?",
+    "options": [
+      {"zh": "讓訂單與客服系統在記憶體中快取還原金鑰，以便客服人員離線快速反查真實卡號", "en": "Cache the de-tokenization key in order and support apps so agents resolve card numbers offline", "why": "若下游系統可直接還原真實卡號，這些系統仍能取得敏感資料，無法縮小合規範圍。"},
+      {"zh": "以無鹽 SHA-256 雜湊演算法直接對卡號計算雜湊作為權杖，便於下游系統跨表比對", "en": "Generate tokens with an unsalted SHA-256 card hash so downstream apps can cross-match records", "why": "卡號空間有限且具固定格式，無鹽雜湊易遭窮舉反推原卡號，並不具備不可反推特性。"},
+      {"zh": "將權杖金庫部署在與訂單系統共用的資料庫執行個體內，以獨立綱要與權限表區隔存取", "en": "Host the token vault in the same database instance as orders, separated by schemas and ACLs", "why": "共用資料庫執行個體未建立強隔離邊界，無法將訂單環境排除於高敏感合規範圍之外。"},
+      {"zh": "權杖須無法由下游系統數學反推原卡號，且權杖金庫須強隔離並嚴格控管還原存取", "en": "Tokens must resist downstream reversal, and the vault must stay isolated with strict de-tokenization", "why": "唯有權杖本身不含可推導原值且還原路徑集中受控於隔離金庫，下游只存權杖的系統才可能降低曝露與合規範圍。"}
+    ],
+    "ans": "D",
+    "exp": "權杖化（Tokenization）透過以不具原始價值的隨機替代值取代敏感資料（如支付卡號），並將對應表鎖在高度隔離的權杖金庫中，來縮小敏感資料流經與儲存的系統範圍。若權杖可由下游推算還原，或下游系統握有還原金鑰／共用未隔離環境，即喪失隔離效益。",
+    "exp_en": "Tokenization reduces exposure and audit scope by substituting sensitive values with non-sensitive placeholders while isolating the mapping inside a hardened token vault. If downstream systems can mathematically reverse tokens, hold de-tokenization keys, or share an unisolated environment with the vault, the scope-reduction benefit collapses.",
+    "references": [{"source": "controls", "section": "SC-28: Protection of Information at Rest; SC-7: Boundary Protection"}, {"source": "pii", "section": "Section 4.3: security controls protecting PII confidentiality"}]
+  },
+  {
+    "id": 2026176,
+    "domain_id": 2,
+    "task_id": "2.3",
+    "topic": "雲端快照與影子備份的資產生命週期納管",
+    "item_type": "evidence_evaluation",
+    "inspiration": ["data_roles"],
+    "q": "某行銷分析專案結束並完成客戶資料刪除驗收，專案主資料庫與正式物件儲存桶皆已清空。然而三個月後安全掃描發現，開發團隊當初進行效能測試時在雲端另行建立的未標記磁碟快照與跨區歸檔複本依然存在，內含兩百萬筆過期客戶個資。此事件最直接暴露哪項資產管理缺口？",
+    "q_en": "After a marketing project closes, its production database and primary object bucket are purged and signed off. Three months later, a security scan uncovers untagged disk snapshots and cross-region archive replicas created during performance testing, still holding two million expired customer records. Which asset-management gap is most directly exposed?",
+    "options": [
+      {"zh": "主資料庫未採客戶自管金鑰加密，使退役刪鑰時無法連帶使所有雲端衍生快照失效", "en": "The primary database lacked customer-managed keys, so key deletion left cloud snapshots valid", "why": "即使強化主資料庫加密，若未納管另行建立的測試快照與跨區歸檔，仍無法確保所有衍生複本隨專案退役一併失效。"},
+      {"zh": "資產清冊與資料銷毀程序遺漏了測試衍生複本、磁碟備份與跨區歸檔資源的追蹤", "en": "Asset inventory and disposal omitted tracking derived copies, test backups, and remote archive resources", "why": "有效資產管理必須涵蓋所有資料存放位置與衍生複本，否則只刪正式庫仍會留下影子資料曝露。"},
+      {"zh": "專案關閉時未要求參與效能測試的外包測試人員重新簽署兩年期保密協議", "en": "Contract testers from performance testing were not asked to sign renewed two-year NDAs at closure", "why": "保密協議不能自動定位或刪除遺留在雲端帳戶中的過期快照與跨區複本。"},
+      {"zh": "專案結束時未即時撤銷開發團隊成員的雲端 IAM 權限與個人存取金鑰", "en": "Development members' cloud IAM permissions and access keys were not revoked at project closure", "why": "撤銷存取權限是必要的專案退場程序，但無法找出或清除已建立的未標記快照與跨區複本；直接缺口在於清冊與銷毀範圍遺漏衍生複本。"}
+    ],
+    "ans": "B",
+    "exp": "雲端環境極易在測試、故障排錯或自動排程中產生磁碟快照、資料庫複製集與跨區歸檔（影子資料）。依資產與資訊生命週期管理原則，所有複本與快照都須標記所有者、分級與保留期限並納入清冊，才能在資料到期或專案退役時徹底清理。",
+    "exp_en": "Cloud environments readily spawn snapshots, test clones, and cross-region archives ('shadow data'). Asset inventory and retention procedures must tag and track every copy and derived snapshot by owner, classification, and lifecycle expiry so disposal covers all locations rather than only the primary database.",
+    "references": [{"source": "controls", "section": "CM-8: System Component Inventory; SI-12: Information Management and Retention"}, {"source": "cloud_def", "section": "Section 2: On-demand self-service and resource-pooling operational implications"}]
+  },
+  {
+    "id": 2026177,
+    "domain_id": 3,
+    "task_id": "3.2",
+    "topic": "Bell-LaPadula 模型禁止向下寫入的機密保護",
+    "item_type": "model_application",
+    "inspiration": ["sec_models"],
+    "q": "某國防研發系統嚴格實施 Bell-LaPadula 強制存取控制模型且未設受信任主體豁免。一名持有「機密（Secret）」安全許可的研究員所執行的程式，正嘗試把讀取到的研究資料直接寫入一個標記為「秘密（Confidential）」的共用檔案。依 Bell-LaPadula 規則，系統應如何處置並基於哪項性質？",
+    "q_en": "A defense research system strictly enforces the Bell-LaPadula mandatory access control model with no trusted-subject exemptions. A process running under a researcher with Secret clearance attempts to write research data it has read directly to a shared file labeled Confidential. Under Bell-LaPadula, how should the system handle this request and under which property?",
+    "options": [
+      {"zh": "拒絕寫入，依星號性質（*-Property／禁止向下寫入）防止高機密資料流入低機密物件", "en": "Deny the write under the *-Property (no write down) to prevent higher-classification data entering a lower object", "why": "Bell-LaPadula 聚焦機密性，禁止高機密主體向低機密物件寫入，防止惡意程式或操作失誤降級外洩機密。"},
+      {"zh": "允許寫入，因「機密（Secret）」安全許可高於「秘密（Confidential）」，主體可向下讀寫", "en": "Allow the write because Secret clearance dominates Confidential, granting downward read and write permissions", "why": "高許可主體可向下讀取，但在嚴格 Bell-LaPadula 模型中不可向下寫入，否則可能把機密寫入低密級檔案。"},
+      {"zh": "允許寫入，因 Bell-LaPadula 聚焦防範低密級主體向上寫入（No Write-Up）污染高密級資料", "en": "Allow the write because Bell-LaPadula focuses on blocking no-write-up contamination from lower-level subjects", "why": "禁止向上寫入屬於 Biba 完整性模型規則，與 Bell-LaPadula 機密性模型的保護目標及方向不同。"},
+      {"zh": "允許寫入，但系統於寫入後自動將目標共用檔案的標籤升格為機密（Secret）以符合密級", "en": "Allow the write while automatically upgrading the shared file's label to Secret afterward to match the source data", "why": "嚴格靜態 Bell-LaPadula 模型在無受信任主體豁免下不以自動升標放行向下寫入，直接寫入已違反星號性質。"}
+    ],
+    "ans": "A",
+    "exp": "Bell-LaPadula 是保護機密性的強制存取控制模型，兩大核心規則為：簡單安全性質（Simple Security Property，禁止向上讀取，No Read-Up）與星號性質（*-Property，禁止向下寫入，No Write-Down）。美國政府機密等級由高至低為最高機密（Top Secret）> 機密（Secret）> 秘密（Confidential）> 非機密（Unclassified），因此 Secret 主體不得向 Confidential 物件寫入。",
+    "exp_en": "Bell-LaPadula is a mandatory confidentiality model built on the Simple Security Property (no read up) and the *-Property (no write down). Because Secret dominates Confidential in the US classification hierarchy, a strict Bell-LaPadula system without trusted-subject exemptions denies a Secret subject writing to a Confidential object to prevent leakage.",
+    "references": [{"source": "controls", "section": "AC-3(3): Mandatory Access Control; AC-4: Information Flow Enforcement"}]
+  },
+  {
+    "id": 2026178,
+    "domain_id": 3,
+    "task_id": "3.2",
+    "topic": "Clark-Wilson 模型的良構交易與商業完整性",
+    "item_type": "model_application",
+    "inspiration": ["sec_models"],
+    "q": "一家商業銀行的核心帳務系統不需要軍事分級標籤，但必須確保任何員工都不能直接修改總帳資料表；所有帳務異動只能透過經審查認證的轉帳應用程式執行，系統須驗證異動前後借貸平衡，並強制由不同人員分別發起與覆核大額交易。哪一種安全模型最貼合此系統的完整性控制設計？",
+    "q_en": "A commercial bank's core ledger does not use military classification labels, yet no employee may edit ledger tables directly. All updates must run through certified transfer programs that preserve double-entry balance, with different personnel initiating and approving large transfers. Which security model best matches this integrity design?",
+    "options": [
+      {"zh": "Bell-LaPadula 模型，透過機密安全等級標籤禁止低許可人員讀取或篡改總帳資料欄位", "en": "Bell-LaPadula model, using hierarchical labels to stop lower-clearance staff reading or altering ledger tables", "why": "Bell-LaPadula 專注機密性與密級標籤，並非透過認證交易程式與職責分離保護商業完整性。"},
+      {"zh": "Biba 嚴格完整性模型，依靠員工與總帳資料表上的高、低完整性標籤規範讀寫方向", "en": "Strict Biba integrity model, relying on high and low integrity labels on employees and ledger tables", "why": "題目強調不靠分級標籤，而是透過認證轉換程序（TP）、良構交易與職責分離維護商業資料完整性。"},
+      {"zh": "Clark-Wilson 模型，透過受限資料項目、認證轉換程序與職責分離維持良構交易", "en": "Clark-Wilson model, enforcing well-formed transactions via certified programs and separation of duties", "why": "Clark-Wilson 專為商業環境設計，以良構交易、認證程式存取三元組與職責分離確保資料始終處於有效狀態。"},
+      {"zh": "Brewer-Nash 模型，依員工先前的帳務查詢紀錄動態封鎖跨部門或競爭客戶的存取", "en": "Brewer-Nash model, dynamically blocking cross-department or competing-client access from access history", "why": "Brewer-Nash 解決跨競爭客戶的利益衝突問題，與銀行內部良構帳務交易完整性目標不同。"}
+    ],
+    "ans": "C",
+    "exp": "Clark-Wilson 模型針對商業與金融系統的完整性需求提出三大核心機制：良構交易（Well-Formed Transactions，使受限資料項目 CDI 僅能透過經驗證的轉換程序 TP 從一個有效狀態轉至另一個有效狀態）、完整性驗證程序（IVP）檢驗資料一致性，以及職責分離防止單一人員舞弊。",
+    "exp_en": "The Clark-Wilson model addresses commercial data integrity through well-formed transactions—requiring subjects to modify Constrained Data Items (CDIs) only through certified Transformation Procedures (TPs)—combined with Integrity Verification Procedures (IVPs) and separation of duties rather than military security labels.",
+    "references": [{"source": "controls", "section": "AC-5: Separation of Duties; SI-7: Software, Firmware, and Information Integrity"}]
+  },
+  {
+    "id": 2026179,
+    "domain_id": 3,
+    "task_id": "3.2",
+    "topic": "Brewer-Nash 模型的動態利益衝突隔離",
+    "item_type": "model_application",
+    "inspiration": ["sec_models"],
+    "q": "一家大型會計師事務所同時為三家互相競爭的航空公司提供財務顧問服務。系統政策規定：任何顧問在尚未選案前，皆可檢視這三家航空公司的任何一家專案資料夾，但一旦該顧問開啟了航空甲的資料後，系統便必須動態禁止其存取航空乙與航空丙的資料，同時仍允許其存取非競爭產業（如醫療業）客戶的專案。哪個安全模型最符合此需求？",
+    "q_en": "A major accounting firm advises three competing airlines. Policy allows any consultant who has not yet accessed airline files to open any one airline's folder, but once the consultant reads Airline A's data, the system must dynamically block access to Airlines B and C while still permitting access to non-competing healthcare clients. Which security model best fits this requirement?",
+    "options": [
+      {"zh": "Biba 完整性模型，透過靜態完整性等級標籤防止航空專案顧問修改醫療業客戶資料", "en": "Biba integrity model using static integrity tiers to prevent airline consultants from altering healthcare data", "why": "靜態完整性標籤無法依據個別顧問過去開啟過的客戶紀錄動態調整競爭同業間的存取限制。"},
+      {"zh": "Brewer-Nash（中國牆）模型，依先前的存取歷史在同一利益衝突類別內動態限制存取", "en": "Brewer-Nash (Chinese Wall) model dynamically blocking competing firms in the same conflict class after access", "why": "Brewer-Nash 專門處理顧問、金融與法律業的利益衝突，存取權限會隨使用者已讀取的資料集動態收斂。"},
+      {"zh": "自主存取控制（DAC）模型，交由各專案資料夾建立者依實務需求維護跨航空客戶存取清單", "en": "Discretionary Access Control (DAC) letting project folder creators manage access lists across airline clients", "why": "DAC 依賴個人自由裁量，無法強制防止跨競爭客戶的利益衝突資訊流通。"},
+      {"zh": "Bell-LaPadula 模型，將三家航空客戶資料標記為相同機密等級並禁止顧問向下寫入檔案", "en": "Bell-LaPadula model labeling all three airlines at one confidentiality tier to block downward writes", "why": "單一統一機密等級無法阻止具備該等級許可的顧問同時讀取三家互相競爭的航空公司機密。"}
+    ],
+    "ans": "B",
+    "exp": "Brewer-Nash 模型（又稱中國牆模型，Chinese Wall Model）結合了強制與動態特性：系統將資料依利益衝突類別（Conflict of Interest Classes）分組，主體最初可選擇存取某類別中的任一公司資料，一旦存取後即動態封鎖同一衝突類別下的其他競爭公司，但仍可存取其他非衝突類別的資料。",
+    "exp_en": "The Brewer-Nash (Chinese Wall) model prevents conflicts of interest by grouping company datasets into conflict-of-interest classes. A subject may initially access any company within a class, after which access to competing companies in that same class is dynamically denied while non-competing classes remain accessible.",
+    "references": [{"source": "controls", "section": "AC-3: Access Enforcement; AC-4: Information Flow Enforcement"}]
+  },
+  {
+    "id": 2026180,
+    "domain_id": 3,
+    "task_id": "3.4",
+    "topic": "硬體安全模組與軟體金鑰庫的保護差異",
+    "item_type": "architecture_review",
+    "inspiration": ["cert_sig"],
+    "q": "企業自建私有公開金鑰基礎設施（PKI），目前將離線根憑證機構（Root CA）與發行中繼 CA 的簽章私鑰以密碼保護的檔案儲存在一般 Linux 伺服器硬碟中。稽核要求該批核心簽章私鑰必須在專用硬體邊界內產生與運算、不得以明文匯出至主機記憶體，且在遭遇實體拆解竄改時能自動歸零（Zeroization）。哪項架構升級最直接滿足要求？",
+    "q_en": "An enterprise private PKI currently stores its offline Root CA and Issuing CA signing private keys in password-protected files on standard Linux disks. Audit requirements mandate generating and using those signing keys inside a dedicated hardware boundary, preventing plaintext export into host memory, and triggering zeroization upon physical tampering. Which upgrade most directly satisfies these requirements?",
+    "options": [
+      {"zh": "導入經 FIPS 140-3 適當等級驗證的硬體安全模組（HSM），於硬體內產生並執行簽章", "en": "Deploy an HSM validated to an appropriate FIPS 140-3 level to generate keys and run signing inside hardware", "why": "符合 FIPS 140-3（如 Level 3）之 HSM 提供防實體竄改偵測與歸零機制，且私鑰不出硬體邊界。"},
+      {"zh": "強化 Linux 密碼短語並將私鑰檔移至僅限 root 讀取的加密分割區，搭配 SELinux 限制", "en": "Strengthen the Linux passphrase and store key files in a root-restricted encrypted volume under SELinux", "why": "軟體檔案在簽章運算時仍須載入主機作業系統記憶體，且一般伺服器不具備防實體竄改歸零能力。"},
+      {"zh": "將 CA 私鑰以 M-of-N 秘密分享拆存於多支加密硬體隨身碟，簽章時於離線主機重組載入", "en": "Split the CA private keys via M-of-N secret sharing across encrypted USB tokens, reassembling them on an offline host", "why": "秘密分享可防單人濫用，但重組簽章時私鑰仍載入一般主機記憶體，且缺乏受驗證的硬體防竄改歸零邊界。"},
+      {"zh": "將 CA 伺服器維持實體離線，以全磁碟加密保護私鑰並置於具門禁紀錄的上鎖機櫃中", "en": "Keep the CA servers physically offline with full-disk encryption inside an access-logged locked cabinet", "why": "實體離線與門禁能降低曝露，但簽章時私鑰仍會解密進主機記憶體，也沒有受驗證的防竄改歸零機制。"}
+    ],
+    "ans": "A",
+    "exp": "軟體金鑰庫在執行簽章時通常會將明文私鑰解密至一般作業系統記憶體中，難以抵禦高權限記憶體傾印與實體主機竊取。依 FIPS 140-3 與 NIST SP 800-57 Part 1 Rev.5，高價值 CA 簽章私鑰應由經過適當等級驗證的硬體安全模組（HSM）保護，確保金鑰在硬體邊界內產生與使用，並於偵測到實體入侵時觸發歸零。",
+    "exp_en": "Software keystores decrypt private keys into general OS memory during signing and lack physical tamper response. Under FIPS 140-3 and NIST SP 800-57 Part 1 Rev.5, high-value CA signing keys should reside in an HSM validated to an appropriate security level (such as Level 3) so keys remain non-exportable inside the hardware boundary and zeroize upon physical tampering.",
+    "references": [{"source": "fips140_3", "section": "Section 4: Security levels, cryptographic module boundaries, and physical security/zeroization"}, {"source": "keymgmt", "section": "Section 5.3 and Section 6.2: key generation, cryptographic module protection, and private signing key storage"}]
+  }
+]

@@ -1,0 +1,202 @@
+[
+  {
+    "id": 2026151,
+    "domain_id": 1,
+    "task_id": "1.1",
+    "topic": "道德守則準則的優先順序",
+    "item_type": "rule_interpretation",
+    "inspiration": ["ethics_canons"],
+    "q": "一名持有 ISC2 認證的顧問在評估公用事業供水控制系統時，發現可讓未授權人員遠端操縱淨水投藥量的重大弱點。主管因擔心延誤驗收並失去續約，指示顧問不要將此弱點寫入報告。依 ISC2 道德守則，顧問最應如何處理？",
+    "q_en": "An ISC2-certified consultant assessing a public water-utility control system discovers a critical vulnerability allowing unauthorized remote manipulation of water-treatment chemical dosing. Concerned about delaying acceptance and losing contract renewal, the manager instructs the consultant to omit the finding from the report. Under the ISC2 Code of Ethics, what should the consultant do?",
+    "options": [
+      {"zh": "先依主管要求提交刪除該弱點的報告完成驗收，再於私下口頭提醒客戶維運團隊處理", "en": "Submit the redacted report omitting the flaw to finish acceptance, then privately warn the client operations team verbally", "why": "從正式交付報告中刪去重大公共安全弱點，即便私下口頭提醒，仍危及社會大眾且違反誠信與正當行事。"},
+      {"zh": "優先保護社會大眾、公共利益與關鍵基礎設施，拒絕隱瞞並將該弱點寫入正式報告", "en": "Prioritize protecting society, the common good, and critical infrastructure by refusing to omit the finding", "why": "ISC2 道德守則將保護社會、公共利益、公眾信任與基礎設施列為最優先準則，高於雇主指示或商業合約考量。"},
+      {"zh": "請主管要求客戶簽署風險接受聲明，並將該弱點延後至下期合約再納入正式評估報告", "en": "Ask the manager to obtain a client risk-acceptance waiver and defer reporting the flaw to the next contract cycle", "why": "商業免責聲明或延後揭露無法解除公共飲水安全與關鍵基礎設施面臨的迫切威脅。"},
+      {"zh": "以書面留存向主管的風險回報紀錄後，依上級正式指示自交付報告中移除該項發現", "en": "Document the risk escalation to the manager in writing, then remove the finding from the deliverable as instructed", "why": "對雇主或上級的服從（第三準則）次於保護社會與基礎設施（第一準則），書面留存紀錄不能正當化蓄意隱瞞。"}
+    ],
+    "ans": "B",
+    "exp": "ISC2 道德守則四項準則有明確優先順序：首要為保護社會、公共利益、必要的公眾信任與基礎設施，其次依序為誠實公正守法行事、對委託人提供勤勉勝任服務，以及促進並保護專業。當商業利益或上級指示與公共安全衝突時，第一準則優先。",
+    "exp_en": "The four ISC2 Code of Ethics canons are ordered by priority: first, protect society, the common good, necessary public trust and confidence, and the infrastructure; followed by acting honorably and legally, providing diligent and competent service to principals, and advancing and protecting the profession. When commercial pressure or a supervisor's instruction conflicts with public safety, the first canon governs.",
+    "references": [{"source": "ethics", "section": "Code of Ethics Canons: Canon 1 (Protect society, the common good, necessary public trust and confidence, and the infrastructure)"}]
+  },
+  {
+    "id": 2026152,
+    "domain_id": 1,
+    "task_id": "1.1",
+    "topic": "專業能力邊界與誠實揭露",
+    "item_type": "role_assignment",
+    "inspiration": ["ethics_draft"],
+    "q": "一位專長於企業雲端網站安全的資安顧問，收到客戶邀請獨自負責核電廠工業控制系統的安全架構簽核。該顧問過去從未接觸過工控協定與安全儀表系統，亦無足夠時間在簽核前取得所需資格。哪項做法最符合專業道德要求？",
+    "q_en": "A security consultant specializing in enterprise cloud web applications is invited to independently sign off on a nuclear power plant's industrial control system security architecture. The consultant has never worked with industrial protocols or safety instrumented systems and lacks time to become qualified before sign-off. Which action best aligns with professional ethics?",
+    "options": [
+      {"zh": "先承接架構簽核以維繫專案時程，並於審查期間安排密集自學工控協定與相關標準", "en": "Accept the sign-off to keep the project on schedule while rapidly self-studying industrial protocols and standards", "why": "短期自學無法在簽核前建立核電安全系統所需的實務勝任能力，貿然簽核違反勤勉勝任服務準則。"},
+      {"zh": "照常承接專案並在報告附註限制條款，聲明本次簽核係以一般資訊安全觀點評估", "en": "Accept the engagement and include a scope disclaimer stating the sign-off reflects general IT security views", "why": "免責聲明無法彌補關鍵工控安全架構評估的能力缺口，也不足以對委託人與社會負責。"},
+      {"zh": "先針對自己熟悉的企業網路邊界與身分控管完成簽核，將工控儀表區段標記為待補", "en": "Sign off on familiar enterprise network and identity controls while marking safety-instrumented sections as pending", "why": "簽核核電廠整體工控安全架構卻略過最核心的安全儀表風險，仍屬超出勝任範圍的不當承作。"},
+      {"zh": "向客戶誠實揭露能力邊界，婉拒獨自簽核並建議由具備工控專長的合格團隊承辦", "en": "Candidly disclose competence limits, decline sole sign-off, and recommend qualified industrial-control specialists", "why": "誠實說明能力限制並避免承作超出專業範圍的高風險簽核，符合誠信行事與提供勝任服務的道德準則。"}
+    ],
+    "ans": "D",
+    "exp": "ISC2 道德守則要求專業人員誠實負責行事，並對委託人提供勤勉且勝任的服務。承接超出自身專業領域的關鍵安全評估而不揭露能力限制，既危害委託人與公眾安全，也損害資安專業公信力。",
+    "exp_en": "The ISC2 Code of Ethics requires acting honestly and responsibly and providing diligent and competent service to principals. Accepting a critical assessment outside one's competence without disclosure endangers principals and society while undermining professional trust.",
+    "references": [{"source": "ethics", "section": "Code of Ethics Canons: Canon 2 (Act honorably, honestly, justly, responsibly, and legally) and Canon 3 (Provide diligent and competent service to principals)"}]
+  },
+  {
+    "id": 2026153,
+    "domain_id": 1,
+    "task_id": "1.3",
+    "topic": "高階管理層的風險問責與授權界線",
+    "item_type": "role_assignment",
+    "inspiration": ["governance_gap"],
+    "q": "某核心交易平台在套用安全修補前出現相容性問題，若暫緩修補，其風險評級將超出董事會核定的組織風險容忍度。系統管理員認為自己最了解主機狀況，提議由他直接簽署風險接受書讓系統繼續上線。安全經理最應如何回應？",
+    "q_en": "A core trading platform encounters compatibility issues with a security patch, and deferring the patch leaves risk above the board-approved risk tolerance. Believing they know the hosts best, a system administrator proposes signing the risk acceptance themselves so the platform stays live. How should the security manager respond?",
+    "options": [
+      {"zh": "由管理員提出技術影響與補償方案，交由經授權的高階管理層決定是否接受風險", "en": "Have the administrator supply technical impacts and compensating options so senior leadership decides risk acceptance", "why": "技術人員負責分析與執行，但超出容忍度的業務風險最終問責歸屬高階管理層或授權風險所有者。"},
+      {"zh": "請系統管理員檢附相容測試佐證，授權其簽署一季暫時風險接受書", "en": "Have the admin attach test and monitoring evidence to sign a one-quarter temporary risk acceptance", "why": "技術佐證與短期期限都不能賦予系統管理員承擔超標企業業務風險的治理授權。"},
+      {"zh": "由安全經理檢視補償控制後代簽風險接受書，維持原定平台上線時程", "en": "Have the security manager review compensating controls and sign risk acceptance to keep launch on track", "why": "安全經理的角色是提供風險建議與協調，而非越權承擔屬於業務高層的最終風險決定。"},
+      {"zh": "由營運主管與管理員循變更流程聯名簽核，將延後修補列為一般例外", "en": "Have operations and the admin co-sign via standard change control, logging deferral as a routine exception", "why": "將超標風險包裝為一般變更會繞過治理監督，無法建立合法的風險問責。"}
+    ],
+    "ans": "A",
+    "exp": "在安全治理中，執行工作可以委派，但對業務風險的最終可歸責性（accountability）始終屬於高階管理層與經授權的風險所有者。技術團隊應提供客觀風險與補償選項，而非自行批准超出核定容忍度的風險。",
+    "exp_en": "In security governance, operational execution can be delegated, but ultimate accountability for business risk remains with senior management and authorized risk owners. Technical staff supply objective impact data and compensating options rather than unilaterally approving above-tolerance risk.",
+    "references": [{"source": "csf2", "section": "GV.RM-02 and GV.RR-01: organizational risk tolerance and leadership accountability"}]
+  },
+  {
+    "id": 2026154,
+    "domain_id": 1,
+    "task_id": "1.3",
+    "topic": "RMF 系統分類與業務衝擊分析的差異",
+    "item_type": "evidence_evaluation",
+    "inspiration": ["rmf_bia"],
+    "q": "新系統導入 NIST 風險管理框架（RMF）時，專案團隊已針對營運持續完成業務衝擊分析（BIA），內容著重系統停機後的營收損失與復原優先順序。專案經理主張不需再執行 RMF 的分類（Categorize）步驟。安全架構師最應指出哪項缺口？",
+    "q_en": "While applying the NIST Risk Management Framework (RMF) to a new system, a project team completes a business continuity BIA focused on downtime revenue loss and recovery priority. The project manager argues the RMF Categorize step is no longer needed. Which gap should the security architect identify?",
+    "options": [
+      {"zh": "BIA 已界定系統停機時間要求，再補列系統邊界與網路拓撲圖即構成完整 RMF 分類", "en": "Because the BIA defines downtime requirements, adding system boundaries and network diagrams completes RMF Categorize", "why": "系統邊界與拓撲無法取代對各資訊類型在機密性、完整性與可用性三面向之衝擊等級判定。"},
+      {"zh": "RMF 分類主要用於法規備查報告，系統應採用的安全控制基準可改依年度弱點掃描決定", "en": "RMF Categorize serves regulatory documentation, while baseline security controls can be chosen from annual vulnerability scans", "why": "系統分類結果正是後續 RMF Select 步驟決定初始安全控制基準的核心依據，不能由掃描取代。"},
+      {"zh": "BIA 側重營運中斷與復原排序，仍須以 RMF 分類判定資訊類型及機密、完整、可用衝擊等級", "en": "The BIA addresses downtime recovery, while RMF Categorize defines information types and CIA impact levels", "why": "兩者雖可互為輸入，但 BIA 未必完整判定資訊機密性與完整性衝擊及整體安全分類以支援控制選取。"},
+      {"zh": "RMF 分類宜待系統完成測試並取得上線授權後執行，才能納入實際弱點評級決定安全等級", "en": "RMF Categorize should occur after system testing and authorization so actual vulnerability findings set the impact level", "why": "分類屬於系統生命週期早期步驟，目的在於決定應實作的安全控制，而非上線後才補定。"}
+    ],
+    "ans": "C",
+    "exp": "業務衝擊分析（BIA）與 RMF Categorize 目標不同：BIA 評估營運中斷的財務與作業影響以支援營運持續與復原目標；NIST SP 800-37 Rev.2 的 Categorize 步驟則依資訊類型對組織運作、資產與個人在機密性、完整性、可用性上的不利影響決定系統分類，作為後續選取控制基準的依據。",
+    "exp_en": "A BIA and RMF Categorize serve distinct purposes: a BIA evaluates disruption impacts to guide continuity and recovery priorities, whereas NIST SP 800-37 Rev.2 Categorize classifies the system and its information types across confidentiality, integrity, and availability impacts to inform baseline control selection.",
+    "references": [{"source": "rmf", "section": "Section 3.2, Categorize Step (Task C-2: Security Categorization)"}]
+  },
+  {
+    "id": 2026155,
+    "domain_id": 1,
+    "task_id": "1.4",
+    "topic": "GDPR 資料外洩通報的時限與分階段原則",
+    "item_type": "rule_interpretation",
+    "inspiration": ["gdpr_rules"],
+    "q": "身為 GDPR 資料控制者的企業，於週一上午確認一組含歐盟客戶未加密財務與身分資料的資料庫遭未授權存取外洩，且對當事人權利與自由具高度風險。鑑識團隊估計完整根因調查尚需兩週。依 GDPR 規定，企業最應如何處理向監管機關的通報？",
+    "q_en": "Acting as a GDPR data controller, an organization confirms on Monday morning that an unencrypted database of EU customer financial and identity records was exfiltrated, posing high risk to individuals' rights and freedoms. Forensics estimates two weeks for complete root-cause analysis. Under the GDPR, how should the controller handle supervisory-authority notification?",
+    "options": [
+      {"zh": "待兩週後鑑識結案並確認全部受影響欄位，再提交完整正式通報以確保資訊精確無誤", "en": "Wait two weeks until forensics confirms every affected field, then submit one complete, accurate report", "why": "GDPR 不允許為等待完整調查結案而任意延後超過 72 小時通報。"},
+      {"zh": "知悉後無不當延遲且可行時於 72 小時內先通報監管機關，後續調查進展再分階段補充", "en": "Notify the supervisory authority without undue delay and within 72 hours where feasible, providing details in phases", "why": "GDPR 第 33 條明定 72 小時原則，並允許資訊無法一次齊備時分階段補充，不應因調查未畢而遲報。"},
+      {"zh": "先通知受影響客戶並提供信用監測服務，待釐清是否引發客訴與損失後再向監管機關呈報", "en": "Notify affected customers with credit monitoring first, and report to the authority once complaints or losses appear", "why": "對當事人通知（第 34 條）與對監管機關通報（第 33 條）屬獨立義務，不能互相取代或延後。"},
+      {"zh": "由負責託管該資料庫的雲端主機代管商向監管機關呈報，企業則專注配合內部鑑識善後", "en": "Have the cloud hosting provider submit the supervisory notification while the enterprise focuses on internal remediation", "why": "向監管機關通報是資料控制者的法定義務；處理者係依第 33(2) 條向控制者通報，不能代替控制者卸責。"}
+    ],
+    "ans": "B",
+    "exp": "GDPR 第 33 條要求資料控制者在知悉個人資料外洩後，除非該外洩不太可能對自然人權利與自由造成風險，否則應無不當延遲且可行時於 72 小時內通報監管機關；若同時無法提供全部資訊，可依第 33(4) 條分階段補充。本題亦涉及高風險情形下依第 34 條通知當事人的義務。",
+    "exp_en": "GDPR Article 33 requires controllers to notify the supervisory authority without undue delay and, where feasible, within 72 hours of becoming aware of a personal data breach unless it is unlikely to result in a risk to individuals' rights and freedoms. Article 33(4) explicitly permits phased reporting when full details are not yet available. Because the breach is high risk, Article 34 also requires communicating it to affected data subjects without undue delay.",
+    "references": [{"source": "gdpr", "section": "Article 33(1) and 33(4): Notification of a personal data breach to the supervisory authority"}]
+  },
+  {
+    "id": 2026156,
+    "domain_id": 1,
+    "task_id": "1.5",
+    "topic": "行政調查轉移刑事執法時的證據邊界",
+    "item_type": "constraint_analysis",
+    "inspiration": ["manager_tech"],
+    "q": "內部稽核原依公司紀律程序針對員工濫用系統權限進行行政調查，過程中意外發現該員工涉嫌勾結外部集團竄改匯款帳號並涉及重大詐欺罪嫌。公司決定評估移送執法機關。此刻安全團隊最應注意哪項限制？",
+    "q_en": "During an internal administrative investigation into employee privilege misuse, auditors uncover apparent collusion with an external group to alter wire-transfer accounts in a major fraud scheme. The company plans to evaluate referring the case to law enforcement. Which constraint should the security team prioritize now?",
+    "options": [
+      {"zh": "立即協調法務部門，在合法授權邊界內保全原始證據與保管鏈，避免未受控系統變更", "en": "Coordinate with legal counsel to preserve original evidence and chain of custody within legal bounds, avoiding uncontrolled changes", "why": "刑事調查對證據可採性、合法取得與排除合理懷疑標準遠高於內部行政查核，不當處置可能損及後續司法程序。"},
+      {"zh": "先由資訊團隊以管理員權限檢視該員公司配發與個人同步雲端信箱，加速蒐集詐欺佐證", "en": "Have IT administrators inspect both corporate and synced personal cloud mailboxes immediately to accelerate evidence gathering", "why": "越權存取個人私人帳號與資料可能違反隱私法律並導致證據遭排除或引發法律責任。"},
+      {"zh": "先依內部紀律標準完成解僱並重製工作站以遏止風險，將稽核摘要報告移交警方接手", "en": "Terminate the employee under internal disciplinary standards, reimage the workstation for containment, and send a summary to police", "why": "重製工作站會銷毀潛在關鍵原始數位證據，破壞執法機關的刑事調查基礎。"},
+      {"zh": "為爭取時效先由安全分析師向警方報案並提供原始交易資料庫匯出檔，事後再知會法務", "en": "Have the security analyst notify police directly and export raw transaction database records first, informing legal afterward", "why": "向外部移交大量資料與移送執法須經法務與管理層授權，以符合法定程序、保管鏈與個資保護規定。"}
+    ],
+    "ans": "A",
+    "exp": "行政、民事與刑事調查在舉證標準、法定程序與權限上顯著不同。當內部行政調查發現潛在犯罪事實並評估移交執法時，應立即協調法務，嚴格保全原始數位證據與保管鏈，並在合法授權界線內行動，避免破壞證據完整性或逾越權限。",
+    "exp_en": "Administrative, civil, and criminal investigations differ significantly in evidentiary standards, legal process, and authority. When an internal inquiry uncovers potential criminal activity for possible law-enforcement referral, coordinate with legal counsel, preserve original evidence and chain of custody, and act strictly within authorized legal bounds.",
+    "references": [{"source": "forensics", "section": "Section 2.3: Interactions with Other Teams (legal advisors); Section 3.1: Data Collection and evidence preservation"}, {"source": "controls", "section": "IR-4 and AU-9: incident handling and protection of audit information"}]
+  },
+  {
+    "id": 2026157,
+    "domain_id": 1,
+    "task_id": "1.6",
+    "topic": "安全標準與指引的強制性分工",
+    "item_type": "control_selection",
+    "inspiration": ["governance_gap"],
+    "q": "跨國企業的安全政策要求「所有對外傳輸的機密資料必須加密」。資訊安全委員會現在需要規定全集團必須強制遵守的最低 TLS 版本與核准演算法清單，同時另提供不同雲端平台上如何選擇金鑰管理架構的彈性參考建議。哪種文件組合最符合治理分層？",
+    "q_en": "A global enterprise policy states that all confidential data transmitted externally must be encrypted. The security committee now needs to mandate a minimum TLS version and approved cipher list across all subsidiaries while also offering flexible recommendations for choosing key-management architectures across cloud platforms. Which document pairing best fits governance layering?",
+    "options": [
+      {"zh": "將最低 TLS 版本與核准演算法列為建議指引，並將雲端金鑰架構建議發布為強制標準", "en": "Publish minimum TLS versions and approved ciphers as a guideline, and issue the cloud key-architecture advice as a mandatory standard", "why": "強制力方向顛倒，會導致底線加密要求失去約束力而讓架構建議過度僵化。"},
+      {"zh": "將具體 TLS 版本清單與雲端架構建議一併寫入高階安全政策，交由董事會隨技術演進修訂", "en": "Incorporate technical TLS version lists and cloud architecture advice into corporate policy for board revision as technology evolves", "why": "將易變技術清單與參考建議塞入高階政策，會使治理文件臃腫且維護遲緩。"},
+      {"zh": "將兩項要求合併發布為逐步操作程序，要求各子公司統一採用同一套雲端金鑰設定指令", "en": "Combine both requirements into a step-by-step operating procedure requiring subsidiaries to run identical cloud key-setup commands", "why": "程序針對特定任務的執行步驟，不適合同時承載全集團強制規格與跨平台彈性建議。"},
+      {"zh": "將最低 TLS 版本與核准演算法訂為強制標準，並將雲端金鑰架構建議訂為參考指引", "en": "Establish the minimum TLS version and approved ciphers as a mandatory standard, and cloud key advice as a guideline", "why": "標準（Standard）界定可稽核的強制技術要求，指引（Guideline）則提供非強制性的實務建議。"}
+    ],
+    "ans": "D",
+    "exp": "安全治理文件各司其職：政策（Policy）確立高階原則與權責；標準（Standard）定義必須遵守的具體強制規格；程序（Procedure）提供逐步操作方法；指引（Guideline）則為非強制性的最佳實務建議，幫助團隊在遵循標準時因應不同環境彈性選擇。",
+    "exp_en": "Governance documents serve distinct roles: policies set high-level intent and accountability; standards establish mandatory, auditable specifications; procedures define step-by-step execution; and guidelines offer non-mandatory recommendations to support flexible implementation across diverse environments.",
+    "references": [{"source": "controls", "section": "PL-1 and SC-1: policy and procedures (supporting governance documentation)"}, {"source": "tls_bcp", "section": "Section 3.1 and Section 4: protocol version and cipher suite standards"}]
+  },
+  {
+    "id": 2026158,
+    "domain_id": 1,
+    "task_id": "1.7",
+    "topic": "併購後的業務衝擊分析更新",
+    "item_type": "process_sequence",
+    "inspiration": ["mtd_rto"],
+    "q": "一家零售集團剛併購另一家擁有高營收即時線上支付系統的電商公司。整合初期，IT 團隊直接沿用母公司去年的災難復原清單，結果把新併購的支付系統排在最後復原梯隊。在調整備援投資與復原順序前，管理者最應先啟動哪項工作？",
+    "q_en": "A retail group acquires an e-commerce firm operating a high-revenue real-time payment platform. Early in integration, IT reuses the parent company's prior-year disaster recovery list, placing the acquired payment platform in the lowest recovery tier. Before adjusting backup investments and recovery order, which activity should management initiate first?",
+    "options": [
+      {"zh": "立即為新併購的支付系統簽訂最高規格異地熱站合約，再補辦後續營運衝擊評估文件", "en": "Sign a top-tier off-site hot-site contract for the acquired payment system immediately, and document business impacts afterward", "why": "未先確認經核准的業務容忍時間與相依性便投入高價熱站，可能導致過度投資或遺漏相依系統。"},
+      {"zh": "直接將該支付系統移至復原清單第一位，未檢視其他既有核心系統的資源需求與相依性", "en": "Move the payment system directly to first priority on the list without reviewing resource needs or dependencies of existing systems", "why": "未經整體業務影響與資源相依性評估便手動插隊，可能排擠其他關鍵法遵或安全功能。"},
+      {"zh": "更新涵蓋併購業務的業務衝擊分析（BIA），重新核定關鍵功能、相依性與復原優先順序", "en": "Update the combined Business Impact Analysis (BIA) to confirm critical functions, dependencies, and recovery order", "why": "重大組織變更（如併購）會改變關鍵業務流程與衝擊排序，應先透過 BIA 建立經業務負責人核定的復原依據。"},
+      {"zh": "先執行一次跨子公司容錯切換演練，並以演練中還原耗時最長的系統作為最優先復原項目", "en": "Run a joint failover exercise first and assign top recovery priority to whichever system takes longest to restore technically", "why": "系統技術還原耗時長短不等於業務停機衝擊大小，演練無法取代 BIA 的優先排序決策。"}
+    ],
+    "ans": "C",
+    "exp": "依 NIST SP 800-34 Rev.1，業務衝擊分析（BIA）應隨重大業務或系統變動而更新。併購新增核心營收與外部相依性時，須由業務與技術團隊共同重新識別關鍵功能、停機衝擊、最大可容忍中斷時間、相依性與復原優先順序，再據以規劃復原策略與資源。",
+    "exp_en": "Under NIST SP 800-34 Rev.1, the Business Impact Analysis (BIA) must be updated after major organizational or system changes. Following an acquisition, business and IT stakeholders must reassess critical functions, outage impacts, maximum tolerable downtime, dependencies, and recovery priorities before committing recovery resources.",
+    "references": [{"source": "continuity", "section": "Section 3.2: Conduct the Business Impact Analysis (BIA); Section 3.6: Plan Maintenance"}]
+  },
+  {
+    "id": 2026159,
+    "domain_id": 2,
+    "task_id": "2.4",
+    "topic": "資料處理者逾越授權目的的角色轉變",
+    "item_type": "role_assignment",
+    "inspiration": ["data_roles"],
+    "q": "一家歐盟企業委託雲端薪資代管商依契約書面指示計算並發放員工薪資。事後稽核發現，該代管商未經企業同意，擅自將客戶員工的薪資與年齡資料匯入自家商用薪資分析模型並對外販售產業報告。依 GDPR，該代管商在販售分析報告的行為中屬於何種角色？",
+    "q_en": "An EU company contracts a cloud payroll provider to calculate and disburse salaries strictly under documented instructions. An audit later reveals that without authorization, the provider fed employee salary and age records into its own commercial analytics model to sell industry reports. Under the GDPR, what role does the provider assume for that analytics activity?",
+    "options": [
+      {"zh": "就其擅自決定目的之該項處理，代管商被視為資料控制者並須負相應法律責任", "en": "For that unauthorized self-determined processing, the provider becomes a controller with corresponding duties", "why": "GDPR 第 28(10) 條明定，處理者若違反規定自行決定處理目的與方式，就該處理視為資料控制者。"},
+      {"zh": "代管商仍屬受託資料處理者，違規責任與監管裁罰依法由原歐盟企業單獨承擔", "en": "The provider remains a data processor, leaving regulatory fines and unlawful-processing liability with the EU employer", "why": "處理者擅自將資料用於自身商業目的已超出受託指示，無法繼續以單純處理者身分免責。"},
+      {"zh": "因分析報告係以彙總統計呈現，代管商在該用途上轉為不受 GDPR 規範之第三方", "en": "Because the reports present aggregated statistics, the provider acts as a third party outside GDPR obligations for that use", "why": "未經合法依據擅自將個人資料投入自有模型訓練，仍屬受 GDPR 約束的違法個人資料處理。"},
+      {"zh": "若代管商與原企業事後補簽保密協議，該分析用途即可視為原合約授權的附帶處理", "en": "If the provider signs a retroactive NDA with the employer, the analytics use counts as authorized incidental processing", "why": "保密協議無法溯及既往建立 GDPR 第 6 條所需的合法處理依據與告知義務。"}
+    ],
+    "ans": "A",
+    "exp": "GDPR 明確區分資料控制者（決定個人資料處理之目的與方式）與資料處理者（僅依控制者書面指示處理）。依 GDPR 第 28(10) 條，若處理者逾越契約指示、自行決定將資料用於自身目的（如商業分析產品），則就該項處理被視為資料控制者並承擔獨立責任。",
+    "exp_en": "The GDPR distinguishes controllers (who determine the purposes and means of processing) from processors (who act only on documented controller instructions). Under Article 28(10), if a processor infringes the Regulation by determining the purposes and means of processing itself, it is considered a controller in respect of that processing.",
+    "references": [{"source": "gdpr", "section": "Article 4(7)-(8): Definitions of controller and processor; Article 28(10): Processor acting as controller"}]
+  },
+  {
+    "id": 2026160,
+    "domain_id": 2,
+    "task_id": "2.6",
+    "topic": "假名化資料仍受個資法規約束",
+    "item_type": "assurance_limits",
+    "inspiration": ["pseudo_anon"],
+    "q": "分析團隊將歐盟客戶的電子郵件與電話以組織持有的秘密金鑰計算 HMAC 替換為代碼，並將對照表分開存放於受控資料庫。專案主管因此認定該分析資料集已完全匿名化，可直接免除 GDPR 的個資保護與跨境傳輸限制。哪項判斷最正確？",
+    "q_en": "An analytics team replaces EU customer emails and phone numbers with keyed HMAC codes while keeping a lookup table in a separate controlled database. The project lead concludes the analytics dataset is fully anonymized and exempt from GDPR safeguards and cross-border transfer rules. Which conclusion is most accurate?",
+    "options": [
+      {"zh": "若對照表交由另一獨立部門控管且不對外分享，該分析資料集在 GDPR 下即屬不可逆匿名資料", "en": "When another independent department guards the lookup table, the analytics dataset qualifies as irreversible anonymous data under GDPR", "why": "即便分部門控管，結合另行保存的額外資訊仍可歸屬至特定自然人，故仍屬假名化而非匿名化。"},
+      {"zh": "以密碼學 HMAC 取代電子郵件與電話等直接識別欄，即已永久消除個人識別性並免除跨境評估", "en": "Replacing direct identifiers such as email and phone with keyed HMAC permanently removes identifiability and waives transfer review", "why": "金鑰雜湊與對照表仍允許在持有金鑰或對照表時重新連結至特定個人。"},
+      {"zh": "在資料分享契約中加入禁止接收者反推身分的條款，即可使該資料集在法規上視同匿名化資料", "en": "Adding a contract clause forbidding recipients from reidentifying records legally converts the dataset into anonymous data", "why": "契約禁止可作為輔助治理控制，但不改變技術上仍可連結回個人的假名化性質。"},
+      {"zh": "此做法屬假名化而非匿名化，因結合另存資訊仍可識別個人，資料集仍受 GDPR 規範", "en": "This technique is pseudonymization rather than anonymization, so the dataset remains personal data regulated by the GDPR", "why": "GDPR 第 4(5) 條與前言第 26 點明確指出，假名化雖有助降低風險，但仍屬可識別個人資料。"}
+    ],
+    "ans": "D",
+    "exp": "假名化（Pseudonymization）是指在不使用分開保存的額外資訊（如金鑰或對照表）下無法歸屬特定當事人的處理，屬於降低風險的安全與隱私保護措施；但在 GDPR 下假名化資料仍屬於個人資料，必須遵循合法性、保護控制與跨境傳輸規範，與不可逆的匿名化不同。",
+    "exp_en": "Pseudonymization replaces identifiers so records cannot be attributed to a specific person without separately held additional information (such as keys or lookup tables). It is a valuable risk-reduction safeguard, but under GDPR Article 4(5) and Recital 26, pseudonymized data remains personal data subject to GDPR obligations, unlike truly anonymous information.",
+    "references": [{"source": "gdpr", "section": "Article 4(5): Definition of pseudonymisation; Recital 26: Pseudonymised data remains personal data"}, {"source": "deidentify", "section": "Section 3: Pseudonymization and re-identification risk"}]
+  }
+]

@@ -1,0 +1,202 @@
+[
+  {
+    "id": 2026181,
+    "domain_id": 3,
+    "task_id": "3.6",
+    "topic": "OCSP 軟失效盲點與 OCSP 裝訂機制",
+    "item_type": "failure_diagnosis",
+    "inspiration": ["cert_sig"],
+    "q": "企業網站依賴用戶端瀏覽器在建立 TLS 連線時直接即時查詢憑證機構（CA）的 OCSP 回應器以確認憑證未遭撤銷。安全評估指出兩個問題：攻擊者可藉阻斷用戶端至 OCSP 伺服器的連線，誘使採軟失效（Soft-Fail）策略的用戶端照常放行已撤銷憑證；同時即時查詢也會將使用者的造訪站台暴露給外部 CA。哪項機制最直接同時緩解這兩項問題？",
+    "q_en": "A corporate website relies on browsers querying the CA's OCSP responder directly during TLS handshakes. Reviewers note two flaws: an attacker can block OCSP reachability so soft-fail clients still accept a revoked certificate, and live lookups expose users' visited sites to the CA. Which mechanism most directly mitigates both issues?",
+    "options": [
+      {"zh": "將用戶端改為硬失效（Hard-Fail）策略，即時直連 CA 的 OCSP 回應器，查無狀態即中斷連線", "en": "Switch clients to hard-fail mode querying the CA OCSP responder directly and aborting on lookup failures", "why": "硬失效可防止阻斷式軟失效繞過，但用戶端仍直連 CA 洩露造訪紀錄，且 OCSP 回應器故障會造成大範圍斷線，僅解決一項問題。"},
+      {"zh": "要求用戶端於每次連線前下載完整憑證撤銷清冊（CRL）並維持既有軟失效策略以兼顧可用性", "en": "Have clients fetch full Certificate Revocation Lists (CRLs) before handshakes while keeping soft-fail", "why": "軟失效模式下攻擊者仍可阻斷 CRL 下載使撤銷檢查被跳過，且每次下載完整 CRL 會增加連線延遲。"},
+      {"zh": "啟用伺服器端 OCSP 裝訂傳送簽章狀態，並搭配 Must-Staple 等強制撤銷政策", "en": "Enable server-side OCSP Stapling for signed status responses, paired with Must-Staple or equivalent strict policy", "why": "由伺服器取得 CA 簽章狀態並於交握中送交用戶端，消除用戶端直連 CA 的隱私外洩；搭配 Must-Staple 使缺少裝訂回應時硬失效，才能阻止阻斷式軟失效攻擊。"},
+      {"zh": "於企業邊界部署內部 OCSP 快取代理，但維持用戶端直接向外查詢且採預設軟失效模式", "en": "Deploy an internal OCSP caching proxy at egress while keeping direct client lookups and soft-fail mode", "why": "外部訪客不在企業邊界內仍會直連 CA 暴露造訪紀錄，且預設軟失效策略依舊會被阻斷攻擊繞過。"}
+    ],
+    "ans": "C",
+    "exp": "傳統用戶端即時 OCSP 查詢存在可用性相依（誘發軟失效跳過驗證）與隱私外洩（CA 可見用戶端造訪目標）等缺陷。透過 OCSP 裝訂（OCSP Stapling，RFC 6066 第 8 節 TLS Certificate Status Request 擴充），由伺服器取得具時效且由授權回應器簽章的 OCSP 回應並在 TLS 交握時送給用戶端驗證；搭配明確撤銷政策（如 RFC 7633 Must-Staple 或短效憑證）方能使缺少裝訂回應時硬失效，阻止阻斷式軟失效繞過。",
+    "exp_en": "Direct client-to-CA OCSP lookups expose browsing history to the CA and fail open under attacker-induced soft-fail conditions. OCSP Stapling (RFC 6066 Section 8) has the server fetch a fresh, CA-signed OCSP response and deliver it during the TLS handshake, eliminating client-to-CA privacy leakage; pairing it with Must-Staple (RFC 7633) or short-lived certificates enforces failure when an attacker omits the stapled response.",
+    "references": [{"source": "ocsp", "section": "Section 2.2, Section 2.4, and Section 3.2: signed OCSP responses, freshness windows, and acceptance requirements"}, {"source": "rfc6066", "section": "Section 8: Certificate Status Request (OCSP stapling)"}, {"source": "rfc7633", "section": "Section 3 and Section 4: TLS Feature Extension (OCSP Must-Staple to prevent stripping/downgrade)"}, {"source": "tls_bcp", "section": "Section 7.5: Certificate Revocation (OCSP stapling, Must-Staple, and soft-fail considerations)"}]
+  },
+  {
+    "id": 2026182,
+    "domain_id": 3,
+    "task_id": "3.6",
+    "topic": "前向保密防止長期私鑰外洩解密歷史流量",
+    "item_type": "control_selection",
+    "inspiration": ["cert_sig"],
+    "q": "某研究機構的舊版 TLS 1.2 入口網站採用靜態 RSA 金鑰傳輸模式（RSA Key Exchange）協商對稱工作階段金鑰。事件調查發現，威脅行為者先在過去十八個月持續側錄外部加密網路流量，日前又成功入侵網站伺服器竊得其長期 RSA 憑證私鑰。下列哪項分析與改善方向最正確？",
+    "q_en": "A research portal running legacy TLS 1.2 uses static RSA key exchange to establish session keys. Investigation reveals an adversary recorded external encrypted traffic for 18 months and recently compromised the server's long-term RSA certificate private key. Which analysis and remediation is most accurate?",
+    "options": [
+      {"zh": "靜態 RSA 缺乏前向保密，已側錄歷史流量恐遭解密；應改採 ECDHE 與 TLS 1.3", "en": "Static RSA lacks forward secrecy, exposing recorded traffic to decryption; migrate to ECDHE and TLS 1.3", "why": "靜態 RSA 由伺服器長期私鑰直接解密預備主金鑰，外洩將危及全部歷史側錄；TLS 1.3 與 ECDHE 每次交握產生獨立短效金鑰以提供前向保密。"},
+      {"zh": "立即撤銷舊憑證並重簽 4096 位元 RSA 憑證，即可防止過去十八個月側錄流量遭解密", "en": "Revoking the old certificate and issuing a 4096-bit RSA certificate protects the 18 months of recorded traffic", "why": "更換新憑證只影響未來連線，無法改變已被側錄且受舊靜態私鑰保護的歷史流量。"},
+      {"zh": "過去流量已受對稱式 AES-256 加密保護，竊取長期 RSA 私鑰無法還原舊工作階段金鑰", "en": "Past sessions used symmetric AES-256, so stealing the long-term RSA private key cannot recover old session keys", "why": "在靜態 RSA 金鑰交換模式下，工作階段金鑰係由該 RSA 私鑰解密的預備主金鑰推導而來，攻擊者可直接還原。"},
+      {"zh": "改採綁定長期憑證金鑰的靜態 DH 金鑰交換即可提供前向保密，免除每次交握產生短效金鑰", "en": "Switching to static Diffie-Hellman tied to the long-term key provides forward secrecy without ephemeral handshakes", "why": "靜態 DH 仍依賴長期靜態私鑰推導共享秘密，同樣不具前向保密；必須使用短效（ephemeral）金鑰交換並安全銷毀。"}
+    ],
+    "ans": "A",
+    "exp": "前向保密（Forward Secrecy）確保即使伺服器的長期認證私鑰日後遭洩露，先前側錄的加密工作階段仍無法被解密。靜態 RSA 金鑰交換不具前向保密；RFC 8446（TLS 1.3）已移除靜態 RSA 金鑰傳輸，RFC 9325（BCP 195）亦建議不應協商靜態 RSA，改採短效金鑰交換（如 ECDHE）保護每次連線。",
+    "exp_en": "Forward secrecy ensures that compromising a server's long-term private key does not enable decryption of previously captured sessions. Static RSA key transport lacks forward secrecy; RFC 8446 (TLS 1.3) removes static RSA key transport and RFC 9325 (BCP 195) says implementations SHOULD NOT negotiate it, favoring ephemeral key agreement such as ECDHE.",
+    "references": [{"source": "tls13", "section": "Section 1.2 and Section 4.1: removal of static RSA key exchange and mandatory ephemeral key agreement"}, {"source": "tls_bcp", "section": "Section 4.1 and Section 4.2: forward secrecy recommendations and avoiding static RSA"}]
+  },
+  {
+    "id": 2026183,
+    "domain_id": 3,
+    "task_id": "3.6",
+    "topic": "數位憑證與數位簽章的功能邊界",
+    "item_type": "assurance_limits",
+    "inspiration": ["cert_sig"],
+    "q": "採購系統接收外部供應商以電子郵件附件傳送的報價 PDF，寄件者同時附上了一張由受信任憑證機構（CA）簽發、尚未過期且未撤銷的供應商 X.509 數位憑證。系統目前僅檢查該憑證本身的有效性與信任鏈，並未對報價 PDF 檔案執行數位簽章驗算。審查者為何判定此驗證不足以證明報價單未被竄改？",
+    "q_en": "A procurement system receives supplier quote PDFs via email along with an unexpired, unrevoked X.509 certificate issued to the supplier by a trusted CA. The system verifies only the certificate's validity and trust chain without verifying a digital signature over the PDF itself. Why is this insufficient to prove the quote was not altered?",
+    "options": [
+      {"zh": "系統未要求供應商以公鑰加密該 PDF 報價單，無法確認內容未遭途中竄改", "en": "The system did not require encrypting the PDF with the supplier's public key to guarantee integrity", "why": "公鑰加密提供機密性且任何人都能取得公開憑證加密，並不能取代由簽署者私鑰產生的數位簽章來證明完整性與來源。"},
+      {"zh": "數位憑證僅將公鑰綁定至供應商身分，須另驗算該報價單的數位簽章才能確認內容未遭竄改", "en": "Certificates bind a public key to an identity; separate signature validation over the PDF proves integrity", "why": "任何人皆可取得公開的數位憑證並附在偽造或遭竄改的報價單旁，未驗證針對該檔案產生的簽章即無法證明內容未變。"},
+      {"zh": "憑證鏈驗證無法確認私鑰存放於 HSM，故無從保證簽章強度與報價單完整性", "en": "Trust-chain checks do not prove HSM key storage, leaving signature strength and PDF integrity unverified", "why": "即使憑證私鑰安全存放於 HSM，若未針對該份 PDF 驗證數位簽章，系統依然無法確認檔案與憑證持有者之關聯。"},
+      {"zh": "系統未比對寄件電郵與憑證主體名稱（Subject／SAN），故無法確認來源與完整性", "en": "The system did not match sender email against the certificate Subject/SAN to verify origin and integrity", "why": "比對主體名稱只能確認憑證歸屬誰且郵件寄件者標頭易遭偽冒，仍未針對該 PDF 驗算數位簽章以證明內容未遭竄改。"}
+    ],
+    "ans": "B",
+    "exp": "數位憑證（Digital Certificate）與數位簽章（Digital Signature）角色截然不同：數位憑證由 CA 簽發，用來可信地將某個公鑰綁定至特定身分（且憑證本身屬公開資訊）；數位簽章則是簽署者使用對應私鑰對特定文件雜湊進行運算，接收方再利用憑證中的公鑰驗算簽章，才能確認該份特定文件的完整性與簽署來源。",
+    "exp_en": "Digital certificates and digital signatures serve distinct purposes: an X.509 certificate (which is public) binds a public key to an identity via a trusted CA, whereas a digital signature binds a specific document's hash to the holder of the corresponding private key. Attaching a valid certificate without verifying a signature over the document proves nothing about document integrity.",
+    "references": [{"source": "pkix", "section": "Section 3.1 and Section 4.1: X.509 certificate purpose, public key binding, and signature fields"}, {"source": "keymgmt", "section": "Section 4.2: digital signature generation and verification versus public-key certificates"}]
+  },
+  {
+    "id": 2026184,
+    "domain_id": 3,
+    "task_id": "3.7",
+    "topic": "密碼學時序側通道攻擊與常數時間比對",
+    "item_type": "failure_diagnosis",
+    "inspiration": ["cert_sig"],
+    "q": "某 Webhook 接收端使用標準 HMAC-SHA256 驗證請求簽章，秘密金鑰長度充足且未外洩。程式碼中卻以一般字串相等運算子（遇到第一個不同位元組便立即回傳失敗）比對收到的 HMAC 與伺服器計算值。資安研究員透過大量送出請求並量測微秒級回應時間差異，逐步反推出合法簽章。哪項修補最直接消除此側通道弱點？",
+    "q_en": "A webhook endpoint validates requests using HMAC-SHA256 with a strong, uncompromised secret key. However, the code compares the received HMAC and computed HMAC using a standard string-equality operator that returns early on the first mismatching byte. A researcher measures microsecond timing differences across many requests to forge a valid signature. Which fix most directly eliminates this side-channel flaw?",
+    "options": [
+      {"zh": "將 HMAC-SHA256 更換為 HMAC-SHA512，仍保留原本遇到首個不符位元組即提前回傳的比對運算子", "en": "Switch from HMAC-SHA256 to HMAC-SHA512 while retaining the early-exit string comparison operator", "why": "提前中止比對仍會逐位元組洩露匹配長度，拉長雜湊僅線性增加猜測次數而未消除時序側通道。"},
+      {"zh": "將 Webhook 傳輸通道升級為 TLS 1.3，藉由傳輸層加密遮蔽伺服器驗證耗時的細微差異", "en": "Upgrade the webhook transport to TLS 1.3 so transport encryption masks server verification timing differences", "why": "TLS 加密封包內容但無法消除請求與回應之間的伺服器運算耗時統計差異。"},
+      {"zh": "將比對方向改由雜湊最後一個位元組往前掃描，並加上固定短延遲後仍於首個不符處回傳", "en": "Reverse the comparison from the last byte backward with a short delay while still exiting early on mismatch", "why": "反向提前終止與固定延遲皆不會消除耗時與匹配長度的相依性，攻擊者同樣能逐位元組還原簽章。"},
+      {"zh": "改用密碼學常數時間（Constant-Time）比對函式，使耗時不隨匹配位元組數而變化", "en": "Use a cryptographic constant-time comparison function whose runtime does not vary with matching bytes", "why": "常數時間比對確保無論哪個位元組不符皆走完相同運算路徑，從根本阻斷提前回傳導致的時序洩露。"}
+    ],
+    "ans": "D",
+    "exp": "時序攻擊（Timing Attack）屬於側通道密碼分析，攻擊者無須破解演算法本身，而是利用實作中依秘密資料改變的執行時間推斷正確值。驗證 MAC、雜湊摘要或敏感權杖時，應使用標準密碼函式庫提供的常數時間比對函式，避免一般字串比對提前終止造成資訊洩露。",
+    "exp_en": "Timing attacks are side-channel cryptanalytic attacks that exploit data-dependent execution duration rather than mathematical weaknesses in the algorithm. Comparing MACs, digests, or secret tokens requires a constant-time comparison function from a vetted cryptographic library so execution time does not leak matching prefix length.",
+    "references": [{"source": "controls", "section": "SC-13: Cryptographic Protection; SA-8: Security and Privacy Engineering Principles"}]
+  },
+  {
+    "id": 2026185,
+    "domain_id": 3,
+    "task_id": "3.5",
+    "topic": "工控環境與企業資訊系統的防護優先順序",
+    "item_type": "architecture_review",
+    "inspiration": ["sdlc_scope"],
+    "q": "一家化學生產工廠新上任的企業 IT 主管，計畫對控制高壓反應爐的可程式邏輯控制器（PLC）網路直接套用辦公室桌機的安全標準：每週執行主動侵入式弱點掃描，並在發現高風險弱點時自動套用修補並強制重開機。工控安全架構師最應基於哪項原則反對此方案？",
+    "q_en": "A newly appointed corporate IT manager plans to apply office-workstation standards directly to the programmable logic controller (PLC) network controlling high-pressure chemical reactors: weekly active intrusive scans plus automatic patching with forced reboots. On which principle should the OT security architect object?",
+    "options": [
+      {"zh": "保留每週主動弱點掃描但移至夜間低負載時段執行，並將自動修補改為人工核准後立即重開機", "en": "Keep weekly active scanning overnight at low load and replace auto-patching with manually approved immediate reboots", "why": "調整時段與人工核准仍無法消除對即時控制器進行主動侵入式掃描與未經測試重開機所引發的停機或工安事故風險。"},
+      {"zh": "改以雲端集中端點代理程式管理反應爐 PLC，由雲端平台即時推播韌體更新以減少網路掃描", "en": "Manage reactor PLCs via cloud endpoint agents pushing immediate firmware updates to reduce network scanning", "why": "將關鍵安全工控設備直接連往雲端並即時推播未經驗證的韌體更新，會大幅擴大攻擊面並危及製程安全。"},
+      {"zh": "OT 首重人身安全與即時製程穩定，應採區域分段、被動監測與經測試的計畫停機修補", "en": "OT prioritizes physical safety and stability via segmentation, passive monitoring, and tested outage patches", "why": "主動掃描與無預警重開機可能使即時控制器當機而引發實體工安事故，須依 NIST SP 800-82 Rev.3 採取 OT 適配控制。"},
+      {"zh": "維持全區隔離與原廠預設組態不變，為避免影響反應爐運作而長期不進行任何風險加固", "en": "Keep factory-default PLC settings and rely on isolation without conducting scheduled hardening or risk reviews", "why": "OT 並非放棄安全加固，而是透過架構分段、補償控制及經離線測試後的計畫性停機視窗審慎維護安全。"}
+    ],
+    "ans": "C",
+    "exp": "依 NIST SP 800-82 Rev.3，營運技術（OT）與工業控制系統（ICS）與一般企業 IT 在優先順序與約束條件上差異顯著：人身與環境安全及即時可用性居於首位，傳統 IT 主動掃描或自動重啟修補可能干擾實體製程並釀成工安災害，因此需透過區域與管道分段（如 Purdue 模型）、被動偵測、嚴格存取控制、補償控制及經離線測試之計畫性停機維護來降低風險。",
+    "exp_en": "Under NIST SP 800-82 Rev.3, OT and ICS environments differ fundamentally from enterprise IT: physical safety, deterministic real-time operation, and availability come first. Intrusive active scanning or automatic reboots can disrupt physical processes dangerously, so OT security relies on strict segmentation, passive monitoring, compensating controls, and vendor-tested updates during planned maintenance windows.",
+    "references": [{"source": "ot_sec", "section": "Section 2.3 and Section 5: IT vs. OT safety and availability priorities, segmentation, and patching constraints"}]
+  },
+  {
+    "id": 2026186,
+    "domain_id": 3,
+    "task_id": "3.5",
+    "topic": "雲端基礎設施即服務的責任共擔邊界",
+    "item_type": "role_assignment",
+    "inspiration": ["governance_gap"],
+    "q": "企業將自建客戶訂單資料庫遷移至公有雲的基礎設施即服務（IaaS）虛擬機器中運作。半年後資料庫因客體作業系統未修補已知漏洞且安全群組誤對 `0.0.0.0/0` 開放連接埠而遭入侵。業務主管質疑雲端服務商（CSP）未盡安全責任。依據雲端責任共擔模型，下列哪項界定最正確？",
+    "q_en": "An enterprise migrates its self-managed order database onto public-cloud IaaS virtual machines. Six months later, attackers breach it via an unpatched guest OS vulnerability and a security group mistakenly opened to 0.0.0.0/0. A business executive blames the cloud service provider (CSP). Under the shared responsibility model, which allocation is most accurate?",
+    "options": [
+      {"zh": "在 IaaS 模式下，雲端商負責主機作業系統安全修補，客戶則負責資料庫應用程式與帳號管理", "en": "Under IaaS, the CSP patches the guest OS while the customer manages the database app and accounts", "why": "虛擬機客體作業系統修補在 IaaS 模式下屬於客戶責任（較接近 PaaS／託管服務才由雲端商負責底層 OS）。"},
+      {"zh": "客體 OS 修補屬客戶責任，但雲端商應主動偵測並封鎖對 `0.0.0.0/0` 開放的安全群組規則", "en": "Guest OS patching is the customer's job, yet the CSP must block security groups open to 0.0.0.0/0", "why": "IaaS 下安全群組防火牆規則由客戶設定與維運；雲端商提供工具，但不負責替客戶修正組態錯誤。"},
+      {"zh": "雲端商負責實體機房與底層網路，但虛擬化管理程式（Hypervisor）修補須由客戶與雲端商共管", "en": "The CSP secures physical facilities and networks, while hypervisor patching is co-managed together", "why": "在 IaaS 下，實體設施、硬體與底層虛擬化管理程式皆屬於雲端商單獨負責的雲端本身（of the cloud）安全。"},
+      {"zh": "IaaS 下雲端商負責底層設施與虛擬化安全，客戶則負責客體 OS 修補與安全群組組態", "en": "In IaaS, the CSP secures infrastructure and virtualization while the customer owns guest OS and firewalls", "why": "客體 OS 修補與安全群組規則皆落在客戶責任邊界內，企業必須建立相應雲端維運與組態稽核控制。"}
+    ],
+    "ans": "D",
+    "exp": "依 NIST SP 800-145 與業界雲端責任共擔模型，不同服務模式（IaaS、PaaS、SaaS）的安全責任切分點不同。在 IaaS 中，雲端服務商負責實體機房、硬體、底層網路與虛擬化層；客戶則負責虛擬機內的客體作業系統、資料庫與應用程式修補、網路安全群組設定、身分權限及資料本身的機密性與保護。",
+    "exp_en": "Under NIST SP 800-145 and the cloud shared responsibility model, control boundaries shift across IaaS, PaaS, and SaaS. In IaaS, the CSP secures physical facilities, hardware, host networking, and virtualization, whereas the customer remains responsible for guest OS patching, application and database hardening, virtual firewall rules, IAM, and data protection.",
+    "references": [{"source": "aws_shared", "section": "Shared Responsibility Model: Security of the Cloud vs. Security in the Cloud (IaaS customer responsibilities)"}, {"source": "cloud_def", "section": "Section 2: Service Models (IaaS customer control over operating systems, deployed applications, and host firewalls)"}]
+  },
+  {
+    "id": 2026187,
+    "domain_id": 3,
+    "task_id": "3.5",
+    "topic": "容器共享宿主核心與特權隔離風險",
+    "item_type": "architecture_review",
+    "inspiration": ["sdlc_scope"],
+    "q": "平台團隊為節省成本，將兩家高敏感度金融客戶的計算工作負載部署於同一台 Linux 主機上的不同容器，且為了讓其中一個分析容器便於掛載系統裝置而啟用了 `privileged`（特權）模式與 root 執行權限。架構師為何指出此設計不具備等同完整硬體虛擬化的租戶隔離？",
+    "q_en": "To cut costs, a platform team places workloads from two sensitive financial tenants into separate containers on one Linux host, enabling privileged mode and root execution on an analytics container to ease device mounting. Why does the architect conclude this lacks isolation equivalent to full hardware virtualization?",
+    "options": [
+      {"zh": "容器共用底層主機作業系統核心，特權設定或核心漏洞可能導致容器逃逸並波及同主機租戶", "en": "Containers share the host OS kernel, so privileged mode or kernel flaws risk escape to other tenants", "why": "依 NIST SP 800-190，容器隔離層級弱於硬體虛擬機，不應開啟不必要特權，高敏感多租戶應採強隔離邊界。"},
+      {"zh": "容器平台缺乏原生網路名稱空間與流量政策機制，無法在兩家客戶容器之間實作網路分段隔離", "en": "Container platforms lack native network namespaces and policy controls to segment traffic between tenant containers", "why": "容器支援名稱空間與網路政策分段，本題核心風險在於共用主機核心與特權模式破壞主機層隔離邊界。"},
+      {"zh": "若兩個容器分別採用不同 Linux 發行版的基底映像檔，即可大幅消除共用底層核心的逃逸風險", "en": "Building the two containers from different Linux base-image distributions mitigates shared-kernel escape risks", "why": "容器映像檔僅含使用者空間檔案系統，無論映像檔發行版為何，執行時仍共用同一主機核心。"},
+      {"zh": "將容器根檔案系統設為唯讀掛載即可防止特權模式下的 root 程序存取底層主機裝置與資源", "en": "Mounting the container root filesystem without write access prevents privileged root access to host devices", "why": "唯讀根檔案系統有助強化一般容器，但 `privileged` 特權模式近乎賦予完整主機核心能力與裝置存取權，仍可突破隔離。"}
+    ],
+    "ans": "A",
+    "exp": "依 NIST SP 800-190，傳統作業系統容器透過名稱空間（namespaces）與控制群組（cgroups）在共享主機核心上隔離程序，其隔離邊界較硬體輔助虛擬機薄弱。啟用 `privileged` 模式或以 root 權限執行會大幅擴大容器逃逸風險；高敏感多租戶環境應移除不必要特權、落實最小能力（capabilities），必要時依風險採獨立虛擬機或專用主機隔離。",
+    "exp_en": "Per NIST SP 800-190, standard OS containers isolate processes over a shared host kernel using namespaces and cgroups, yielding a weaker boundary than hardware-enforced virtual machines. Privileged mode and root execution substantially increase container-escape risk; high-sensitivity multitenant workloads require removing privileged flags, dropping capabilities, and often stronger VM or dedicated-host isolation.",
+    "references": [{"source": "container", "section": "Section 3.4, Section 3.5, and Section 4.4: shared host kernel risks, privileged containers, and multi-tenant isolation"}]
+  },
+  {
+    "id": 2026188,
+    "domain_id": 3,
+    "task_id": "3.9",
+    "topic": "資料中心滅火系統與人身安全考量",
+    "item_type": "control_selection",
+    "inspiration": ["fire_suppress"],
+    "q": "新落成的企業機房內有昂貴儲存設備且平時偶爾有工程師進駐維護。機房決定採用水基自動灑水系統，但希望避免單一煙霧感測器誤報或管線意外撞裂就立即灑水造成設備泡水損失。哪種消防設計方案最適合此情境？",
+    "q_en": "A new enterprise server room houses costly storage equipment and is occasionally staffed by maintenance engineers. Management selects a water-based sprinkler approach but wants to prevent water discharge from a single false alarm or bumped pipe. Which fire-suppression design best fits this scenario?",
+    "options": [
+      {"zh": "採用開放式雨淋（Deluge）灑水系統，平時管內無水，偵測到火警即全區噴頭同步大量出水", "en": "Install an open-head deluge sprinkler system with dry pipes that floods the entire room once fire detection triggers", "why": "雨淋系統雖平時管內無水，但單一火警訊號即全室大量放水，極易因誤報重創精密機房設備。"},
+      {"zh": "採用平時管內無水、須火警偵測與灑水頭熔斷兩項條件才會噴水的預動式（Pre-Action）灑水系統", "en": "Use a pre-action sprinkler system with dry pipes that discharges after both fire detection and sprinkler-head heat activation", "why": "預動式系統平時管內無水，須先由火警偵測注水、再由高溫熔斷個別灑水頭才會噴水，可有效防止誤報或管線碰撞漏水。"},
+      {"zh": "採用乾管式（Dry-Pipe）灑水系統，管線平時充填加壓空氣，灑水頭受熱熔斷時即進水噴灑", "en": "Install a dry-pipe sprinkler system holding pressurized air until heat fuses a sprinkler head and releases water", "why": "乾管式缺少火警偵測連鎖控制，若管線意外撞裂或灑水頭受損導致失壓仍會直接進水，無法防止碰撞造成水損。"},
+      {"zh": "採用平時全管線滿水加壓的濕管式（Wet-Pipe）灑水系統，單一灑水頭受熱熔斷即局部出水", "en": "Install a continuously pressurized wet-pipe sprinkler system discharging locally once a single sprinkler head fuses", "why": "濕管系統平時管內充滿加壓水，若管線意外撞裂或噴頭受損會立即漏水毀損機房設備。"}
+    ],
+    "ans": "B",
+    "exp": "資料中心消防設計須兼顧人身安全優先與設備保護：水基灑水系統中，預動式（Pre-Action）結合乾管防漏與兩階段條件（火警偵測啟動注水，且僅於高溫熔斷個別灑水頭時噴水），相較於濕管式（撞裂即漏水）、乾管式（無火警偵測連鎖，失壓即進水）與雨淋式（偵測即全區灌水），最能防止單一誤報或管線碰撞造成設備泡水損失。",
+    "exp_en": "Data-center fire suppression must prioritize human safety while limiting collateral equipment damage. Among water-based sprinklers, pre-action systems keep pipes dry until fire detection fills them and discharge from heat-activated heads—avoiding the single-alarm flooding of deluge systems and the accidental pipe-damage discharge risks of wet-pipe and dry-pipe systems.",
+    "references": [{"source": "controls", "section": "PE-13: Fire Protection; PE-13(1)-(2): detection and suppression devices"}]
+  },
+  {
+    "id": 2026189,
+    "domain_id": 3,
+    "task_id": "3.8",
+    "topic": "門禁失效安全與失效保密的區域區分",
+    "item_type": "constraint_analysis",
+    "inspiration": ["fire_suppress"],
+    "q": "新辦公大樓規劃電子門禁，安全團隊需為兩類不同門鎖設定斷電時的失效模式：（一）大樓各樓層通往安全梯的緊急逃生門；（二）僅存放備品金鑰且設有獨立合規內部機械推桿逃生出口之無人值守金庫外部進門。承辦廠商主張為便於統一維護，全棟所有門禁皆應設定為同一失效模式。安全架構師最應如何修正此規劃？",
+    "q_en": "A new building is configuring electronic locks for two distinct doors: (1) floor emergency-exit doors leading to stairwells, and (2) the exterior entry door to an unmanned backup-key vault that already has a separate compliant mechanical push-bar exit inside. The vendor recommends one uniform failure mode across the building for easier maintenance. How should the security architect revise this plan?",
+    "options": [
+      {"zh": "全棟採失效保密模式，於逃生門旁加裝手動破玻璃開關作為撤離補償", "en": "Use fail-secure building-wide and add break-glass overrides beside stairwell doors for evacuation", "why": "緊急逃生門在斷電時必須直接確保無阻礙逃生，設為失效保密並依賴額外破玻璃開關會延誤撤離並危及人身安全。"},
+      {"zh": "全棟採失效安全模式，為無人金庫外門加裝不斷電系統（UPS）維持上鎖", "en": "Use fail-safe building-wide and add a UPS to the unmanned vault entry to stay locked in outages", "why": "UPS 只能延後斷電，電力耗盡或線路遭剪斷後金庫外門仍會自動開啟；具獨立內開逃生的高價值無人金庫外門應採失效保密。"},
+      {"zh": "門鎖交由保全室遠端控制台操作，停電時由保全人員依現場手動切換", "en": "Manage locks from a central security console so guards switch doors manually during power outages", "why": "斷電或線路中斷時遠端控制與人工反應皆可能失效或延誤，無法滿足人員自主緊急逃生與金庫即時實體防護要求。"},
+      {"zh": "依區域風險分設：逃生通道採失效安全，具獨立內開逃生之金庫外門則採失效保密", "en": "Differentiate by zone: set stairwell doors fail-safe and the vault entry fail-secure with interior egress", "why": "實體門禁必須以人身生命安全為首要前提，再依個別受保護區域的資產風險選擇適當失效模式。"}
+    ],
+    "ans": "D",
+    "exp": "實體安全設計中，失效安全（Fail-Safe，斷電解鎖以保障人員安全逃生）與失效保密（Fail-Secure，斷電上鎖以保護高敏感資產免遭入侵）並非全棟二選一，而是須依據每一道門的人身逃生法規要求與資產風險分別設計；無論何種區域，都不得妨礙室內人員的合規緊急逃生。",
+    "exp_en": "Fail-safe (unlocking on power loss to protect life safety) and fail-secure (remaining locked on power loss to protect high-value assets) are not one-size-fits-all choices. Each door must be configured according to applicable life-safety egress codes first and asset sensitivity second, always ensuring occupants can safely exit.",
+    "references": [{"source": "controls", "section": "PE-3: Physical Access Control; PE-11: Emergency Power"}, {"source": "egress", "section": "29 CFR 1910.36(d)(1)-(2): unimpeded egress from inside regardless of security device failure"}]
+  },
+  {
+    "id": 2026190,
+    "domain_id": 4,
+    "task_id": "4.1",
+    "topic": "IPsec AH 與 ESP 的加密與 NAT 相容性差異",
+    "item_type": "rule_interpretation",
+    "inspiration": ["osi_layers"],
+    "q": "某企業欲透過網際網路在兩座辦公室間建立 IPsec VPN 通道，通道沿途必須穿越網路位址轉譯（NAT）設備，且安全政策要求傳輸內容具備機密性加密、完整性驗證與防重播保護。網路工程師卻僅啟用了 IPsec 驗證標頭（AH）協定。此設定有哪兩項最直接的協定限制導致無法滿足需求？",
+    "q_en": "An enterprise builds a site-to-site IPsec VPN across the internet traversing NAT devices, with policy requiring payload confidentiality encryption, integrity verification, and anti-replay protection. An engineer configures only IPsec Authentication Header (AH). Which two direct protocol limitations make this configuration fail the requirements?",
+    "options": [
+      {"zh": "AH 雖以加密保護 IP 酬載，但驗證範圍排除外部標頭且缺乏防重播序號保護機制", "en": "AH encrypts the IP payload but skips outer-header checks and lacks anti-replay sequence protection", "why": "與協定實際相反：AH 不加密酬載、驗證涵蓋外部 IP 標頭，且透過序號提供可選防重播保護。"},
+      {"zh": "AH 雖提供完整性與防重播保護，但局限於端對端傳輸模式，無法建立站對站通道", "en": "AH provides integrity and anti-replay protection but supports transport mode rather than site-to-site tunnels", "why": "AH 同時支援傳輸與通道兩種模式；真正的限制是不提供加密，且驗證範圍涵蓋外部 IP 標頭而與 NAT 不相容。"},
+      {"zh": "AH 不加密傳輸酬載，且驗證範圍涵蓋外部 IP 標頭，經 NAT 改寫位址即驗證失敗", "en": "AH provides no payload encryption and authenticates outer IP headers, breaking validation across NAT devices", "why": "RFC 4302 明定 AH 不提供機密性且驗證不可變外部 IP 標頭（含來源／目的 IP），故與 NAT 不相容；本情境應改採 ESP（搭配 NAT-T）。"},
+      {"zh": "AH 雖相容於 NAT 轉換並能驗證完整性，但不支援對稱加密且須搭配 SSL 才能防護重播", "en": "AH works across NAT and verifies integrity, yet lacks symmetric encryption and relies on SSL for anti-replay", "why": "AH 因驗證外部 IP 位址而不相容於 NAT，且本身即內建序號防重播機制，不須仰賴 SSL。"}
+    ],
+    "ans": "C",
+    "exp": "依 RFC 4301、RFC 4302 與 RFC 4303：IPsec 驗證標頭（AH）提供無連線完整性、資料來源驗證與可選防重播保護，但不提供任何加密機密性；此外 AH 的完整性校驗值涵蓋外部 IP 標頭（包含來源與目的 IP 位址），封包經過 NAT 改寫 IP 位址後即會校驗失敗。若同時需要機密性、完整性並穿越 NAT，應使用封裝安全酬載（ESP）並搭配 NAT 穿透（NAT-T）。",
+    "exp_en": "Per RFCs 4301, 4302, and 4303, IPsec AH provides integrity, origin authentication, and optional anti-replay protection but no encryption; because AH authenticates outer IP header addresses, NAT breaks AH validation. When confidentiality, integrity, and NAT traversal are required, use ESP (which supports encryption plus authentication) with NAT-T.",
+    "references": [{"source": "ipsec", "section": "Section 3.1 and Section 3.2: AH vs. ESP security services"}, {"source": "rfc4302", "section": "Section 1 and Section 3.3.3.1: AH lack of confidentiality and IP header coverage"}, {"source": "rfc4303", "section": "Section 1 and Section 3.2: ESP encryption, integrity, and combined-mode services"}]
+  }
+]

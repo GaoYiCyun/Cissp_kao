@@ -11,7 +11,7 @@ from scripts import build_original_bank as original
 
 SOURCE = ROOT / "content" / "reddit_2026"
 BANK_ID = "reddit-2026"
-ALLOCATION = {"1": 8, "2": 5, "3": 7, "4": 7, "5": 6, "6": 6, "7": 6, "8": 5}
+ALLOCATION = {"1": 24, "2": 15, "3": 20, "4": 20, "5": 19, "6": 18, "7": 19, "8": 15}
 NOTICE = "Reddit 公開學習討論啟發的原創題，非貼文題目轉載、非官方或考試回憶題。討論只提供教學方向，答案依據另列正式來源。AI 編輯複審不等於人工專家驗證或獨立正確率測量。"
 OPTIONS = {"bank_id": BANK_ID, "allocation": ALLOCATION, "first_id": 2026101, "notice": NOTICE}
 

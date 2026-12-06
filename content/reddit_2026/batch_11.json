@@ -1,0 +1,202 @@
+[
+  {
+    "id": 2026201,
+    "domain_id": 4,
+    "task_id": "4.2",
+    "topic": "串聯式入侵防禦系統的失效模式與業務取捨",
+    "item_type": "risk_tradeoff",
+    "inspiration": ["d4_notes"],
+    "q": "一家線上零售商的核心結帳出口部署了一台串聯式（Inline）入侵防禦系統（IPS）。架構審查時，網路工程師主張為求最高安全性，單機 IPS 故障時應預設採失效關閉（Fail-Closed）全面切斷結帳連線；營運主管則主張為免營收損失應採失效開放（Fail-Open）且不必添購備援設備。安全架構師最應如何建議？",
+    "q_en": "An online retailer places a single inline IPS at its core checkout egress. An engineer advocates fail-closed to halt checkout on failure for maximum security, whereas operations advocates fail-open with no redundancy to preserve revenue. What should the security architect recommend?",
+    "options": [
+      {"zh": "部署雙機高可用（HA）備援並預設採失效開放，交由營運團隊依銷售尖峰自行決定而不報管理層核定", "en": "Deploy HA redundancy defaulting to fail-open and let operations decide the fallback during sales peaks without leadership sign-off", "why": "加入 HA 備援方向正確，但極端故障時的失效開放策略涉及重大業務風險承擔，應由管理層依風險容忍度核定而非營運團隊自行決定。"},
+      {"zh": "將單機 IPS 設定為失效關閉並加購原廠四小時硬體更換合約，以在故障時維持最高邊界防禦", "en": "Configure the single inline IPS as fail-closed with a four-hour hardware-replacement contract to preserve maximum defense", "why": "未消除單點故障即設失效關閉，四小時更換期間的結帳中斷會把硬體故障直接放大成重大業務停擺。"},
+      {"zh": "依組織風險容忍度核定極端失效策略，並導入高可用備援架構與即時告警降低單點故障取捨", "en": "Align extreme fail modes with leadership-approved risk tolerance while deploying HA redundancy and immediate failure alerts", "why": "透過高可用備援（HA）大幅減少失效模式觸發機率，並由業務與安全共同核定極端全毀時的失效策略與告警處置。"},
+      {"zh": "將串聯式 IPS 改接為旁路鏡像偵測（IDS）模式並每日檢視告警，以消除設備故障對結帳的影響", "en": "Move the inline IPS to passive out-of-band IDS monitoring with daily alert review to prevent checkout availability impacts", "why": "改為旁路 IDS 雖免除單點阻斷風險，但喪失即時串聯阻斷入侵的能力，削弱核心結帳邊界防護。"}
+    ],
+    "ans": "C",
+    "exp": "串聯式安全設備（如 IPS、防火牆）在硬體或軟體故障時面臨可用性（失效開放）與防護性（失效關閉）的經典風險取捨。最佳實務不是單機硬性二選一，而是部署高可用性（HA）備援與即時故障告警來消除單點故障，同時由管理層依據資產敏感度與停機衝擊事先核定全體失效時的行為與補償程序。",
+    "exp_en": "Inline security appliances such as IPS face a classic trade-off between availability (fail-open) and protection (fail-closed) on failure. Rather than accepting a single-point dilemma, deploy high-availability redundancy with immediate failure alerts, and have leadership pre-approve the fallback behavior based on asset sensitivity and outage impact.",
+    "references": [{"source": "firewall", "section": "Section 2 and Section 4: inline boundary inspection availability, redundancy, and failure modes"}, {"source": "controls", "section": "SC-7(18): Fail Secure; CP-10 and SC-5: availability and redundancy planning"}]
+  },
+  {
+    "id": 2026202,
+    "domain_id": 4,
+    "task_id": "4.3",
+    "topic": "遠端 VPN 分割通道的出口控管盲區",
+    "item_type": "constraint_analysis",
+    "inspiration": ["osi_layers"],
+    "q": "遠端辦公人員透過公司 VPN 連線至總部內部資料庫，VPN 採用分割通道（Split Tunneling）：僅公司內網網段走加密 VPN 通道，員工瀏覽一般網際網路則直接透過家庭路由器對外連線。近期一台遠端筆電透過一般瀏覽下載惡意程式並直接橫向回連公司內網，但公司總部網頁代理與 DNS 過濾紀錄全無該惡意網域紀錄。哪項分析與改善方向最準確？",
+    "q_en": "Remote staff connect to internal databases over a split-tunnel VPN that routes only corporate subnets through the tunnel while sending general internet browsing directly out their home router. A remote laptop downloads malware via direct browsing and pivots into the corporate network, yet headquarters proxy and DNS filter logs show nothing. Which analysis and remediation is most accurate?",
+    "options": [
+      {"zh": "分割通道使外連網際網路繞過總部檢視；應採全通道或雲端代理搭配端點防護與網段限制", "en": "Split tunneling bypassed corporate inspection; enforce full tunneling or cloud proxies with endpoint controls", "why": "分割通道雖節省總部頻寬，但直接外連繞過集中過濾，使雙宿主端點成為繞過邊界的橋樑；需以全通道或安全存取服務邊緣（SASE）補齊檢查。"},
+      {"zh": "分割通道僅分流非加密網頁快取而仍將 DNS 查詢送回總部，日誌缺失主因在於代理伺服器故障", "en": "Split tunneling offloads web media while keeping DNS at HQ, so missing logs point to a proxy outage", "why": "一般網際網路的 TCP／HTTP 與本機 DNS 流量皆會依分割通道路由直接走家庭網路出口，根本未經公司代理或 DNS 伺服器。"},
+      {"zh": "在家用路由器啟用 WPA3 加密並於遠端筆電開啟本機防火牆，即可消除分割通道的雙宿主跳板風險", "en": "Enabling WPA3 on home routers and host firewalls resolves the dual-homed risk from split tunneling", "why": "家用無線加密與本機防火牆無法阻擋使用者直接上網下載惡意程式，亦未補齊集中網頁代理與 DNS 過濾檢視。"},
+      {"zh": "將遠端 VPN 通道升級為 IKEv2 與 AES-256 加密，即可讓總部代理伺服器監測所有筆電外連流量", "en": "Upgrading the VPN tunnel to IKEv2 and AES-256 lets headquarters proxies monitor outbound traffic", "why": "提高通道密碼強度無法讓根本未進入 VPN 通道的家庭直連流量經過總部代理檢視。"}
+    ],
+    "ans": "A",
+    "exp": "遠端 VPN 啟用分割通道（Split Tunneling）雖可減輕企業總部出口頻寬負擔，但會讓遠端主機同時處於不受控外部網路與受信任企業內網之間，繞過總部的 DNS 過濾、網頁代理與出口監測。NIST SP 800-53 SC-7(7) 明確要求防止遠端設備建立非受控的分割通道；若因效能採用雲端分流，則應透過雲端安全代理（SWG／SASE）與端點偵測回應補齊檢視與限制。",
+    "exp_en": "Split tunneling reduces headquarters bandwidth load but places the remote endpoint simultaneously on an untrusted local network and inside the corporate network, bypassing centralized DNS filtering and proxy inspection. NIST SP 800-53 SC-7(7) addresses restricting split tunneling unless equivalent inspection and protections (such as cloud security gateways and endpoint controls) cover direct egress.",
+    "references": [{"source": "controls", "section": "SC-7(7): Split Tunneling for Remote Devices; AC-17: Remote Access"}]
+  },
+  {
+    "id": 2026203,
+    "domain_id": 5,
+    "task_id": "5.4",
+    "topic": "屬性型存取控制因應動態環境條件",
+    "item_type": "model_application",
+    "inspiration": ["access_models"],
+    "q": "大型醫療體系使用角色型存取控制（RBAC）管理電子病歷，但新隱私政策要求：醫師只能存取「自己當日值班科別所屬病患」的病歷，且必須在「排班時間內」從「院內受管理終端裝置」提出請求。若硬以靜態 RBAC 替每個班次、科別與病患群組建立專屬角色，角色總數將暴增至數萬個而無法維護。哪種存取控制模型最能直接解決此動態條件與角色爆炸問題？",
+    "q_en": "A hospital system using RBAC must enforce a new rule: physicians may view records only for patients assigned to their active shift department, only during scheduled shift hours, and only from managed hospital endpoints. Modeling every combination as static RBAC roles would create tens of thousands of unmaintainable roles. Which model most directly solves this?",
+    "options": [
+      {"zh": "自主存取控制（DAC），授權每位值班醫師依診療需要自行維護個別病歷的存取控制清單", "en": "Discretionary Access Control (DAC), letting on-duty doctors manage access lists per patient file", "why": "DAC 依賴個人自由指派權限，無法集中強制執行動態班表、裝置狀態與隱私政策規則。"},
+      {"zh": "強制存取控制（MAC），依機密、秘密等固定靜態層級標籤核對醫師的病歷讀取權限", "en": "Mandatory Access Control (MAC), checking static hierarchical labels such as Secret for access", "why": "靜態機密等級標籤無法直接表達當日排班時間窗、值班科別配對與終端管理狀態等動態屬性。"},
+      {"zh": "時間無關的靜態存取控制矩陣，由管理員為每位醫師逐筆維護允許查閱的病患編號清單", "en": "A static access control matrix where admins manually list permitted patient IDs for each doctor", "why": "隨班表與病患入院動態變動，靜態人工矩陣維護成本極高且極易殘留過期權限。"},
+      {"zh": "屬性型存取控制（ABAC），於存取當下動態評估主體、資源與環境屬性以決定是否放行", "en": "Attribute-Based Access Control (ABAC), dynamically evaluating subject, resource, and context attributes", "why": "NIST SP 800-162 指出 ABAC 結合使用者（醫師科別與班表）、物件（病患歸屬）及環境（時間與裝置狀態）屬性，避免角色爆炸。"}
+    ],
+    "ans": "D",
+    "exp": "當存取決策高度依賴細粒度且動態變化的關係與環境條件（例如時間窗、地理位置、裝置健康狀態、主體與資源的動態歸屬配對）時，單純靜態 RBAC 容易發生「角色爆炸」。依 NIST SP 800-162，屬性型存取控制（ABAC）於請求發生時即時評估主體、物件、操作與環境屬性，可與 RBAC 並用達成精準最小權限。",
+    "exp_en": "When authorization depends on fine-grained dynamic relationships and context (shift times, device posture, and physician-patient assignment), static RBAC suffers from role explosion. Under NIST SP 800-162, Attribute-Based Access Control (ABAC) evaluates subject, object, action, and environmental attributes dynamically at decision time and can complement RBAC.",
+    "references": [{"source": "abac", "section": "Section 2 and Section 3: ABAC definition, subject/object/environmental attributes, and role-explosion mitigation"}, {"source": "controls", "section": "AC-3(13): Attribute-Based Access Control"}]
+  },
+  {
+    "id": 2026204,
+    "domain_id": 5,
+    "task_id": "5.4",
+    "topic": "自主存取控制的權限傳播風險",
+    "item_type": "rule_interpretation",
+    "inspiration": ["dac_nondac"],
+    "q": "某研發團隊在傳統自主存取控制（DAC）檔案伺服器上存放機密客戶設計檔。雖然安全團隊初始設定時僅授權三位核心工程師讀取該資料夾，但檔案建立者隨後直接修改檔案權限並另存副本分享給其他部門同事，甚至不慎開放給整個「已驗證使用者」群組。這起未授權擴散最能說明 DAC 模型的哪項固有特性？",
+    "q_en": "An engineering team stores confidential client blueprints on a traditional Discretionary Access Control (DAC) file server. Although security initially granted access to only three engineers, the file owner later modified permissions and shared copies with other teams, accidentally exposing them to 'Authenticated Users.' Which inherent property of DAC does this illustrate?",
+    "options": [
+      {"zh": "DAC 要求所有機密檔案須先經中央安全管理員貼上不可變密級標籤，才能套用群組讀取權限", "en": "DAC requires central security administrators to apply immutable sensitivity labels before granting group read rights", "why": "由中央強制套用不可變標籤屬於強制存取控制（MAC），並非 DAC 特性。"},
+      {"zh": "DAC 由物件擁有者自主裁量權限，系統無法防止合法擁有者再行分享或另存副本外流", "en": "In DAC, owners exercise discretion over rights, so the model cannot stop legitimate owners resharing copies", "why": "DAC 的本質即授權物件擁有者自行賦予或轉授存取權，因此難以防止無意誤設、權限蔓延或木馬程式以擁有者身分外洩。"},
+      {"zh": "DAC 檔案伺服器缺乏針對個別帳號或群組設定讀寫控制清單的能力，因而容易開放過寬權限", "en": "DAC file servers lack granular per-user or per-group read/write lists, making overly broad permissions hard to avoid", "why": "DAC 正是透過 ACL 等機制由擁有者對個別使用者與群組指派權限，問題在於缺乏強制禁止再散播的集中約束。"},
+      {"zh": "在 DAC 系統啟用細粒度繼承權限與強制密碼複雜度，即可阻止合法檔案擁有者向外散播副本", "en": "Enforcing granular inherited ACLs and strong passwords prevents legitimate file owners from distributing copies elsewhere", "why": "細粒度 ACL 與密碼強度不影響合法檔案擁有者自行修改權限或另存副本分享的自主裁量能力。"}
+    ],
+    "ans": "B",
+    "exp": "自主存取控制（DAC）允許物件擁有者依自身判斷授予或變更其他主體的存取權限，彈性高但難以防止權限擴散（包含誤設過寬權限、自行複製轉傳，以及以使用者權限執行的惡意程式竊取資料）。面對嚴格保密或法遵限制的資產，往往須搭配非自主／強制控制或資訊流與權限保護機制。",
+    "exp_en": "Discretionary Access Control (DAC) delegates permission decisions to object owners. While flexible, DAC cannot inherently prevent legitimate owners—or malware running under their identity—from granting overly broad permissions or copying data to unauthorized recipients; stricter confidentiality boundaries require non-discretionary, mandatory, or information-flow controls.",
+    "references": [{"source": "controls", "section": "AC-3(3) and AC-3(4): Discretionary vs. Mandatory Access Control boundaries"}]
+  },
+  {
+    "id": 2026205,
+    "domain_id": 5,
+    "task_id": "5.3",
+    "topic": "OAuth 2.0 授權與 OIDC 身分驗證的分工",
+    "item_type": "architecture_review",
+    "inspiration": ["d5_federation"],
+    "q": "新開發的單頁網頁應用（SPA）串接外部身分平台實作「以第三方帳號登入」。審查原始碼時發現，後端僅收到一個 OAuth 2.0 存取權杖（Access Token）並確認該權杖可呼叫外部 API 取得資料，便直接將請求視為該使用者已通過本應用身分驗證，完全沒有使用 OpenID Connect（OIDC）驗證簽發給本應用的 ID Token 與其受眾欄位（`aud`）。此設計的主要風險是什麼？",
+    "q_en": "A new single-page application (SPA) implements third-party sign-in. Code review finds the backend treats possession of any OAuth 2.0 Access Token that successfully calls an external API as proof that the user authenticated to this app, without using OpenID Connect (OIDC) to validate an ID Token and its audience (`aud`) claim. What is the main flaw?",
+    "options": [
+      {"zh": "OAuth 2.0 屬委託授權框架，未驗證受眾綁定的 OIDC ID Token 易遭權杖替換冒充登入", "en": "OAuth 2.0 handles delegated authorization; skipping audience-bound OIDC ID Tokens risks token-substitution", "why": "攻擊者可能拿發給其他惡意應用的 OAuth 存取權杖提交給本應用，因缺乏對簽發對象（aud）、nonce 與簽章的 OIDC 身分驗證而造成帳號接管。"},
+      {"zh": "OAuth 2.0 存取權杖多為不透明字串，改採經數位簽章的 JWT 存取權杖即可直接作為登入證明", "en": "OAuth 2.0 access tokens are often opaque strings, so switching to signed JWT access tokens makes them safe login proof", "why": "即使 Access Token 採簽章 JWT，其受眾仍針對資源 API 而非用戶端應用程式，缺乏 OIDC 登入聲明與受眾綁定仍會遭遇權杖替換。"},
+      {"zh": "將 OAuth 2.0 重新整理權杖與存取權杖的效期縮短至五分鐘，即可安全取代 OIDC 身分驗證流程", "en": "Shortening OAuth 2.0 refresh and access token lifetimes to five minutes safely substitutes for OIDC authentication", "why": "縮短有效期限並未驗證該權杖是否專為本用戶端核發或確認真實登入事件。"},
+      {"zh": "OIDC 的 ID Token 主要用於授權存取後端 REST API 資源，不負責傳遞使用者登入聲明", "en": "OIDC ID Tokens are intended to authorize backend REST API calls rather than convey end-user authentication claims", "why": "恰恰相反：Access Token 用於呼叫受保護資源 API，ID Token 則專用於向用戶端傳遞經簽章的使用者身分驗證聲明。"}
+    ],
+    "ans": "A",
+    "exp": "OAuth 2.0（RFC 6749）設計目標是「委託授權」（允許用戶端代表資源擁有者存取特定 API 範圍），而非「身分驗證」。OpenID Connect（OIDC）建構於 OAuth 2.0 之上，透過經簽章的 ID Token 明確傳遞簽發者（`iss`）、主體（`sub`）、目標用戶端受眾（`aud`）、有效期與驗證時間；直接把任意 OAuth Access Token 當作登入證明易遭權杖替換（token substitution）冒充登入。",
+    "exp_en": "OAuth 2.0 (RFC 6749) is a delegated authorization framework, not an authentication protocol. OpenID Connect (OIDC) adds an authentication layer via signed ID Tokens containing issuer (`iss`), subject (`sub`), client audience (`aud`), expiry, and authentication claims; treating an arbitrary OAuth Access Token as login proof leaves apps vulnerable to token-substitution impersonation.",
+    "references": [{"source": "oauth2", "section": "Section 1 and Section 1.4: OAuth 2.0 delegated authorization scope and access tokens"}, {"source": "oidc", "section": "Section 1 and Section 2: ID Token claims and validation for end-user authentication"}]
+  },
+  {
+    "id": 2026206,
+    "domain_id": 5,
+    "task_id": "5.6",
+    "topic": "Kerberos 時鐘同步偏差引發驗證失敗",
+    "item_type": "failure_diagnosis",
+    "inspiration": ["d5_federation"],
+    "q": "企業內網全面採用 Kerberos v5 驗證。某分公司新上架的一批應用伺服器與網域金鑰發佈中心（KDC）之間的網路連線完全正常、帳號與密碼也皆正確，但所有員工在存取這批新伺服器時卻皆遭拒絕並回傳票證時效／驗證器無效相關錯誤（`KRB_AP_ERR_SKEW`）。根本技術原因為何？",
+    "q_en": "An enterprise uses Kerberos v5 domain authentication. A newly deployed group of branch application servers has full network connectivity to the KDC and valid accounts, yet every user attempting access is rejected with a ticket-time/authenticator error (`KRB_AP_ERR_SKEW`). What is the root technical cause?",
+    "options": [
+      {"zh": "Kerberos 票證依賴公眾網頁憑證機構簽發的伺服器憑證，新主機未安裝公開憑證即會驗證失敗", "en": "Kerberos relies on public web CA server certificates, causing validation failures when new hosts lack them", "why": "標準 Kerberos v5 核心票證與驗證器主要以對稱金鑰加密，此錯誤與公眾網頁瀏覽器憑證無關。"},
+      {"zh": "KDC 的票證授權票證（TGT）預設有效期設定過短，使員工剛取得票證便立即過期而遭主機拒絕", "en": "The KDC's default Ticket-Granting Ticket (TGT) lifetime is configured too short, expiring right after logon", "why": "若為 TGT 有效期過短，會影響全網域所有既有伺服器且出現票證過期錯誤，而非針對新上架伺服器回傳驗證器時差錯誤。"},
+      {"zh": "Kerberos 驗證器嵌入時間戳記以防重播，新伺服器與 KDC 系統時鐘偏差超出門檻即遭拒絕", "en": "Kerberos authenticators embed timestamps against replay, so excessive clock drift with the KDC fails", "why": "RFC 4120 要求所有參與節點維持緊密時間同步（實務常見上限為 5 分鐘），否則將拒絕過期或超前的驗證器。"},
+      {"zh": "這批新伺服器仍以 IPv4 解析網域 DNS 而未啟用 IPv6，導致 Kerberos 票證驗證器無法通過核對", "en": "The new servers still resolve domain DNS over IPv4 rather than IPv6, breaking Kerberos authenticator verification", "why": "Kerberos 同時支援 IPv4 與 IPv6，驗證失敗的根因在於 NTP 時間同步組態未對齊。"}
+    ],
+    "ans": "C",
+    "exp": "依 IETF RFC 4120，Kerberos v5 為了防範攻擊者截取並重播既有驗證訊息，在用戶端送出的驗證器（Authenticator）與票證生命週期中高度依賴加密時間戳記。所有用戶端、應用伺服器與 KDC 必須透過受信任的時間同步機制（如受認證 NTP）將系統時鐘維持在核准容許偏差內。",
+    "exp_en": "Under RFC 4120, Kerberos v5 relies on encrypted timestamps in authenticators and ticket lifetimes to defend against replay attacks. Clients, application servers, and KDCs must synchronize clocks (typically via authenticated NTP) within the configured maximum skew tolerance or authentication fails.",
+    "references": [{"source": "kerberos", "section": "Section 1.6 and Section 3.2: environmental assumptions, synchronized clocks, and timestamp replay checks"}, {"source": "controls", "section": "AU-8: Time Stamps"}]
+  },
+  {
+    "id": 2026207,
+    "domain_id": 5,
+    "task_id": "5.6",
+    "topic": "Kerberos KDC 簽發金鑰外洩後的信任重建",
+    "item_type": "assurance_limits",
+    "inspiration": ["d5_federation"],
+    "q": "事件調查確認，攻擊者曾取得企業網域控制站的存取權並竊取了 Kerberos 金鑰發佈中心（KDC）用來加密與驗證所有票證授權票證（TGT）的 `krbtgt` 帳戶秘密金鑰。維運團隊隨即重設了全體網域管理員的密碼，並將 `krbtgt` 金鑰僅重設了一次，便宣布網域信任已完全恢復。為何此處置仍留有重大殘留風險？",
+    "q_en": "Incident responders confirm an attacker stole the Kerberos `krbtgt` key used by the KDC to sign and encrypt Ticket-Granting Tickets (TGTs). Operations resets all domain-admin passwords and rotates the `krbtgt` key once, declaring domain trust restored. Why does a major residual risk remain?",
+    "options": [
+      {"zh": "單次重設 `krbtgt` 後網域控制器仍會快取既有服務票證（TGS），須先重啟全體成員主機才生效", "en": "Domain controllers cache existing service tickets (TGS) after one `krbtgt` reset until all member hosts reboot", "why": "問題根源不在成員主機重啟或 TGS 快取，而在於 AD 保留前一代 `krbtgt` 金鑰歷史，單次重設未能使遭竊金鑰失效。"},
+      {"zh": "在所有使用者與網域管理員重設個人登入密碼後，攻擊者已無法再使用舊 `krbtgt` 金鑰偽造 TGT", "en": "Once users and domain admins reset personal passwords, the stolen `krbtgt` key can no longer forge valid TGTs", "why": "黃金票證（Golden Ticket）係直接以 `krbtgt` 金鑰離線偽造 TGT，不依賴個別使用者目前的密碼。"},
+      {"zh": "因 `krbtgt` 金鑰綁定網域識別碼（SID），即使重設兩次也無效，必須立即重建整個網域樹系", "en": "Because the `krbtgt` key is tied to the domain SID, resetting it twice is ineffective and requires full forest rebuild", "why": "清除攻擊者持久後門後，依 Microsoft 官方指引間隔至少 10 小時執行兩次 `krbtgt` 密碼重設即可使舊金鑰徹底移出歷史紀錄。"},
+      {"zh": "KDC 會保留前一代 `krbtgt` 金鑰，須清除後門並間隔足夠時間完成兩次輪替方能徹底失效", "en": "KDCs retain the previous `krbtgt` key, so eradicating persistence and two spaced rotations are needed to invalidate it", "why": "僅輪替一次時，遭竊金鑰仍留在「前一代金鑰」欄位可被 KDC 接受；必須在充分間隔後執行第二次輪替使舊金鑰徹底移出歷史紀錄。"}
+    ],
+    "ans": "D",
+    "exp": "Kerberos 的 KDC 是整個網域的信任核心。當 `krbtgt` 秘密金鑰外洩時，攻擊者可離線偽造具任意群組特權的 TGT（即黃金票證），即使重設一般管理員密碼亦無法阻擋。依 Microsoft Active Directory 樹系復原指引，由於 `krbtgt` 帳戶密碼歷史保留當前與前一代兩組金鑰，因此必須在清除攻擊者存取路徑後，間隔至少 10 小時（預設票證最長生命週期與複製時間）完成「兩次」輪替，才能使遭竊金鑰徹底失效。",
+    "exp_en": "Because the KDC is Kerberos's trust root, stealing the `krbtgt` key enables offline forging of arbitrary-privilege TGTs (Golden Tickets) regardless of user password resets. Per Microsoft's Active Directory Forest Recovery guidance, `krbtgt` retains a password history of two keys during rollover, so recovery requires eradicating attacker persistence and performing two `krbtgt` resets separated by at least 10 hours to evict the compromised key completely.",
+    "references": [{"source": "kerberos", "section": "Section 1.1 and Section 3.1: KDC trust model and TGT encryption secret"}, {"source": "ms_krbtgt", "section": "Reset the krbtgt password: password history of 2 requires two resets separated by at least 10 hours"}, {"source": "controls", "section": "IA-5: Authenticator Management (compromised key revocation and rotation); SC-12: Cryptographic Key Management"}]
+  },
+  {
+    "id": 2026208,
+    "domain_id": 5,
+    "task_id": "5.2",
+    "topic": "抗釣魚多因素驗證抵禦即時反向代理釣魚",
+    "item_type": "control_selection",
+    "inspiration": ["d5_federation"],
+    "q": "某企業已為全體員工強制啟用「密碼＋手機 App 一次性六位數動態驗證碼（TOTP）」多因素驗證。近期攻擊者架設即時中間人反向代理（Adversary-in-the-Middle）釣魚網站，誘騙員工輸入帳號、密碼與當下 TOTP 驗證碼並即時轉送至真實登入頁，成功劫持了有效工作階段 Cookie。依 NIST SP 800-63B-4，哪項驗證器升級最直接抵禦此類即時釣魚代理？",
+    "q_en": "An enterprise enforces password plus 6-digit TOTP MFA for all staff. Attackers use an adversary-in-the-middle (AitM) phishing proxy that captures credentials and live TOTP codes in real time, hijacking valid session cookies. Under NIST SP 800-63B-4, which authenticator upgrade most directly defeats this attack?",
+    "options": [
+      {"zh": "將 TOTP 驗證碼擴增至 8 位數並將有效週期縮短為 15 秒，以壓縮釣魚代理的轉送視窗", "en": "Expand TOTP codes to 8 digits with a 15-second window to limit phishing-proxy relay time", "why": "無論 6 位或 8 位、30 秒或 15 秒，只要仍由使用者手動輸入假網站，自動化即時反向代理皆能在毫秒內原封轉送。"},
+      {"zh": "改採具網域綁定的抗釣魚驗證器（如 FIDO2／WebAuthn 安全金鑰或通行金鑰）", "en": "Deploy phishing-resistant authenticators with domain binding such as FIDO2/WebAuthn keys", "why": "NIST SP 800-63B-4 第 3.2.5 節定義抗釣魚驗證器透過密碼學驗證端名稱綁定（Verifier Name Binding），造訪偽造釣魚網域時不會簽出對應回應。"},
+      {"zh": "改用手機推播「點擊同意」通知（Push Notification），取代手動輸入六位數動態驗證碼", "en": "Switch to mobile push approval notifications instead of manually typing six-digit TOTP codes", "why": "一般點擊同意推播不具備對瀏覽器來源網域的密碼學綁定，且易受推播疲勞與即時釣魚誘導點擊。"},
+      {"zh": "縮短員工密碼更換週期至每三十天一次並提高複雜度要求，同時保留現行 TOTP 驗證流程", "en": "Require complex password rotation every 30 days while retaining the current TOTP workflow", "why": "頻繁更換密碼不僅違背 NIST SP 800-63B-4 建議，且即時釣魚代理會直接攔截使用者剛輸入的新密碼。"}
+    ],
+    "ans": "B",
+    "exp": "依 NIST SP 800-63B-4（2025），傳統手動輸入的 OTP（SMS 或 TOTP）與無網域綁定的推播通知無法抵禦即時中間人（AitM）反向代理釣魚。抗釣魚驗證器（Phishing-Resistant Authenticators，如 WebAuthn／FIDO2 通行金鑰與硬體安全金鑰）於協定層將密碼學挑戰回應嚴格綁定至合法驗證端網域名稱（verifier name binding），使偽造釣魚網域無法中繼成功。",
+    "exp_en": "Under NIST SP 800-63B-4 (2025), manually entered OTPs (SMS or TOTP) and unbound push prompts can be relayed in real time by AitM phishing proxies. Phishing-resistant authenticators such as FIDO2/WebAuthn security keys and passkeys cryptographically bind responses to the legitimate verifier domain (origin), preventing relay through lookalike phishing sites.",
+    "references": [{"source": "identity4", "section": "Section 3.2.5 (3.2.5.2): Phishing Resistance and Verifier Name Binding"}]
+  },
+  {
+    "id": 2026209,
+    "domain_id": 5,
+    "task_id": "5.2",
+    "topic": "高保證等級身分核驗與後續身分驗證的區別",
+    "item_type": "process_sequence",
+    "inspiration": ["manager_tech"],
+    "q": "一家數位銀行推出全線上高風險企業開戶與大額匯款服務。安全團隊為註冊後的登入流程部署了抗釣魚 FIDO2 硬體金鑰（高驗證保證等級），卻在最初開戶註冊階段僅讓申請人自行輸入姓名與上傳未經權威來源核對的證件照片即直接發放硬體金鑰。依 NIST SP 800-63A-4，此流程最主要的信任缺口在哪裡？",
+    "q_en": "A digital bank launches an online high-risk business-account service. It enforces phishing-resistant FIDO2 hardware keys for login (high authentication assurance), yet during initial enrollment it merely collects self-entered names and unvalidated ID photos before binding the key. Under NIST SP 800-63A-4, where is the primary trust gap?",
+    "options": [
+      {"zh": "企業開戶應改以簡訊動態密碼搭配安全性問題作為登入因子，因為硬體金鑰不利銀行稽核歸責", "en": "Replace hardware keys with SMS OTPs and security questions since hardware tokens complicate banking attribution", "why": "FIDO2 屬於高保證抗釣魚驗證器，問題不在於登入驗證技術，而在於開戶註冊時的身分核驗不足。"},
+      {"zh": "當登入驗證器已達最高驗證保證等級（AAL3）時，註冊端可簡化證件驗證與申請人本人核對", "en": "When login authenticators meet high assurance (AAL3), enrollment can simplify evidence checks and applicant verification", "why": "發給冒名申請人的強驗證器只會「非常安全地證明對方是冒名者本人」，無法彌補註冊核驗缺陷。"},
+      {"zh": "缺少高保證身分核驗（IAL）：綁定驗證器前須先驗證權威身分證據真偽並核對申請人本人", "en": "High-assurance identity proofing (IAL) is missing: validate evidence and verify applicants before binding", "why": "NIST SP 800-63A-4 明確區分身分核驗（IAL）與身分驗證（AAL）；註冊端須完成身分解析、證據驗證與活體／持有人核對。"},
+      {"zh": "可先發放硬體金鑰並限制初期轉帳額度三十天，若無異常通報即可自動提升至高身分保證等級", "en": "Issue hardware keys under a 30-day transfer cap and upgrade identity assurance automatically if no fraud occurs", "why": "初期低額度且未收到詐欺通報不等於證實申請人真實身分，高風險帳戶須在核發高權限服務前完成核驗。"}
+    ],
+    "ans": "C",
+    "exp": "NIST SP 800-63-4 將數位身分保證拆分為獨立維度：身分核驗保證等級（IAL，詳見 SP 800-63A-4）確保「申請人確實是其聲稱的真實自然人」（涵蓋解析、證據驗證與申請人核對）；驗證保證等級（AAL，SP 800-63B-4）確保「日後登入者仍是當初註冊的人」。若初始身分核驗薄弱，再強的 FIDO2 金鑰也只是鎖定在冒名者手中。",
+    "exp_en": "NIST SP 800-63-4 separates identity proofing (IAL, SP 800-63A-4—establishing that an applicant is who they claim to be through resolution, evidence validation, and verification) from authentication (AAL, SP 800-63B-4—confirming the returning claimant controls the bound authenticator). Strong login keys cannot compensate for weak initial proofing.",
+    "references": [{"source": "identity_a4", "section": "Expected Outcomes of Identity Proofing; Identity Evidence and Attribute Validation; Identity Verification"}]
+  },
+  {
+    "id": 2026210,
+    "domain_id": 5,
+    "task_id": "5.5",
+    "topic": "及時特權存取縮減常駐高權限曝露",
+    "item_type": "risk_tradeoff",
+    "inspiration": ["access_models"],
+    "q": "雲端維運團隊的二十名工程師在日常工作中 95% 時間只需唯讀監控報表，僅在每月約兩次維護變更時需要高權限修改生產環境。然而目前二十名工程師的日常帳號皆永久掛載「全域生產管理員」角色。為了大幅降低單一帳號遭釣魚或端點失守時的爆炸半徑，同時不阻礙緊急與例行維護，哪項特權存取設計最合適？",
+    "q_en": "Twenty cloud engineers spend 95% of their time on read-only monitoring and need production write privileges roughly twice a month. Currently all twenty accounts hold permanent global-admin roles. Which privileged-access design best shrinks compromise blast radius without blocking legitimate maintenance?",
+    "options": [
+      {"zh": "採零常駐權限與及時（JIT）提權，日常維持唯讀，變更時經核准限時提權並留存工作階段稽核", "en": "Adopt zero standing privilege with Just-In-Time (JIT): keep read-only access and grant approved temporary elevation", "why": "JIT 特權存取落實最小權限與時間邊界，讓工程師平時不具常駐高權限，大幅壓縮憑證遭入侵後的可利用視窗。"},
+      {"zh": "維持二十名工程師常駐全域管理員權限，但要求執行生產變更前須於團隊頻道通報並事後稽核", "en": "Keep permanent global-admin roles for twenty staff while requiring channel notices and log reviews", "why": "事前頻道通報與事後稽核屬程序與偵測控制，無法阻止遭入侵帳號或惡意程式直接濫用常駐全域權限。"},
+      {"zh": "改由二十名工程師透過密碼庫共用同一組全域管理員帳號，以將常駐高權限帳號數由二十個降為一個", "en": "Move twenty engineers onto one vaulted shared global-admin login to cut privileged accounts to one", "why": "共用高權限帳號嚴重破壞個人可歸責性，且依然保留永久常駐的全域特權風險。"},
+      {"zh": "為每位工程師另建專屬獨立管理帳號與日常帳號分離，但管理帳號仍維持常駐全域生產權限", "en": "Give each engineer a dedicated admin login separate from daily use while keeping standing admin rights", "why": "拆分日常與管理帳號是良好基礎，但若管理帳號仍握有永久常駐的全域特權，一旦遭竊依舊保有完整爆炸半徑，不如 JIT 限時提權。"}
+    ],
+    "ans": "A",
+    "exp": "常駐特權（Standing Privileges）意味著帳號即使在閒置或遭入侵時仍保有完整破壞能力。透過特權存取管理（PAM）實施及時（Just-In-Time, JIT）與恰如其分（Just-Enough-Access, JEA）的限時提權，搭配核准工單、強驗證、自動到期收回與工作階段稽核，能兼顧營運效率與最小權限原則。",
+    "exp_en": "Standing privileges leave full destructive power available whenever an account or endpoint is compromised. Privileged Access Management (PAM) with Just-In-Time (JIT) and Just-Enough-Access (JEA) elevation grants scoped, approved, time-limited privileges only when needed—paired with strong authentication, automatic revocation, and session auditing.",
+    "references": [{"source": "controls", "section": "AC-6(1), AC-6(2), AC-6(5): least privilege and privileged accounts; AC-2(6): Dynamic Privilege Management"}]
+  }
+]

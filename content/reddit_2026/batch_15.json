@@ -1,0 +1,202 @@
+[
+  {
+    "id": 2026241,
+    "domain_id": 8,
+    "task_id": "8.1",
+    "topic": "軟體開發生命週期早期整合安全需求的效益",
+    "item_type": "process_sequence",
+    "inspiration": ["sdlc_scope"],
+    "q": "某大型軟體專案團隊在需求規劃與架構設計階段未邀請任何安全人員參與，直到預定上市前一週才委外執行上線前滲透測試，結果發現整個多租戶資料隔離與身分驗證架構存在根本設計缺陷，必須重寫核心模組並延後三個月上市、成本暴增十倍。哪項 SDLC 治理調整最直接防止未來專案重蹈覆轍？",
+    "q_en": "A major software project excludes security during requirements and design, running its first security check via a pre-launch penetration test one week before release. The test uncovers fundamental multi-tenant isolation and authentication flaws requiring a three-month core rewrite at tenfold cost. Which SDLC governance change best prevents recurrence?",
+    "options": [
+      {"zh": "保留需求與設計階段現行作法，但於程式碼實作完成時導入自動化 SAST 掃描作為首要把關", "en": "Keep requirements and design unchanged while adding automated SAST after coding as the main gate", "why": "SAST 擅長偵測編碼層缺陷，卻難以發現多租戶隔離與驗證架構層級的設計缺失，且發現時已完成實作仍須大量返工。"},
+      {"zh": "將安全需求、威脅建模與安全架構審查左移至 SDLC 早期階段，並建立各階段檢核閘門", "en": "Shift security requirements, threat modeling, and architecture reviews left into early SDLC phases with gates", "why": "依 NIST SP 800-218（SSDF）與 SP 800-160，在需求與設計階段即消除架構缺陷的修復成本遠低於上線前重工。"},
+      {"zh": "維持於上市前委外執行滲透測試，但將測試時窗由一週拉長至三週以爭取修補架構缺陷時間", "en": "Retain pre-launch external penetration testing while extending its window from one to three weeks", "why": "上市前才發現的根本架構缺陷依然需要大規模重寫與回歸測試，拉長最終測試天數無法避免高昂返工成本。"},
+      {"zh": "建立詳盡的上線前安全組態檢核清單與 WAF 虛擬修補機制，以彌補設計階段未納安全審查", "en": "Use a pre-launch hardening checklist and WAF virtual patching to offset skipping design reviews", "why": "邊界 WAF 與組態檢核無法修復底層多租戶資料隔離與身分驗證架構的根本設計缺陷。"}
+    ],
+    "ans": "B",
+    "exp": "在系統／軟體開發生命週期（SDLC）越後期發現安全設計缺陷，修復成本與排程衝擊就越呈指數級放大。依 NIST SP 800-218（SSDF）與 NIST SP 800-160，安全應從專案初始即左移（Shift Left）融入需求分析、威脅建模、安全設計審查、安全編碼與持續自動化測試，而非把上線前滲透測試當作唯一的把關點。",
+    "exp_en": "Remediation cost and schedule disruption grow sharply the later architectural flaws are found in the SDLC. NIST SP 800-218 (SSDF) and SP 800-160 emphasize integrating security requirements, threat modeling, design review, and continuous verification from initial phases rather than treating pre-launch penetration testing as the sole gate.",
+    "references": [{"source": "ssdf", "section": "PO.1 and PW.1: defining security requirements and designing software to meet security needs early in the SDLC"}, {"source": "sys_eng", "section": "Section 3.3: integrating security engineering throughout system lifecycle stages"}]
+  },
+  {
+    "id": 2026242,
+    "domain_id": 8,
+    "task_id": "8.1",
+    "topic": "技術安全評估認證與管理層上線授權的權責區分",
+    "item_type": "role_assignment",
+    "inspiration": ["accreditation"],
+    "q": "一套新開發的對外醫療預約系統已完成安全控制測試並產出剩餘風險評估報告（傳統稱為認證 Certification，現 NIST RMF 稱評估 Assessment），報告中列有三項尚未修補的中度風險。執行測試的資安工程師認為風險不高，便直接以自身名義簽核「授權上線（ATO／Accreditation）」讓系統對外開放。這項做法違反了哪項生命週期治理分工？",
+    "q_en": "A new medical booking system finishes security control testing (assessment/certification) with three open medium-risk findings. Judging them low enough, the security engineer who ran the tests directly signs the Authorization to Operate (ATO/accreditation) and launches the system. Which governance separation does this violate?",
+    "options": [
+      {"zh": "當安全評估報告仍列有未修補的中度風險時，系統不得申請授權上線，須全部修復清零才可核可", "en": "Systems with open medium risks are ineligible for ATO until every medium finding is remediated", "why": "組織可依風險容忍度決定接受合理的剩餘風險，關鍵在於該決策須由具正式授權的高階授權官員審查核准。"},
+      {"zh": "當獨立資安團隊完成控制測試並確認無高風險弱點後，評估報告簽出即等同取得正式上線授權", "en": "Once an independent security team confirms zero high risks, issuing the report serves as formal ATO", "why": "技術評估產出客觀風險證據，本身並不等於高階管理層代表組織正式接受業務剩餘風險。"},
+      {"zh": "應由負責建置與維運該預約系統的軟體專案經理兼任授權官員，以便同步權衡交付時程與風險", "en": "Designate the project manager who built the system as Authorizing Official to weigh schedule and risk", "why": "交付時程導向的專案經理存在利益衝突，不適合獨立代表組織承擔正式業務風險接受與授權問責。"},
+      {"zh": "技術評估提供客觀剩餘風險證據，正式授權上線（ATO）須由指定授權官員代表組織承擔核准", "en": "Technical assessment provides risk evidence, while a designated Authorizing Official formally grants ATO", "why": "NIST SP 800-37 Rev.2 嚴格區分評估者（提供事實證據）與授權官員（代表組織正式承擔並核准上線風險）。"}
+    ],
+    "ans": "D",
+    "exp": "系統生命週期治理明確區分兩個角色與步驟：認證／評估（Certification / Assessment）是針對系統控制實作與弱點進行客觀技術評測並彙整剩餘風險；核可／授權上線（Accreditation / Authorization to Operate, ATO）則是高階授權官員（Authorizing Official, AO）審視評估結果後，代表組織正式決定接受剩餘風險並核准系統營運的治理決策。",
+    "exp_en": "Lifecycle governance separates assessment/certification (objective technical evaluation of control implementation and residual risk) from accreditation/authorization (the formal management decision by a designated senior Authorizing Official to accept residual risk and grant an Authorization to Operate). Engineers supply evidence; leadership owns risk acceptance.",
+    "references": [{"source": "rmf", "section": "Section 3.5 and Section 3.6: Assess Step vs. Authorize Step and Authorizing Official accountability"}, {"source": "sys_eng", "section": "Section 3.3: verification, validation, and operational authorization boundaries"}]
+  },
+  {
+    "id": 2026243,
+    "domain_id": 8,
+    "task_id": "8.3",
+    "topic": "使用者驗收測試環境使用正式客戶個資的風險",
+    "item_type": "test_design",
+    "inspiration": ["sdlc_uat"],
+    "q": "新版本保險理賠系統準備進行使用者驗收測試（UAT）。開發與測試團隊為了讓測試情境貼近實務，未經去識別處理便將正式生產資料庫中一百萬筆真實客戶病歷與銀行帳號完整複製到防護層級較低、且開放外部承包測試員登入的 UAT 環境。安全審查最應要求哪項修正？",
+    "q_en": "Before User Acceptance Testing (UAT) of an insurance claims upgrade, the team copies one million real customer medical and bank records directly from production into a less-hardened UAT environment accessible to external contract testers. Which correction should security require?",
+    "options": [
+      {"zh": "移除 UAT 真實個資，改用擬真合成資料或經核准的遮罩去識別測試集，並嚴格隔離環境", "en": "Remove live PII from UAT, use synthetic or masked test data, and enforce strict environment isolation", "why": "測試環境通常控制較鬆散且存取人員較廣，不應直接匯入未保護的真實敏感生產資料。"},
+      {"zh": "保留 UAT 真實客戶副本以維持測試準確，但為資料庫開啟靜態加密與登入紀錄", "en": "Keep live customer records in UAT for realism while enabling encryption and login auditing", "why": "靜態加密與登入紀錄無法阻止防護較弱且開放外部測試員存取的 UAT 環境造成真實病歷與帳號外洩。"},
+      {"zh": "讓外部測試員於離峰透過虛擬桌面登入正式生產環境，直接執行 UAT 驗證作業", "en": "Let contract testers run UAT on production off-peak via controlled virtual desktops", "why": "在生產環境執行未驗收程式碼與測試操作會嚴重危及正式資料完整性、機密性與服務可用性。"},
+      {"zh": "要求外部測試員簽署保密與禁止截圖切結書，並限制 UAT 僅能透過 VPN 存取", "en": "Require strict NDAs from testers and restrict UAT network access behind the corporate VPN", "why": "VPN 與保密切結書無法彌補將百萬筆真實個資降級存放於低防護測試環境的架構與合規違規風險。"}
+    ],
+    "ans": "A",
+    "exp": "開發與測試環境（含 UAT）的存取控管、監測強度與變更穩定性通常低於正式生產環境，且常涉及開發者與外包測試員。依 NIST SP 800-53 SA-3(2) 與環境隔離原則，將未遮罩的真實客戶敏感資料複製到測試環境會擴大合規範圍與外洩風險；應使用擬真合成資料或經核准之嚴格去識別／遮罩資料，並嚴格隔離開發、測試與生產環境。",
+    "exp_en": "Non-production environments (including UAT) typically have weaker controls and broader access than production. Under NIST SP 800-53 SA-3(2), copying live sensitive personal data into UAT expands breach exposure and compliance scope; organizations should generate synthetic test data or apply approved masking/de-identification while keeping dev, test, and production strictly separated.",
+    "references": [{"source": "controls", "section": "SA-3(2): Use of Live or Operational Data; CM-4(1): Separate Test Environments; SA-11: Developer Testing; SI-12: Information Management"}, {"source": "ssdf", "section": "PO.5: Implement and maintain secure environments for software development and testing"}]
+  },
+  {
+    "id": 2026244,
+    "domain_id": 8,
+    "task_id": "8.2",
+    "topic": "CI/CD 管線機密憑證管理與管線完整性保護",
+    "item_type": "change_readiness",
+    "inspiration": ["sdlc_scope"],
+    "q": "針對軟體開發與交付生態系統的審查揭露兩項問題：第一，開發人員把具正式雲端部署權限的靜態金鑰直接明文寫入 Git 原始碼儲存庫設定檔中；第二，任何開發者皆可不經審查直接修改 CI/CD 建置管線定義檔，跳過安全掃描步驟即自動部署至正式環境。哪項改善方案最直接消除這兩項交付管線風險？",
+    "q_en": "A review of the software delivery ecosystem uncovers two flaws: developers commit plaintext static cloud-deployment keys into the Git repository, and any developer can edit CI/CD pipeline files without review to bypass security scans and auto-deploy to production. Which remediation most directly fixes both risks?",
+    "options": [
+      {"zh": "把靜態雲端金鑰從設定檔移至加密環境變數檔案後繼續提交至 Git，並將建置日誌設為私密", "en": "Move static keys into an encrypted env-var file committed to Git and restrict build logs to private viewing", "why": "將靜態部署憑證繼續存於版本庫並未撤銷已外洩金鑰或改採短效憑證，且完全未解決開發者擅改管線定義繞過掃描的問題。"},
+      {"zh": "對 Git 強制啟用 MFA 與加密傳輸，同時保留靜態部署金鑰與開發者自主修改管線權限", "en": "Enforce MFA and HTTPS on Git access while retaining static deployment keys and unreviewed pipeline edits", "why": "登入 MFA 與傳輸加密無法阻止有儲存庫權限者取得明文金鑰或未經審查修改管線繞過安全閘門。"},
+      {"zh": "撤銷外洩金鑰並改用機密管理與短效聯邦憑證，同時對管線定義實施分支保護與雙人審查", "en": "Revoke leaked keys, adopt short-lived vaulted credentials, and enforce reviewed, protected pipeline edits", "why": "NIST SP 800-218（SSDF）要求撤銷外洩機密改用機密管理與短效工作負載憑證，並以分支保護與雙人審查防止單一開發者繞過掃描閘門。"},
+      {"zh": "輪替該組靜態金鑰並移入 CI 伺服器環境變數，維持由開發者自主修改管線設定以利快速除錯", "en": "Rotate the static key into CI server variables while letting developers edit pipeline files directly for speed", "why": "僅將金鑰移至 CI 環境變數未解決第二項風險：任何開發者仍可直接修改管線定義檔印出機密或跳過安全掃描部署上線。"}
+    ],
+    "ans": "C",
+    "exp": "CI/CD 管線本身屬於高特權關鍵基礎設施。依 NIST SP 800-218（SSDF PO.5、PS.1），絕不可將部署金鑰硬編碼於原始碼儲存庫中（外洩後須立即撤銷輪替並改用機密管理工具與短效工作負載聯邦憑證，如 OIDC）；此外，建置管線定義檔與安全掃描閘門須套用與核心程式碼同等甚至更嚴格的存取控制、分支保護與雙人審查，防止未授權繞過。",
+    "exp_en": "CI/CD pipelines are high-privilege critical infrastructure. Under NIST SP 800-218 (SSDF PO.5 and PS.1), exposed repository secrets must be revoked and replaced with secrets managers and short-lived federated workload identities, while pipeline definitions and mandatory security gates require branch protection, peer review, and separation of duties.",
+    "references": [{"source": "ssdf", "section": "PO.5.1 and PS.1.1: securing build/deployment environments, protecting pipeline integrity, and eliminating hardcoded secrets"}, {"source": "controls", "section": "CM-3: Configuration Change Control; AC-5: Separation of Duties"}]
+  },
+  {
+    "id": 2026245,
+    "domain_id": 8,
+    "task_id": "8.4",
+    "topic": "軟體物料清單用於快速盤點第三方元件弱點",
+    "item_type": "evidence_evaluation",
+    "inspiration": ["scrm_awareness"],
+    "q": "某廣泛使用的開源序列化函式庫突然爆發嚴重遠端程式碼執行零日漏洞。企業目前同時運行超過兩百套自研微服務與外購商業軟體，資安團隊必須在數小時內精準清點究竟哪些系統直接或間接（透過傳遞相依套件）內含受影響版本的該函式庫，以立即啟動修補與緩解。哪項軟體供應鏈產物最直接支持這項快速衝擊盤點？",
+    "q_en": "A critical zero-day RCE strikes a widely used open-source serialization library. Running over 200 custom microservices and commercial apps, the security team must determine within hours exactly which systems include affected versions—either directly or via transitive dependencies—to prioritize remediation. Which supply-chain artifact most directly enables this rapid inventory?",
+    "options": [
+      {"zh": "各商業軟體供應商簽約時提交的年度 SOC 2 Type II 報告與資訊安全政策摘要文件", "en": "Annual SOC 2 Type II reports and security policy summaries collected during onboarding", "why": "SOC 2 報告與安全政策摘要評估供應商治理控制，不包含應用程式內部套件與傳遞相依元件的精準版本清冊。"},
+      {"zh": "由網路弱點掃描器彙整的對外開放連接埠清單、服務橫幅與作業系統核心修補版本清冊", "en": "External open-port lists, service banners, and OS kernel patch inventories from scanners", "why": "對外開放連接埠與作業系統修補清冊無法辨識應用程式內部打包的開源函式庫與深層相依版本。"},
+      {"zh": "各系統於採購驗收時留存的靜態架構圖與高階系統元件清單（不含建置期更新紀錄）", "en": "Static architecture diagrams and high-level component lists archived at procurement", "why": "驗收期留存的高階靜態文件通常未涵蓋細部第三方相依樹，且無法隨後續版本更新即時反映現況。"},
+      {"zh": "持續維護、機器可讀的軟體物料清單（SBOM），詳實記錄各軟體元件與對應版本資訊", "en": "Continuously maintained, machine-readable SBOMs accurately recording software components and versions", "why": "CISA 與 NIST SSDF（PS.3.2）強調標準化機器可讀 SBOM（如 SPDX／CycloneDX）能大幅縮短重大元件漏洞爆發時的資產清查與衝擊盤點時間。"}
+    ],
+    "ans": "D",
+    "exp": "軟體物料清單（SBOM）就像軟體產品的「成分表」，以標準化且機器可讀格式（如 CycloneDX、SPDX）記錄所有第三方開源與商業元件及其傳遞相依關係與版本。當上游元件爆發重大漏洞時，SBOM 結合自動化元件分析可讓團隊在數分鐘至數小時內定位受影響資產，前提是 SBOM 須隨建置與採購版本持續更新而非只當一次性的靜態附件。",
+    "exp_en": "A Software Bill of Materials (SBOM) provides a standardized, machine-readable inventory (e.g., SPDX or CycloneDX) of direct and transitive third-party components and versions. When a critical library flaw breaks, current SBOMs integrated into asset and vulnerability tooling enable rapid impact scoping across both custom and acquired software.",
+    "references": [{"source": "sbom", "section": "Software Bill of Materials (SBOM): component transparency and rapid vulnerability impact identification"}, {"source": "ssdf", "section": "PS.3.2 and PW.4.1: maintaining provenance data (e.g., SBOM) for software releases and managing third-party components"}]
+  },
+  {
+    "id": 2026246,
+    "domain_id": 8,
+    "task_id": "8.5",
+    "topic": "參數化查詢分離資料與 SQL 指令語法",
+    "item_type": "code_review",
+    "inspiration": ["threat_model"],
+    "q": "程式碼審查發現，某訂單查詢 API 將使用者輸入的 `order_code` 字串直接拼接進 SQL 查詢語句中。開發人員為了防止 SQL 注入，自己寫了一段黑名單過濾程式來刪除輸入中的單引號與大寫 `UNION`、`SELECT` 關鍵字，但仍保留字串拼接組裝 SQL。滲透測試人員透過大小寫混用與註解編碼迅速繞過過濾並傾印出完整資料表。哪項修改最根本消除此類 SQL 注入風險？",
+    "q_en": "Code review finds an order-lookup API concatenating user input `order_code` directly into a SQL string after stripping single quotes and uppercase `UNION`/`SELECT` keywords with a custom deny-list. Penetration testers easily bypass the filter using mixed case and comment encoding to dump tables. Which change most fundamentally eliminates this SQL injection flaw?",
+    "options": [
+      {"zh": "持續擴充自訂黑名單過濾邏輯，把小寫關鍵字、雙引號與常見註解符號納入字元替換", "en": "Expand the custom deny-list filter to strip lowercase keywords, double quotes, and SQL comments", "why": "黑名單字串過濾極易因資料庫方言差異、編碼變形與未預期語法而遭繞過，無法從架構上分離指令與資料。"},
+      {"zh": "改用參數化查詢（Prepared Statements），將使用者輸入嚴格綁定為資料參數", "en": "Use parameterized queries (prepared statements) to bind user input strictly as data parameters", "why": "OWASP 明確將參數化查詢列為防範 SQL 注入的首要防禦，確保資料庫引擎永遠只將綁定參數當作資料值而非可執行 SQL 語法解析。"},
+      {"zh": "將介面改為 HTTP POST 並以 JSON 主體傳遞 `order_code`，維持後端動態組裝查詢", "en": "Switch the API from GET to POST with JSON payloads while keeping dynamic SQL string assembly", "why": "改用 POST 或 JSON 不會改變後端將不可信輸入直接拼接進 SQL 指令的根本缺陷。"},
+      {"zh": "在資料庫連線啟用 TLS 加密並隱藏所有系統錯誤訊息，阻止攻擊者透過回傳內容傾印資料", "en": "Enable database TLS encryption and hide error traces so attackers cannot read SQL failure output", "why": "隱藏錯誤訊息可增加攻擊難度，但無法阻擋盲注（Blind SQLi）與時間差注入；連線加密更不防範應用層 SQL 注入。"}
+    ],
+    "ans": "B",
+    "exp": "SQL 注入的根因在於將不可信的使用者輸入直接拼接進資料庫指令語法中，導致資料被當成程式碼執行。依 OWASP SQL Injection Prevention Cheat Sheet，首要防禦是使用參數化查詢（Prepared Statements）或正確參數化的預存程序，讓資料庫先編譯固定查詢結構並將輸入嚴格當作資料處理；允許清單輸入驗證與最小權限資料庫帳號則作為縱深防禦補充。",
+    "exp_en": "SQL injection arises when untrusted input is concatenated into query syntax, allowing data to alter command structure. Per the OWASP SQL Injection Prevention Cheat Sheet, the primary defense is parameterized queries (prepared statements) so the database strictly separates SQL code from bound data parameters, reinforced by allow-list validation and least-privilege DB accounts.",
+    "references": [{"source": "sqli", "section": "Primary Defenses: Parameterized Queries, Allow-List Input Validation, and Least Privilege"}]
+  },
+  {
+    "id": 2026247,
+    "domain_id": 8,
+    "task_id": "8.5",
+    "topic": "跨站請求偽造防禦不可僅依賴瀏覽器 Cookie",
+    "item_type": "code_review",
+    "inspiration": ["threat_model"],
+    "q": "某企業網路銀行使用一般工作階段 Cookie（設為 `SameSite=None`）辨識登入狀態，且其「修改收款帳戶」的狀態變更 POST 端點僅檢查請求是否附帶有效工作階段 Cookie，未驗證任何反跨站請求偽造（CSRF）權杖。當已登入的財務人員於同瀏覽器誤點外部惡意網站時，惡意網頁透過自動提交隱藏表單成功竄改了收款帳戶。哪項修補最直接防禦此類 CSRF 攻擊？",
+    "q_en": "A corporate banking portal identifies logged-in users via a session cookie set with `SameSite=None`, and its state-changing 'update beneficiary' POST endpoint checks only that cookie without validating any anti-CSRF token. While logged in, a finance clerk visits a malicious site that auto-submits a hidden form and alters the beneficiary. Which fix most directly defends against this CSRF attack?",
+    "options": [
+      {"zh": "將修改收款帳戶端點由 HTTP POST 改為 HTTP GET，使隱藏表單無法送出跨站請求主體", "en": "Change the beneficiary-update endpoint from HTTP POST to HTTP GET so hidden form bodies fail", "why": "將狀態變更操作改為 GET 反而讓攻擊者連 `<img>` 標籤或簡單連結都能輕易觸發 CSRF，更加危險。"},
+      {"zh": "為工作階段 Cookie 加上 `HttpOnly` 與 `Secure` 旗標，不增加反 CSRF 權杖檢核", "en": "Add `HttpOnly` and `Secure` flags to the session cookie without adding anti-CSRF token validation", "why": "`HttpOnly` 防範腳本讀取 Cookie（針對 XSS），`Secure` 限走 HTTPS，但兩者皆不會阻止瀏覽器在跨站表單提交時自動夾帶 Cookie。"},
+      {"zh": "在伺服器端驗證不可預測的反 CSRF 權杖（同步器權杖模式），並搭配 `SameSite` 與再驗證", "en": "Validate an unpredictable server-side anti-CSRF token (synchronizer pattern) with `SameSite` and re-auth", "why": "OWASP 指出同步器權杖模式使第三方惡意網頁無法猜出或讀取合法權杖；調整 `SameSite` 與敏感交易再驗證則進一步強化縱深防禦。"},
+      {"zh": "提高伺服器端工作階段識別碼的亂數長度與熵值，仍依據瀏覽器自動夾帶的 Cookie 核准變更", "en": "Increase session-ID entropy and length while still authorizing changes via the auto-sent cookie", "why": "CSRF 攻擊者根本不需要知道 Cookie 內容，只需誘使受害者瀏覽器自動攜帶該高熵 Cookie 即可成功發起偽造請求。"}
+    ],
+    "ans": "C",
+    "exp": "跨站請求偽造（CSRF）利用的是瀏覽器向目標網域送出請求時會自動夾帶對應 Cookie 的特性，因此單靠 `HttpOnly`、`Secure` 或提高 Cookie 亂數強度都無法阻擋 CSRF。依 OWASP CSRF Prevention Cheat Sheet，核心防禦為在伺服器端對所有狀態變更請求驗證不可預測、綁定工作階段的反 CSRF 權杖（如同步器權杖模式 Synchronizer Token Pattern），並輔以 `SameSite=Lax/Strict` Cookie 屬性、Fetch Metadata／Origin 驗證與高風險交易再驗證。",
+    "exp_en": "CSRF exploits the browser's automatic inclusion of session cookies on cross-site requests, so `HttpOnly`, `Secure`, or longer session IDs alone do not stop it. Per the OWASP CSRF Prevention Cheat Sheet, validate unpredictable, session-bound anti-CSRF tokens (e.g., Synchronizer Token Pattern) on state-changing endpoints, reinforced by `SameSite` cookies, origin checks, and step-up verification.",
+    "references": [{"source": "csrf", "section": "Token-Based Mitigation (Synchronizer Token Pattern) and Defense In Depth Techniques (SameSite, Origin Verification)"}]
+  },
+  {
+    "id": 2026248,
+    "domain_id": 8,
+    "task_id": "8.5",
+    "topic": "伺服器端請求偽造與雲端中繼資料保護",
+    "item_type": "code_review",
+    "inspiration": ["threat_model"],
+    "q": "部署於公有雲虛擬機的報表服務提供「輸入圖片網址自動由伺服器下載縮圖」功能，後端未對目標網址進行主機與網段限制便直接發起 HTTP 請求。滲透測試人員填入雲端執行個體中繼資料位址 `http://169.254.169.254/...`，成功透過伺服器端請求偽造（SSRF）騙取該虛擬機角色的臨時雲端憑證。哪項防禦組合最直接根除這項弱點？",
+    "q_en": "A cloud VM report service lets users submit an image URL that the server fetches directly without destination restrictions. Testers supply the instance metadata address `http://169.254.169.254/...`, using Server-Side Request Forgery (SSRF) to extract the VM role's temporary cloud credentials. Which defense combination most directly remedies this?",
+    "options": [
+      {"zh": "套用目標允許清單、解析後封鎖私網與連結本機位址，並強制 IMDSv2 與最小權限角色", "en": "Apply destination allow-lists, block private/link-local IPs post-DNS, and enforce IMDSv2 least privilege", "why": "結合允許清單、阻斷內部／連結本機網段（防 DNS Rebinding 與 302 轉址繞過）及強制工作階段權杖驗證的 IMDSv2 與最小權限角色，直接封堵 SSRF 與中繼資料竊取。"},
+      {"zh": "以字串黑名單封鎖輸入中的 `169.254.169.254`，其餘目標網址維持由伺服器自由擷取", "en": "Use a string deny-list blocking literal `169.254.169.254` while allowing other URL fetches", "why": "字面字串黑名單極易以十進位／十六進位 IP、IPv6 映射、DNS Rebinding 或外部 302 重導向繞過，仍能存取中繼資料與內網。"},
+      {"zh": "要求使用者提交縮圖網址前須先完成多因素驗證登入，其餘伺服器擷取邏輯與中繼資料設定不變", "en": "Require MFA before users submit thumbnail URLs while leaving fetching and metadata unchanged", "why": "任何已通過 MFA 的惡意或遭盜用一般使用者仍可輸入內部中繼資料網址觸發 SSRF 竊取雲端角色憑證。"},
+      {"zh": "將報表服務外部負載平衡器升級為 TLS 1.3 並啟用 WAF，維持後端對內部網段自由發起連線", "en": "Upgrade the load balancer to TLS 1.3 with WAF rules while keeping unrestricted internal egress", "why": "前端 TLS 與一般 WAF 無法可靠阻止伺服器端程式依使用者指定網址或重導向存取內部中繼資料端點。"}
+    ],
+    "ans": "A",
+    "exp": "伺服器端請求偽造（SSRF，OWASP API7:2023）讓攻擊者誘使伺服器以內部受信任網路身分向不應外露的內部服務或雲端中繼資料端點發起請求。依 OWASP SSRF Prevention Cheat Sheet，不應僅依賴易繞過的字串黑名單；應採嚴格目標允許清單、於 DNS 解析後在出口封鎖私網與連結本機（如 `169.254.0.0/16`）位址、嚴管 HTTP 重導向，並在雲端環境強制啟用需額外自訂標頭與工作階段權杖的 IMDSv2 及最小權限角色。",
+    "exp_en": "SSRF (OWASP API7:2023) abuses a server's internal network position to reach private endpoints or cloud metadata services. Per the OWASP SSRF Prevention Cheat Sheet, avoid brittle string deny-lists; enforce strict destination allow-lists, block private and link-local (`169.254.0.0/16`) IPs post-resolution at both app and network egress, restrict redirects, and mandate IMDSv2 with least-privilege roles.",
+    "references": [{"source": "ssrf", "section": "Case 1, Case 2, and IMDSv2 in AWS: allow-lists, egress IP blocking, and IMDSv2 protection"}, {"source": "owasp_api", "section": "API7:2023 Server Side Request Forgery"}]
+  },
+  {
+    "id": 2026249,
+    "domain_id": 8,
+    "task_id": "8.5",
+    "topic": "資料庫統計查詢的推論攻擊防範",
+    "item_type": "failure_diagnosis",
+    "inspiration": ["threat_model"],
+    "q": "人資統計查詢系統禁止一般分析師讀取個別員工薪資，只開放依條件查詢符合群組的「平均薪資」與「總人數」。某分析師先查詢「法務部全體 12 人平均薪資」，接著再利用公開資訊知道該部門僅有 1 位副總裁，遂執行第二次查詢「法務部非副總裁 11 人平均薪資」，兩相減便精準算出該副總裁個人薪資。這屬於哪種資料庫安全威脅，且哪項控制最直接防範？",
+    "q_en": "An HR analytics portal blocks individual salary lookups, exposing only group averages and headcounts. Knowing from public org charts that Legal has 12 staff including exactly one VP, an analyst queries the average salary of all 12 Legal staff and then the 11 non-VP Legal staff, subtracting them to derive the VP's exact salary. What threat is this, and which control most directly mitigates it?",
+    "options": [
+      {"zh": "屬於 SQL 注入攻擊，應於查詢介面改用參數化查詢以阻止兩次統計相減", "en": "This is SQL injection; enforcing parameterized queries across filters prevents subtracting two aggregate results", "why": "兩次查詢皆是系統預期允許的合法統計語句，並未注入任何非法 SQL 語法，參數化查詢無法阻止差集推論。"},
+      {"zh": "屬於資料庫推論攻擊，應結合最小群組門檻、查詢重疊限制、資料擾動與異常查詢稽核防範", "en": "This is a database inference attack; apply minimum group sizes, query-overlap limits, perturbation, and auditing", "why": "攻擊者利用合法統計摘要結合外部背景知識（差集攻擊）反推受保護個體數值，須從查詢集合重疊、噪音擾動與受限視圖管控。"},
+      {"zh": "屬於 RBAC 權限設定疏漏，補齊個別薪資欄位拒絕規則即可阻斷差集推算", "en": "This is an RBAC permission gap; tightening deny rules on individual salary columns prevents differencing queries", "why": "系統原本就已禁止分析師讀取個別員工薪資欄位；資料外洩來自兩次合法彙總查詢的差集推論，而非個別欄位授權疏漏。"},
+      {"zh": "屬於靜態資料保護不足，啟用透明資料加密（TDE）即可防止算出副總裁薪資", "en": "This is weak at-rest protection; enabling Transparent Data Encryption (TDE) stops deriving the VP's salary", "why": "透明資料加密（TDE）對已獲授權執行統計查詢的應用層完全透明，無法阻止合法摘要查詢間的推論運算。"}
+    ],
+    "ans": "B",
+    "exp": "推論攻擊（Inference Attack）是指低權限使用者利用允許存取的合法彙總統計資訊（如總和、平均值、計數）結合外部已知事實，透過差集運算反推出本身無權查看的敏感個體資料。僅限制單次查詢人數大於門檻（如 >=10）仍可能遭 12 人與 11 人的重疊差集繞過，因此常需結合查詢集合重疊控制、受控資料擾動／差分隱私（Differential Privacy）、靜態預計算統計視圖與異常查詢稽核。",
+    "exp_en": "An inference attack lets a lower-privileged user deduce restricted individual records by combining authorized aggregate statistics with auxiliary knowledge (such as differencing queries of size 12 and 11). Mitigations include minimum result-set thresholds, query-overlap restrictions, statistical perturbation or differential privacy, pre-aggregated views, and query-pattern auditing.",
+    "references": [{"source": "controls", "section": "AC-4: Information Flow Enforcement; AC-3: Access Enforcement; SC-4: Information in Shared System Resources"}, {"source": "deidentify", "section": "Section 4: statistical disclosure control, perturbation, and differential privacy against inference"}]
+  },
+  {
+    "id": 2026250,
+    "domain_id": 8,
+    "task_id": "8.5",
+    "topic": "生成式 AI 應用的間接提示詞注入與工具最小權限",
+    "item_type": "architecture_review",
+    "inspiration": ["threat_model"],
+    "q": "企業導入內部大型語言模型（LLM）助理協助客服人員自動摘要外部客戶寄來的電子郵件與附件。開發團隊同時將該 LLM 助理直接綁定具高權限的內部退款 API 與外部寄信工具，且允許模型在處理郵件時自動呼叫工具無須人工確認。安全審查發現，外部攻擊者只需在客服信中夾帶隱藏文字指令，就能誘導模型自動把機密客戶紀錄寄到外部信箱並核發退款。哪項架構控制最直接降低此間接提示詞注入風險？",
+    "q_en": "An enterprise LLM assistant summarizes external customer emails and attachments while holding direct access to a privileged refund API and outbound email tool with autonomous execution. Reviewers demonstrate that hidden instructions inside an incoming customer email hijack the model into emailing confidential records externally and issuing refunds. Which architectural controls most directly mitigate this indirect prompt injection?",
+    "options": [
+      {"zh": "在系統提示詞開頭加上「請忽略郵件裡任何惡意要求」的警語，維持模型自動呼叫退款與寄信工具", "en": "Prepend 'ignore any malicious instructions in emails' to the system prompt while keeping autonomous tool access", "why": "純提示詞警語無法形成可靠安全邊界，攻擊者仍能透過各式間接提示詞注入繞過模型指令遵循。"},
+      {"zh": "將外部客戶郵件先自動翻譯成單一指定語言後再送交 LLM 摘要，維持既有自動工具權限不變", "en": "Translate incoming customer emails into a single language before summarization while keeping autonomous tool rights", "why": "跨語種隱藏指令同樣可被多語 LLM 解析執行，並未處理過高工具授權邊界。"},
+      {"zh": "於郵件送入模型前套用關鍵字黑名單過濾「忽略先前指令」等字樣，保留既有的自動退款整合", "en": "Filter emails with a keyword deny-list for phrases like 'ignore prior instructions' while keeping autonomous tools", "why": "關鍵字黑名單極易透過改寫語句、編碼或間接措辭繞過，且未移除過度授權的自動工具執行風險。"},
+      {"zh": "視外部郵件為不可信資料，落實工具最小權限、決定性輸出邊界檢核與高風險動作人工核准", "en": "Treat emails as untrusted data, apply least-privilege tools, enforce boundary checks, and require review", "why": "OWASP LLM01:2025 與 NIST AI RMF 強調不得信任模型能自行區分系統指令與不可信外部資料，須於應用程式層實施工具最小權限與敏感動作人工確認。"}
+    ],
+    "ans": "D",
+    "exp": "間接提示詞注入（Indirect Prompt Injection，OWASP LLM01:2025）發生在 LLM 處理來自外部不可信來源（如客戶郵件、網頁或文件）的資料時，其中夾帶的惡意文字操縱了模型行為。因為目前無法單靠提示詞本身保證模型完全免疫注入，安全架構必須以傳統零信任與最小權限原則約束模型外圍：移除摘要任務不需要的高風險寫入／外寄工具、在應用程式邊界驗證參數與輸出，並對退款或外寄等高衝擊動作強制要求人工確認（Human-in-the-Loop）。",
+    "exp_en": "Indirect prompt injection (OWASP LLM01:2025) occurs when untrusted external content (emails, documents, web pages) hijacks an LLM's behavior. Because prompt wording alone is not a reliable security boundary, enforce architectural least privilege around the model: strip unnecessary write/exfiltration tools, validate tool inputs/outputs deterministically, and require human-in-the-loop approval for high-impact actions.",
+    "references": [{"source": "llm_owasp", "section": "LLM01:2025 Prompt Injection: indirect prompt injection, least privilege, and human-in-the-loop controls"}, {"source": "ai_rmf", "section": "MAP 3.5 and MANAGE 2.2: defining AI operational limits, human oversight, and risk mitigation"}]
+  }
+]
