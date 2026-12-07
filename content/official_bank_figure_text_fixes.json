@@ -163,5 +163,8 @@
   "1070": {
     "q_en": "Cameron is responsible for backing up his company’s primary file server. He configured a backup schedule that performs full backups every Monday evening at 9 p.m. and incremental backups on other days of the week at that same time. Based on the file modifications shown in the figure, how many files will be copied in Wednesday’s backup?",
     "q": "Cameron 負責備份他公司的主要檔案伺服器。他配置了一個備份計畫，每週一晚上 9 點進行完整備份，其他日子則在同一時間進行增量備份。依下圖所示的檔案異動紀錄，星期三的備份將複製多少檔案？"
+  },
+  "794": {
+    "q_en": "What approach to technology management integrates the three components of technology management shown in this illustration?"
   }
 }
